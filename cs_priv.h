@@ -99,12 +99,20 @@ extern cs_vsnprintf_t cs_vsnprintf;
 #ifdef CAPSTONE_DEBUG
 #define CS_ASSERT(expr) assert(expr)
 #define CS_ASSERT_RET(expr) assert(expr)
+#define CS_ASSERT_RET_VAL(expr, val) assert(expr)
 #else
 #define CS_ASSERT(expr)
 #define CS_ASSERT_RET(expr) \
 	do { \
 		if (!(expr)) { \
 			return; \
+		} \
+	} while (0)
+#define CS_ASSERT_RET_VAL(expr, val) \
+	do { \
+		if (!(expr)) { \
+			CS_ASSERT(expr); \
+			return val; \
 		} \
 	} while (0)
 #endif
