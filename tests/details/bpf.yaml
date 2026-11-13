@@ -176,5 +176,41 @@ test_cases:
                 type: BPF_OP_IMM
                 imm: 0xffffffff
                 is_signed: 1
+  -
+    input:
+      bytes: [ 0x63, 0xa2, 0xff, 0xf8, 0x00, 0x00, 0x00, 0x00, 0x0f, 0x13, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 ]
+      arch: "bpf"
+      options: [ CS_OPT_DETAIL, CS_MODE_BPF_EXTENDED, CS_MODE_BIG_ENDIAN ]
+      address: 0x0
+    expected:
+      insns:
+      -
+        asm_text: "stxw [r10-0x8], r2"
+        details:
+          groups: [ BPF_GRP_STORE ]
+          bpf:
+            operands:
+              -
+                type: BPF_OP_MEM
+                mem_base: r10
+                mem_disp: 0xfff8
+              -
+                type: BPF_OP_REG
+                reg: r2
+          regs_read: [ r2, r10 ]
+      -
+        asm_text: "add64 r1, r3"
+        details:
+          groups: [ BPF_GRP_ALU ]
+          bpf:
+            operands:
+              -
+                type: BPF_OP_REG
+                reg: r1
+              -
+                type: BPF_OP_REG
+                reg: r3
+          regs_read: [ r1, r3 ]
+          regs_write: [ r1 ]
 
 
