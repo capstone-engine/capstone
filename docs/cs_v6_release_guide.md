@@ -141,6 +141,7 @@ Nonetheless, we hope this additional information is useful to you.
 - Memory operands have now the address mode specified
 - Immediate operands have a new `imm_width` field. Storing the bit width if known.
 - CPU features can be enabled or disabled, grouped by architecture (arch8-arch14).
+- Alias support added. It is possible to choose between real and alias details ([`CS_OPT_DETAIL_REAL`](#instruction-alias)).
 
 **Mips**
 
@@ -403,7 +404,6 @@ Such an instruction is ill-defined in LLVM and should be fixed upstream.
 
 **No or partial support for alias**
 
-- SystemZ: Not enabled by default in LLVM. Will be added in Beta.
 - LoongArch: Implemented but not handled yet. Will be added in Beta.
 
 - TriCore: No support in LLVM.
