@@ -312,7 +312,7 @@ public class Capstone {
     public byte cs_reg_write(Pointer csh, Pointer insn, int id);
     public int cs_errno(Pointer csh);
     public int cs_version(IntByReference major, IntByReference minor);
-    public boolean cs_support(int query);
+    public byte cs_support(int query);
     public String cs_strerror(int code);
     public int cs_regs_access(Pointer handle, Pointer insn, Pointer regs_read, ByteByReference regs_read_count, Pointer regs_write, ByteByReference regs_write_count);
   }
@@ -455,7 +455,7 @@ public class Capstone {
     }
     ns.csh = ns.handleRef.getValue();
     this.detail = CS_OPT_OFF;
-	this.diet = cs.cs_support(CS_SUPPORT_DIET);
+	this.diet = cs.cs_support(CS_SUPPORT_DIET) != 0;
   }
 
   // return combined API version
