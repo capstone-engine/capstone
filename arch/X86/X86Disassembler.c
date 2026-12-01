@@ -1319,7 +1319,15 @@ bool X86_getInstruction(csh ud, const uint8_t *code, size_t code_len,
 			void *_info)
 {
 	cs_struct *handle = (cs_struct *)(uintptr_t)ud;
-	InternalInstruction insn = { 0 };
+	// InternalInstruction is large (~216 bytes); keeping it off the stack
+	// avoids oversized stack frames that can overflow thread/kernel stacks
+	// (e.g. Linux kernel modules with 2KB stacks). See issue #1082.
+	InternalInstruction *insn_ptr = (InternalInstruction *)cs_mem_malloc(sizeof(InternalInstruction));
+	if (!insn_ptr) {
+		return false;
+	}
+	memset(insn_ptr, 0, sizeof(InternalInstruction));
+	InternalInstruction *insn = insn_ptr;
 	struct reader_info info;
 	int ret;
 	bool result;
@@ -1347,48 +1355,49 @@ bool X86_getInstruction(csh ud, const uint8_t *code, size_t code_len,
 		//memset(instr->flat_insn->detail, 0, offsetof(cs_detail, x86)+offsetof(cs_x86, operands));
 	}
 
-	ret = decodeInstruction(&insn, reader, &info, address, handle->mode);
+	ret = decodeInstruction(insn, reader, &info, address, handle->mode);
 
 	if (ret) {
-		// *size = (uint16_t)(insn.readerCursor - address);
+		// *size = (uint16_t)(insn->readerCursor - address);
+		cs_mem_free(insn_ptr);
 		return false;
 	} else {
-		*size = (uint16_t)insn.length;
+		*size = (uint16_t)insn->length;
 
-		result = (!translateInstruction(instr, &insn)) ? true : false;
+		result = (!translateInstruction(instr, insn)) ? true : false;
 		if (result) {
 			unsigned Flags = X86_IP_NO_PREFIX;
-			instr->imm_size = insn.immSize;
+			instr->imm_size = insn->immSize;
 
 			// copy all prefixes
-			instr->x86_prefix[0] = insn.prefix0;
-			instr->x86_prefix[1] = insn.prefix1;
-			instr->x86_prefix[2] = insn.prefix2;
-			instr->x86_prefix[3] = insn.prefix3;
-			instr->xAcquireRelease = insn.xAcquireRelease;
-			instr->x86Lock = insn.hasLockPrefix;
+			instr->x86_prefix[0] = insn->prefix0;
+			instr->x86_prefix[1] = insn->prefix1;
+			instr->x86_prefix[2] = insn->prefix2;
+			instr->x86_prefix[3] = insn->prefix3;
+			instr->xAcquireRelease = insn->xAcquireRelease;
+			instr->x86Lock = insn->hasLockPrefix;
 
 			if (handle->detail_opt) {
-				update_pub_insn(instr->flat_insn, &insn);
+				update_pub_insn(instr->flat_insn, insn);
 			}
 
-			if (insn.hasAdSize)
+			if (insn->hasAdSize)
 				Flags |= X86_IP_HAS_AD_SIZE;
 
-			if (insn.hasOpSize)
+			if (insn->hasOpSize)
 				Flags |= X86_IP_HAS_OP_SIZE;
 
-			if (insn.repeatPrefix == 0xf2)
+			if (insn->repeatPrefix == 0xf2)
 				Flags |= X86_IP_HAS_REPEAT_NE;
-			else if (insn.repeatPrefix == 0xf3 &&
+			else if (insn->repeatPrefix == 0xf3 &&
 				 // It should not be 'pause' f3 90
-				 insn.opcode != 0x90)
+				 insn->opcode != 0x90)
 				Flags |= X86_IP_HAS_REPEAT;
-			if (insn.hasLockPrefix)
+			if (insn->hasLockPrefix)
 				Flags |= X86_IP_HAS_LOCK;
 
 			for (int i = 0; i < X86_MAX_OPERANDS; ++i) {
-				if (insn.operands[i].encoding ==
+				if (insn->operands[i].encoding ==
 				    ENCODING_WRITEMASK) {
 					Flags |= X86_IP_HAS_EVEX_OPMASK;
 					break;
@@ -1398,6 +1407,7 @@ bool X86_getInstruction(csh ud, const uint8_t *code, size_t code_len,
 			instr->flags = Flags;
 		}
 
+		cs_mem_free(insn_ptr);
 		return result;
 	}
 }
