@@ -1957,22 +1957,47 @@ test_cases:
                 imm: 3
                 access: CS_AC_READ
             bc:
+              bi: 6
+              bi_set: true
+              bo: 0
+              bo_set: true
               bh: PPC_BH_NOT_PREDICTABLE
+              crX: cr1
+              crX_bit: PPC_BI_Z
               pred_cr: PPC_PRED_NE
               pred_ctr: PPC_PRED_NZ
+              hint: PPC_BR_NOT_GIVEN
       -
         asm_text: "bctarl 4, 4*cr2+eq, 3"
         details:
           regs_impl_read: [ tar ]
           regs_impl_write: [ lr ]
           ppc:
+            format: PPC_INSN_FORM_XLFORM_2
+            operands:
+              -
+                type: PPC_OP_IMM
+                imm: 4
+                access: CS_AC_READ
+              -
+                type: PPC_OP_REG
+                reg: "10"
+                access: CS_AC_READ
+              -
+                type: PPC_OP_IMM
+                imm: 3
+                access: CS_AC_READ
             bc:
               bi: 10
               bi_set: true
               bo: 4
               bo_set: true
+              bh: PPC_BH_NOT_PREDICTABLE
+              crX: cr2
+              crX_bit: PPC_BI_Z
               pred_cr: PPC_PRED_NE
               pred_ctr: PPC_PRED_INVALID
+              hint: PPC_BR_NOT_GIVEN
   -
     input:
       name: "issue 2666: TAR branch requires Power8"
