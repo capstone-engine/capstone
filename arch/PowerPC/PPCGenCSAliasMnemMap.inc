@@ -320,6 +320,8 @@
 	{ PPC_INS_ALIAS_BLRL, "blrl" },
 	{ PPC_INS_ALIAS_BCTR, "bctr" },
 	{ PPC_INS_ALIAS_BCTRL, "bctrl" },
+	{ PPC_INS_ALIAS_BTAR, "btar" },
+	{ PPC_INS_ALIAS_BTARL, "btarl" },
 	{ PPC_INS_ALIAS_BLT, "blt" },
 	{ PPC_INS_ALIAS_BLTA, "blta" },
 	{ PPC_INS_ALIAS_BLTLR, "bltlr" },

@@ -133,6 +133,7 @@ LLVM doesn't group the instruction formats perfectly aligned with the ISA.
 Nonetheless, we hope this additional information is useful to you.
 - Branching information in `cs_ppc->bc` is way more detailed now.
 - The Paired Single extension was added.
+- Added PowerPC `bctar` and `bctarl` support, including the `btar` and `btarl` aliases and `PPC_REG_TAR`.
 
 **SystemZ**
 
