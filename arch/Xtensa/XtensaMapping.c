@@ -21,6 +21,10 @@ static const char *const insn_name_maps[] = {
 };
 
 static const name_map group_name_maps[] = {
+	{ XTENSA_GRP_INVALID, NULL },
+	{ XTENSA_GRP_CALL, "call" },
+	{ XTENSA_GRP_JUMP, "jump" },
+	{ XTENSA_GRP_RET, "return" },
 #include "XtensaGenCSFeatureName.inc"
 };
 
