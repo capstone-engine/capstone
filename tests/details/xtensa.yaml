@@ -117,3 +117,13 @@ test_cases:
                 - type: XTENSA_OP_IMM
                   imm: 0x20
                   access: CS_AC_READ
+  - input:
+      name: "Generic jump group has a name"
+      bytes: [ 0x66, 0xa5, 0xaa ]
+      arch: "CS_ARCH_XTENSA"
+      options: [ CS_OPT_DETAIL ]
+    expected:
+      insns:
+        - asm_text: "bnei a5, 0xc, . -0x52"
+          details:
+            groups: [ jump ]
