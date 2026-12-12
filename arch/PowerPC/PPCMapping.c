@@ -314,6 +314,44 @@ void PPC_init_cs_detail(MCInst *MI)
 	PPC_get_detail(MI)->bc.bh = PPC_BH_INVALID;
 }
 
+#ifndef CAPSTONE_DIET
+static void PPC_set_branch_alias_detail(MCInst *MI)
+{
+	if (!detail_is_set(MI))
+		return;
+
+	ppc_reg target;
+	switch (MI->flat_insn->alias_id) {
+	case PPC_INS_ALIAS_BLR:
+	case PPC_INS_ALIAS_BLRL:
+		target = PPC_REG_LR;
+		break;
+	case PPC_INS_ALIAS_BCTR:
+	case PPC_INS_ALIAS_BCTRL:
+		target = PPC_REG_CTR;
+		break;
+	default:
+		return;
+	}
+
+	// These unconditional forms neither test nor decrement CTR.
+	cs_detail *detail = get_detail(MI);
+	detail->regs_read_count = 0;
+	detail->regs_write_count = 0;
+	detail->groups_count = 0;
+	map_add_implicit_read(MI, target);
+	if (MI->flat_insn->id == PPC_INS_BCLRL ||
+	    MI->flat_insn->id == PPC_INS_BCCTRL) {
+		map_add_implicit_write(MI, PPC_REG_LR);
+		add_group(MI, PPC_GRP_CALL);
+	} else {
+		add_group(MI, PPC_GRP_JUMP);
+		if (target == PPC_REG_LR)
+			add_group(MI, PPC_GRP_RET);
+	}
+}
+#endif
+
 void PPC_printer(MCInst *MI, SStream *O, void * /* MCRegisterInfo* */ info)
 {
 	MI->MRI = (MCRegisterInfo *)info;
@@ -323,6 +361,7 @@ void PPC_printer(MCInst *MI, SStream *O, void * /* MCRegisterInfo* */ info)
 #ifndef CAPSTONE_DIET
 	map_set_alias_id(MI, O, insn_alias_mnem_map,
 			 ARR_SIZE(insn_alias_mnem_map));
+	PPC_set_branch_alias_detail(MI);
 #endif
 }
 

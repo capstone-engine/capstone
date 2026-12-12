@@ -3907,10 +3907,9 @@
 },
 {
   /* bctr */
-  PPC_BCTR /* 540 */, PPC_INS_BCTR,
+  PPC_BCTR /* 540 */, PPC_INS_INVALID,
   #ifndef CAPSTONE_DIET
-    { PPC_REG_CTR, 0 }, { 0 }, { PPC_GRP_JUMP, 0 }, 1, 1, { .ppc = { PPC_INSN_FORM_XLFORM_2 }}
-
+    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
   #endif
 },
 {
@@ -3922,10 +3921,9 @@
 },
 {
   /* bctrl */
-  PPC_BCTRL /* 542 */, PPC_INS_BCTRL,
+  PPC_BCTRL /* 542 */, PPC_INS_INVALID,
   #ifndef CAPSTONE_DIET
-    { PPC_REG_CTR, PPC_REG_RM, 0 }, { PPC_REG_LR, 0 }, { PPC_GRP_CALL, PPC_FEATURE_IN32BITMODE, 0 }, 0, 0, { .ppc = { PPC_INSN_FORM_XLFORM_2 }}
-
+    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
   #endif
 },
 {
@@ -4110,10 +4108,9 @@
 },
 {
   /* blr */
-  PPC_BLR /* 567 */, PPC_INS_BLR,
+  PPC_BLR /* 567 */, PPC_INS_INVALID,
   #ifndef CAPSTONE_DIET
-    { PPC_REG_LR, PPC_REG_RM, 0 }, { 0 }, { PPC_GRP_JUMP, PPC_GRP_RET, PPC_FEATURE_IN32BITMODE, 0 }, 1, 0, { .ppc = { PPC_INSN_FORM_XLFORM_2 }}
-
+    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
   #endif
 },
 {
@@ -4125,10 +4122,9 @@
 },
 {
   /* blrl */
-  PPC_BLRL /* 569 */, PPC_INS_BLRL,
+  PPC_BLRL /* 569 */, PPC_INS_INVALID,
   #ifndef CAPSTONE_DIET
-    { PPC_REG_LR, PPC_REG_RM, 0 }, { PPC_REG_LR, 0 }, { PPC_GRP_CALL, 0 }, 0, 0, { .ppc = { PPC_INSN_FORM_XLFORM_2 }}
-
+    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
   #endif
 },
 {

@@ -2087,17 +2087,15 @@
 {{{ /* PPC_BCLRL (539) - PPC_INS_INVALID - bclrl 12, $BI, 0 */
  0
 }}},
-{ /* PPC_BCTR (540) - PPC_INS_BCTR - bctr */
-{
-  { 0 }
-}},
+{{{ /* PPC_BCTR (540) - PPC_INS_INVALID - bctr */
+ 0
+}}},
 {{{ /* PPC_BCTR8 (541) - PPC_INS_INVALID - bctr */
  0
 }}},
-{ /* PPC_BCTRL (542) - PPC_INS_BCTRL - bctrl */
-{
-  { 0 }
-}},
+{{{ /* PPC_BCTRL (542) - PPC_INS_INVALID - bctrl */
+ 0
+}}},
 {{{ /* PPC_BCTRL8 (543) - PPC_INS_INVALID - bctrl */
  0
 }}},
@@ -2186,17 +2184,15 @@
 {{{ /* PPC_BLA_RM (566) - PPC_INS_INVALID - bla $LI */
  0
 }}},
-{ /* PPC_BLR (567) - PPC_INS_BLR - blr */
-{
-  { 0 }
-}},
+{{{ /* PPC_BLR (567) - PPC_INS_INVALID - blr */
+ 0
+}}},
 {{{ /* PPC_BLR8 (568) - PPC_INS_INVALID - blr */
  0
 }}},
-{ /* PPC_BLRL (569) - PPC_INS_BLRL - blrl */
-{
-  { 0 }
-}},
+{{{ /* PPC_BLRL (569) - PPC_INS_INVALID - blrl */
+ 0
+}}},
 {{{ /* PPC_BL_NOP (570) - PPC_INS_INVALID - bl $LI
 	nop */
  0
