@@ -3039,17 +3039,19 @@
     PPC_gBCLR	= 3021,
     PPC_gBCLRL	= 3022,
     PPC_gBCLat	= 3023,
-    PPC_gBCat	= 3024,
-    INSTRUCTION_LIST_END = 3025
+    PPC_gBCTAR	= 3024,
+    PPC_gBCTARL	= 3025,
+    PPC_gBCat	= 3026,
+    INSTRUCTION_LIST_END = 3027
   };
 
 #endif // GET_INSTRINFO_ENUM
 
 #if defined(GET_INSTRINFO_MC_DESC) || defined(GET_INSTRINFO_CTOR_DTOR)
 typedef struct PPCInstrTable {
-  MCInstrDesc Insts[3025];
+  MCInstrDesc Insts[3027];
   MCOperandInfo OperandInfo[1401];
-  MCPhysReg ImplicitOps[218];
+  MCPhysReg ImplicitOps[221];
 } PPCInstrTable;
 
 #endif // defined(GET_INSTRINFO_MC_DESC) || defined(GET_INSTRINFO_CTOR_DTOR)
@@ -3061,7 +3063,9 @@ static const unsigned PPCImpOpBase = sizeof(MCOperandInfo) / (sizeof(MCPhysReg))
 
 static const PPCInstrTable PPCDescs = {
   {
-  { 4, &PPCDescs.OperandInfo[1397] },  // Inst #3024 = gBCat
+  { 4, &PPCDescs.OperandInfo[1397] },  // Inst #3026 = gBCat
+  { 3, &PPCDescs.OperandInfo[1390] },  // Inst #3025 = gBCTARL
+  { 3, &PPCDescs.OperandInfo[1390] },  // Inst #3024 = gBCTAR
   { 4, &PPCDescs.OperandInfo[1397] },  // Inst #3023 = gBCLat
   { 3, &PPCDescs.OperandInfo[1390] },  // Inst #3022 = gBCLRL
   { 3, &PPCDescs.OperandInfo[1390] },  // Inst #3021 = gBCLR
@@ -6582,6 +6586,8 @@ static const PPCInstrTable PPCDescs = {
     /* 205 */ PPC_CTR, PPC_LR, PPC_RM, PPC_CTR,
     /* 209 */ PPC_CTR, PPC_LR, PPC_RM, PPC_LR, PPC_CTR,
     /* 214 */ PPC_CTR, PPC_RM, PPC_LR, PPC_CTR,
+    /* 218 */ PPC_TAR,
+    /* 219 */ PPC_TAR, PPC_LR,
   }
 };
 

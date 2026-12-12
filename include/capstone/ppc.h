@@ -858,7 +858,8 @@ typedef enum ppc_reg {
 	PPC_REG_G8P13 = 577,
 	PPC_REG_G8P14 = 578,
 	PPC_REG_G8P15 = 579,
-	PPC_REG_ENDING, // 580
+	PPC_REG_TAR = 580,
+	PPC_REG_ENDING, // 581
 
 	// clang-format on
 	// generated content <PPCGenCSRegEnum.inc> end
@@ -2657,6 +2658,8 @@ typedef enum ppc_insn {
 	PPC_INS_BCLA,
 	PPC_INS_BCLR,
 	PPC_INS_BCLRL,
+	PPC_INS_BCTAR,
+	PPC_INS_BCTARL,
 
 	// clang-format on
 	// generated content <PPCGenCSInsnEnum.inc> end
@@ -2976,6 +2979,8 @@ typedef enum ppc_insn {
 	PPC_INS_ALIAS_BLRL, // Real instr.: PPC_gBCLRL
 	PPC_INS_ALIAS_BCTR, // Real instr.: PPC_gBCCTR
 	PPC_INS_ALIAS_BCTRL, // Real instr.: PPC_gBCCTRL
+	PPC_INS_ALIAS_BTAR, // Real instr.: PPC_gBCTAR
+	PPC_INS_ALIAS_BTARL, // Real instr.: PPC_gBCTARL
 	PPC_INS_ALIAS_BLT, // Real instr.: PPC_BCC
 	PPC_INS_ALIAS_BLTA, // Real instr.: PPC_BCCA
 	PPC_INS_ALIAS_BLTLR, // Real instr.: PPC_BCCLR

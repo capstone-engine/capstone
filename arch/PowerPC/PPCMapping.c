@@ -263,6 +263,10 @@ static void PPC_add_branch_predicates(MCInst *MI, const uint8_t *Bytes,
 	uint16_t bcctr_xo_field = 528;
 	uint16_t bctar_xo_field = 560;
 	bool cond = (xo == bcctr_xo_field || xo == bctar_xo_field);
+	if (xo == bctar_xo_field && cs_ppc_bc_decr_ctr(bo)) {
+		map_add_implicit_read(MI, PPC_REG_CTR);
+		map_add_implicit_write(MI, PPC_REG_CTR);
+	}
 	switch (bh) {
 	default:
 		CS_ASSERT_RET(0 && "Invalid BH value.");

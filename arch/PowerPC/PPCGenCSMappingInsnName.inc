@@ -1726,3 +1726,5 @@
   "bcla", // PPC_INS_BCLA
   "bclr", // PPC_INS_BCLR
   "bclrl", // PPC_INS_BCLRL
+  "bctar", // PPC_INS_BCTAR
+  "bctarl", // PPC_INS_BCTARL
