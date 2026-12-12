@@ -1903,3 +1903,69 @@ test_cases:
                 type: PPC_OP_MEM
                 mem_disp: 0x10
                 access: CS_AC_WRITE
+  -
+    input:
+      name: "issue 3108: branch register aliases"
+      bytes: [ 0x4e, 0x80, 0x04, 0x20, 0x4e, 0x80, 0x04, 0x21, 0x4e, 0x80, 0x00, 0x20 ]
+      arch: "ppc"
+      options: [ CS_MODE_BIG_ENDIAN, CS_MODE_32, CS_OPT_DETAIL ]
+    expected:
+      insns:
+      -
+        asm_text: "bctr"
+        id: PPC_INS_BCCTR
+        is_alias: 1
+        alias_id: PPC_INS_ALIAS_BCTR
+        uses_alias_details: 1
+        details:
+          regs_impl_read: [ ctr ]
+          groups: [ PPC_GRP_JUMP ]
+      -
+        asm_text: "bctrl"
+        id: PPC_INS_BCCTRL
+        is_alias: 1
+        alias_id: PPC_INS_ALIAS_BCTRL
+        details:
+          regs_impl_read: [ ctr ]
+          regs_impl_write: [ lr ]
+          groups: [ PPC_GRP_CALL ]
+      -
+        asm_text: "blr"
+        id: PPC_INS_BCLR
+        is_alias: 1
+        alias_id: PPC_INS_ALIAS_BLR
+        details:
+          regs_impl_read: [ lr ]
+          groups: [ PPC_GRP_JUMP, PPC_GRP_RET ]
+  -
+    input:
+      name: "issue 3108: blrl real operands"
+      bytes: [ 0x21, 0x00, 0x80, 0x4e ]
+      arch: "ppc"
+      options: [ CS_MODE_LITTLE_ENDIAN, CS_MODE_64, CS_OPT_DETAIL, CS_OPT_DETAIL_REAL ]
+    expected:
+      insns:
+      -
+        asm_text: "blrl"
+        id: PPC_INS_BCLRL
+        is_alias: 1
+        alias_id: PPC_INS_ALIAS_BLRL
+        uses_alias_details: -1
+        details:
+          regs_impl_read: [ lr ]
+          regs_impl_write: [ lr ]
+          groups: [ PPC_GRP_CALL ]
+          ppc:
+            operands:
+              -
+                type: PPC_OP_IMM
+                imm: 20
+                access: CS_AC_READ
+              -
+                type: PPC_OP_REG
+                reg: "0"
+                access: CS_AC_READ
+              -
+                type: PPC_OP_IMM
+                imm: 0
+                access: CS_AC_READ
