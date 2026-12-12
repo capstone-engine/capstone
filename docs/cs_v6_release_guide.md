@@ -482,10 +482,22 @@ Such an instruction is ill-defined in LLVM and should be fixed upstream.
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
 | `PPC_BC`          | The branch conditions were completely rewritten and save now all detail known about the bits.                                         | More branch condition details were something missing.         |
 | Predicates        | Predicate enums were renamed due to the changes to the branch conditions.                                                             | See `PPC_BC`                                                  |
-| Instruction alias | Many instruction alias (e.g. `BF`) were removed from the instruction enum (see new alias feature below).                              | Alias information is provided separately in their own fields. |
+| Instruction alias | Several aliases, including `BF`, `BLR`, `BLRL`, `BCTR` and `BCTRL`, were removed from the instruction enum.                           | See [Instruction Alias](#instruction-alias).                  |
 | `crx`             | `ppc_ops_crx` was removed.                                                                                                            | It was never used in the first place.                         |
 | `(RA\|0)`         | The `(RA\|0)` cases (see ISA for details) for which `0` is used, the `PPC_REG_ZERO` register is used. The register name of it is `0`. | Mimics LLVM behavior.                                         |
 | `cr` `un/so` bit. | The verbose condition register names changes the `so` bit name to `un`. Just as LLVM does.                                            | Mimics LLVM behavior.                                         |
+
+To identify a branch alias, check `cs_insn->is_alias` and compare `cs_insn->alias_id` with the corresponding alias ID.
+`cs_insn->id` identifies the real instruction.
+
+| Removed ID      | `cs_insn->alias_id`   | `cs_insn->id`    |
+| --------------- | --------------------- | ---------------- |
+| `PPC_INS_BLR`   | `PPC_INS_ALIAS_BLR`   | `PPC_INS_BCLR`   |
+| `PPC_INS_BLRL`  | `PPC_INS_ALIAS_BLRL`  | `PPC_INS_BCLRL`  |
+| `PPC_INS_BCTR`  | `PPC_INS_ALIAS_BCTR`  | `PPC_INS_BCCTR`  |
+| `PPC_INS_BCTRL` | `PPC_INS_ALIAS_BCTRL` | `PPC_INS_BCCTRL` |
+
+Some values in `ppc_insn` and `ppc_insn_form` have changed. Recompile against the updated headers and use matching bindings.
 
 **Mips**
 
