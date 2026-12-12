@@ -1558,6 +1558,10 @@ bool CAPSTONE_API cs_disasm_iter(csh ud, const uint8_t **code, size_t *size,
 	// save all the information for non-detailed mode
 	mci.flat_insn = insn;
 	mci.flat_insn->address = *address;
+	// Not every printer or the skipdata path writes these, and cs_malloc()
+	// does not zero them.
+	mci.flat_insn->is_alias = false;
+	mci.flat_insn->alias_id = 0;
 #ifdef CAPSTONE_DIET
 	// zero out mnemonic & op_str
 	mci.flat_insn->mnemonic[0] = '\0';
