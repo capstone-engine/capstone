@@ -17160,7 +17160,21 @@
   { CS_OP_IMM, CS_AC_READ, { CS_DATA_TYPE_Other, CS_DATA_TYPE_LAST } }, /* BD */
   { 0 }
 }},
-{ /* PPC_gBCat (3024) - PPC_INS_BC - bc$at $BO, $BI, $BD */
+{ /* PPC_gBCTAR (3024) - PPC_INS_BCTAR - bctar $BO, $BI, $BH */
+{
+  { CS_OP_IMM, CS_AC_READ, { CS_DATA_TYPE_i32, CS_DATA_TYPE_LAST } }, /* BO */
+  { CS_OP_REG, CS_AC_READ, { CS_DATA_TYPE_i1, CS_DATA_TYPE_LAST } }, /* BI */
+  { CS_OP_IMM, CS_AC_READ, { CS_DATA_TYPE_i32, CS_DATA_TYPE_LAST } }, /* BH */
+  { 0 }
+}},
+{ /* PPC_gBCTARL (3025) - PPC_INS_BCTARL - bctarl $BO, $BI, $BH */
+{
+  { CS_OP_IMM, CS_AC_READ, { CS_DATA_TYPE_i32, CS_DATA_TYPE_LAST } }, /* BO */
+  { CS_OP_REG, CS_AC_READ, { CS_DATA_TYPE_i1, CS_DATA_TYPE_LAST } }, /* BI */
+  { CS_OP_IMM, CS_AC_READ, { CS_DATA_TYPE_i32, CS_DATA_TYPE_LAST } }, /* BH */
+  { 0 }
+}},
+{ /* PPC_gBCat (3026) - PPC_INS_BC - bc$at $BO, $BI, $BD */
 {
   { CS_OP_IMM, CS_AC_READ, { CS_DATA_TYPE_i32, CS_DATA_TYPE_LAST } }, /* BO */
   { CS_OP_IMM, CS_AC_READ, { CS_DATA_TYPE_i32, CS_DATA_TYPE_LAST } }, /* at */

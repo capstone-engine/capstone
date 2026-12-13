@@ -793,1248 +793,1250 @@ static MnemonicBitsInfo getMnemonic(MCInst *MI, SStream *O) {
   /* 6950 */ "stxvrll \0"
   /* 6959 */ "lxvll \0"
   /* 6966 */ "stxvll \0"
-  /* 6974 */ "bclrl \0"
-  /* 6981 */ "lxvprl \0"
-  /* 6989 */ "stxvprl \0"
-  /* 6998 */ "bcctrl \0"
-  /* 7006 */ "lxvrl \0"
-  /* 7013 */ "stxvrl \0"
-  /* 7021 */ "mffsl \0"
-  /* 7028 */ "lvsl \0"
-  /* 7034 */ "ps_mul \0"
-  /* 7042 */ "efdmul \0"
-  /* 7050 */ "qvfmul \0"
-  /* 7058 */ "efsmul \0"
-  /* 7066 */ "evfsmul \0"
-  /* 7075 */ "qvfxmul \0"
-  /* 7084 */ "lxvl \0"
-  /* 7090 */ "stxvl \0"
-  /* 7097 */ "lvxl \0"
-  /* 7103 */ "stvxl \0"
-  /* 7110 */ "dcbzl \0"
-  /* 7117 */ "vexpandbm \0"
-  /* 7128 */ "vmsummbm \0"
-  /* 7138 */ "mtvsrbm \0"
-  /* 7147 */ "vextractbm \0"
-  /* 7159 */ "vsububm \0"
-  /* 7168 */ "vaddubm \0"
-  /* 7177 */ "vmsumubm \0"
-  /* 7187 */ "xxgenpcvbm \0"
-  /* 7199 */ "vexpanddm \0"
-  /* 7210 */ "mtvsrdm \0"
-  /* 7219 */ "vextractdm \0"
-  /* 7231 */ "vsubudm \0"
-  /* 7240 */ "vaddudm \0"
-  /* 7249 */ "vmsumudm \0"
-  /* 7259 */ "xxgenpcvdm \0"
-  /* 7271 */ "vclzdm \0"
-  /* 7279 */ "cntlzdm \0"
-  /* 7288 */ "vctzdm \0"
-  /* 7296 */ "cnttzdm \0"
-  /* 7305 */ "vexpandhm \0"
-  /* 7316 */ "mtvsrhm \0"
-  /* 7325 */ "vmsumshm \0"
-  /* 7335 */ "vextracthm \0"
-  /* 7347 */ "vsubuhm \0"
-  /* 7356 */ "vmladduhm \0"
-  /* 7367 */ "vadduhm \0"
-  /* 7376 */ "vmsumuhm \0"
-  /* 7386 */ "xxgenpcvhm \0"
-  /* 7398 */ "vrfim \0"
-  /* 7405 */ "xsrdpim \0"
-  /* 7414 */ "xvrdpim \0"
-  /* 7423 */ "xvrspim \0"
-  /* 7432 */ "qvfrim \0"
-  /* 7440 */ "vrldnm \0"
-  /* 7448 */ "rlwinm \0"
-  /* 7456 */ "vrlqnm \0"
-  /* 7464 */ "vrlwnm \0"
-  /* 7472 */ "vexpandqm \0"
-  /* 7483 */ "mtvsrqm \0"
-  /* 7492 */ "vextractqm \0"
-  /* 7504 */ "vsubuqm \0"
-  /* 7513 */ "vadduqm \0"
-  /* 7522 */ "vsubeuqm \0"
-  /* 7532 */ "vaddeuqm \0"
-  /* 7542 */ "qvfperm \0"
-  /* 7551 */ "vperm \0"
-  /* 7558 */ "xxperm \0"
-  /* 7566 */ "vpkudum \0"
-  /* 7575 */ "vpkuhum \0"
-  /* 7584 */ "vpkuwum \0"
-  /* 7593 */ "vexpandwm \0"
-  /* 7604 */ "mtvsrwm \0"
-  /* 7613 */ "vextractwm \0"
-  /* 7625 */ "vsubuwm \0"
-  /* 7634 */ "vadduwm \0"
-  /* 7643 */ "vmuluwm \0"
-  /* 7652 */ "xxgenpcvwm \0"
-  /* 7664 */ "evmhegsmfan \0"
-  /* 7677 */ "evmhogsmfan \0"
-  /* 7690 */ "evmwsmfan \0"
-  /* 7701 */ "evmwssfan \0"
-  /* 7712 */ "evmhegsmian \0"
-  /* 7725 */ "evmhogsmian \0"
-  /* 7738 */ "evmwsmian \0"
-  /* 7749 */ "evmhegumian \0"
-  /* 7762 */ "evmhogumian \0"
-  /* 7775 */ "evmwumian \0"
-  /* 7786 */ "qvftstnan \0"
-  /* 7797 */ "qvfcpsgn \0"
-  /* 7807 */ "vrfin \0"
-  /* 7814 */ "qvfrin \0"
-  /* 7822 */ "mfsrin \0"
-  /* 7830 */ "mtsrin \0"
-  /* 7838 */ "pmxvbf16ger2nn \0"
-  /* 7854 */ "pmxvf16ger2nn \0"
-  /* 7869 */ "pmxvf32gernn \0"
-  /* 7883 */ "pmxvf64gernn \0"
-  /* 7897 */ "pmxvbf16ger2pn \0"
-  /* 7913 */ "pmxvf16ger2pn \0"
-  /* 7928 */ "xscvspdpn \0"
-  /* 7939 */ "pmxvf32gerpn \0"
-  /* 7953 */ "pmxvf64gerpn \0"
-  /* 7967 */ "xvcvbf16spn \0"
-  /* 7980 */ "xscvdpspn \0"
-  /* 7991 */ "darn \0"
-  /* 7997 */ "mffscrn \0"
-  /* 8006 */ "mffscdrn \0"
-  /* 8016 */ "drintn \0"
-  /* 8024 */ "addco \0"
-  /* 8031 */ "subfco \0"
-  /* 8039 */ "addo \0"
-  /* 8045 */ "mulldo \0"
-  /* 8053 */ "divdo \0"
-  /* 8060 */ "addeo \0"
-  /* 8067 */ "divdeo \0"
-  /* 8075 */ "subfeo \0"
-  /* 8083 */ "addmeo \0"
-  /* 8091 */ "subfmeo \0"
-  /* 8100 */ "divweo \0"
-  /* 8108 */ "addzeo \0"
-  /* 8116 */ "subfzeo \0"
-  /* 8125 */ "subfo \0"
-  /* 8132 */ "nego \0"
-  /* 8138 */ "evstwho \0"
-  /* 8147 */ "evmergelo \0"
-  /* 8158 */ "evmergehilo \0"
-  /* 8171 */ "vslo \0"
-  /* 8177 */ "xscvqpdpo \0"
-  /* 8188 */ "dcmpo \0"
-  /* 8195 */ "fcmpo \0"
-  /* 8202 */ "xsnmsubqpo \0"
-  /* 8214 */ "xsmsubqpo \0"
-  /* 8225 */ "xssubqpo \0"
-  /* 8235 */ "xsnmaddqpo \0"
-  /* 8247 */ "xsmaddqpo \0"
-  /* 8258 */ "xsaddqpo \0"
-  /* 8268 */ "xsmulqpo \0"
-  /* 8278 */ "xssqrtqpo \0"
-  /* 8289 */ "xsdivqpo \0"
-  /* 8299 */ "vsro \0"
-  /* 8305 */ "divduo \0"
-  /* 8313 */ "divdeuo \0"
-  /* 8322 */ "divweuo \0"
-  /* 8331 */ "divwuo \0"
-  /* 8339 */ "mullwo \0"
-  /* 8347 */ "divwo \0"
-  /* 8354 */ "evstwwo \0"
-  /* 8363 */ "xsnmsubadp \0"
-  /* 8375 */ "xvnmsubadp \0"
-  /* 8387 */ "xsmsubadp \0"
-  /* 8398 */ "xvmsubadp \0"
-  /* 8409 */ "xsnmaddadp \0"
-  /* 8421 */ "xvnmaddadp \0"
-  /* 8433 */ "xsmaddadp \0"
-  /* 8444 */ "xvmaddadp \0"
-  /* 8455 */ "xssubdp \0"
-  /* 8464 */ "xvsubdp \0"
-  /* 8473 */ "xststdcdp \0"
-  /* 8484 */ "xvtstdcdp \0"
-  /* 8495 */ "xsmincdp \0"
-  /* 8505 */ "xsmaxcdp \0"
-  /* 8515 */ "xsadddp \0"
-  /* 8524 */ "xvadddp \0"
-  /* 8533 */ "xscvsxddp \0"
-  /* 8544 */ "xvcvsxddp \0"
-  /* 8555 */ "xscvuxddp \0"
-  /* 8566 */ "xvcvuxddp \0"
-  /* 8577 */ "xscmpgedp \0"
-  /* 8588 */ "xvcmpgedp \0"
-  /* 8599 */ "xsredp \0"
-  /* 8607 */ "xvredp \0"
-  /* 8615 */ "xsrsqrtedp \0"
-  /* 8627 */ "xvrsqrtedp \0"
-  /* 8639 */ "xsnegdp \0"
-  /* 8648 */ "xvnegdp \0"
-  /* 8657 */ "xsxsigdp \0"
-  /* 8667 */ "xvxsigdp \0"
-  /* 8677 */ "xxspltidp \0"
-  /* 8688 */ "xsminjdp \0"
-  /* 8698 */ "xsmaxjdp \0"
-  /* 8708 */ "xsmuldp \0"
-  /* 8717 */ "xvmuldp \0"
-  /* 8726 */ "xsnmsubmdp \0"
-  /* 8738 */ "xvnmsubmdp \0"
-  /* 8750 */ "xsmsubmdp \0"
-  /* 8761 */ "xvmsubmdp \0"
-  /* 8772 */ "xsnmaddmdp \0"
-  /* 8784 */ "xvnmaddmdp \0"
-  /* 8796 */ "xsmaddmdp \0"
-  /* 8807 */ "xvmaddmdp \0"
-  /* 8818 */ "xscpsgndp \0"
-  /* 8829 */ "xvcpsgndp \0"
-  /* 8840 */ "xsmindp \0"
-  /* 8849 */ "xvmindp \0"
-  /* 8858 */ "xscmpodp \0"
-  /* 8868 */ "xscvhpdp \0"
-  /* 8878 */ "xscvqpdp \0"
-  /* 8888 */ "xscvspdp \0"
-  /* 8898 */ "xvcvspdp \0"
-  /* 8908 */ "xsiexpdp \0"
-  /* 8918 */ "xviexpdp \0"
-  /* 8928 */ "xscmpexpdp \0"
-  /* 8940 */ "xsxexpdp \0"
-  /* 8950 */ "xvxexpdp \0"
-  /* 8960 */ "xscmpeqdp \0"
-  /* 8971 */ "xvcmpeqdp \0"
-  /* 8982 */ "xsnabsdp \0"
-  /* 8992 */ "xvnabsdp \0"
-  /* 9002 */ "xsabsdp \0"
-  /* 9011 */ "xvabsdp \0"
-  /* 9020 */ "dctdp \0"
-  /* 9027 */ "xscmpgtdp \0"
-  /* 9038 */ "xvcmpgtdp \0"
-  /* 9049 */ "xssqrtdp \0"
-  /* 9059 */ "xstsqrtdp \0"
-  /* 9070 */ "xvtsqrtdp \0"
-  /* 9081 */ "xvsqrtdp \0"
-  /* 9091 */ "xscmpudp \0"
-  /* 9101 */ "xsdivdp \0"
-  /* 9110 */ "xstdivdp \0"
-  /* 9120 */ "xvtdivdp \0"
-  /* 9130 */ "xvdivdp \0"
-  /* 9139 */ "xvcvsxwdp \0"
-  /* 9150 */ "xvcvuxwdp \0"
-  /* 9161 */ "xsmaxdp \0"
-  /* 9170 */ "xvmaxdp \0"
-  /* 9179 */ "dcbfep \0"
-  /* 9187 */ "icbiep \0"
-  /* 9195 */ "dcbzlep \0"
-  /* 9204 */ "dcbtep \0"
-  /* 9212 */ "dcbstep \0"
-  /* 9221 */ "dcbtstep \0"
-  /* 9231 */ "dcbzep \0"
-  /* 9239 */ "vcmpbfp \0"
-  /* 9248 */ "vnmsubfp \0"
-  /* 9258 */ "vsubfp \0"
-  /* 9266 */ "vmaddfp \0"
-  /* 9275 */ "vaddfp \0"
-  /* 9283 */ "vlogefp \0"
-  /* 9292 */ "vcmpgefp \0"
-  /* 9302 */ "vrefp \0"
-  /* 9309 */ "vexptefp \0"
-  /* 9319 */ "vrsqrtefp \0"
-  /* 9330 */ "vminfp \0"
-  /* 9338 */ "vcmpeqfp \0"
-  /* 9348 */ "vcmpgtfp \0"
-  /* 9358 */ "vmaxfp \0"
-  /* 9366 */ "xscvdphp \0"
-  /* 9376 */ "xvcvsphp \0"
-  /* 9386 */ "vrfip \0"
-  /* 9393 */ "xsrdpip \0"
-  /* 9402 */ "xvrdpip \0"
-  /* 9411 */ "xvrspip \0"
-  /* 9420 */ "qvfrip \0"
-  /* 9428 */ "hashchkp \0"
-  /* 9438 */ "dcbflp \0"
-  /* 9446 */ "pmxvbf16ger2np \0"
-  /* 9462 */ "pmxvf16ger2np \0"
-  /* 9477 */ "pmxvf32gernp \0"
-  /* 9491 */ "pmxvf64gernp \0"
-  /* 9505 */ "pmxvbf16ger2pp \0"
-  /* 9521 */ "pmxvf16ger2pp \0"
-  /* 9536 */ "pmxvi16ger2pp \0"
-  /* 9551 */ "pmxvi8ger4pp \0"
-  /* 9565 */ "pmxvi4ger8pp \0"
-  /* 9579 */ "pmxvf32gerpp \0"
-  /* 9593 */ "pmxvf64gerpp \0"
-  /* 9607 */ "pmxvi16ger2spp \0"
-  /* 9623 */ "pmxvi8ger4spp \0"
-  /* 9638 */ "xsnmsubqp \0"
-  /* 9649 */ "xsmsubqp \0"
-  /* 9659 */ "xssubqp \0"
-  /* 9668 */ "xststdcqp \0"
-  /* 9679 */ "xsmincqp \0"
-  /* 9689 */ "xsmaxcqp \0"
-  /* 9699 */ "xsnmaddqp \0"
-  /* 9710 */ "xsmaddqp \0"
-  /* 9720 */ "xsaddqp \0"
-  /* 9729 */ "xscvsdqp \0"
-  /* 9739 */ "xscvudqp \0"
-  /* 9749 */ "xscmpgeqp \0"
-  /* 9760 */ "xsnegqp \0"
-  /* 9769 */ "xsxsigqp \0"
-  /* 9779 */ "xsmulqp \0"
-  /* 9788 */ "xscpsgnqp \0"
-  /* 9799 */ "xscmpoqp \0"
-  /* 9809 */ "xscvdpqp \0"
-  /* 9819 */ "xsiexpqp \0"
-  /* 9829 */ "xscmpexpqp \0"
-  /* 9841 */ "xsxexpqp \0"
-  /* 9851 */ "xscmpeqqp \0"
-  /* 9862 */ "xscvsqqp \0"
-  /* 9872 */ "xscvuqqp \0"
-  /* 9882 */ "xsnabsqp \0"
-  /* 9892 */ "xsabsqp \0"
-  /* 9901 */ "xscmpgtqp \0"
-  /* 9912 */ "xssqrtqp \0"
-  /* 9922 */ "xscmpuqp \0"
-  /* 9932 */ "xsdivqp \0"
-  /* 9941 */ "xsnmsubasp \0"
-  /* 9953 */ "xvnmsubasp \0"
-  /* 9965 */ "xsmsubasp \0"
-  /* 9976 */ "xvmsubasp \0"
-  /* 9987 */ "xsnmaddasp \0"
-  /* 9999 */ "xvnmaddasp \0"
-  /* 10011 */ "xsmaddasp \0"
-  /* 10022 */ "xvmaddasp \0"
-  /* 10033 */ "xssubsp \0"
-  /* 10042 */ "xvsubsp \0"
-  /* 10051 */ "xststdcsp \0"
-  /* 10062 */ "xvtstdcsp \0"
-  /* 10073 */ "xsaddsp \0"
-  /* 10082 */ "xvaddsp \0"
-  /* 10091 */ "xscvsxdsp \0"
-  /* 10102 */ "xvcvsxdsp \0"
-  /* 10113 */ "xscvuxdsp \0"
-  /* 10124 */ "xvcvuxdsp \0"
-  /* 10135 */ "xvcmpgesp \0"
-  /* 10146 */ "xsresp \0"
-  /* 10154 */ "xvresp \0"
-  /* 10162 */ "xsrsqrtesp \0"
-  /* 10174 */ "xvrsqrtesp \0"
-  /* 10186 */ "xvnegsp \0"
-  /* 10195 */ "xvxsigsp \0"
-  /* 10205 */ "xsmulsp \0"
-  /* 10214 */ "xvmulsp \0"
-  /* 10223 */ "xsnmsubmsp \0"
-  /* 10235 */ "xvnmsubmsp \0"
-  /* 10247 */ "xsmsubmsp \0"
-  /* 10258 */ "xvmsubmsp \0"
-  /* 10269 */ "xsnmaddmsp \0"
-  /* 10281 */ "xvnmaddmsp \0"
-  /* 10293 */ "xsmaddmsp \0"
-  /* 10304 */ "xvmaddmsp \0"
-  /* 10315 */ "xvcpsgnsp \0"
-  /* 10326 */ "xvminsp \0"
-  /* 10335 */ "xscvdpsp \0"
-  /* 10345 */ "xvcvdpsp \0"
-  /* 10355 */ "xvcvhpsp \0"
-  /* 10365 */ "xviexpsp \0"
-  /* 10375 */ "xvxexpsp \0"
-  /* 10385 */ "xvcmpeqsp \0"
-  /* 10396 */ "drsp \0"
-  /* 10402 */ "qvfrsp \0"
-  /* 10410 */ "xsrsp \0"
-  /* 10417 */ "xvnabssp \0"
-  /* 10427 */ "xvabssp \0"
-  /* 10436 */ "plxssp \0"
-  /* 10444 */ "pstxssp \0"
-  /* 10453 */ "xvcmpgtsp \0"
-  /* 10464 */ "xssqrtsp \0"
-  /* 10474 */ "xvtsqrtsp \0"
-  /* 10485 */ "xvsqrtsp \0"
-  /* 10495 */ "xsdivsp \0"
-  /* 10504 */ "xvtdivsp \0"
-  /* 10514 */ "xvdivsp \0"
-  /* 10523 */ "xvcvsxwsp \0"
-  /* 10534 */ "xvcvuxwsp \0"
-  /* 10545 */ "xvmaxsp \0"
-  /* 10554 */ "hashstp \0"
-  /* 10563 */ "plxvp \0"
-  /* 10570 */ "pstxvp \0"
-  /* 10578 */ "xsrqpxp \0"
-  /* 10587 */ "vextsd2q \0"
-  /* 10597 */ "vsraq \0"
-  /* 10604 */ "dquaq \0"
-  /* 10611 */ "dsubq \0"
-  /* 10618 */ "vprtybq \0"
-  /* 10627 */ "dtstdcq \0"
-  /* 10636 */ "denbcdq \0"
-  /* 10645 */ "daddq \0"
-  /* 10652 */ "drrndq \0"
-  /* 10660 */ "ddedpdq \0"
-  /* 10669 */ "efdcmpeq \0"
-  /* 10679 */ "qvfcmpeq \0"
-  /* 10689 */ "efscmpeq \0"
-  /* 10699 */ "evfscmpeq \0"
-  /* 10710 */ "evcmpeq \0"
-  /* 10719 */ "efdtsteq \0"
-  /* 10729 */ "efststeq \0"
-  /* 10739 */ "evfststeq \0"
-  /* 10750 */ "dtstsfq \0"
-  /* 10759 */ "dtstdgq \0"
-  /* 10768 */ "dquaiq \0"
-  /* 10776 */ "dtstsfiq \0"
-  /* 10786 */ "dscliq \0"
-  /* 10794 */ "dscriq \0"
-  /* 10802 */ "lxvkq \0"
-  /* 10809 */ "vrlq \0"
-  /* 10815 */ "vslq \0"
-  /* 10821 */ "dmulq \0"
-  /* 10828 */ "vbpermq \0"
-  /* 10837 */ "drintnq \0"
-  /* 10846 */ "dcmpoq \0"
-  /* 10854 */ "drdpq \0"
-  /* 10861 */ "dctqpq \0"
-  /* 10869 */ "dcffixqq \0"
-  /* 10879 */ "dctfixqq \0"
-  /* 10889 */ "xxbrq \0"
-  /* 10896 */ "vsrq \0"
-  /* 10902 */ "vmodsq \0"
-  /* 10910 */ "vdivesq \0"
-  /* 10919 */ "vcmpsq \0"
-  /* 10927 */ "vcmpgtsq \0"
-  /* 10937 */ "vdivsq \0"
-  /* 10945 */ "stq \0"
-  /* 10950 */ "vmul10uq \0"
-  /* 10960 */ "vmul10cuq \0"
-  /* 10971 */ "vsubcuq \0"
-  /* 10980 */ "vaddcuq \0"
-  /* 10989 */ "vmul10ecuq \0"
-  /* 11001 */ "vsubecuq \0"
-  /* 11011 */ "vaddecuq \0"
-  /* 11021 */ "vmoduq \0"
-  /* 11029 */ "vmul10euq \0"
-  /* 11040 */ "vdiveuq \0"
-  /* 11049 */ "dcmpuq \0"
-  /* 11057 */ "vcmpuq \0"
-  /* 11065 */ "vcmpequq \0"
-  /* 11075 */ "vcmpgtuq \0"
-  /* 11085 */ "vdivuq \0"
-  /* 11093 */ "ddivq \0"
-  /* 11100 */ "diexq \0"
-  /* 11107 */ "dtstexq \0"
-  /* 11116 */ "dxexq \0"
-  /* 11123 */ "dcffixq \0"
-  /* 11132 */ "dctfixq \0"
-  /* 11141 */ "drintxq \0"
-  /* 11150 */ "#TC_RETURNr \0"
-  /* 11163 */ "mbar \0"
-  /* 11169 */ "vstribr \0"
-  /* 11178 */ "setnbcr \0"
-  /* 11187 */ "setbcr \0"
-  /* 11195 */ "mfdcr \0"
-  /* 11202 */ "rldcr \0"
-  /* 11209 */ "mtdcr \0"
-  /* 11216 */ "mfcr \0"
-  /* 11222 */ "rldicr \0"
-  /* 11230 */ "mfvscr \0"
-  /* 11238 */ "mtvscr \0"
-  /* 11246 */ "pmxvf32ger \0"
-  /* 11258 */ "pmxvf64ger \0"
-  /* 11270 */ "vncipher \0"
-  /* 11280 */ "vcipher \0"
-  /* 11289 */ "vstrihr \0"
-  /* 11298 */ "bclr \0"
-  /* 11304 */ "mflr \0"
-  /* 11310 */ "mtlr \0"
-  /* 11316 */ "ps_mr \0"
-  /* 11323 */ "qvfmr \0"
-  /* 11330 */ "dmmr \0"
-  /* 11336 */ "mfpmr \0"
-  /* 11343 */ "mtpmr \0"
-  /* 11350 */ "vpermr \0"
-  /* 11358 */ "xxpermr \0"
-  /* 11367 */ "xxlor \0"
-  /* 11374 */ "xxlnor \0"
-  /* 11382 */ "crnor \0"
-  /* 11389 */ "evnor \0"
-  /* 11396 */ "cror \0"
-  /* 11402 */ "evor \0"
-  /* 11408 */ "xxlxor \0"
-  /* 11416 */ "dmxor \0"
-  /* 11423 */ "vpermxor \0"
-  /* 11433 */ "crxor \0"
-  /* 11440 */ "evxor \0"
-  /* 11447 */ "mfspr \0"
-  /* 11454 */ "mtspr \0"
-  /* 11461 */ "mfsr \0"
-  /* 11467 */ "mfmsr \0"
-  /* 11474 */ "mtmsr \0"
-  /* 11481 */ "mtsr \0"
-  /* 11487 */ "lvsr \0"
-  /* 11493 */ "bcctr \0"
-  /* 11500 */ "mfctr \0"
-  /* 11507 */ "mtctr \0"
-  /* 11514 */ "mcrxr \0"
-  /* 11521 */ "pmxvi16ger2s \0"
-  /* 11535 */ "addg6s \0"
-  /* 11543 */ "ps_abs \0"
-  /* 11551 */ "efdabs \0"
-  /* 11559 */ "qvfabs \0"
-  /* 11567 */ "ps_nabs \0"
-  /* 11576 */ "efdnabs \0"
-  /* 11585 */ "qvfnabs \0"
-  /* 11594 */ "efsnabs \0"
-  /* 11603 */ "evfsnabs \0"
-  /* 11613 */ "efsabs \0"
-  /* 11621 */ "evfsabs \0"
-  /* 11630 */ "evabs \0"
-  /* 11637 */ "vsum4sbs \0"
-  /* 11647 */ "vsubsbs \0"
-  /* 11656 */ "vaddsbs \0"
-  /* 11665 */ "vsum4ubs \0"
-  /* 11675 */ "vsububs \0"
-  /* 11684 */ "vaddubs \0"
-  /* 11693 */ "qvfsubs \0"
-  /* 11702 */ "qvfmsubs \0"
-  /* 11712 */ "qvfnmsubs \0"
-  /* 11723 */ "qvfadds \0"
-  /* 11732 */ "qvfmadds \0"
-  /* 11742 */ "qvfnmadds \0"
-  /* 11753 */ "qvfxxcpnmadds \0"
-  /* 11768 */ "qvfxxnpmadds \0"
-  /* 11782 */ "qvfxmadds \0"
-  /* 11793 */ "qvfxxmadds \0"
-  /* 11805 */ "qvfcfids \0"
-  /* 11815 */ "dcbtds \0"
-  /* 11823 */ "dcbtstds \0"
-  /* 11833 */ "xscvdpsxds \0"
-  /* 11845 */ "xvcvdpsxds \0"
-  /* 11857 */ "xvcvspsxds \0"
-  /* 11869 */ "xscvdpuxds \0"
-  /* 11881 */ "xvcvdpuxds \0"
-  /* 11893 */ "xvcvspuxds \0"
-  /* 11905 */ "ps_res \0"
-  /* 11913 */ "qvfres \0"
-  /* 11921 */ "qvfrsqrtes \0"
-  /* 11933 */ "efdcfs \0"
-  /* 11941 */ "mffs \0"
-  /* 11947 */ "plfs \0"
-  /* 11953 */ "mcrfs \0"
-  /* 11960 */ "pstfs \0"
-  /* 11967 */ "vsum4shs \0"
-  /* 11977 */ "vsubshs \0"
-  /* 11986 */ "vmhaddshs \0"
-  /* 11997 */ "vmhraddshs \0"
-  /* 12009 */ "vaddshs \0"
-  /* 12018 */ "vmsumshs \0"
-  /* 12028 */ "vsubuhs \0"
-  /* 12037 */ "vadduhs \0"
-  /* 12046 */ "vmsumuhs \0"
-  /* 12056 */ "subis \0"
-  /* 12063 */ "subpcis \0"
-  /* 12072 */ "addpcis \0"
-  /* 12081 */ "addis \0"
-  /* 12088 */ "lis \0"
-  /* 12093 */ "xoris \0"
-  /* 12100 */ "evsrwis \0"
-  /* 12109 */ "icbtls \0"
-  /* 12117 */ "qvfmuls \0"
-  /* 12126 */ "qvfxmuls \0"
-  /* 12136 */ "evlwhos \0"
-  /* 12145 */ "dcbfps \0"
-  /* 12153 */ "dcbstps \0"
-  /* 12162 */ "vpksdss \0"
-  /* 12171 */ "vpkshss \0"
-  /* 12180 */ "vpkswss \0"
-  /* 12189 */ "evcmpgts \0"
-  /* 12199 */ "evcmplts \0"
-  /* 12209 */ "fsqrts \0"
-  /* 12217 */ "qvfcfidus \0"
-  /* 12228 */ "vpksdus \0"
-  /* 12237 */ "vpkudus \0"
-  /* 12246 */ "subfus \0"
-  /* 12254 */ "vpkshus \0"
-  /* 12263 */ "vpkuhus \0"
-  /* 12272 */ "vpkswus \0"
-  /* 12281 */ "vpkuwus \0"
-  /* 12290 */ "fdivs \0"
-  /* 12297 */ "evsrws \0"
-  /* 12305 */ "mtvsrws \0"
-  /* 12314 */ "vsum2sws \0"
-  /* 12324 */ "vsubsws \0"
-  /* 12333 */ "vaddsws \0"
-  /* 12342 */ "vsumsws \0"
-  /* 12351 */ "vsubuws \0"
-  /* 12360 */ "vadduws \0"
-  /* 12369 */ "evdivws \0"
-  /* 12378 */ "xscvdpsxws \0"
-  /* 12390 */ "xvcvdpsxws \0"
-  /* 12402 */ "xvcvspsxws \0"
-  /* 12414 */ "xscvdpuxws \0"
-  /* 12426 */ "xvcvdpuxws \0"
-  /* 12438 */ "xvcvspuxws \0"
-  /* 12450 */ "vctsxs \0"
-  /* 12458 */ "vctuxs \0"
-  /* 12466 */ "ldat \0"
-  /* 12472 */ "stdat \0"
-  /* 12479 */ "evlhhesplat \0"
-  /* 12492 */ "evlwhsplat \0"
-  /* 12504 */ "evlhhossplat \0"
-  /* 12518 */ "evlhhousplat \0"
-  /* 12532 */ "evlwwsplat \0"
-  /* 12544 */ "lwat \0"
-  /* 12550 */ "stwat \0"
-  /* 12557 */ "dcbt \0"
-  /* 12563 */ "icbt \0"
-  /* 12569 */ "dcbtct \0"
-  /* 12577 */ "dcbtstct \0"
-  /* 12587 */ "efdcmpgt \0"
-  /* 12597 */ "qvfcmpgt \0"
-  /* 12607 */ "efscmpgt \0"
-  /* 12617 */ "evfscmpgt \0"
-  /* 12628 */ "efdtstgt \0"
-  /* 12638 */ "efststgt \0"
-  /* 12648 */ "evfststgt \0"
-  /* 12659 */ "wait \0"
-  /* 12665 */ "efdcmplt \0"
-  /* 12675 */ "qvfcmplt \0"
-  /* 12685 */ "efscmplt \0"
-  /* 12695 */ "evfscmplt \0"
-  /* 12706 */ "efdtstlt \0"
-  /* 12716 */ "efststlt \0"
-  /* 12726 */ "evfststlt \0"
-  /* 12737 */ "crnot \0"
-  /* 12744 */ "fsqrt \0"
-  /* 12751 */ "ftsqrt \0"
-  /* 12759 */ "psq_st \0"
-  /* 12767 */ "vncipherlast \0"
-  /* 12781 */ "vcipherlast \0"
-  /* 12794 */ "dcbst \0"
-  /* 12801 */ "dst \0"
-  /* 12806 */ "hashst \0"
-  /* 12814 */ "dcbtst \0"
-  /* 12822 */ "dstst \0"
-  /* 12829 */ "dcbtt \0"
-  /* 12836 */ "dstt \0"
-  /* 12842 */ "dcbtstt \0"
-  /* 12851 */ "dststt \0"
-  /* 12859 */ "lhau \0"
-  /* 12865 */ "stbu \0"
-  /* 12871 */ "lfdu \0"
-  /* 12877 */ "stfdu \0"
-  /* 12884 */ "maddhdu \0"
-  /* 12893 */ "mulhdu \0"
-  /* 12901 */ "qvfcfidu \0"
-  /* 12911 */ "qvfctidu \0"
-  /* 12921 */ "ldu \0"
-  /* 12926 */ "stdu \0"
-  /* 12932 */ "divdu \0"
-  /* 12939 */ "divdeu \0"
-  /* 12947 */ "divweu \0"
-  /* 12955 */ "sthu \0"
-  /* 12961 */ "evsrwiu \0"
-  /* 12970 */ "psq_lu \0"
-  /* 12978 */ "evlwhou \0"
-  /* 12987 */ "dcmpu \0"
-  /* 12994 */ "fcmpu \0"
-  /* 13001 */ "lfsu \0"
-  /* 13007 */ "stfsu \0"
-  /* 13014 */ "evcmpgtu \0"
-  /* 13024 */ "evcmpltu \0"
-  /* 13034 */ "psq_stu \0"
-  /* 13043 */ "mulhwu \0"
-  /* 13051 */ "qvfctiwu \0"
-  /* 13061 */ "evsrwu \0"
-  /* 13069 */ "stwu \0"
-  /* 13075 */ "evdivwu \0"
-  /* 13084 */ "lbzu \0"
-  /* 13090 */ "lhzu \0"
-  /* 13096 */ "lwzu \0"
-  /* 13102 */ "scv \0"
-  /* 13107 */ "slbmfev \0"
-  /* 13116 */ "ps_div \0"
-  /* 13124 */ "efddiv \0"
-  /* 13132 */ "fdiv \0"
-  /* 13138 */ "efsdiv \0"
-  /* 13146 */ "evfsdiv \0"
-  /* 13155 */ "ftdiv \0"
-  /* 13162 */ "vslv \0"
-  /* 13168 */ "xxleqv \0"
-  /* 13176 */ "creqv \0"
-  /* 13183 */ "eveqv \0"
-  /* 13190 */ "vsrv \0"
-  /* 13196 */ "plxv \0"
-  /* 13202 */ "pstxv \0"
-  /* 13209 */ "vextsb2w \0"
-  /* 13219 */ "vextsh2w \0"
-  /* 13229 */ "evmhesmfaaw \0"
-  /* 13242 */ "evmhosmfaaw \0"
-  /* 13255 */ "evmhessfaaw \0"
-  /* 13268 */ "evmhossfaaw \0"
-  /* 13281 */ "evaddsmiaaw \0"
-  /* 13294 */ "evmhesmiaaw \0"
-  /* 13307 */ "evsubfsmiaaw \0"
-  /* 13321 */ "evmwlsmiaaw \0"
-  /* 13334 */ "evmhosmiaaw \0"
-  /* 13347 */ "evaddumiaaw \0"
-  /* 13360 */ "evmheumiaaw \0"
-  /* 13373 */ "evsubfumiaaw \0"
-  /* 13387 */ "evmwlumiaaw \0"
-  /* 13400 */ "evmhoumiaaw \0"
-  /* 13413 */ "evaddssiaaw \0"
-  /* 13426 */ "evmhessiaaw \0"
-  /* 13439 */ "evsubfssiaaw \0"
-  /* 13453 */ "evmwlssiaaw \0"
-  /* 13466 */ "evmhossiaaw \0"
-  /* 13479 */ "evaddusiaaw \0"
-  /* 13492 */ "evmheusiaaw \0"
-  /* 13505 */ "evsubfusiaaw \0"
-  /* 13519 */ "evmwlusiaaw \0"
-  /* 13532 */ "evmhousiaaw \0"
-  /* 13545 */ "vshasigmaw \0"
-  /* 13557 */ "vsraw \0"
-  /* 13564 */ "vcntmbw \0"
-  /* 13573 */ "vprtybw \0"
-  /* 13582 */ "evaddw \0"
-  /* 13590 */ "evldw \0"
-  /* 13597 */ "evrndw \0"
-  /* 13605 */ "evstdw \0"
-  /* 13613 */ "vmrgew \0"
-  /* 13621 */ "vcmpnew \0"
-  /* 13630 */ "evsubfw \0"
-  /* 13639 */ "evsubifw \0"
-  /* 13649 */ "vnegw \0"
-  /* 13656 */ "vmrghw \0"
-  /* 13664 */ "xxmrghw \0"
-  /* 13673 */ "mulhw \0"
-  /* 13680 */ "evaddiw \0"
-  /* 13689 */ "qvfctiw \0"
-  /* 13698 */ "xxspltiw \0"
-  /* 13708 */ "vmrglw \0"
-  /* 13716 */ "xxmrglw \0"
-  /* 13725 */ "mullw \0"
-  /* 13732 */ "cmplw \0"
-  /* 13739 */ "evrlw \0"
-  /* 13746 */ "evslw \0"
-  /* 13753 */ "lmw \0"
-  /* 13758 */ "stmw \0"
-  /* 13764 */ "vpmsumw \0"
-  /* 13773 */ "evmhesmfanw \0"
-  /* 13786 */ "evmhosmfanw \0"
-  /* 13799 */ "evmhessfanw \0"
-  /* 13812 */ "evmhossfanw \0"
-  /* 13825 */ "evmhesmianw \0"
-  /* 13838 */ "evmwlsmianw \0"
-  /* 13851 */ "evmhosmianw \0"
-  /* 13864 */ "evmheumianw \0"
-  /* 13877 */ "evmwlumianw \0"
-  /* 13890 */ "evmhoumianw \0"
-  /* 13903 */ "evmhessianw \0"
-  /* 13916 */ "evmwlssianw \0"
-  /* 13929 */ "evmhossianw \0"
-  /* 13942 */ "evmheusianw \0"
-  /* 13955 */ "evmwlusianw \0"
-  /* 13968 */ "evmhousianw \0"
-  /* 13981 */ "vmrgow \0"
-  /* 13989 */ "cmpw \0"
-  /* 13995 */ "xxbrw \0"
-  /* 14002 */ "vsrw \0"
-  /* 14008 */ "vmodsw \0"
-  /* 14016 */ "vmulesw \0"
-  /* 14025 */ "vdivesw \0"
-  /* 14034 */ "vavgsw \0"
-  /* 14042 */ "vupkhsw \0"
-  /* 14051 */ "vmulhsw \0"
-  /* 14060 */ "vspltisw \0"
-  /* 14070 */ "vupklsw \0"
-  /* 14079 */ "evcntlsw \0"
-  /* 14089 */ "vminsw \0"
-  /* 14097 */ "vinsw \0"
-  /* 14104 */ "vmulosw \0"
-  /* 14113 */ "vcmpgtsw \0"
-  /* 14123 */ "extsw \0"
-  /* 14130 */ "vdivsw \0"
-  /* 14138 */ "vmaxsw \0"
-  /* 14146 */ "vspltw \0"
-  /* 14154 */ "xxspltw \0"
-  /* 14163 */ "vpopcntw \0"
-  /* 14173 */ "vinsertw \0"
-  /* 14183 */ "xxinsertw \0"
-  /* 14194 */ "pstw \0"
-  /* 14200 */ "vsubcuw \0"
-  /* 14209 */ "vaddcuw \0"
-  /* 14218 */ "vmoduw \0"
-  /* 14226 */ "vabsduw \0"
-  /* 14235 */ "vmuleuw \0"
-  /* 14244 */ "vdiveuw \0"
-  /* 14253 */ "vavguw \0"
-  /* 14261 */ "vmulhuw \0"
-  /* 14270 */ "vminuw \0"
-  /* 14278 */ "vmulouw \0"
-  /* 14287 */ "vcmpequw \0"
-  /* 14297 */ "vextractuw \0"
-  /* 14309 */ "xxextractuw \0"
-  /* 14322 */ "vcmpgtuw \0"
-  /* 14332 */ "vdivuw \0"
-  /* 14340 */ "vmaxuw \0"
-  /* 14348 */ "xxblendvw \0"
-  /* 14359 */ "divw \0"
-  /* 14365 */ "vcmpnezw \0"
-  /* 14375 */ "vclzw \0"
-  /* 14382 */ "evcntlzw \0"
-  /* 14392 */ "vctzw \0"
-  /* 14399 */ "cnttzw \0"
-  /* 14407 */ "lxvd2x \0"
-  /* 14415 */ "stxvd2x \0"
-  /* 14424 */ "lxvw4x \0"
-  /* 14432 */ "stxvw4x \0"
-  /* 14441 */ "lxvb16x \0"
-  /* 14450 */ "stxvb16x \0"
-  /* 14460 */ "lxvh8x \0"
-  /* 14468 */ "stxvh8x \0"
-  /* 14477 */ "lhax \0"
-  /* 14483 */ "tlbivax \0"
-  /* 14492 */ "qvlfiwax \0"
-  /* 14502 */ "lxsiwax \0"
-  /* 14511 */ "lwax \0"
-  /* 14517 */ "lvebx \0"
-  /* 14524 */ "stvebx \0"
-  /* 14532 */ "stxsibx \0"
-  /* 14541 */ "lxvrbx \0"
-  /* 14549 */ "stxvrbx \0"
-  /* 14558 */ "stbx \0"
-  /* 14564 */ "xxsplti32dx \0"
-  /* 14577 */ "qvlfcdx \0"
-  /* 14586 */ "qvstfcdx \0"
-  /* 14596 */ "evlddx \0"
-  /* 14604 */ "evstddx \0"
-  /* 14613 */ "qvlfdx \0"
-  /* 14621 */ "qvstfdx \0"
-  /* 14630 */ "qvlpcldx \0"
-  /* 14640 */ "qvlpcrdx \0"
-  /* 14650 */ "lxvrdx \0"
-  /* 14658 */ "stxvrdx \0"
-  /* 14667 */ "lxsdx \0"
-  /* 14674 */ "stxsdx \0"
-  /* 14682 */ "stdx \0"
-  /* 14688 */ "addex \0"
-  /* 14695 */ "evlwhex \0"
-  /* 14704 */ "evstwhex \0"
-  /* 14714 */ "diex \0"
-  /* 14720 */ "dtstex \0"
-  /* 14728 */ "evstwwex \0"
-  /* 14738 */ "dxex \0"
-  /* 14744 */ "evldhx \0"
-  /* 14752 */ "evstdhx \0"
-  /* 14761 */ "lvehx \0"
-  /* 14768 */ "stvehx \0"
-  /* 14776 */ "stxsihx \0"
-  /* 14785 */ "lxvrhx \0"
-  /* 14793 */ "stxvrhx \0"
-  /* 14802 */ "sthx \0"
-  /* 14808 */ "stbcix \0"
-  /* 14816 */ "ldcix \0"
-  /* 14823 */ "stdcix \0"
-  /* 14831 */ "sthcix \0"
-  /* 14839 */ "stwcix \0"
-  /* 14847 */ "lbzcix \0"
-  /* 14855 */ "lhzcix \0"
-  /* 14863 */ "lwzcix \0"
-  /* 14871 */ "dcffix \0"
-  /* 14879 */ "dctfix \0"
-  /* 14887 */ "xsrqpix \0"
-  /* 14896 */ "psq_lx \0"
-  /* 14904 */ "vinsblx \0"
-  /* 14913 */ "vextublx \0"
-  /* 14923 */ "vinsdlx \0"
-  /* 14932 */ "vinshlx \0"
-  /* 14941 */ "vextuhlx \0"
-  /* 14951 */ "tlbilx \0"
-  /* 14959 */ "vinsbvlx \0"
-  /* 14969 */ "vextdubvlx \0"
-  /* 14981 */ "vextddvlx \0"
-  /* 14992 */ "vinshvlx \0"
-  /* 15002 */ "vextduhvlx \0"
-  /* 15014 */ "vinswvlx \0"
-  /* 15024 */ "vextduwvlx \0"
-  /* 15036 */ "vinswlx \0"
-  /* 15045 */ "vextuwlx \0"
-  /* 15055 */ "xxpermx \0"
-  /* 15064 */ "vsbox \0"
-  /* 15071 */ "evstwhox \0"
-  /* 15081 */ "evstwwox \0"
-  /* 15091 */ "lbepx \0"
-  /* 15098 */ "stbepx \0"
-  /* 15106 */ "lfdepx \0"
-  /* 15114 */ "stfdepx \0"
-  /* 15123 */ "lhepx \0"
-  /* 15130 */ "sthepx \0"
-  /* 15138 */ "lwepx \0"
-  /* 15145 */ "stwepx \0"
-  /* 15153 */ "vupkhpx \0"
-  /* 15162 */ "vpkpx \0"
-  /* 15169 */ "vupklpx \0"
-  /* 15178 */ "lxsspx \0"
-  /* 15186 */ "stxsspx \0"
-  /* 15195 */ "lxvpx \0"
-  /* 15202 */ "stxvpx \0"
-  /* 15210 */ "lbarx \0"
-  /* 15217 */ "ldarx \0"
-  /* 15224 */ "lharx \0"
-  /* 15231 */ "lqarx \0"
-  /* 15238 */ "lwarx \0"
-  /* 15245 */ "ldbrx \0"
-  /* 15252 */ "stdbrx \0"
-  /* 15260 */ "lhbrx \0"
-  /* 15267 */ "sthbrx \0"
-  /* 15275 */ "vinsbrx \0"
-  /* 15284 */ "vextubrx \0"
-  /* 15294 */ "lwbrx \0"
-  /* 15301 */ "stwbrx \0"
-  /* 15309 */ "vinsdrx \0"
-  /* 15318 */ "vinshrx \0"
-  /* 15327 */ "vextuhrx \0"
-  /* 15337 */ "vinsbvrx \0"
-  /* 15347 */ "vextdubvrx \0"
-  /* 15359 */ "vextddvrx \0"
-  /* 15370 */ "vinshvrx \0"
-  /* 15380 */ "vextduhvrx \0"
-  /* 15392 */ "vinswvrx \0"
-  /* 15402 */ "vextduwvrx \0"
-  /* 15414 */ "vinswrx \0"
-  /* 15423 */ "vextuwrx \0"
-  /* 15433 */ "mcrxrx \0"
-  /* 15441 */ "tlbsx \0"
-  /* 15448 */ "qvlfcsx \0"
-  /* 15457 */ "qvstfcsx \0"
-  /* 15467 */ "lxvdsx \0"
-  /* 15475 */ "vcfsx \0"
-  /* 15482 */ "qvlfsx \0"
-  /* 15490 */ "qvstfsx \0"
-  /* 15499 */ "qvlpclsx \0"
-  /* 15509 */ "evlwhosx \0"
-  /* 15519 */ "qvlpcrsx \0"
-  /* 15529 */ "lxvwsx \0"
-  /* 15537 */ "evlhhesplatx \0"
-  /* 15551 */ "evlwhsplatx \0"
-  /* 15564 */ "evlhhossplatx \0"
-  /* 15579 */ "evlhhousplatx \0"
-  /* 15594 */ "evlwwsplatx \0"
-  /* 15607 */ "drintx \0"
-  /* 15615 */ "psq_stx \0"
-  /* 15624 */ "lhaux \0"
-  /* 15631 */ "lwaux \0"
-  /* 15638 */ "stbux \0"
-  /* 15645 */ "qvlfcdux \0"
-  /* 15655 */ "qvstfcdux \0"
-  /* 15666 */ "qvlfdux \0"
-  /* 15675 */ "qvstfdux \0"
-  /* 15685 */ "ldux \0"
-  /* 15691 */ "stdux \0"
-  /* 15698 */ "vcfux \0"
-  /* 15705 */ "sthux \0"
-  /* 15712 */ "psq_lux \0"
-  /* 15721 */ "evlwhoux \0"
-  /* 15731 */ "qvlfcsux \0"
-  /* 15741 */ "qvstfcsux \0"
-  /* 15752 */ "qvlfsux \0"
-  /* 15761 */ "qvstfsux \0"
-  /* 15771 */ "psq_stux \0"
-  /* 15781 */ "stwux \0"
-  /* 15788 */ "lbzux \0"
-  /* 15795 */ "lhzux \0"
-  /* 15802 */ "lwzux \0"
-  /* 15809 */ "lvx \0"
-  /* 15814 */ "stvx \0"
-  /* 15820 */ "lxvx \0"
-  /* 15826 */ "stxvx \0"
-  /* 15833 */ "evldwx \0"
-  /* 15841 */ "evstdwx \0"
-  /* 15850 */ "lvewx \0"
-  /* 15857 */ "stvewx \0"
-  /* 15865 */ "qvstfiwx \0"
-  /* 15875 */ "stxsiwx \0"
-  /* 15884 */ "lxvrwx \0"
-  /* 15892 */ "stxvrwx \0"
-  /* 15901 */ "stwx \0"
-  /* 15907 */ "lxsibzx \0"
-  /* 15916 */ "lbzx \0"
-  /* 15922 */ "lxsihzx \0"
-  /* 15931 */ "lhzx \0"
-  /* 15937 */ "qvlfiwzx \0"
-  /* 15947 */ "lxsiwzx \0"
-  /* 15956 */ "lwzx \0"
-  /* 15962 */ "copy \0"
-  /* 15968 */ "dcbz \0"
-  /* 15974 */ "plbz \0"
-  /* 15980 */ "xxsetaccz \0"
-  /* 15991 */ "efdctsidz \0"
-  /* 16002 */ "qvfctidz \0"
-  /* 16012 */ "efdctuidz \0"
-  /* 16023 */ "xscvqpsdz \0"
-  /* 16034 */ "xscvqpudz \0"
-  /* 16045 */ "plhz \0"
-  /* 16051 */ "vrfiz \0"
-  /* 16058 */ "xsrdpiz \0"
-  /* 16067 */ "xvrdpiz \0"
-  /* 16076 */ "xvrspiz \0"
-  /* 16085 */ "qvfriz \0"
-  /* 16093 */ "efdctsiz \0"
-  /* 16103 */ "efsctsiz \0"
-  /* 16113 */ "evfsctsiz \0"
-  /* 16124 */ "efdctuiz \0"
-  /* 16134 */ "efsctuiz \0"
-  /* 16144 */ "xscvqpsqz \0"
-  /* 16155 */ "xscvqpuqz \0"
-  /* 16166 */ "dmsetdmrz \0"
-  /* 16177 */ "qvfctiduz \0"
-  /* 16188 */ "qvfctiwuz \0"
-  /* 16199 */ "qvfctiwz \0"
-  /* 16209 */ "plwz \0"
-  /* 16215 */ "mfvsrwz \0"
-  /* 16224 */ "mtvsrwz \0"
-  /* 16233 */ "xscvqpswz \0"
-  /* 16244 */ "xscvqpuwz \0"
-  /* 16255 */ "evsel crD,\0"
-  /* 16266 */ "# XRay Function Patchable RET.\0"
-  /* 16297 */ "# XRay Typed Event Log.\0"
-  /* 16321 */ "# XRay Custom Event Log.\0"
-  /* 16346 */ "# XRay Function Enter.\0"
-  /* 16369 */ "# XRay Tail Call Exit.\0"
-  /* 16392 */ "# XRay Function Exit.\0"
-  /* 16414 */ "trechkpt.\0"
-  /* 16424 */ "ori 1, 1, 0\0"
-  /* 16436 */ "ori 2, 2, 0\0"
-  /* 16448 */ "#ADDISdtprelHA32\0"
-  /* 16465 */ "#ATOMIC_LOAD_SUB_I32\0"
-  /* 16486 */ "#ATOMIC_LOAD_ADD_I32\0"
-  /* 16507 */ "#ATOMIC_LOAD_NAND_I32\0"
-  /* 16529 */ "#ATOMIC_LOAD_AND_I32\0"
-  /* 16550 */ "#ATOMIC_LOAD_UMIN_I32\0"
-  /* 16572 */ "#ATOMIC_LOAD_MIN_I32\0"
-  /* 16593 */ "#ATOMIC_SWAP_I32\0"
-  /* 16610 */ "#ATOMIC_LOAD_XOR_I32\0"
-  /* 16631 */ "#ATOMIC_LOAD_OR_I32\0"
-  /* 16651 */ "#ATOMIC_LOAD_UMAX_I32\0"
-  /* 16673 */ "#ATOMIC_LOAD_MAX_I32\0"
-  /* 16694 */ "#ADDItlsgdL32\0"
-  /* 16708 */ "#ADDItlsldL32\0"
-  /* 16722 */ "#LDgotTprelL32\0"
-  /* 16737 */ "#ADDIdtprelL32\0"
-  /* 16752 */ "#EH_SJLJ_LONGJMP32\0"
-  /* 16771 */ "#EH_SJLJ_SETJMP32\0"
-  /* 16789 */ "#ADDItlsgdLADDR32\0"
-  /* 16807 */ "#ADDItlsldLADDR32\0"
-  /* 16825 */ "GETtlsldADDR32\0"
-  /* 16840 */ "GETtlsADDR32\0"
-  /* 16853 */ "#PROBED_ALLOCA_32\0"
-  /* 16871 */ "#PREPARE_PROBED_ALLOCA_32\0"
-  /* 16897 */ "#PROBED_STACKALLOC_32\0"
-  /* 16919 */ "#PREPARE_PROBED_ALLOCA_NEGSIZE_SAME_REG_32\0"
-  /* 16962 */ "#DFLOADf32\0"
-  /* 16973 */ "#XFLOADf32\0"
-  /* 16984 */ "#DFSTOREf32\0"
-  /* 16996 */ "#XFSTOREf32\0"
-  /* 17008 */ "#ATOMIC_LOAD_SUB_I64\0"
-  /* 17029 */ "#ATOMIC_LOAD_ADD_I64\0"
-  /* 17050 */ "#ATOMIC_LOAD_NAND_I64\0"
-  /* 17072 */ "#ATOMIC_LOAD_UMIN_I64\0"
-  /* 17094 */ "#ATOMIC_LOAD_MIN_I64\0"
-  /* 17115 */ "#ATOMIC_SWAP_I64\0"
-  /* 17132 */ "#ATOMIC_CMP_SWAP_I64\0"
-  /* 17153 */ "#ATOMIC_LOAD_XOR_I64\0"
-  /* 17174 */ "#ATOMIC_LOAD_OR_I64\0"
-  /* 17194 */ "#ATOMIC_LOAD_UMAX_I64\0"
-  /* 17216 */ "#ATOMIC_LOAD_MAX_I64\0"
-  /* 17237 */ "#EH_SJLJ_LONGJMP64\0"
-  /* 17256 */ "#EH_SJLJ_SETJMP64\0"
-  /* 17274 */ "#PROBED_ALLOCA_64\0"
-  /* 17292 */ "#PREPARE_PROBED_ALLOCA_64\0"
-  /* 17318 */ "#PROBED_STACKALLOC_64\0"
-  /* 17340 */ "#PREPARE_PROBED_ALLOCA_NEGSIZE_SAME_REG_64\0"
-  /* 17383 */ "#DFLOADf64\0"
-  /* 17394 */ "#XFLOADf64\0"
-  /* 17405 */ "#DFSTOREf64\0"
-  /* 17417 */ "#XFSTOREf64\0"
-  /* 17429 */ "#ATOMIC_LOAD_AND_i64\0"
-  /* 17450 */ "#SELECT_CC_SPE4\0"
-  /* 17466 */ "#SELECT_SPE4\0"
-  /* 17479 */ "#SELECT_CC_F4\0"
-  /* 17493 */ "#SELECT_F4\0"
-  /* 17504 */ "#SELECT_CC_I4\0"
-  /* 17518 */ "#SELECT_I4\0"
-  /* 17529 */ "crxor 6, 6, 6\0"
-  /* 17543 */ "creqv 6, 6, 6\0"
-  /* 17557 */ "#SELECT_CC_F16\0"
-  /* 17572 */ "#SELECT_F16\0"
-  /* 17584 */ "#ATOMIC_LOAD_SUB_I16\0"
-  /* 17605 */ "#ATOMIC_LOAD_ADD_I16\0"
-  /* 17626 */ "#ATOMIC_LOAD_NAND_I16\0"
-  /* 17648 */ "#ATOMIC_LOAD_AND_I16\0"
-  /* 17669 */ "#ATOMIC_LOAD_UMIN_I16\0"
-  /* 17691 */ "#ATOMIC_LOAD_MIN_I16\0"
-  /* 17712 */ "#ATOMIC_SWAP_I16\0"
-  /* 17729 */ "#ATOMIC_LOAD_XOR_I16\0"
-  /* 17750 */ "#ATOMIC_LOAD_OR_I16\0"
-  /* 17770 */ "#ATOMIC_LOAD_UMAX_I16\0"
-  /* 17792 */ "#ATOMIC_LOAD_MAX_I16\0"
-  /* 17813 */ "#ATOMIC_LOAD_SUB_I128\0"
-  /* 17835 */ "#ATOMIC_LOAD_ADD_I128\0"
-  /* 17857 */ "#ATOMIC_LOAD_NAND_I128\0"
-  /* 17880 */ "#ATOMIC_LOAD_AND_I128\0"
-  /* 17902 */ "#ATOMIC_SWAP_I128\0"
-  /* 17920 */ "#ATOMIC_CMP_SWAP_I128\0"
-  /* 17942 */ "#ATOMIC_LOAD_XOR_I128\0"
-  /* 17964 */ "#ATOMIC_LOAD_OR_I128\0"
-  /* 17985 */ "#ADDIStocHA8\0"
-  /* 17998 */ "#DYNALLOC8\0"
-  /* 18009 */ "#CFENCE8\0"
-  /* 18018 */ "#SELECT_CC_F8\0"
-  /* 18032 */ "#SELECT_F8\0"
-  /* 18043 */ "#ATOMIC_LOAD_SUB_I8\0"
-  /* 18063 */ "#SELECT_CC_I8\0"
-  /* 18077 */ "#ATOMIC_LOAD_ADD_I8\0"
-  /* 18097 */ "#ATOMIC_LOAD_NAND_I8\0"
-  /* 18118 */ "#ATOMIC_LOAD_AND_I8\0"
-  /* 18138 */ "#ATOMIC_LOAD_UMIN_I8\0"
-  /* 18159 */ "#ATOMIC_LOAD_MIN_I8\0"
-  /* 18179 */ "#ATOMIC_CMP_SWAP_I8\0"
-  /* 18199 */ "ATOMIC_LOAD_XOR_I8\0"
-  /* 18218 */ "#ATOMIC_LOAD_OR_I8\0"
-  /* 18237 */ "#SELECT_I8\0"
-  /* 18248 */ "#ATOMIC_LOAD_UMAX_I8\0"
-  /* 18269 */ "#ATOMIC_LOAD_MAX_I8\0"
-  /* 18289 */ "#MovePCtoLR8\0"
-  /* 18302 */ "#DYNAREAOFFSET8\0"
-  /* 18318 */ "#ANDI_rec_1_EQ_BIT8\0"
-  /* 18338 */ "#ANDI_rec_1_GT_BIT8\0"
-  /* 18358 */ "#TLSGDAIX8\0"
-  /* 18369 */ "#ADDItoc8\0"
-  /* 18379 */ "#ATOMIC_SWAP_i8\0"
-  /* 18395 */ "#ADDIStocHA\0"
-  /* 18407 */ "#ADDIStlsgdHA\0"
-  /* 18421 */ "#ADDIStlsldHA\0"
-  /* 18435 */ "#ADDISgotTprelHA\0"
-  /* 18452 */ "#ADDISdtprelHA\0"
-  /* 18467 */ "#ReadTB\0"
-  /* 18475 */ "#RESTORE_UACC\0"
-  /* 18489 */ "#SPILL_UACC\0"
-  /* 18501 */ "#RESTORE_WACC\0"
-  /* 18515 */ "#SPILL_WACC\0"
-  /* 18527 */ "#RESTORE_ACC\0"
-  /* 18540 */ "#SPILL_ACC\0"
-  /* 18551 */ "#DYNALLOC\0"
-  /* 18561 */ "#SELECT_CC_QBRC\0"
-  /* 18577 */ "#SELECT_QBRC\0"
-  /* 18590 */ "#SELECT_CC_QFRC\0"
-  /* 18606 */ "#SELECT_QFRC\0"
-  /* 18619 */ "#SELECT_CC_VSFRC\0"
-  /* 18636 */ "#SELECT_VSFRC\0"
-  /* 18650 */ "#SELECT_CC_VRRC\0"
-  /* 18666 */ "#SELECT_VRRC\0"
-  /* 18679 */ "#SELECT_CC_QSRC\0"
-  /* 18695 */ "#SELECT_QSRC\0"
-  /* 18708 */ "#SELECT_CC_VSSRC\0"
-  /* 18725 */ "#SELECT_VSSRC\0"
-  /* 18739 */ "#SELECT_CC_VSRC\0"
-  /* 18755 */ "#SELECT_VSRC\0"
-  /* 18768 */ "#SPILLTOVSR_LD\0"
-  /* 18783 */ "LIFETIME_END\0"
-  /* 18796 */ "#SETRND\0"
-  /* 18804 */ "#BUILD_QUADWORD\0"
-  /* 18820 */ "#RESTORE_QUADWORD\0"
-  /* 18838 */ "#SPILL_QUADWORD\0"
-  /* 18854 */ "#SPLIT_QUADWORD\0"
-  /* 18870 */ "PSEUDO_PROBE\0"
-  /* 18883 */ "#FENCE\0"
-  /* 18890 */ "#CFENCE\0"
-  /* 18898 */ "BUNDLE\0"
-  /* 18905 */ "#SELECT_CC_SPE\0"
-  /* 18920 */ "#SELECT_SPE\0"
-  /* 18932 */ "DBG_VALUE\0"
-  /* 18942 */ "DBG_INSTR_REF\0"
-  /* 18956 */ "DBG_PHI\0"
-  /* 18964 */ "#LDtocJTI\0"
-  /* 18974 */ "DBG_LABEL\0"
-  /* 18984 */ "#GETtlsldADDRPCREL\0"
-  /* 19003 */ "#GETtlsADDRPCREL\0"
-  /* 19020 */ "#LDtocL\0"
-  /* 19028 */ "#ADDItocL\0"
-  /* 19038 */ "#LWZtocL\0"
-  /* 19047 */ "#ADDItlsgdL\0"
-  /* 19059 */ "#ADDItlsldL\0"
-  /* 19071 */ "#LDgotTprelL\0"
-  /* 19084 */ "#ADDIdtprelL\0"
-  /* 19097 */ "#SETFLM\0"
-  /* 19105 */ "#LQX_PSEUDO\0"
-  /* 19117 */ "#STQX_PSEUDO\0"
-  /* 19130 */ "#PPCEIEIO\0"
-  /* 19140 */ "#UNENCODED_NOP\0"
-  /* 19155 */ "#UpdateGBR\0"
-  /* 19166 */ "#RESTORE_CR\0"
-  /* 19178 */ "#SPILL_CR\0"
-  /* 19188 */ "#ADDItlsgdLADDR\0"
-  /* 19204 */ "#ADDItlsldLADDR\0"
-  /* 19220 */ "#GETtlsldADDR\0"
-  /* 19234 */ "#GETtlsADDR\0"
-  /* 19246 */ "#KILL_PAIR\0"
-  /* 19257 */ "#MovePCtoLR\0"
-  /* 19269 */ "#MoveGOTtoLR\0"
-  /* 19282 */ "#TCHECK_RET\0"
-  /* 19294 */ "#TBEGIN_RET\0"
-  /* 19306 */ "#DYNAREAOFFSET\0"
-  /* 19321 */ "#RESTORE_CRBIT\0"
-  /* 19336 */ "#SPILL_CRBIT\0"
-  /* 19349 */ "#ANDI_rec_1_EQ_BIT\0"
-  /* 19368 */ "#ANDI_rec_1_GT_BIT\0"
-  /* 19387 */ "#PPC32GOT\0"
-  /* 19397 */ "#PPC32PICGOT\0"
-  /* 19410 */ "#LDtocCPT\0"
-  /* 19420 */ "LIFETIME_START\0"
-  /* 19435 */ "DBG_VALUE_LIST\0"
-  /* 19450 */ "#SPILLTOVSR_ST\0"
-  /* 19465 */ "#LIWAX\0"
-  /* 19472 */ "#SPILLTOVSR_LDX\0"
-  /* 19488 */ "GETtlsADDR32AIX\0"
-  /* 19504 */ "GETtlsTpointer32AIX\0"
-  /* 19524 */ "GETtlsADDR64AIX\0"
-  /* 19540 */ "#TLSGDAIX\0"
-  /* 19550 */ "#SPILLTOVSR_STX\0"
-  /* 19566 */ "#STIWX\0"
-  /* 19573 */ "#LIWZX\0"
-  /* 19580 */ "bca\0"
-  /* 19584 */ "slbia\0"
-  /* 19590 */ "tlbia\0"
-  /* 19596 */ "bcla\0"
-  /* 19601 */ "clrbhrb\0"
-  /* 19609 */ "bc\0"
-  /* 19612 */ "slbsync\0"
-  /* 19620 */ "tlbsync\0"
-  /* 19628 */ "msgsync\0"
-  /* 19636 */ "isync\0"
-  /* 19642 */ "msync\0"
-  /* 19648 */ "#LDtoc\0"
-  /* 19655 */ "#ADDItoc\0"
-  /* 19664 */ "#LWZtoc\0"
-  /* 19672 */ "hrfid\0"
-  /* 19678 */ "tlbre\0"
-  /* 19684 */ "tlbwe\0"
-  /* 19690 */ "#SETRNDi\0"
-  /* 19699 */ "rfci\0"
-  /* 19704 */ "rfmci\0"
-  /* 19710 */ "rfdi\0"
-  /* 19715 */ "rfi\0"
-  /* 19719 */ "bcl\0"
-  /* 19723 */ "#PADDIdtprel\0"
-  /* 19736 */ "# FEntry call\0"
-  /* 19750 */ "dssall\0"
-  /* 19757 */ "blrl\0"
-  /* 19762 */ "bctrl\0"
-  /* 19768 */ "attn\0"
-  /* 19773 */ "eieio\0"
-  /* 19779 */ "nap\0"
-  /* 19783 */ "trap\0"
-  /* 19788 */ "nop\0"
-  /* 19792 */ "#DecreaseCTR8loop\0"
-  /* 19810 */ "#DecreaseCTRloop\0"
-  /* 19827 */ "stop\0"
-  /* 19832 */ "blr\0"
-  /* 19836 */ "bctr\0"
-  /* 19841 */ "cpabort\0"
+  /* 6974 */ "bctarl \0"
+  /* 6982 */ "bclrl \0"
+  /* 6989 */ "lxvprl \0"
+  /* 6997 */ "stxvprl \0"
+  /* 7006 */ "bcctrl \0"
+  /* 7014 */ "lxvrl \0"
+  /* 7021 */ "stxvrl \0"
+  /* 7029 */ "mffsl \0"
+  /* 7036 */ "lvsl \0"
+  /* 7042 */ "ps_mul \0"
+  /* 7050 */ "efdmul \0"
+  /* 7058 */ "qvfmul \0"
+  /* 7066 */ "efsmul \0"
+  /* 7074 */ "evfsmul \0"
+  /* 7083 */ "qvfxmul \0"
+  /* 7092 */ "lxvl \0"
+  /* 7098 */ "stxvl \0"
+  /* 7105 */ "lvxl \0"
+  /* 7111 */ "stvxl \0"
+  /* 7118 */ "dcbzl \0"
+  /* 7125 */ "vexpandbm \0"
+  /* 7136 */ "vmsummbm \0"
+  /* 7146 */ "mtvsrbm \0"
+  /* 7155 */ "vextractbm \0"
+  /* 7167 */ "vsububm \0"
+  /* 7176 */ "vaddubm \0"
+  /* 7185 */ "vmsumubm \0"
+  /* 7195 */ "xxgenpcvbm \0"
+  /* 7207 */ "vexpanddm \0"
+  /* 7218 */ "mtvsrdm \0"
+  /* 7227 */ "vextractdm \0"
+  /* 7239 */ "vsubudm \0"
+  /* 7248 */ "vaddudm \0"
+  /* 7257 */ "vmsumudm \0"
+  /* 7267 */ "xxgenpcvdm \0"
+  /* 7279 */ "vclzdm \0"
+  /* 7287 */ "cntlzdm \0"
+  /* 7296 */ "vctzdm \0"
+  /* 7304 */ "cnttzdm \0"
+  /* 7313 */ "vexpandhm \0"
+  /* 7324 */ "mtvsrhm \0"
+  /* 7333 */ "vmsumshm \0"
+  /* 7343 */ "vextracthm \0"
+  /* 7355 */ "vsubuhm \0"
+  /* 7364 */ "vmladduhm \0"
+  /* 7375 */ "vadduhm \0"
+  /* 7384 */ "vmsumuhm \0"
+  /* 7394 */ "xxgenpcvhm \0"
+  /* 7406 */ "vrfim \0"
+  /* 7413 */ "xsrdpim \0"
+  /* 7422 */ "xvrdpim \0"
+  /* 7431 */ "xvrspim \0"
+  /* 7440 */ "qvfrim \0"
+  /* 7448 */ "vrldnm \0"
+  /* 7456 */ "rlwinm \0"
+  /* 7464 */ "vrlqnm \0"
+  /* 7472 */ "vrlwnm \0"
+  /* 7480 */ "vexpandqm \0"
+  /* 7491 */ "mtvsrqm \0"
+  /* 7500 */ "vextractqm \0"
+  /* 7512 */ "vsubuqm \0"
+  /* 7521 */ "vadduqm \0"
+  /* 7530 */ "vsubeuqm \0"
+  /* 7540 */ "vaddeuqm \0"
+  /* 7550 */ "qvfperm \0"
+  /* 7559 */ "vperm \0"
+  /* 7566 */ "xxperm \0"
+  /* 7574 */ "vpkudum \0"
+  /* 7583 */ "vpkuhum \0"
+  /* 7592 */ "vpkuwum \0"
+  /* 7601 */ "vexpandwm \0"
+  /* 7612 */ "mtvsrwm \0"
+  /* 7621 */ "vextractwm \0"
+  /* 7633 */ "vsubuwm \0"
+  /* 7642 */ "vadduwm \0"
+  /* 7651 */ "vmuluwm \0"
+  /* 7660 */ "xxgenpcvwm \0"
+  /* 7672 */ "evmhegsmfan \0"
+  /* 7685 */ "evmhogsmfan \0"
+  /* 7698 */ "evmwsmfan \0"
+  /* 7709 */ "evmwssfan \0"
+  /* 7720 */ "evmhegsmian \0"
+  /* 7733 */ "evmhogsmian \0"
+  /* 7746 */ "evmwsmian \0"
+  /* 7757 */ "evmhegumian \0"
+  /* 7770 */ "evmhogumian \0"
+  /* 7783 */ "evmwumian \0"
+  /* 7794 */ "qvftstnan \0"
+  /* 7805 */ "qvfcpsgn \0"
+  /* 7815 */ "vrfin \0"
+  /* 7822 */ "qvfrin \0"
+  /* 7830 */ "mfsrin \0"
+  /* 7838 */ "mtsrin \0"
+  /* 7846 */ "pmxvbf16ger2nn \0"
+  /* 7862 */ "pmxvf16ger2nn \0"
+  /* 7877 */ "pmxvf32gernn \0"
+  /* 7891 */ "pmxvf64gernn \0"
+  /* 7905 */ "pmxvbf16ger2pn \0"
+  /* 7921 */ "pmxvf16ger2pn \0"
+  /* 7936 */ "xscvspdpn \0"
+  /* 7947 */ "pmxvf32gerpn \0"
+  /* 7961 */ "pmxvf64gerpn \0"
+  /* 7975 */ "xvcvbf16spn \0"
+  /* 7988 */ "xscvdpspn \0"
+  /* 7999 */ "darn \0"
+  /* 8005 */ "mffscrn \0"
+  /* 8014 */ "mffscdrn \0"
+  /* 8024 */ "drintn \0"
+  /* 8032 */ "addco \0"
+  /* 8039 */ "subfco \0"
+  /* 8047 */ "addo \0"
+  /* 8053 */ "mulldo \0"
+  /* 8061 */ "divdo \0"
+  /* 8068 */ "addeo \0"
+  /* 8075 */ "divdeo \0"
+  /* 8083 */ "subfeo \0"
+  /* 8091 */ "addmeo \0"
+  /* 8099 */ "subfmeo \0"
+  /* 8108 */ "divweo \0"
+  /* 8116 */ "addzeo \0"
+  /* 8124 */ "subfzeo \0"
+  /* 8133 */ "subfo \0"
+  /* 8140 */ "nego \0"
+  /* 8146 */ "evstwho \0"
+  /* 8155 */ "evmergelo \0"
+  /* 8166 */ "evmergehilo \0"
+  /* 8179 */ "vslo \0"
+  /* 8185 */ "xscvqpdpo \0"
+  /* 8196 */ "dcmpo \0"
+  /* 8203 */ "fcmpo \0"
+  /* 8210 */ "xsnmsubqpo \0"
+  /* 8222 */ "xsmsubqpo \0"
+  /* 8233 */ "xssubqpo \0"
+  /* 8243 */ "xsnmaddqpo \0"
+  /* 8255 */ "xsmaddqpo \0"
+  /* 8266 */ "xsaddqpo \0"
+  /* 8276 */ "xsmulqpo \0"
+  /* 8286 */ "xssqrtqpo \0"
+  /* 8297 */ "xsdivqpo \0"
+  /* 8307 */ "vsro \0"
+  /* 8313 */ "divduo \0"
+  /* 8321 */ "divdeuo \0"
+  /* 8330 */ "divweuo \0"
+  /* 8339 */ "divwuo \0"
+  /* 8347 */ "mullwo \0"
+  /* 8355 */ "divwo \0"
+  /* 8362 */ "evstwwo \0"
+  /* 8371 */ "xsnmsubadp \0"
+  /* 8383 */ "xvnmsubadp \0"
+  /* 8395 */ "xsmsubadp \0"
+  /* 8406 */ "xvmsubadp \0"
+  /* 8417 */ "xsnmaddadp \0"
+  /* 8429 */ "xvnmaddadp \0"
+  /* 8441 */ "xsmaddadp \0"
+  /* 8452 */ "xvmaddadp \0"
+  /* 8463 */ "xssubdp \0"
+  /* 8472 */ "xvsubdp \0"
+  /* 8481 */ "xststdcdp \0"
+  /* 8492 */ "xvtstdcdp \0"
+  /* 8503 */ "xsmincdp \0"
+  /* 8513 */ "xsmaxcdp \0"
+  /* 8523 */ "xsadddp \0"
+  /* 8532 */ "xvadddp \0"
+  /* 8541 */ "xscvsxddp \0"
+  /* 8552 */ "xvcvsxddp \0"
+  /* 8563 */ "xscvuxddp \0"
+  /* 8574 */ "xvcvuxddp \0"
+  /* 8585 */ "xscmpgedp \0"
+  /* 8596 */ "xvcmpgedp \0"
+  /* 8607 */ "xsredp \0"
+  /* 8615 */ "xvredp \0"
+  /* 8623 */ "xsrsqrtedp \0"
+  /* 8635 */ "xvrsqrtedp \0"
+  /* 8647 */ "xsnegdp \0"
+  /* 8656 */ "xvnegdp \0"
+  /* 8665 */ "xsxsigdp \0"
+  /* 8675 */ "xvxsigdp \0"
+  /* 8685 */ "xxspltidp \0"
+  /* 8696 */ "xsminjdp \0"
+  /* 8706 */ "xsmaxjdp \0"
+  /* 8716 */ "xsmuldp \0"
+  /* 8725 */ "xvmuldp \0"
+  /* 8734 */ "xsnmsubmdp \0"
+  /* 8746 */ "xvnmsubmdp \0"
+  /* 8758 */ "xsmsubmdp \0"
+  /* 8769 */ "xvmsubmdp \0"
+  /* 8780 */ "xsnmaddmdp \0"
+  /* 8792 */ "xvnmaddmdp \0"
+  /* 8804 */ "xsmaddmdp \0"
+  /* 8815 */ "xvmaddmdp \0"
+  /* 8826 */ "xscpsgndp \0"
+  /* 8837 */ "xvcpsgndp \0"
+  /* 8848 */ "xsmindp \0"
+  /* 8857 */ "xvmindp \0"
+  /* 8866 */ "xscmpodp \0"
+  /* 8876 */ "xscvhpdp \0"
+  /* 8886 */ "xscvqpdp \0"
+  /* 8896 */ "xscvspdp \0"
+  /* 8906 */ "xvcvspdp \0"
+  /* 8916 */ "xsiexpdp \0"
+  /* 8926 */ "xviexpdp \0"
+  /* 8936 */ "xscmpexpdp \0"
+  /* 8948 */ "xsxexpdp \0"
+  /* 8958 */ "xvxexpdp \0"
+  /* 8968 */ "xscmpeqdp \0"
+  /* 8979 */ "xvcmpeqdp \0"
+  /* 8990 */ "xsnabsdp \0"
+  /* 9000 */ "xvnabsdp \0"
+  /* 9010 */ "xsabsdp \0"
+  /* 9019 */ "xvabsdp \0"
+  /* 9028 */ "dctdp \0"
+  /* 9035 */ "xscmpgtdp \0"
+  /* 9046 */ "xvcmpgtdp \0"
+  /* 9057 */ "xssqrtdp \0"
+  /* 9067 */ "xstsqrtdp \0"
+  /* 9078 */ "xvtsqrtdp \0"
+  /* 9089 */ "xvsqrtdp \0"
+  /* 9099 */ "xscmpudp \0"
+  /* 9109 */ "xsdivdp \0"
+  /* 9118 */ "xstdivdp \0"
+  /* 9128 */ "xvtdivdp \0"
+  /* 9138 */ "xvdivdp \0"
+  /* 9147 */ "xvcvsxwdp \0"
+  /* 9158 */ "xvcvuxwdp \0"
+  /* 9169 */ "xsmaxdp \0"
+  /* 9178 */ "xvmaxdp \0"
+  /* 9187 */ "dcbfep \0"
+  /* 9195 */ "icbiep \0"
+  /* 9203 */ "dcbzlep \0"
+  /* 9212 */ "dcbtep \0"
+  /* 9220 */ "dcbstep \0"
+  /* 9229 */ "dcbtstep \0"
+  /* 9239 */ "dcbzep \0"
+  /* 9247 */ "vcmpbfp \0"
+  /* 9256 */ "vnmsubfp \0"
+  /* 9266 */ "vsubfp \0"
+  /* 9274 */ "vmaddfp \0"
+  /* 9283 */ "vaddfp \0"
+  /* 9291 */ "vlogefp \0"
+  /* 9300 */ "vcmpgefp \0"
+  /* 9310 */ "vrefp \0"
+  /* 9317 */ "vexptefp \0"
+  /* 9327 */ "vrsqrtefp \0"
+  /* 9338 */ "vminfp \0"
+  /* 9346 */ "vcmpeqfp \0"
+  /* 9356 */ "vcmpgtfp \0"
+  /* 9366 */ "vmaxfp \0"
+  /* 9374 */ "xscvdphp \0"
+  /* 9384 */ "xvcvsphp \0"
+  /* 9394 */ "vrfip \0"
+  /* 9401 */ "xsrdpip \0"
+  /* 9410 */ "xvrdpip \0"
+  /* 9419 */ "xvrspip \0"
+  /* 9428 */ "qvfrip \0"
+  /* 9436 */ "hashchkp \0"
+  /* 9446 */ "dcbflp \0"
+  /* 9454 */ "pmxvbf16ger2np \0"
+  /* 9470 */ "pmxvf16ger2np \0"
+  /* 9485 */ "pmxvf32gernp \0"
+  /* 9499 */ "pmxvf64gernp \0"
+  /* 9513 */ "pmxvbf16ger2pp \0"
+  /* 9529 */ "pmxvf16ger2pp \0"
+  /* 9544 */ "pmxvi16ger2pp \0"
+  /* 9559 */ "pmxvi8ger4pp \0"
+  /* 9573 */ "pmxvi4ger8pp \0"
+  /* 9587 */ "pmxvf32gerpp \0"
+  /* 9601 */ "pmxvf64gerpp \0"
+  /* 9615 */ "pmxvi16ger2spp \0"
+  /* 9631 */ "pmxvi8ger4spp \0"
+  /* 9646 */ "xsnmsubqp \0"
+  /* 9657 */ "xsmsubqp \0"
+  /* 9667 */ "xssubqp \0"
+  /* 9676 */ "xststdcqp \0"
+  /* 9687 */ "xsmincqp \0"
+  /* 9697 */ "xsmaxcqp \0"
+  /* 9707 */ "xsnmaddqp \0"
+  /* 9718 */ "xsmaddqp \0"
+  /* 9728 */ "xsaddqp \0"
+  /* 9737 */ "xscvsdqp \0"
+  /* 9747 */ "xscvudqp \0"
+  /* 9757 */ "xscmpgeqp \0"
+  /* 9768 */ "xsnegqp \0"
+  /* 9777 */ "xsxsigqp \0"
+  /* 9787 */ "xsmulqp \0"
+  /* 9796 */ "xscpsgnqp \0"
+  /* 9807 */ "xscmpoqp \0"
+  /* 9817 */ "xscvdpqp \0"
+  /* 9827 */ "xsiexpqp \0"
+  /* 9837 */ "xscmpexpqp \0"
+  /* 9849 */ "xsxexpqp \0"
+  /* 9859 */ "xscmpeqqp \0"
+  /* 9870 */ "xscvsqqp \0"
+  /* 9880 */ "xscvuqqp \0"
+  /* 9890 */ "xsnabsqp \0"
+  /* 9900 */ "xsabsqp \0"
+  /* 9909 */ "xscmpgtqp \0"
+  /* 9920 */ "xssqrtqp \0"
+  /* 9930 */ "xscmpuqp \0"
+  /* 9940 */ "xsdivqp \0"
+  /* 9949 */ "xsnmsubasp \0"
+  /* 9961 */ "xvnmsubasp \0"
+  /* 9973 */ "xsmsubasp \0"
+  /* 9984 */ "xvmsubasp \0"
+  /* 9995 */ "xsnmaddasp \0"
+  /* 10007 */ "xvnmaddasp \0"
+  /* 10019 */ "xsmaddasp \0"
+  /* 10030 */ "xvmaddasp \0"
+  /* 10041 */ "xssubsp \0"
+  /* 10050 */ "xvsubsp \0"
+  /* 10059 */ "xststdcsp \0"
+  /* 10070 */ "xvtstdcsp \0"
+  /* 10081 */ "xsaddsp \0"
+  /* 10090 */ "xvaddsp \0"
+  /* 10099 */ "xscvsxdsp \0"
+  /* 10110 */ "xvcvsxdsp \0"
+  /* 10121 */ "xscvuxdsp \0"
+  /* 10132 */ "xvcvuxdsp \0"
+  /* 10143 */ "xvcmpgesp \0"
+  /* 10154 */ "xsresp \0"
+  /* 10162 */ "xvresp \0"
+  /* 10170 */ "xsrsqrtesp \0"
+  /* 10182 */ "xvrsqrtesp \0"
+  /* 10194 */ "xvnegsp \0"
+  /* 10203 */ "xvxsigsp \0"
+  /* 10213 */ "xsmulsp \0"
+  /* 10222 */ "xvmulsp \0"
+  /* 10231 */ "xsnmsubmsp \0"
+  /* 10243 */ "xvnmsubmsp \0"
+  /* 10255 */ "xsmsubmsp \0"
+  /* 10266 */ "xvmsubmsp \0"
+  /* 10277 */ "xsnmaddmsp \0"
+  /* 10289 */ "xvnmaddmsp \0"
+  /* 10301 */ "xsmaddmsp \0"
+  /* 10312 */ "xvmaddmsp \0"
+  /* 10323 */ "xvcpsgnsp \0"
+  /* 10334 */ "xvminsp \0"
+  /* 10343 */ "xscvdpsp \0"
+  /* 10353 */ "xvcvdpsp \0"
+  /* 10363 */ "xvcvhpsp \0"
+  /* 10373 */ "xviexpsp \0"
+  /* 10383 */ "xvxexpsp \0"
+  /* 10393 */ "xvcmpeqsp \0"
+  /* 10404 */ "drsp \0"
+  /* 10410 */ "qvfrsp \0"
+  /* 10418 */ "xsrsp \0"
+  /* 10425 */ "xvnabssp \0"
+  /* 10435 */ "xvabssp \0"
+  /* 10444 */ "plxssp \0"
+  /* 10452 */ "pstxssp \0"
+  /* 10461 */ "xvcmpgtsp \0"
+  /* 10472 */ "xssqrtsp \0"
+  /* 10482 */ "xvtsqrtsp \0"
+  /* 10493 */ "xvsqrtsp \0"
+  /* 10503 */ "xsdivsp \0"
+  /* 10512 */ "xvtdivsp \0"
+  /* 10522 */ "xvdivsp \0"
+  /* 10531 */ "xvcvsxwsp \0"
+  /* 10542 */ "xvcvuxwsp \0"
+  /* 10553 */ "xvmaxsp \0"
+  /* 10562 */ "hashstp \0"
+  /* 10571 */ "plxvp \0"
+  /* 10578 */ "pstxvp \0"
+  /* 10586 */ "xsrqpxp \0"
+  /* 10595 */ "vextsd2q \0"
+  /* 10605 */ "vsraq \0"
+  /* 10612 */ "dquaq \0"
+  /* 10619 */ "dsubq \0"
+  /* 10626 */ "vprtybq \0"
+  /* 10635 */ "dtstdcq \0"
+  /* 10644 */ "denbcdq \0"
+  /* 10653 */ "daddq \0"
+  /* 10660 */ "drrndq \0"
+  /* 10668 */ "ddedpdq \0"
+  /* 10677 */ "efdcmpeq \0"
+  /* 10687 */ "qvfcmpeq \0"
+  /* 10697 */ "efscmpeq \0"
+  /* 10707 */ "evfscmpeq \0"
+  /* 10718 */ "evcmpeq \0"
+  /* 10727 */ "efdtsteq \0"
+  /* 10737 */ "efststeq \0"
+  /* 10747 */ "evfststeq \0"
+  /* 10758 */ "dtstsfq \0"
+  /* 10767 */ "dtstdgq \0"
+  /* 10776 */ "dquaiq \0"
+  /* 10784 */ "dtstsfiq \0"
+  /* 10794 */ "dscliq \0"
+  /* 10802 */ "dscriq \0"
+  /* 10810 */ "lxvkq \0"
+  /* 10817 */ "vrlq \0"
+  /* 10823 */ "vslq \0"
+  /* 10829 */ "dmulq \0"
+  /* 10836 */ "vbpermq \0"
+  /* 10845 */ "drintnq \0"
+  /* 10854 */ "dcmpoq \0"
+  /* 10862 */ "drdpq \0"
+  /* 10869 */ "dctqpq \0"
+  /* 10877 */ "dcffixqq \0"
+  /* 10887 */ "dctfixqq \0"
+  /* 10897 */ "xxbrq \0"
+  /* 10904 */ "vsrq \0"
+  /* 10910 */ "vmodsq \0"
+  /* 10918 */ "vdivesq \0"
+  /* 10927 */ "vcmpsq \0"
+  /* 10935 */ "vcmpgtsq \0"
+  /* 10945 */ "vdivsq \0"
+  /* 10953 */ "stq \0"
+  /* 10958 */ "vmul10uq \0"
+  /* 10968 */ "vmul10cuq \0"
+  /* 10979 */ "vsubcuq \0"
+  /* 10988 */ "vaddcuq \0"
+  /* 10997 */ "vmul10ecuq \0"
+  /* 11009 */ "vsubecuq \0"
+  /* 11019 */ "vaddecuq \0"
+  /* 11029 */ "vmoduq \0"
+  /* 11037 */ "vmul10euq \0"
+  /* 11048 */ "vdiveuq \0"
+  /* 11057 */ "dcmpuq \0"
+  /* 11065 */ "vcmpuq \0"
+  /* 11073 */ "vcmpequq \0"
+  /* 11083 */ "vcmpgtuq \0"
+  /* 11093 */ "vdivuq \0"
+  /* 11101 */ "ddivq \0"
+  /* 11108 */ "diexq \0"
+  /* 11115 */ "dtstexq \0"
+  /* 11124 */ "dxexq \0"
+  /* 11131 */ "dcffixq \0"
+  /* 11140 */ "dctfixq \0"
+  /* 11149 */ "drintxq \0"
+  /* 11158 */ "#TC_RETURNr \0"
+  /* 11171 */ "mbar \0"
+  /* 11177 */ "bctar \0"
+  /* 11184 */ "vstribr \0"
+  /* 11193 */ "setnbcr \0"
+  /* 11202 */ "setbcr \0"
+  /* 11210 */ "mfdcr \0"
+  /* 11217 */ "rldcr \0"
+  /* 11224 */ "mtdcr \0"
+  /* 11231 */ "mfcr \0"
+  /* 11237 */ "rldicr \0"
+  /* 11245 */ "mfvscr \0"
+  /* 11253 */ "mtvscr \0"
+  /* 11261 */ "pmxvf32ger \0"
+  /* 11273 */ "pmxvf64ger \0"
+  /* 11285 */ "vncipher \0"
+  /* 11295 */ "vcipher \0"
+  /* 11304 */ "vstrihr \0"
+  /* 11313 */ "bclr \0"
+  /* 11319 */ "mflr \0"
+  /* 11325 */ "mtlr \0"
+  /* 11331 */ "ps_mr \0"
+  /* 11338 */ "qvfmr \0"
+  /* 11345 */ "dmmr \0"
+  /* 11351 */ "mfpmr \0"
+  /* 11358 */ "mtpmr \0"
+  /* 11365 */ "vpermr \0"
+  /* 11373 */ "xxpermr \0"
+  /* 11382 */ "xxlor \0"
+  /* 11389 */ "xxlnor \0"
+  /* 11397 */ "crnor \0"
+  /* 11404 */ "evnor \0"
+  /* 11411 */ "cror \0"
+  /* 11417 */ "evor \0"
+  /* 11423 */ "xxlxor \0"
+  /* 11431 */ "dmxor \0"
+  /* 11438 */ "vpermxor \0"
+  /* 11448 */ "crxor \0"
+  /* 11455 */ "evxor \0"
+  /* 11462 */ "mfspr \0"
+  /* 11469 */ "mtspr \0"
+  /* 11476 */ "mfsr \0"
+  /* 11482 */ "mfmsr \0"
+  /* 11489 */ "mtmsr \0"
+  /* 11496 */ "mtsr \0"
+  /* 11502 */ "lvsr \0"
+  /* 11508 */ "bcctr \0"
+  /* 11515 */ "mfctr \0"
+  /* 11522 */ "mtctr \0"
+  /* 11529 */ "mcrxr \0"
+  /* 11536 */ "pmxvi16ger2s \0"
+  /* 11550 */ "addg6s \0"
+  /* 11558 */ "ps_abs \0"
+  /* 11566 */ "efdabs \0"
+  /* 11574 */ "qvfabs \0"
+  /* 11582 */ "ps_nabs \0"
+  /* 11591 */ "efdnabs \0"
+  /* 11600 */ "qvfnabs \0"
+  /* 11609 */ "efsnabs \0"
+  /* 11618 */ "evfsnabs \0"
+  /* 11628 */ "efsabs \0"
+  /* 11636 */ "evfsabs \0"
+  /* 11645 */ "evabs \0"
+  /* 11652 */ "vsum4sbs \0"
+  /* 11662 */ "vsubsbs \0"
+  /* 11671 */ "vaddsbs \0"
+  /* 11680 */ "vsum4ubs \0"
+  /* 11690 */ "vsububs \0"
+  /* 11699 */ "vaddubs \0"
+  /* 11708 */ "qvfsubs \0"
+  /* 11717 */ "qvfmsubs \0"
+  /* 11727 */ "qvfnmsubs \0"
+  /* 11738 */ "qvfadds \0"
+  /* 11747 */ "qvfmadds \0"
+  /* 11757 */ "qvfnmadds \0"
+  /* 11768 */ "qvfxxcpnmadds \0"
+  /* 11783 */ "qvfxxnpmadds \0"
+  /* 11797 */ "qvfxmadds \0"
+  /* 11808 */ "qvfxxmadds \0"
+  /* 11820 */ "qvfcfids \0"
+  /* 11830 */ "dcbtds \0"
+  /* 11838 */ "dcbtstds \0"
+  /* 11848 */ "xscvdpsxds \0"
+  /* 11860 */ "xvcvdpsxds \0"
+  /* 11872 */ "xvcvspsxds \0"
+  /* 11884 */ "xscvdpuxds \0"
+  /* 11896 */ "xvcvdpuxds \0"
+  /* 11908 */ "xvcvspuxds \0"
+  /* 11920 */ "ps_res \0"
+  /* 11928 */ "qvfres \0"
+  /* 11936 */ "qvfrsqrtes \0"
+  /* 11948 */ "efdcfs \0"
+  /* 11956 */ "mffs \0"
+  /* 11962 */ "plfs \0"
+  /* 11968 */ "mcrfs \0"
+  /* 11975 */ "pstfs \0"
+  /* 11982 */ "vsum4shs \0"
+  /* 11992 */ "vsubshs \0"
+  /* 12001 */ "vmhaddshs \0"
+  /* 12012 */ "vmhraddshs \0"
+  /* 12024 */ "vaddshs \0"
+  /* 12033 */ "vmsumshs \0"
+  /* 12043 */ "vsubuhs \0"
+  /* 12052 */ "vadduhs \0"
+  /* 12061 */ "vmsumuhs \0"
+  /* 12071 */ "subis \0"
+  /* 12078 */ "subpcis \0"
+  /* 12087 */ "addpcis \0"
+  /* 12096 */ "addis \0"
+  /* 12103 */ "lis \0"
+  /* 12108 */ "xoris \0"
+  /* 12115 */ "evsrwis \0"
+  /* 12124 */ "icbtls \0"
+  /* 12132 */ "qvfmuls \0"
+  /* 12141 */ "qvfxmuls \0"
+  /* 12151 */ "evlwhos \0"
+  /* 12160 */ "dcbfps \0"
+  /* 12168 */ "dcbstps \0"
+  /* 12177 */ "vpksdss \0"
+  /* 12186 */ "vpkshss \0"
+  /* 12195 */ "vpkswss \0"
+  /* 12204 */ "evcmpgts \0"
+  /* 12214 */ "evcmplts \0"
+  /* 12224 */ "fsqrts \0"
+  /* 12232 */ "qvfcfidus \0"
+  /* 12243 */ "vpksdus \0"
+  /* 12252 */ "vpkudus \0"
+  /* 12261 */ "subfus \0"
+  /* 12269 */ "vpkshus \0"
+  /* 12278 */ "vpkuhus \0"
+  /* 12287 */ "vpkswus \0"
+  /* 12296 */ "vpkuwus \0"
+  /* 12305 */ "fdivs \0"
+  /* 12312 */ "evsrws \0"
+  /* 12320 */ "mtvsrws \0"
+  /* 12329 */ "vsum2sws \0"
+  /* 12339 */ "vsubsws \0"
+  /* 12348 */ "vaddsws \0"
+  /* 12357 */ "vsumsws \0"
+  /* 12366 */ "vsubuws \0"
+  /* 12375 */ "vadduws \0"
+  /* 12384 */ "evdivws \0"
+  /* 12393 */ "xscvdpsxws \0"
+  /* 12405 */ "xvcvdpsxws \0"
+  /* 12417 */ "xvcvspsxws \0"
+  /* 12429 */ "xscvdpuxws \0"
+  /* 12441 */ "xvcvdpuxws \0"
+  /* 12453 */ "xvcvspuxws \0"
+  /* 12465 */ "vctsxs \0"
+  /* 12473 */ "vctuxs \0"
+  /* 12481 */ "ldat \0"
+  /* 12487 */ "stdat \0"
+  /* 12494 */ "evlhhesplat \0"
+  /* 12507 */ "evlwhsplat \0"
+  /* 12519 */ "evlhhossplat \0"
+  /* 12533 */ "evlhhousplat \0"
+  /* 12547 */ "evlwwsplat \0"
+  /* 12559 */ "lwat \0"
+  /* 12565 */ "stwat \0"
+  /* 12572 */ "dcbt \0"
+  /* 12578 */ "icbt \0"
+  /* 12584 */ "dcbtct \0"
+  /* 12592 */ "dcbtstct \0"
+  /* 12602 */ "efdcmpgt \0"
+  /* 12612 */ "qvfcmpgt \0"
+  /* 12622 */ "efscmpgt \0"
+  /* 12632 */ "evfscmpgt \0"
+  /* 12643 */ "efdtstgt \0"
+  /* 12653 */ "efststgt \0"
+  /* 12663 */ "evfststgt \0"
+  /* 12674 */ "wait \0"
+  /* 12680 */ "efdcmplt \0"
+  /* 12690 */ "qvfcmplt \0"
+  /* 12700 */ "efscmplt \0"
+  /* 12710 */ "evfscmplt \0"
+  /* 12721 */ "efdtstlt \0"
+  /* 12731 */ "efststlt \0"
+  /* 12741 */ "evfststlt \0"
+  /* 12752 */ "crnot \0"
+  /* 12759 */ "fsqrt \0"
+  /* 12766 */ "ftsqrt \0"
+  /* 12774 */ "psq_st \0"
+  /* 12782 */ "vncipherlast \0"
+  /* 12796 */ "vcipherlast \0"
+  /* 12809 */ "dcbst \0"
+  /* 12816 */ "dst \0"
+  /* 12821 */ "hashst \0"
+  /* 12829 */ "dcbtst \0"
+  /* 12837 */ "dstst \0"
+  /* 12844 */ "dcbtt \0"
+  /* 12851 */ "dstt \0"
+  /* 12857 */ "dcbtstt \0"
+  /* 12866 */ "dststt \0"
+  /* 12874 */ "lhau \0"
+  /* 12880 */ "stbu \0"
+  /* 12886 */ "lfdu \0"
+  /* 12892 */ "stfdu \0"
+  /* 12899 */ "maddhdu \0"
+  /* 12908 */ "mulhdu \0"
+  /* 12916 */ "qvfcfidu \0"
+  /* 12926 */ "qvfctidu \0"
+  /* 12936 */ "ldu \0"
+  /* 12941 */ "stdu \0"
+  /* 12947 */ "divdu \0"
+  /* 12954 */ "divdeu \0"
+  /* 12962 */ "divweu \0"
+  /* 12970 */ "sthu \0"
+  /* 12976 */ "evsrwiu \0"
+  /* 12985 */ "psq_lu \0"
+  /* 12993 */ "evlwhou \0"
+  /* 13002 */ "dcmpu \0"
+  /* 13009 */ "fcmpu \0"
+  /* 13016 */ "lfsu \0"
+  /* 13022 */ "stfsu \0"
+  /* 13029 */ "evcmpgtu \0"
+  /* 13039 */ "evcmpltu \0"
+  /* 13049 */ "psq_stu \0"
+  /* 13058 */ "mulhwu \0"
+  /* 13066 */ "qvfctiwu \0"
+  /* 13076 */ "evsrwu \0"
+  /* 13084 */ "stwu \0"
+  /* 13090 */ "evdivwu \0"
+  /* 13099 */ "lbzu \0"
+  /* 13105 */ "lhzu \0"
+  /* 13111 */ "lwzu \0"
+  /* 13117 */ "scv \0"
+  /* 13122 */ "slbmfev \0"
+  /* 13131 */ "ps_div \0"
+  /* 13139 */ "efddiv \0"
+  /* 13147 */ "fdiv \0"
+  /* 13153 */ "efsdiv \0"
+  /* 13161 */ "evfsdiv \0"
+  /* 13170 */ "ftdiv \0"
+  /* 13177 */ "vslv \0"
+  /* 13183 */ "xxleqv \0"
+  /* 13191 */ "creqv \0"
+  /* 13198 */ "eveqv \0"
+  /* 13205 */ "vsrv \0"
+  /* 13211 */ "plxv \0"
+  /* 13217 */ "pstxv \0"
+  /* 13224 */ "vextsb2w \0"
+  /* 13234 */ "vextsh2w \0"
+  /* 13244 */ "evmhesmfaaw \0"
+  /* 13257 */ "evmhosmfaaw \0"
+  /* 13270 */ "evmhessfaaw \0"
+  /* 13283 */ "evmhossfaaw \0"
+  /* 13296 */ "evaddsmiaaw \0"
+  /* 13309 */ "evmhesmiaaw \0"
+  /* 13322 */ "evsubfsmiaaw \0"
+  /* 13336 */ "evmwlsmiaaw \0"
+  /* 13349 */ "evmhosmiaaw \0"
+  /* 13362 */ "evaddumiaaw \0"
+  /* 13375 */ "evmheumiaaw \0"
+  /* 13388 */ "evsubfumiaaw \0"
+  /* 13402 */ "evmwlumiaaw \0"
+  /* 13415 */ "evmhoumiaaw \0"
+  /* 13428 */ "evaddssiaaw \0"
+  /* 13441 */ "evmhessiaaw \0"
+  /* 13454 */ "evsubfssiaaw \0"
+  /* 13468 */ "evmwlssiaaw \0"
+  /* 13481 */ "evmhossiaaw \0"
+  /* 13494 */ "evaddusiaaw \0"
+  /* 13507 */ "evmheusiaaw \0"
+  /* 13520 */ "evsubfusiaaw \0"
+  /* 13534 */ "evmwlusiaaw \0"
+  /* 13547 */ "evmhousiaaw \0"
+  /* 13560 */ "vshasigmaw \0"
+  /* 13572 */ "vsraw \0"
+  /* 13579 */ "vcntmbw \0"
+  /* 13588 */ "vprtybw \0"
+  /* 13597 */ "evaddw \0"
+  /* 13605 */ "evldw \0"
+  /* 13612 */ "evrndw \0"
+  /* 13620 */ "evstdw \0"
+  /* 13628 */ "vmrgew \0"
+  /* 13636 */ "vcmpnew \0"
+  /* 13645 */ "evsubfw \0"
+  /* 13654 */ "evsubifw \0"
+  /* 13664 */ "vnegw \0"
+  /* 13671 */ "vmrghw \0"
+  /* 13679 */ "xxmrghw \0"
+  /* 13688 */ "mulhw \0"
+  /* 13695 */ "evaddiw \0"
+  /* 13704 */ "qvfctiw \0"
+  /* 13713 */ "xxspltiw \0"
+  /* 13723 */ "vmrglw \0"
+  /* 13731 */ "xxmrglw \0"
+  /* 13740 */ "mullw \0"
+  /* 13747 */ "cmplw \0"
+  /* 13754 */ "evrlw \0"
+  /* 13761 */ "evslw \0"
+  /* 13768 */ "lmw \0"
+  /* 13773 */ "stmw \0"
+  /* 13779 */ "vpmsumw \0"
+  /* 13788 */ "evmhesmfanw \0"
+  /* 13801 */ "evmhosmfanw \0"
+  /* 13814 */ "evmhessfanw \0"
+  /* 13827 */ "evmhossfanw \0"
+  /* 13840 */ "evmhesmianw \0"
+  /* 13853 */ "evmwlsmianw \0"
+  /* 13866 */ "evmhosmianw \0"
+  /* 13879 */ "evmheumianw \0"
+  /* 13892 */ "evmwlumianw \0"
+  /* 13905 */ "evmhoumianw \0"
+  /* 13918 */ "evmhessianw \0"
+  /* 13931 */ "evmwlssianw \0"
+  /* 13944 */ "evmhossianw \0"
+  /* 13957 */ "evmheusianw \0"
+  /* 13970 */ "evmwlusianw \0"
+  /* 13983 */ "evmhousianw \0"
+  /* 13996 */ "vmrgow \0"
+  /* 14004 */ "cmpw \0"
+  /* 14010 */ "xxbrw \0"
+  /* 14017 */ "vsrw \0"
+  /* 14023 */ "vmodsw \0"
+  /* 14031 */ "vmulesw \0"
+  /* 14040 */ "vdivesw \0"
+  /* 14049 */ "vavgsw \0"
+  /* 14057 */ "vupkhsw \0"
+  /* 14066 */ "vmulhsw \0"
+  /* 14075 */ "vspltisw \0"
+  /* 14085 */ "vupklsw \0"
+  /* 14094 */ "evcntlsw \0"
+  /* 14104 */ "vminsw \0"
+  /* 14112 */ "vinsw \0"
+  /* 14119 */ "vmulosw \0"
+  /* 14128 */ "vcmpgtsw \0"
+  /* 14138 */ "extsw \0"
+  /* 14145 */ "vdivsw \0"
+  /* 14153 */ "vmaxsw \0"
+  /* 14161 */ "vspltw \0"
+  /* 14169 */ "xxspltw \0"
+  /* 14178 */ "vpopcntw \0"
+  /* 14188 */ "vinsertw \0"
+  /* 14198 */ "xxinsertw \0"
+  /* 14209 */ "pstw \0"
+  /* 14215 */ "vsubcuw \0"
+  /* 14224 */ "vaddcuw \0"
+  /* 14233 */ "vmoduw \0"
+  /* 14241 */ "vabsduw \0"
+  /* 14250 */ "vmuleuw \0"
+  /* 14259 */ "vdiveuw \0"
+  /* 14268 */ "vavguw \0"
+  /* 14276 */ "vmulhuw \0"
+  /* 14285 */ "vminuw \0"
+  /* 14293 */ "vmulouw \0"
+  /* 14302 */ "vcmpequw \0"
+  /* 14312 */ "vextractuw \0"
+  /* 14324 */ "xxextractuw \0"
+  /* 14337 */ "vcmpgtuw \0"
+  /* 14347 */ "vdivuw \0"
+  /* 14355 */ "vmaxuw \0"
+  /* 14363 */ "xxblendvw \0"
+  /* 14374 */ "divw \0"
+  /* 14380 */ "vcmpnezw \0"
+  /* 14390 */ "vclzw \0"
+  /* 14397 */ "evcntlzw \0"
+  /* 14407 */ "vctzw \0"
+  /* 14414 */ "cnttzw \0"
+  /* 14422 */ "lxvd2x \0"
+  /* 14430 */ "stxvd2x \0"
+  /* 14439 */ "lxvw4x \0"
+  /* 14447 */ "stxvw4x \0"
+  /* 14456 */ "lxvb16x \0"
+  /* 14465 */ "stxvb16x \0"
+  /* 14475 */ "lxvh8x \0"
+  /* 14483 */ "stxvh8x \0"
+  /* 14492 */ "lhax \0"
+  /* 14498 */ "tlbivax \0"
+  /* 14507 */ "qvlfiwax \0"
+  /* 14517 */ "lxsiwax \0"
+  /* 14526 */ "lwax \0"
+  /* 14532 */ "lvebx \0"
+  /* 14539 */ "stvebx \0"
+  /* 14547 */ "stxsibx \0"
+  /* 14556 */ "lxvrbx \0"
+  /* 14564 */ "stxvrbx \0"
+  /* 14573 */ "stbx \0"
+  /* 14579 */ "xxsplti32dx \0"
+  /* 14592 */ "qvlfcdx \0"
+  /* 14601 */ "qvstfcdx \0"
+  /* 14611 */ "evlddx \0"
+  /* 14619 */ "evstddx \0"
+  /* 14628 */ "qvlfdx \0"
+  /* 14636 */ "qvstfdx \0"
+  /* 14645 */ "qvlpcldx \0"
+  /* 14655 */ "qvlpcrdx \0"
+  /* 14665 */ "lxvrdx \0"
+  /* 14673 */ "stxvrdx \0"
+  /* 14682 */ "lxsdx \0"
+  /* 14689 */ "stxsdx \0"
+  /* 14697 */ "stdx \0"
+  /* 14703 */ "addex \0"
+  /* 14710 */ "evlwhex \0"
+  /* 14719 */ "evstwhex \0"
+  /* 14729 */ "diex \0"
+  /* 14735 */ "dtstex \0"
+  /* 14743 */ "evstwwex \0"
+  /* 14753 */ "dxex \0"
+  /* 14759 */ "evldhx \0"
+  /* 14767 */ "evstdhx \0"
+  /* 14776 */ "lvehx \0"
+  /* 14783 */ "stvehx \0"
+  /* 14791 */ "stxsihx \0"
+  /* 14800 */ "lxvrhx \0"
+  /* 14808 */ "stxvrhx \0"
+  /* 14817 */ "sthx \0"
+  /* 14823 */ "stbcix \0"
+  /* 14831 */ "ldcix \0"
+  /* 14838 */ "stdcix \0"
+  /* 14846 */ "sthcix \0"
+  /* 14854 */ "stwcix \0"
+  /* 14862 */ "lbzcix \0"
+  /* 14870 */ "lhzcix \0"
+  /* 14878 */ "lwzcix \0"
+  /* 14886 */ "dcffix \0"
+  /* 14894 */ "dctfix \0"
+  /* 14902 */ "xsrqpix \0"
+  /* 14911 */ "psq_lx \0"
+  /* 14919 */ "vinsblx \0"
+  /* 14928 */ "vextublx \0"
+  /* 14938 */ "vinsdlx \0"
+  /* 14947 */ "vinshlx \0"
+  /* 14956 */ "vextuhlx \0"
+  /* 14966 */ "tlbilx \0"
+  /* 14974 */ "vinsbvlx \0"
+  /* 14984 */ "vextdubvlx \0"
+  /* 14996 */ "vextddvlx \0"
+  /* 15007 */ "vinshvlx \0"
+  /* 15017 */ "vextduhvlx \0"
+  /* 15029 */ "vinswvlx \0"
+  /* 15039 */ "vextduwvlx \0"
+  /* 15051 */ "vinswlx \0"
+  /* 15060 */ "vextuwlx \0"
+  /* 15070 */ "xxpermx \0"
+  /* 15079 */ "vsbox \0"
+  /* 15086 */ "evstwhox \0"
+  /* 15096 */ "evstwwox \0"
+  /* 15106 */ "lbepx \0"
+  /* 15113 */ "stbepx \0"
+  /* 15121 */ "lfdepx \0"
+  /* 15129 */ "stfdepx \0"
+  /* 15138 */ "lhepx \0"
+  /* 15145 */ "sthepx \0"
+  /* 15153 */ "lwepx \0"
+  /* 15160 */ "stwepx \0"
+  /* 15168 */ "vupkhpx \0"
+  /* 15177 */ "vpkpx \0"
+  /* 15184 */ "vupklpx \0"
+  /* 15193 */ "lxsspx \0"
+  /* 15201 */ "stxsspx \0"
+  /* 15210 */ "lxvpx \0"
+  /* 15217 */ "stxvpx \0"
+  /* 15225 */ "lbarx \0"
+  /* 15232 */ "ldarx \0"
+  /* 15239 */ "lharx \0"
+  /* 15246 */ "lqarx \0"
+  /* 15253 */ "lwarx \0"
+  /* 15260 */ "ldbrx \0"
+  /* 15267 */ "stdbrx \0"
+  /* 15275 */ "lhbrx \0"
+  /* 15282 */ "sthbrx \0"
+  /* 15290 */ "vinsbrx \0"
+  /* 15299 */ "vextubrx \0"
+  /* 15309 */ "lwbrx \0"
+  /* 15316 */ "stwbrx \0"
+  /* 15324 */ "vinsdrx \0"
+  /* 15333 */ "vinshrx \0"
+  /* 15342 */ "vextuhrx \0"
+  /* 15352 */ "vinsbvrx \0"
+  /* 15362 */ "vextdubvrx \0"
+  /* 15374 */ "vextddvrx \0"
+  /* 15385 */ "vinshvrx \0"
+  /* 15395 */ "vextduhvrx \0"
+  /* 15407 */ "vinswvrx \0"
+  /* 15417 */ "vextduwvrx \0"
+  /* 15429 */ "vinswrx \0"
+  /* 15438 */ "vextuwrx \0"
+  /* 15448 */ "mcrxrx \0"
+  /* 15456 */ "tlbsx \0"
+  /* 15463 */ "qvlfcsx \0"
+  /* 15472 */ "qvstfcsx \0"
+  /* 15482 */ "lxvdsx \0"
+  /* 15490 */ "vcfsx \0"
+  /* 15497 */ "qvlfsx \0"
+  /* 15505 */ "qvstfsx \0"
+  /* 15514 */ "qvlpclsx \0"
+  /* 15524 */ "evlwhosx \0"
+  /* 15534 */ "qvlpcrsx \0"
+  /* 15544 */ "lxvwsx \0"
+  /* 15552 */ "evlhhesplatx \0"
+  /* 15566 */ "evlwhsplatx \0"
+  /* 15579 */ "evlhhossplatx \0"
+  /* 15594 */ "evlhhousplatx \0"
+  /* 15609 */ "evlwwsplatx \0"
+  /* 15622 */ "drintx \0"
+  /* 15630 */ "psq_stx \0"
+  /* 15639 */ "lhaux \0"
+  /* 15646 */ "lwaux \0"
+  /* 15653 */ "stbux \0"
+  /* 15660 */ "qvlfcdux \0"
+  /* 15670 */ "qvstfcdux \0"
+  /* 15681 */ "qvlfdux \0"
+  /* 15690 */ "qvstfdux \0"
+  /* 15700 */ "ldux \0"
+  /* 15706 */ "stdux \0"
+  /* 15713 */ "vcfux \0"
+  /* 15720 */ "sthux \0"
+  /* 15727 */ "psq_lux \0"
+  /* 15736 */ "evlwhoux \0"
+  /* 15746 */ "qvlfcsux \0"
+  /* 15756 */ "qvstfcsux \0"
+  /* 15767 */ "qvlfsux \0"
+  /* 15776 */ "qvstfsux \0"
+  /* 15786 */ "psq_stux \0"
+  /* 15796 */ "stwux \0"
+  /* 15803 */ "lbzux \0"
+  /* 15810 */ "lhzux \0"
+  /* 15817 */ "lwzux \0"
+  /* 15824 */ "lvx \0"
+  /* 15829 */ "stvx \0"
+  /* 15835 */ "lxvx \0"
+  /* 15841 */ "stxvx \0"
+  /* 15848 */ "evldwx \0"
+  /* 15856 */ "evstdwx \0"
+  /* 15865 */ "lvewx \0"
+  /* 15872 */ "stvewx \0"
+  /* 15880 */ "qvstfiwx \0"
+  /* 15890 */ "stxsiwx \0"
+  /* 15899 */ "lxvrwx \0"
+  /* 15907 */ "stxvrwx \0"
+  /* 15916 */ "stwx \0"
+  /* 15922 */ "lxsibzx \0"
+  /* 15931 */ "lbzx \0"
+  /* 15937 */ "lxsihzx \0"
+  /* 15946 */ "lhzx \0"
+  /* 15952 */ "qvlfiwzx \0"
+  /* 15962 */ "lxsiwzx \0"
+  /* 15971 */ "lwzx \0"
+  /* 15977 */ "copy \0"
+  /* 15983 */ "dcbz \0"
+  /* 15989 */ "plbz \0"
+  /* 15995 */ "xxsetaccz \0"
+  /* 16006 */ "efdctsidz \0"
+  /* 16017 */ "qvfctidz \0"
+  /* 16027 */ "efdctuidz \0"
+  /* 16038 */ "xscvqpsdz \0"
+  /* 16049 */ "xscvqpudz \0"
+  /* 16060 */ "plhz \0"
+  /* 16066 */ "vrfiz \0"
+  /* 16073 */ "xsrdpiz \0"
+  /* 16082 */ "xvrdpiz \0"
+  /* 16091 */ "xvrspiz \0"
+  /* 16100 */ "qvfriz \0"
+  /* 16108 */ "efdctsiz \0"
+  /* 16118 */ "efsctsiz \0"
+  /* 16128 */ "evfsctsiz \0"
+  /* 16139 */ "efdctuiz \0"
+  /* 16149 */ "efsctuiz \0"
+  /* 16159 */ "xscvqpsqz \0"
+  /* 16170 */ "xscvqpuqz \0"
+  /* 16181 */ "dmsetdmrz \0"
+  /* 16192 */ "qvfctiduz \0"
+  /* 16203 */ "qvfctiwuz \0"
+  /* 16214 */ "qvfctiwz \0"
+  /* 16224 */ "plwz \0"
+  /* 16230 */ "mfvsrwz \0"
+  /* 16239 */ "mtvsrwz \0"
+  /* 16248 */ "xscvqpswz \0"
+  /* 16259 */ "xscvqpuwz \0"
+  /* 16270 */ "evsel crD,\0"
+  /* 16281 */ "# XRay Function Patchable RET.\0"
+  /* 16312 */ "# XRay Typed Event Log.\0"
+  /* 16336 */ "# XRay Custom Event Log.\0"
+  /* 16361 */ "# XRay Function Enter.\0"
+  /* 16384 */ "# XRay Tail Call Exit.\0"
+  /* 16407 */ "# XRay Function Exit.\0"
+  /* 16429 */ "trechkpt.\0"
+  /* 16439 */ "ori 1, 1, 0\0"
+  /* 16451 */ "ori 2, 2, 0\0"
+  /* 16463 */ "#ADDISdtprelHA32\0"
+  /* 16480 */ "#ATOMIC_LOAD_SUB_I32\0"
+  /* 16501 */ "#ATOMIC_LOAD_ADD_I32\0"
+  /* 16522 */ "#ATOMIC_LOAD_NAND_I32\0"
+  /* 16544 */ "#ATOMIC_LOAD_AND_I32\0"
+  /* 16565 */ "#ATOMIC_LOAD_UMIN_I32\0"
+  /* 16587 */ "#ATOMIC_LOAD_MIN_I32\0"
+  /* 16608 */ "#ATOMIC_SWAP_I32\0"
+  /* 16625 */ "#ATOMIC_LOAD_XOR_I32\0"
+  /* 16646 */ "#ATOMIC_LOAD_OR_I32\0"
+  /* 16666 */ "#ATOMIC_LOAD_UMAX_I32\0"
+  /* 16688 */ "#ATOMIC_LOAD_MAX_I32\0"
+  /* 16709 */ "#ADDItlsgdL32\0"
+  /* 16723 */ "#ADDItlsldL32\0"
+  /* 16737 */ "#LDgotTprelL32\0"
+  /* 16752 */ "#ADDIdtprelL32\0"
+  /* 16767 */ "#EH_SJLJ_LONGJMP32\0"
+  /* 16786 */ "#EH_SJLJ_SETJMP32\0"
+  /* 16804 */ "#ADDItlsgdLADDR32\0"
+  /* 16822 */ "#ADDItlsldLADDR32\0"
+  /* 16840 */ "GETtlsldADDR32\0"
+  /* 16855 */ "GETtlsADDR32\0"
+  /* 16868 */ "#PROBED_ALLOCA_32\0"
+  /* 16886 */ "#PREPARE_PROBED_ALLOCA_32\0"
+  /* 16912 */ "#PROBED_STACKALLOC_32\0"
+  /* 16934 */ "#PREPARE_PROBED_ALLOCA_NEGSIZE_SAME_REG_32\0"
+  /* 16977 */ "#DFLOADf32\0"
+  /* 16988 */ "#XFLOADf32\0"
+  /* 16999 */ "#DFSTOREf32\0"
+  /* 17011 */ "#XFSTOREf32\0"
+  /* 17023 */ "#ATOMIC_LOAD_SUB_I64\0"
+  /* 17044 */ "#ATOMIC_LOAD_ADD_I64\0"
+  /* 17065 */ "#ATOMIC_LOAD_NAND_I64\0"
+  /* 17087 */ "#ATOMIC_LOAD_UMIN_I64\0"
+  /* 17109 */ "#ATOMIC_LOAD_MIN_I64\0"
+  /* 17130 */ "#ATOMIC_SWAP_I64\0"
+  /* 17147 */ "#ATOMIC_CMP_SWAP_I64\0"
+  /* 17168 */ "#ATOMIC_LOAD_XOR_I64\0"
+  /* 17189 */ "#ATOMIC_LOAD_OR_I64\0"
+  /* 17209 */ "#ATOMIC_LOAD_UMAX_I64\0"
+  /* 17231 */ "#ATOMIC_LOAD_MAX_I64\0"
+  /* 17252 */ "#EH_SJLJ_LONGJMP64\0"
+  /* 17271 */ "#EH_SJLJ_SETJMP64\0"
+  /* 17289 */ "#PROBED_ALLOCA_64\0"
+  /* 17307 */ "#PREPARE_PROBED_ALLOCA_64\0"
+  /* 17333 */ "#PROBED_STACKALLOC_64\0"
+  /* 17355 */ "#PREPARE_PROBED_ALLOCA_NEGSIZE_SAME_REG_64\0"
+  /* 17398 */ "#DFLOADf64\0"
+  /* 17409 */ "#XFLOADf64\0"
+  /* 17420 */ "#DFSTOREf64\0"
+  /* 17432 */ "#XFSTOREf64\0"
+  /* 17444 */ "#ATOMIC_LOAD_AND_i64\0"
+  /* 17465 */ "#SELECT_CC_SPE4\0"
+  /* 17481 */ "#SELECT_SPE4\0"
+  /* 17494 */ "#SELECT_CC_F4\0"
+  /* 17508 */ "#SELECT_F4\0"
+  /* 17519 */ "#SELECT_CC_I4\0"
+  /* 17533 */ "#SELECT_I4\0"
+  /* 17544 */ "crxor 6, 6, 6\0"
+  /* 17558 */ "creqv 6, 6, 6\0"
+  /* 17572 */ "#SELECT_CC_F16\0"
+  /* 17587 */ "#SELECT_F16\0"
+  /* 17599 */ "#ATOMIC_LOAD_SUB_I16\0"
+  /* 17620 */ "#ATOMIC_LOAD_ADD_I16\0"
+  /* 17641 */ "#ATOMIC_LOAD_NAND_I16\0"
+  /* 17663 */ "#ATOMIC_LOAD_AND_I16\0"
+  /* 17684 */ "#ATOMIC_LOAD_UMIN_I16\0"
+  /* 17706 */ "#ATOMIC_LOAD_MIN_I16\0"
+  /* 17727 */ "#ATOMIC_SWAP_I16\0"
+  /* 17744 */ "#ATOMIC_LOAD_XOR_I16\0"
+  /* 17765 */ "#ATOMIC_LOAD_OR_I16\0"
+  /* 17785 */ "#ATOMIC_LOAD_UMAX_I16\0"
+  /* 17807 */ "#ATOMIC_LOAD_MAX_I16\0"
+  /* 17828 */ "#ATOMIC_LOAD_SUB_I128\0"
+  /* 17850 */ "#ATOMIC_LOAD_ADD_I128\0"
+  /* 17872 */ "#ATOMIC_LOAD_NAND_I128\0"
+  /* 17895 */ "#ATOMIC_LOAD_AND_I128\0"
+  /* 17917 */ "#ATOMIC_SWAP_I128\0"
+  /* 17935 */ "#ATOMIC_CMP_SWAP_I128\0"
+  /* 17957 */ "#ATOMIC_LOAD_XOR_I128\0"
+  /* 17979 */ "#ATOMIC_LOAD_OR_I128\0"
+  /* 18000 */ "#ADDIStocHA8\0"
+  /* 18013 */ "#DYNALLOC8\0"
+  /* 18024 */ "#CFENCE8\0"
+  /* 18033 */ "#SELECT_CC_F8\0"
+  /* 18047 */ "#SELECT_F8\0"
+  /* 18058 */ "#ATOMIC_LOAD_SUB_I8\0"
+  /* 18078 */ "#SELECT_CC_I8\0"
+  /* 18092 */ "#ATOMIC_LOAD_ADD_I8\0"
+  /* 18112 */ "#ATOMIC_LOAD_NAND_I8\0"
+  /* 18133 */ "#ATOMIC_LOAD_AND_I8\0"
+  /* 18153 */ "#ATOMIC_LOAD_UMIN_I8\0"
+  /* 18174 */ "#ATOMIC_LOAD_MIN_I8\0"
+  /* 18194 */ "#ATOMIC_CMP_SWAP_I8\0"
+  /* 18214 */ "ATOMIC_LOAD_XOR_I8\0"
+  /* 18233 */ "#ATOMIC_LOAD_OR_I8\0"
+  /* 18252 */ "#SELECT_I8\0"
+  /* 18263 */ "#ATOMIC_LOAD_UMAX_I8\0"
+  /* 18284 */ "#ATOMIC_LOAD_MAX_I8\0"
+  /* 18304 */ "#MovePCtoLR8\0"
+  /* 18317 */ "#DYNAREAOFFSET8\0"
+  /* 18333 */ "#ANDI_rec_1_EQ_BIT8\0"
+  /* 18353 */ "#ANDI_rec_1_GT_BIT8\0"
+  /* 18373 */ "#TLSGDAIX8\0"
+  /* 18384 */ "#ADDItoc8\0"
+  /* 18394 */ "#ATOMIC_SWAP_i8\0"
+  /* 18410 */ "#ADDIStocHA\0"
+  /* 18422 */ "#ADDIStlsgdHA\0"
+  /* 18436 */ "#ADDIStlsldHA\0"
+  /* 18450 */ "#ADDISgotTprelHA\0"
+  /* 18467 */ "#ADDISdtprelHA\0"
+  /* 18482 */ "#ReadTB\0"
+  /* 18490 */ "#RESTORE_UACC\0"
+  /* 18504 */ "#SPILL_UACC\0"
+  /* 18516 */ "#RESTORE_WACC\0"
+  /* 18530 */ "#SPILL_WACC\0"
+  /* 18542 */ "#RESTORE_ACC\0"
+  /* 18555 */ "#SPILL_ACC\0"
+  /* 18566 */ "#DYNALLOC\0"
+  /* 18576 */ "#SELECT_CC_QBRC\0"
+  /* 18592 */ "#SELECT_QBRC\0"
+  /* 18605 */ "#SELECT_CC_QFRC\0"
+  /* 18621 */ "#SELECT_QFRC\0"
+  /* 18634 */ "#SELECT_CC_VSFRC\0"
+  /* 18651 */ "#SELECT_VSFRC\0"
+  /* 18665 */ "#SELECT_CC_VRRC\0"
+  /* 18681 */ "#SELECT_VRRC\0"
+  /* 18694 */ "#SELECT_CC_QSRC\0"
+  /* 18710 */ "#SELECT_QSRC\0"
+  /* 18723 */ "#SELECT_CC_VSSRC\0"
+  /* 18740 */ "#SELECT_VSSRC\0"
+  /* 18754 */ "#SELECT_CC_VSRC\0"
+  /* 18770 */ "#SELECT_VSRC\0"
+  /* 18783 */ "#SPILLTOVSR_LD\0"
+  /* 18798 */ "LIFETIME_END\0"
+  /* 18811 */ "#SETRND\0"
+  /* 18819 */ "#BUILD_QUADWORD\0"
+  /* 18835 */ "#RESTORE_QUADWORD\0"
+  /* 18853 */ "#SPILL_QUADWORD\0"
+  /* 18869 */ "#SPLIT_QUADWORD\0"
+  /* 18885 */ "PSEUDO_PROBE\0"
+  /* 18898 */ "#FENCE\0"
+  /* 18905 */ "#CFENCE\0"
+  /* 18913 */ "BUNDLE\0"
+  /* 18920 */ "#SELECT_CC_SPE\0"
+  /* 18935 */ "#SELECT_SPE\0"
+  /* 18947 */ "DBG_VALUE\0"
+  /* 18957 */ "DBG_INSTR_REF\0"
+  /* 18971 */ "DBG_PHI\0"
+  /* 18979 */ "#LDtocJTI\0"
+  /* 18989 */ "DBG_LABEL\0"
+  /* 18999 */ "#GETtlsldADDRPCREL\0"
+  /* 19018 */ "#GETtlsADDRPCREL\0"
+  /* 19035 */ "#LDtocL\0"
+  /* 19043 */ "#ADDItocL\0"
+  /* 19053 */ "#LWZtocL\0"
+  /* 19062 */ "#ADDItlsgdL\0"
+  /* 19074 */ "#ADDItlsldL\0"
+  /* 19086 */ "#LDgotTprelL\0"
+  /* 19099 */ "#ADDIdtprelL\0"
+  /* 19112 */ "#SETFLM\0"
+  /* 19120 */ "#LQX_PSEUDO\0"
+  /* 19132 */ "#STQX_PSEUDO\0"
+  /* 19145 */ "#PPCEIEIO\0"
+  /* 19155 */ "#UNENCODED_NOP\0"
+  /* 19170 */ "#UpdateGBR\0"
+  /* 19181 */ "#RESTORE_CR\0"
+  /* 19193 */ "#SPILL_CR\0"
+  /* 19203 */ "#ADDItlsgdLADDR\0"
+  /* 19219 */ "#ADDItlsldLADDR\0"
+  /* 19235 */ "#GETtlsldADDR\0"
+  /* 19249 */ "#GETtlsADDR\0"
+  /* 19261 */ "#KILL_PAIR\0"
+  /* 19272 */ "#MovePCtoLR\0"
+  /* 19284 */ "#MoveGOTtoLR\0"
+  /* 19297 */ "#TCHECK_RET\0"
+  /* 19309 */ "#TBEGIN_RET\0"
+  /* 19321 */ "#DYNAREAOFFSET\0"
+  /* 19336 */ "#RESTORE_CRBIT\0"
+  /* 19351 */ "#SPILL_CRBIT\0"
+  /* 19364 */ "#ANDI_rec_1_EQ_BIT\0"
+  /* 19383 */ "#ANDI_rec_1_GT_BIT\0"
+  /* 19402 */ "#PPC32GOT\0"
+  /* 19412 */ "#PPC32PICGOT\0"
+  /* 19425 */ "#LDtocCPT\0"
+  /* 19435 */ "LIFETIME_START\0"
+  /* 19450 */ "DBG_VALUE_LIST\0"
+  /* 19465 */ "#SPILLTOVSR_ST\0"
+  /* 19480 */ "#LIWAX\0"
+  /* 19487 */ "#SPILLTOVSR_LDX\0"
+  /* 19503 */ "GETtlsADDR32AIX\0"
+  /* 19519 */ "GETtlsTpointer32AIX\0"
+  /* 19539 */ "GETtlsADDR64AIX\0"
+  /* 19555 */ "#TLSGDAIX\0"
+  /* 19565 */ "#SPILLTOVSR_STX\0"
+  /* 19581 */ "#STIWX\0"
+  /* 19588 */ "#LIWZX\0"
+  /* 19595 */ "bca\0"
+  /* 19599 */ "slbia\0"
+  /* 19605 */ "tlbia\0"
+  /* 19611 */ "bcla\0"
+  /* 19616 */ "clrbhrb\0"
+  /* 19624 */ "bc\0"
+  /* 19627 */ "slbsync\0"
+  /* 19635 */ "tlbsync\0"
+  /* 19643 */ "msgsync\0"
+  /* 19651 */ "isync\0"
+  /* 19657 */ "msync\0"
+  /* 19663 */ "#LDtoc\0"
+  /* 19670 */ "#ADDItoc\0"
+  /* 19679 */ "#LWZtoc\0"
+  /* 19687 */ "hrfid\0"
+  /* 19693 */ "tlbre\0"
+  /* 19699 */ "tlbwe\0"
+  /* 19705 */ "#SETRNDi\0"
+  /* 19714 */ "rfci\0"
+  /* 19719 */ "rfmci\0"
+  /* 19725 */ "rfdi\0"
+  /* 19730 */ "rfi\0"
+  /* 19734 */ "bcl\0"
+  /* 19738 */ "#PADDIdtprel\0"
+  /* 19751 */ "# FEntry call\0"
+  /* 19765 */ "dssall\0"
+  /* 19772 */ "blrl\0"
+  /* 19777 */ "bctrl\0"
+  /* 19783 */ "attn\0"
+  /* 19788 */ "eieio\0"
+  /* 19794 */ "nap\0"
+  /* 19798 */ "trap\0"
+  /* 19803 */ "nop\0"
+  /* 19807 */ "#DecreaseCTR8loop\0"
+  /* 19825 */ "#DecreaseCTRloop\0"
+  /* 19842 */ "stop\0"
+  /* 19847 */ "blr\0"
+  /* 19851 */ "bctr\0"
+  /* 19856 */ "cpabort\0"
 };
 #endif // CAPSTONE_DIET
 
@@ -2052,20 +2054,20 @@ static MnemonicBitsInfo getMnemonic(MCInst *MI, SStream *O) {
     0U,	// IMPLICIT_DEF
     0U,	// SUBREG_TO_REG
     0U,	// COPY_TO_REGCLASS
-    18933U,	// DBG_VALUE
-    19436U,	// DBG_VALUE_LIST
-    18943U,	// DBG_INSTR_REF
-    18957U,	// DBG_PHI
-    18975U,	// DBG_LABEL
+    18948U,	// DBG_VALUE
+    19451U,	// DBG_VALUE_LIST
+    18958U,	// DBG_INSTR_REF
+    18972U,	// DBG_PHI
+    18990U,	// DBG_LABEL
     0U,	// REG_SEQUENCE
     0U,	// COPY
-    18899U,	// BUNDLE
-    19421U,	// LIFETIME_START
-    18784U,	// LIFETIME_END
-    18871U,	// PSEUDO_PROBE
+    18914U,	// BUNDLE
+    19436U,	// LIFETIME_START
+    18799U,	// LIFETIME_END
+    18886U,	// PSEUDO_PROBE
     0U,	// ARITH_FENCE
     0U,	// STACKMAP
-    19737U,	// FENTRY_CALL
+    19752U,	// FENTRY_CALL
     0U,	// PATCHPOINT
     0U,	// LOAD_STACK_GUARD
     0U,	// PREALLOCATED_SETUP
@@ -2074,12 +2076,12 @@ static MnemonicBitsInfo getMnemonic(MCInst *MI, SStream *O) {
     0U,	// LOCAL_ESCAPE
     0U,	// FAULTING_OP
     0U,	// PATCHABLE_OP
-    16347U,	// PATCHABLE_FUNCTION_ENTER
-    16267U,	// PATCHABLE_RET
-    16393U,	// PATCHABLE_FUNCTION_EXIT
-    16370U,	// PATCHABLE_TAIL_CALL
-    16322U,	// PATCHABLE_EVENT_CALL
-    16298U,	// PATCHABLE_TYPED_EVENT_CALL
+    16362U,	// PATCHABLE_FUNCTION_ENTER
+    16282U,	// PATCHABLE_RET
+    16408U,	// PATCHABLE_FUNCTION_EXIT
+    16385U,	// PATCHABLE_TAIL_CALL
+    16337U,	// PATCHABLE_EVENT_CALL
+    16313U,	// PATCHABLE_TYPED_EVENT_CALL
     0U,	// ICALL_BRANCH_FUNNEL
     0U,	// MEMBARRIER
     0U,	// JUMP_TABLE_DEBUG_INFO
@@ -2310,18 +2312,18 @@ static MnemonicBitsInfo getMnemonic(MCInst *MI, SStream *O) {
     0U,	// G_VECREDUCE_UMIN
     0U,	// G_SBFX
     0U,	// G_UBFX
-    17921U,	// ATOMIC_CMP_SWAP_I128
-    17836U,	// ATOMIC_LOAD_ADD_I128
-    17881U,	// ATOMIC_LOAD_AND_I128
-    17858U,	// ATOMIC_LOAD_NAND_I128
-    17965U,	// ATOMIC_LOAD_OR_I128
-    17814U,	// ATOMIC_LOAD_SUB_I128
-    17943U,	// ATOMIC_LOAD_XOR_I128
-    17903U,	// ATOMIC_SWAP_I128
-    18805U,	// BUILD_QUADWORD
+    17936U,	// ATOMIC_CMP_SWAP_I128
+    17851U,	// ATOMIC_LOAD_ADD_I128
+    17896U,	// ATOMIC_LOAD_AND_I128
+    17873U,	// ATOMIC_LOAD_NAND_I128
+    17980U,	// ATOMIC_LOAD_OR_I128
+    17829U,	// ATOMIC_LOAD_SUB_I128
+    17958U,	// ATOMIC_LOAD_XOR_I128
+    17918U,	// ATOMIC_SWAP_I128
+    18820U,	// BUILD_QUADWORD
     35707U,	// BUILD_UACC
-    18891U,	// CFENCE
-    18010U,	// CFENCE8
+    18906U,	// CFENCE
+    18025U,	// CFENCE8
     2147522466U,	// CLRLSLDI
     2147517347U,	// CLRLSLDI_rec
     2147523021U,	// CLRLSLWI
@@ -2331,22 +2333,22 @@ static MnemonicBitsInfo getMnemonic(MCInst *MI, SStream *O) {
     2147523062U,	// CLRRWI
     2147517501U,	// CLRRWI_rec
     1121020U,	// DCBFL
-    1123551U,	// DCBFLP
-    1126258U,	// DCBFPS
+    1123559U,	// DCBFLP
+    1126273U,	// DCBFPS
     1119445U,	// DCBFx
-    1126266U,	// DCBSTPS
-    33632538U,	// DCBTCT
-    33631784U,	// DCBTDS
-    33632546U,	// DCBTSTCT
-    33631792U,	// DCBTSTDS
-    1126955U,	// DCBTSTT
-    1126927U,	// DCBTSTx
-    1126942U,	// DCBTT
-    1126670U,	// DCBTx
-    16963U,	// DFLOADf32
-    17384U,	// DFLOADf64
-    16985U,	// DFSTOREf32
-    17406U,	// DFSTOREf64
+    1126281U,	// DCBSTPS
+    33632553U,	// DCBTCT
+    33631799U,	// DCBTDS
+    33632561U,	// DCBTSTCT
+    33631807U,	// DCBTSTDS
+    1126970U,	// DCBTSTT
+    1126942U,	// DCBTSTx
+    1126957U,	// DCBTT
+    1126685U,	// DCBTx
+    16978U,	// DFLOADf32
+    17399U,	// DFLOADf64
+    17000U,	// DFSTOREf32
+    17421U,	// DFSTOREf64
     2147522476U,	// EXTLDI
     2147517358U,	// EXTLDI_rec
     2147523047U,	// EXTLWI
@@ -2361,20 +2363,20 @@ static MnemonicBitsInfo getMnemonic(MCInst *MI, SStream *O) {
     2147517383U,	// INSRDI_rec
     2147523070U,	// INSRWI
     2147517510U,	// INSRWI_rec
-    19247U,	// KILL_PAIR
+    19262U,	// KILL_PAIR
     67145052U,	// LAx
     100702249U,	// LI
     100702249U,	// LI8
-    100708153U,	// LIS
-    100708153U,	// LIS8
-    19466U,	// LIWAX
-    19574U,	// LIWZX
+    100708168U,	// LIS
+    100708168U,	// LIS8
+    19481U,	// LIWAX
+    19589U,	// LIWZX
     2147522415U,	// PSUBI
     2147522660U,	// RLWIMIbm
     2147517447U,	// RLWIMIbm_rec
-    2147523865U,	// RLWINMbm
+    2147523873U,	// RLWINMbm
     2147517631U,	// RLWINMbm_rec
-    2147523882U,	// RLWNMbm
+    2147523890U,	// RLWNMbm
     2147517640U,	// RLWNMbm_rec
     2147522517U,	// ROTRDI
     2147517392U,	// ROTRDI_rec
@@ -2384,97 +2386,97 @@ static MnemonicBitsInfo getMnemonic(MCInst *MI, SStream *O) {
     2147517351U,	// SLDI_rec
     2147523025U,	// SLWI
     2147517476U,	// SLWI_rec
-    18769U,	// SPILLTOVSR_LD
-    19473U,	// SPILLTOVSR_LDX
-    19451U,	// SPILLTOVSR_ST
-    19551U,	// SPILLTOVSR_STX
+    18784U,	// SPILLTOVSR_LD
+    19488U,	// SPILLTOVSR_LDX
+    19466U,	// SPILLTOVSR_ST
+    19566U,	// SPILLTOVSR_STX
     2147522511U,	// SRDI
     2147517385U,	// SRDI_rec
     2147523072U,	// SRWI
     2147517512U,	// SRWI_rec
-    19567U,	// STIWX
+    19582U,	// STIWX
     2147522416U,	// SUBI
     2147520648U,	// SUBIC
     2147516828U,	// SUBIC_rec
-    2147528473U,	// SUBIS
-    100708128U,	// SUBPCIS
-    16974U,	// XFLOADf32
-    17395U,	// XFLOADf64
-    16997U,	// XFSTOREf32
-    17418U,	// XFSTOREf64
+    2147528488U,	// SUBIS
+    100708143U,	// SUBPCIS
+    16989U,	// XFLOADf32
+    17410U,	// XFLOADf64
+    17012U,	// XFSTOREf32
+    17433U,	// XFSTOREf64
     2147520856U,	// ADD4
-    2147524456U,	// ADD4O
+    2147524464U,	// ADD4O
     2147517740U,	// ADD4O_rec
     2147520856U,	// ADD4TLS
     2147516911U,	// ADD4_rec
     2147520856U,	// ADD8
-    2147524456U,	// ADD8O
+    2147524464U,	// ADD8O
     2147517740U,	// ADD8O_rec
     2147520856U,	// ADD8TLS
     2147520856U,	// ADD8TLS_
     2147516911U,	// ADD8_rec
     2147520602U,	// ADDC
     2147520602U,	// ADDC8
-    2147524441U,	// ADDC8O
+    2147524449U,	// ADDC8O
     2147517723U,	// ADDC8O_rec
     2147516795U,	// ADDC8_rec
-    2147524441U,	// ADDCO
+    2147524449U,	// ADDCO
     2147517723U,	// ADDCO_rec
     2147516795U,	// ADDC_rec
     2147521585U,	// ADDE
     2147521585U,	// ADDE8
-    2147524477U,	// ADDE8O
+    2147524485U,	// ADDE8O
     2147517764U,	// ADDE8O_rec
     2147517104U,	// ADDE8_rec
-    2147524477U,	// ADDEO
+    2147524485U,	// ADDEO
     2147517764U,	// ADDEO_rec
-    2147531105U,	// ADDEX
-    2147531105U,	// ADDEX8
+    2147531120U,	// ADDEX
+    2147531120U,	// ADDEX8
     2147517104U,	// ADDE_rec
-    2147527952U,	// ADDG6S
-    2147527952U,	// ADDG6S8
+    2147527967U,	// ADDG6S
+    2147527967U,	// ADDG6S8
     2147522452U,	// ADDI
     2147522452U,	// ADDI8
     2147520655U,	// ADDIC
     2147520655U,	// ADDIC8
     2147516836U,	// ADDIC_rec
-    2147528498U,	// ADDIS
-    2147528498U,	// ADDIS8
-    18453U,	// ADDISdtprelHA
-    16449U,	// ADDISdtprelHA32
-    18436U,	// ADDISgotTprelHA
-    18408U,	// ADDIStlsgdHA
-    18422U,	// ADDIStlsldHA
-    18396U,	// ADDIStocHA
-    17986U,	// ADDIStocHA8
-    19085U,	// ADDIdtprelL
-    16738U,	// ADDIdtprelL32
-    19048U,	// ADDItlsgdL
-    16695U,	// ADDItlsgdL32
-    19189U,	// ADDItlsgdLADDR
-    16790U,	// ADDItlsgdLADDR32
-    19060U,	// ADDItlsldL
-    16709U,	// ADDItlsldL32
-    19205U,	// ADDItlsldLADDR
-    16808U,	// ADDItlsldLADDR32
-    19656U,	// ADDItoc
-    18370U,	// ADDItoc8
-    19029U,	// ADDItocL
+    2147528513U,	// ADDIS
+    2147528513U,	// ADDIS8
+    18468U,	// ADDISdtprelHA
+    16464U,	// ADDISdtprelHA32
+    18451U,	// ADDISgotTprelHA
+    18423U,	// ADDIStlsgdHA
+    18437U,	// ADDIStlsldHA
+    18411U,	// ADDIStocHA
+    18001U,	// ADDIStocHA8
+    19100U,	// ADDIdtprelL
+    16753U,	// ADDIdtprelL32
+    19063U,	// ADDItlsgdL
+    16710U,	// ADDItlsgdL32
+    19204U,	// ADDItlsgdLADDR
+    16805U,	// ADDItlsgdLADDR32
+    19075U,	// ADDItlsldL
+    16724U,	// ADDItlsldL32
+    19220U,	// ADDItlsldLADDR
+    16823U,	// ADDItlsldLADDR32
+    19671U,	// ADDItoc
+    18385U,	// ADDItoc8
+    19044U,	// ADDItocL
     38004U,	// ADDME
     38004U,	// ADDME8
-    40852U,	// ADDME8O
+    40860U,	// ADDME8O
     34142U,	// ADDME8O_rec
     33488U,	// ADDME8_rec
-    40852U,	// ADDMEO
+    40860U,	// ADDMEO
     34142U,	// ADDMEO_rec
     33488U,	// ADDME_rec
-    44841U,	// ADDPCIS
+    44856U,	// ADDPCIS
     38086U,	// ADDZE
     38086U,	// ADDZE8
-    40877U,	// ADDZE8O
+    40885U,	// ADDZE8O
     34170U,	// ADDZE8O_rec
     33549U,	// ADDZE8_rec
-    40877U,	// ADDZEO
+    40885U,	// ADDZEO
     34170U,	// ADDZEO_rec
     33549U,	// ADDZE_rec
     101256U,	// ADJCALLSTACKDOWN
@@ -2490,73 +2492,73 @@ static MnemonicBitsInfo getMnemonic(MCInst *MI, SStream *O) {
     2147518496U,	// ANDIS8_rec
     2147518496U,	// ANDIS_rec
     2147517367U,	// ANDI_rec
-    19350U,	// ANDI_rec_1_EQ_BIT
-    18319U,	// ANDI_rec_1_EQ_BIT8
-    19369U,	// ANDI_rec_1_GT_BIT
-    18339U,	// ANDI_rec_1_GT_BIT8
+    19365U,	// ANDI_rec_1_EQ_BIT
+    18334U,	// ANDI_rec_1_EQ_BIT8
+    19384U,	// ANDI_rec_1_GT_BIT
+    18354U,	// ANDI_rec_1_GT_BIT8
     2147517010U,	// AND_rec
     136350466U,	// ATOMIC_CMP_SWAP_I16
     136350392U,	// ATOMIC_CMP_SWAP_I32
-    17133U,	// ATOMIC_CMP_SWAP_I64
-    18180U,	// ATOMIC_CMP_SWAP_I8
-    17606U,	// ATOMIC_LOAD_ADD_I16
-    16487U,	// ATOMIC_LOAD_ADD_I32
-    17030U,	// ATOMIC_LOAD_ADD_I64
-    18078U,	// ATOMIC_LOAD_ADD_I8
-    17649U,	// ATOMIC_LOAD_AND_I16
-    16530U,	// ATOMIC_LOAD_AND_I32
-    17430U,	// ATOMIC_LOAD_AND_I64
-    18119U,	// ATOMIC_LOAD_AND_I8
-    17793U,	// ATOMIC_LOAD_MAX_I16
-    16674U,	// ATOMIC_LOAD_MAX_I32
-    17217U,	// ATOMIC_LOAD_MAX_I64
-    18270U,	// ATOMIC_LOAD_MAX_I8
-    17692U,	// ATOMIC_LOAD_MIN_I16
-    16573U,	// ATOMIC_LOAD_MIN_I32
-    17095U,	// ATOMIC_LOAD_MIN_I64
-    18160U,	// ATOMIC_LOAD_MIN_I8
-    17627U,	// ATOMIC_LOAD_NAND_I16
-    16508U,	// ATOMIC_LOAD_NAND_I32
-    17051U,	// ATOMIC_LOAD_NAND_I64
-    18098U,	// ATOMIC_LOAD_NAND_I8
-    17751U,	// ATOMIC_LOAD_OR_I16
-    16632U,	// ATOMIC_LOAD_OR_I32
-    17175U,	// ATOMIC_LOAD_OR_I64
-    18219U,	// ATOMIC_LOAD_OR_I8
-    17585U,	// ATOMIC_LOAD_SUB_I16
-    16466U,	// ATOMIC_LOAD_SUB_I32
-    17009U,	// ATOMIC_LOAD_SUB_I64
-    18044U,	// ATOMIC_LOAD_SUB_I8
-    17771U,	// ATOMIC_LOAD_UMAX_I16
-    16652U,	// ATOMIC_LOAD_UMAX_I32
-    17195U,	// ATOMIC_LOAD_UMAX_I64
-    18249U,	// ATOMIC_LOAD_UMAX_I8
-    17670U,	// ATOMIC_LOAD_UMIN_I16
-    16551U,	// ATOMIC_LOAD_UMIN_I32
-    17073U,	// ATOMIC_LOAD_UMIN_I64
-    18139U,	// ATOMIC_LOAD_UMIN_I8
-    17730U,	// ATOMIC_LOAD_XOR_I16
-    16611U,	// ATOMIC_LOAD_XOR_I32
-    17154U,	// ATOMIC_LOAD_XOR_I64
-    18200U,	// ATOMIC_LOAD_XOR_I8
-    17713U,	// ATOMIC_SWAP_I16
-    16594U,	// ATOMIC_SWAP_I32
-    17116U,	// ATOMIC_SWAP_I64
-    18380U,	// ATOMIC_SWAP_I8
-    19769U,	// ATTN
+    17148U,	// ATOMIC_CMP_SWAP_I64
+    18195U,	// ATOMIC_CMP_SWAP_I8
+    17621U,	// ATOMIC_LOAD_ADD_I16
+    16502U,	// ATOMIC_LOAD_ADD_I32
+    17045U,	// ATOMIC_LOAD_ADD_I64
+    18093U,	// ATOMIC_LOAD_ADD_I8
+    17664U,	// ATOMIC_LOAD_AND_I16
+    16545U,	// ATOMIC_LOAD_AND_I32
+    17445U,	// ATOMIC_LOAD_AND_I64
+    18134U,	// ATOMIC_LOAD_AND_I8
+    17808U,	// ATOMIC_LOAD_MAX_I16
+    16689U,	// ATOMIC_LOAD_MAX_I32
+    17232U,	// ATOMIC_LOAD_MAX_I64
+    18285U,	// ATOMIC_LOAD_MAX_I8
+    17707U,	// ATOMIC_LOAD_MIN_I16
+    16588U,	// ATOMIC_LOAD_MIN_I32
+    17110U,	// ATOMIC_LOAD_MIN_I64
+    18175U,	// ATOMIC_LOAD_MIN_I8
+    17642U,	// ATOMIC_LOAD_NAND_I16
+    16523U,	// ATOMIC_LOAD_NAND_I32
+    17066U,	// ATOMIC_LOAD_NAND_I64
+    18113U,	// ATOMIC_LOAD_NAND_I8
+    17766U,	// ATOMIC_LOAD_OR_I16
+    16647U,	// ATOMIC_LOAD_OR_I32
+    17190U,	// ATOMIC_LOAD_OR_I64
+    18234U,	// ATOMIC_LOAD_OR_I8
+    17600U,	// ATOMIC_LOAD_SUB_I16
+    16481U,	// ATOMIC_LOAD_SUB_I32
+    17024U,	// ATOMIC_LOAD_SUB_I64
+    18059U,	// ATOMIC_LOAD_SUB_I8
+    17786U,	// ATOMIC_LOAD_UMAX_I16
+    16667U,	// ATOMIC_LOAD_UMAX_I32
+    17210U,	// ATOMIC_LOAD_UMAX_I64
+    18264U,	// ATOMIC_LOAD_UMAX_I8
+    17685U,	// ATOMIC_LOAD_UMIN_I16
+    16566U,	// ATOMIC_LOAD_UMIN_I32
+    17088U,	// ATOMIC_LOAD_UMIN_I64
+    18154U,	// ATOMIC_LOAD_UMIN_I8
+    17745U,	// ATOMIC_LOAD_XOR_I16
+    16626U,	// ATOMIC_LOAD_XOR_I32
+    17169U,	// ATOMIC_LOAD_XOR_I64
+    18215U,	// ATOMIC_LOAD_XOR_I8
+    17728U,	// ATOMIC_SWAP_I16
+    16609U,	// ATOMIC_SWAP_I32
+    17131U,	// ATOMIC_SWAP_I64
+    18395U,	// ATOMIC_SWAP_I8
+    19784U,	// ATTN
     1183316U,	// B
     1215541U,	// BA
     167804974U,	// BC
-    3361944U,	// BCC
-    4410520U,	// BCCA
-    5459096U,	// BCCCTR
-    5459096U,	// BCCCTR8
-    6507672U,	// BCCCTRL
-    6507672U,	// BCCCTRL8
-    7556248U,	// BCCL
-    8604824U,	// BCCLA
-    9653400U,	// BCCLR
-    10701976U,	// BCCLRL
+    3361959U,	// BCC
+    4410535U,	// BCCA
+    5459111U,	// BCCCTR
+    5459111U,	// BCCCTR8
+    6507687U,	// BCCCTRL
+    6507687U,	// BCCCTRL8
+    7556263U,	// BCCL
+    8604839U,	// BCCLA
+    9653415U,	// BCCLR
+    10701991U,	// BCCLRL
     11567200U,	// BCCTR
     11567200U,	// BCCTR8
     11567178U,	// BCCTRL
@@ -2579,16 +2581,16 @@ static MnemonicBitsInfo getMnemonic(MCInst *MI, SStream *O) {
     167804982U,	// BCL
     11567190U,	// BCLR
     11567167U,	// BCLRL
-    19837U,	// BCTR
-    19837U,	// BCTR8
-    19763U,	// BCTRL
-    19763U,	// BCTRL8
+    19852U,	// BCTR
+    19852U,	// BCTR8
+    19778U,	// BCTRL
+    19778U,	// BCTRL8
     229393U,	// BCTRL8_LDinto_toc
     229393U,	// BCTRL8_LDinto_toc_RM
-    19763U,	// BCTRL8_RM
+    19778U,	// BCTRL8_RM
     229407U,	// BCTRL_LWZinto_toc
     229407U,	// BCTRL_LWZinto_toc_RM
-    19763U,	// BCTRL_RM
+    19778U,	// BCTRL_RM
     1186489U,	// BL
     1186489U,	// BL8
     12720825U,	// BL8_NOP
@@ -2606,9 +2608,9 @@ static MnemonicBitsInfo getMnemonic(MCInst *MI, SStream *O) {
     12750171U,	// BLA8_NOP_RM
     1215835U,	// BLA8_RM
     1215835U,	// BLA_RM
-    19833U,	// BLR
-    19833U,	// BLR8
-    19758U,	// BLRL
+    19848U,	// BLR
+    19848U,	// BLR8
+    19773U,	// BLRL
     12720825U,	// BL_NOP
     12720825U,	// BL_NOP_RM
     1186489U,	// BL_RM
@@ -2618,14 +2620,14 @@ static MnemonicBitsInfo getMnemonic(MCInst *MI, SStream *O) {
     38480U,	// BRH
     38480U,	// BRH8
     2147520711U,	// BRINC
-    46766U,	// BRW
-    46766U,	// BRW8
+    46781U,	// BRW
+    46781U,	// BRW8
     37733U,	// CBCDTD
     37733U,	// CBCDTD8
     37197U,	// CDTBCD
     37197U,	// CDTBCD8
     2147521005U,	// CFUGED
-    19602U,	// CLRBHRB
+    19617U,	// CLRBHRB
     2147520202U,	// CMPB
     2147520202U,	// CMPB8
     2147521233U,	// CMPD
@@ -2633,138 +2635,138 @@ static MnemonicBitsInfo getMnemonic(MCInst *MI, SStream *O) {
     2147520208U,	// CMPEQB
     2147521117U,	// CMPLD
     2147522458U,	// CMPLDI
-    2147530149U,	// CMPLW
+    2147530164U,	// CMPLW
     2147523005U,	// CMPLWI
     2348846808U,	// CMPRB
     2348846808U,	// CMPRB8
-    2147530406U,	// CMPW
+    2147530421U,	// CMPW
     2147523055U,	// CMPWI
     37897U,	// CNTLZD
-    2147523696U,	// CNTLZDM
+    2147523704U,	// CNTLZDM
     33438U,	// CNTLZD_rec
-    47153U,	// CNTLZW
-    47153U,	// CNTLZW8
+    47168U,	// CNTLZW
+    47168U,	// CNTLZW8
     35145U,	// CNTLZW8_rec
     35145U,	// CNTLZW_rec
     37912U,	// CNTTZD
-    2147523713U,	// CNTTZDM
+    2147523721U,	// CNTTZDM
     33447U,	// CNTTZD_rec
-    47168U,	// CNTTZW
-    47168U,	// CNTTZW8
+    47183U,	// CNTTZW
+    47183U,	// CNTTZW8
     35154U,	// CNTTZW8_rec
     35154U,	// CNTTZW_rec
-    19842U,	// CP_ABORT
-    48731U,	// CP_COPY
-    48731U,	// CP_COPY8
+    19857U,	// CP_ABORT
+    48746U,	// CP_COPY
+    48746U,	// CP_COPY8
     2147517181U,	// CP_PASTE8_rec
     2147517181U,	// CP_PASTE_rec
-    17544U,	// CR6SET
-    17530U,	// CR6UNSET
+    17559U,	// CR6SET
+    17545U,	// CR6UNSET
     2147521196U,	// CRAND
     2147520617U,	// CRANDC
-    2147529593U,	// CREQV
+    2147529608U,	// CREQV
     2147521180U,	// CRNAND
-    2147527799U,	// CRNOR
-    45506U,	// CRNOT
-    2147527813U,	// CROR
+    2147527814U,	// CRNOR
+    45521U,	// CRNOT
+    2147527828U,	// CROR
     2147520732U,	// CRORC
-    2382410617U,	// CRSET
-    2382408874U,	// CRUNSET
-    2147527850U,	// CRXOR
-    3361944U,	// CTRL_DEP
+    2382410632U,	// CRSET
+    2382408889U,	// CRUNSET
+    2147527865U,	// CRXOR
+    3361959U,	// CTRL_DEP
     2147520863U,	// DADD
-    2147527062U,	// DADDQ
+    2147527070U,	// DADDQ
     2147518077U,	// DADDQ_rec
     2147516919U,	// DADD_rec
-    268476216U,	// DARN
+    268476224U,	// DARN
     1117235U,	// DCBA
     13931733U,	// DCBF
-    1123292U,	// DCBFEP
+    1123300U,	// DCBFEP
     1120083U,	// DCBI
-    1126907U,	// DCBST
-    1123325U,	// DCBSTEP
-    14987534U,	// DCBT
-    336885U,	// DCBTEP
-    14987791U,	// DCBTST
-    336902U,	// DCBTSTEP
-    1130081U,	// DCBZ
-    1123344U,	// DCBZEP
-    1121223U,	// DCBZL
-    1123308U,	// DCBZLEP
+    1126922U,	// DCBST
+    1123333U,	// DCBSTEP
+    14987549U,	// DCBT
+    336893U,	// DCBTEP
+    14987806U,	// DCBTST
+    336910U,	// DCBTSTEP
+    1130096U,	// DCBZ
+    1123352U,	// DCBZEP
+    1121231U,	// DCBZL
+    1123316U,	// DCBZLEP
     38774U,	// DCCCI
-    47640U,	// DCFFIX
-    43892U,	// DCFFIXQ
-    43638U,	// DCFFIXQQ
+    47655U,	// DCFFIX
+    43900U,	// DCFFIXQ
+    43646U,	// DCFFIXQQ
     34603U,	// DCFFIXQ_rec
     35217U,	// DCFFIX_rec
-    2147524605U,	// DCMPO
-    2147527263U,	// DCMPOQ
-    2147529404U,	// DCMPU
-    2147527466U,	// DCMPUQ
-    41789U,	// DCTDP
+    2147524613U,	// DCMPO
+    2147527271U,	// DCMPOQ
+    2147529419U,	// DCMPU
+    2147527474U,	// DCMPUQ
+    41797U,	// DCTDP
     34283U,	// DCTDP_rec
-    47648U,	// DCTFIX
-    43901U,	// DCTFIXQ
-    43648U,	// DCTFIXQQ
+    47663U,	// DCTFIX
+    43909U,	// DCTFIXQ
+    43656U,	// DCTFIXQQ
     34613U,	// DCTFIXQ_rec
     35226U,	// DCTFIX_rec
-    43630U,	// DCTQPQ
+    43638U,	// DCTQPQ
     34517U,	// DCTQPQ_rec
     365249U,	// DDEDPD
-    371109U,	// DDEDPDQ
+    371117U,	// DDEDPDQ
     362126U,	// DDEDPDQ_rec
     361063U,	// DDEDPD_rec
-    2147529543U,	// DDIV
-    2147527510U,	// DDIVQ
+    2147529558U,	// DDIV
+    2147527518U,	// DDIVQ
     2147518227U,	// DDIVQ_rec
     2147518661U,	// DDIV_rec
     1446213U,	// DENBCD
-    1452429U,	// DENBCDQ
+    1452437U,	// DENBCDQ
     1443443U,	// DENBCDQ_rec
     1442275U,	// DENBCD_rec
-    2147531131U,	// DIEX
-    2147527517U,	// DIEXQ
+    2147531146U,	// DIEX
+    2147527525U,	// DIEXQ
     2147518235U,	// DIEXQ_rec
     2147518851U,	// DIEX_rec
     2147521532U,	// DIVD
     2147521591U,	// DIVDE
-    2147524484U,	// DIVDEO
+    2147524492U,	// DIVDEO
     2147517772U,	// DIVDEO_rec
-    2147529356U,	// DIVDEU
-    2147524730U,	// DIVDEUO
+    2147529371U,	// DIVDEU
+    2147524738U,	// DIVDEUO
     2147517861U,	// DIVDEUO_rec
     2147518608U,	// DIVDEU_rec
     2147517111U,	// DIVDE_rec
-    2147524470U,	// DIVDO
+    2147524478U,	// DIVDO
     2147517756U,	// DIVDO_rec
-    2147529349U,	// DIVDU
-    2147524722U,	// DIVDUO
+    2147529364U,	// DIVDU
+    2147524730U,	// DIVDUO
     2147517852U,	// DIVDUO_rec
     2147518600U,	// DIVDU_rec
     2147517079U,	// DIVD_rec
-    2147530776U,	// DIVW
+    2147530791U,	// DIVW
     2147521718U,	// DIVWE
-    2147524517U,	// DIVWEO
+    2147524525U,	// DIVWEO
     2147517809U,	// DIVWEO_rec
-    2147529364U,	// DIVWEU
-    2147524739U,	// DIVWEUO
+    2147529379U,	// DIVWEU
+    2147524747U,	// DIVWEUO
     2147517871U,	// DIVWEUO_rec
     2147518617U,	// DIVWEU_rec
     2147517189U,	// DIVWE_rec
-    2147524764U,	// DIVWO
+    2147524772U,	// DIVWO
     2147517899U,	// DIVWO_rec
-    2147529494U,	// DIVWU
-    2147524748U,	// DIVWUO
+    2147529509U,	// DIVWU
+    2147524756U,	// DIVWUO
     2147517881U,	// DIVWUO_rec
     2147518644U,	// DIVWU_rec
     2147518775U,	// DIVW_rec
-    44099U,	// DMMR
-    1097511U,	// DMSETDMRZ
-    2147523461U,	// DMUL
-    2147527238U,	// DMULQ
+    44114U,	// DMMR
+    1097526U,	// DMSETDMRZ
+    2147523469U,	// DMUL
+    2147527246U,	// DMULQ
     2147518139U,	// DMULQ_rec
     2147517599U,	// DMUL_rec
-    302034073U,	// DMXOR
+    302034088U,	// DMXOR
     2382793525U,	// DMXXEXTFDMR256
     11995816U,	// DMXXEXTFDMR512
     16190120U,	// DMXXEXTFDMR512_HI
@@ -2773,253 +2775,253 @@ static MnemonicBitsInfo getMnemonic(MCInst *MI, SStream *O) {
     2147519127U,	// DMXXINSTFDMR512_HI
     2147519858U,	// DQUA
     497484U,	// DQUAI
-    502289U,	// DQUAIQ
+    502297U,	// DQUAIQ
     493208U,	// DQUAIQ_rec
     492411U,	// DQUAI_rec
-    2147527021U,	// DQUAQ
+    2147527029U,	// DQUAQ
     2147518051U,	// DQUAQ_rec
     2147516663U,	// DQUA_rec
-    43623U,	// DRDPQ
+    43631U,	// DRDPQ
     34509U,	// DRDPQ_rec
-    335945553U,	// DRINTN
-    335948374U,	// DRINTNQ
+    335945561U,	// DRINTN
+    335948382U,	// DRINTNQ
     335939267U,	// DRINTNQ_rec
     335938834U,	// DRINTN_rec
-    335953144U,	// DRINTX
-    335948678U,	// DRINTXQ
+    335953159U,	// DRINTX
+    335948686U,	// DRINTXQ
     335939391U,	// DRINTXQ_rec
     335940011U,	// DRINTX_rec
     2147521210U,	// DRRND
-    2147527069U,	// DRRNDQ
+    2147527077U,	// DRRNDQ
     2147518085U,	// DRRNDQ_rec
     2147517023U,	// DRRND_rec
-    43165U,	// DRSP
+    43173U,	// DRSP
     34377U,	// DRSP_rec
     2147522605U,	// DSCLI
-    2147527203U,	// DSCLIQ
+    2147527211U,	// DSCLIQ
     2147518113U,	// DSCLIQ_rec
     2147517419U,	// DSCLI_rec
     2147522843U,	// DSCRI
-    2147527211U,	// DSCRIQ
+    2147527219U,	// DSCRIQ
     2147518122U,	// DSCRIQ_rec
     2147517456U,	// DSCRI_rec
-    1585031U,	// DSS
-    19751U,	// DSSALL
-    2449912322U,	// DST
-    2449912322U,	// DST64
-    2449912343U,	// DSTST
-    2449912343U,	// DSTST64
-    2449912372U,	// DSTSTT
-    2449912372U,	// DSTSTT64
-    2449912357U,	// DSTT
-    2449912357U,	// DSTT64
+    1585046U,	// DSS
+    19766U,	// DSSALL
+    2449912337U,	// DST
+    2449912337U,	// DST64
+    2449912358U,	// DSTST
+    2449912358U,	// DSTST64
+    2449912387U,	// DSTSTT
+    2449912387U,	// DSTSTT64
+    2449912372U,	// DSTT
+    2449912372U,	// DSTT64
     2147520435U,	// DSUB
-    2147527028U,	// DSUBQ
+    2147527036U,	// DSUBQ
     2147518059U,	// DSUBQ_rec
     2147516721U,	// DSUB_rec
     2147520633U,	// DTSTDC
-    2147527044U,	// DTSTDCQ
+    2147527052U,	// DTSTDCQ
     2147521985U,	// DTSTDG
-    2147527176U,	// DTSTDGQ
-    2147531137U,	// DTSTEX
-    2147527524U,	// DTSTEXQ
+    2147527184U,	// DTSTDGQ
+    2147531152U,	// DTSTEX
+    2147527532U,	// DTSTEXQ
     2147521931U,	// DTSTSF
     369137658U,	// DTSTSFI
-    369142297U,	// DTSTSFIQ
-    2147527167U,	// DTSTSFQ
-    47507U,	// DXEX
-    43885U,	// DXEXQ
+    369142305U,	// DTSTSFIQ
+    2147527175U,	// DTSTSFQ
+    47522U,	// DXEX
+    43893U,	// DXEXQ
     34595U,	// DXEXQ_rec
     35210U,	// DXEX_rec
-    18552U,	// DYNALLOC
-    17999U,	// DYNALLOC8
-    19307U,	// DYNAREAOFFSET
-    18303U,	// DYNAREAOFFSET8
-    19793U,	// DecreaseCTR8loop
-    19811U,	// DecreaseCTRloop
-    44320U,	// EFDABS
+    18567U,	// DYNALLOC
+    18014U,	// DYNALLOC8
+    19322U,	// DYNAREAOFFSET
+    18318U,	// DYNAREAOFFSET8
+    19808U,	// DecreaseCTR8loop
+    19826U,	// DecreaseCTRloop
+    44335U,	// EFDABS
     2147520861U,	// EFDADD
-    44702U,	// EFDCFS
+    44717U,	// EFDCFS
     38181U,	// EFDCFSF
     39208U,	// EFDCFSI
     37417U,	// EFDCFSID
     38291U,	// EFDCFUF
     39285U,	// EFDCFUI
     37436U,	// EFDCFUID
-    2147527086U,	// EFDCMPEQ
-    2147529004U,	// EFDCMPGT
-    2147529082U,	// EFDCMPLT
+    2147527094U,	// EFDCMPEQ
+    2147529019U,	// EFDCMPGT
+    2147529097U,	// EFDCMPLT
     38255U,	// EFDCTSF
     39236U,	// EFDCTSI
-    48760U,	// EFDCTSIDZ
-    48862U,	// EFDCTSIZ
+    48775U,	// EFDCTSIDZ
+    48877U,	// EFDCTSIZ
     38319U,	// EFDCTUF
     39313U,	// EFDCTUI
-    48781U,	// EFDCTUIDZ
-    48893U,	// EFDCTUIZ
-    2147529541U,	// EFDDIV
-    2147523459U,	// EFDMUL
-    44345U,	// EFDNABS
+    48796U,	// EFDCTUIDZ
+    48908U,	// EFDCTUIZ
+    2147529556U,	// EFDDIV
+    2147523467U,	// EFDMUL
+    44360U,	// EFDNABS
     38361U,	// EFDNEG
     2147520433U,	// EFDSUB
-    2147527136U,	// EFDTSTEQ
-    2147529045U,	// EFDTSTGT
-    2147529123U,	// EFDTSTLT
-    44382U,	// EFSABS
+    2147527144U,	// EFDTSTEQ
+    2147529060U,	// EFDTSTGT
+    2147529138U,	// EFDTSTLT
+    44397U,	// EFSABS
     2147520963U,	// EFSADD
     37365U,	// EFSCFD
     38190U,	// EFSCFSF
     39217U,	// EFSCFSI
     38300U,	// EFSCFUF
     39294U,	// EFSCFUI
-    2147527106U,	// EFSCMPEQ
-    2147529024U,	// EFSCMPGT
-    2147529102U,	// EFSCMPLT
+    2147527114U,	// EFSCMPEQ
+    2147529039U,	// EFSCMPGT
+    2147529117U,	// EFSCMPLT
     38264U,	// EFSCTSF
     39245U,	// EFSCTSI
-    48872U,	// EFSCTSIZ
+    48887U,	// EFSCTSIZ
     38328U,	// EFSCTUF
     39322U,	// EFSCTUI
-    48903U,	// EFSCTUIZ
-    2147529555U,	// EFSDIV
-    2147523475U,	// EFSMUL
-    44363U,	// EFSNABS
+    48918U,	// EFSCTUIZ
+    2147529570U,	// EFSDIV
+    2147523483U,	// EFSMUL
+    44378U,	// EFSNABS
     38377U,	// EFSNEG
     2147520487U,	// EFSSUB
-    2147527146U,	// EFSTSTEQ
-    2147529055U,	// EFSTSTGT
-    2147529133U,	// EFSTSTLT
-    16753U,	// EH_SjLj_LongJmp32
-    17238U,	// EH_SjLj_LongJmp64
-    16772U,	// EH_SjLj_SetJmp32
-    17257U,	// EH_SjLj_SetJmp64
+    2147527154U,	// EFSTSTEQ
+    2147529070U,	// EFSTSTGT
+    2147529148U,	// EFSTSTLT
+    16768U,	// EH_SjLj_LongJmp32
+    17253U,	// EH_SjLj_LongJmp64
+    16787U,	// EH_SjLj_SetJmp32
+    17272U,	// EH_SjLj_SetJmp64
     1179649U,	// EH_SjLj_Setup
-    2147529588U,	// EQV
-    2147529588U,	// EQV8
+    2147529603U,	// EQV
+    2147529603U,	// EQV8
     2147518675U,	// EQV8_rec
     2147518675U,	// EQV_rec
-    44399U,	// EVABS
-    2181084529U,	// EVADDIW
-    46050U,	// EVADDSMIAAW
-    46182U,	// EVADDSSIAAW
-    46116U,	// EVADDUMIAAW
-    46248U,	// EVADDUSIAAW
-    2147529999U,	// EVADDW
+    44414U,	// EVABS
+    2181084544U,	// EVADDIW
+    46065U,	// EVADDSMIAAW
+    46197U,	// EVADDSSIAAW
+    46131U,	// EVADDUMIAAW
+    46263U,	// EVADDUSIAAW
+    2147530014U,	// EVADDW
     2147521203U,	// EVAND
     2147520625U,	// EVANDC
-    2147527127U,	// EVCMPEQ
-    2147528606U,	// EVCMPGTS
-    2147529431U,	// EVCMPGTU
-    2147528616U,	// EVCMPLTS
-    2147529441U,	// EVCMPLTU
-    46848U,	// EVCNTLSW
-    47151U,	// EVCNTLZW
-    2147528786U,	// EVDIVWS
-    2147529492U,	// EVDIVWU
-    2147529600U,	// EVEQV
+    2147527135U,	// EVCMPEQ
+    2147528621U,	// EVCMPGTS
+    2147529446U,	// EVCMPGTU
+    2147528631U,	// EVCMPLTS
+    2147529456U,	// EVCMPLTU
+    46863U,	// EVCNTLSW
+    47166U,	// EVCNTLZW
+    2147528801U,	// EVDIVWS
+    2147529507U,	// EVDIVWU
+    2147529615U,	// EVEQV
     36661U,	// EVEXTSB
     38563U,	// EVEXTSH
-    44390U,	// EVFSABS
+    44405U,	// EVFSABS
     2147520971U,	// EVFSADD
     38199U,	// EVFSCFSF
     39226U,	// EVFSCFSI
     38309U,	// EVFSCFUF
     39303U,	// EVFSCFUI
-    2147527116U,	// EVFSCMPEQ
-    2147529034U,	// EVFSCMPGT
-    2147529112U,	// EVFSCMPLT
+    2147527124U,	// EVFSCMPEQ
+    2147529049U,	// EVFSCMPGT
+    2147529127U,	// EVFSCMPLT
     38273U,	// EVFSCTSF
     39254U,	// EVFSCTSI
-    48882U,	// EVFSCTSIZ
+    48897U,	// EVFSCTSIZ
     38273U,	// EVFSCTUF
     39331U,	// EVFSCTUI
-    48882U,	// EVFSCTUIZ
-    2147529563U,	// EVFSDIV
-    2147523483U,	// EVFSMUL
-    44372U,	// EVFSNABS
+    48897U,	// EVFSCTUIZ
+    2147529578U,	// EVFSDIV
+    2147523491U,	// EVFSMUL
+    44387U,	// EVFSNABS
     38385U,	// EVFSNEG
     2147520495U,	// EVFSSUB
-    2147527156U,	// EVFSTSTEQ
-    2147529065U,	// EVFSTSTGT
-    2147529143U,	// EVFSTSTLT
+    2147527164U,	// EVFSTSTEQ
+    2147529080U,	// EVFSTSTGT
+    2147529158U,	// EVFSTSTLT
     67146196U,	// EVLDD
-    134265093U,	// EVLDDX
+    134265108U,	// EVLDDX
     67147281U,	// EVLDH
-    134265241U,	// EVLDHX
-    67155223U,	// EVLDW
-    134266330U,	// EVLDWX
-    67154112U,	// EVLHHESPLAT
-    134266034U,	// EVLHHESPLATX
-    67154137U,	// EVLHHOSSPLAT
-    134266061U,	// EVLHHOSSPLATX
-    67154151U,	// EVLHHOUSPLAT
-    134266076U,	// EVLHHOUSPLATX
+    134265256U,	// EVLDHX
+    67155238U,	// EVLDW
+    134266345U,	// EVLDWX
+    67154127U,	// EVLHHESPLAT
+    134266049U,	// EVLHHESPLATX
+    67154152U,	// EVLHHOSSPLAT
+    134266076U,	// EVLHHOSSPLATX
+    67154166U,	// EVLHHOUSPLAT
+    134266091U,	// EVLHHOUSPLATX
     67146837U,	// EVLWHE
-    134265192U,	// EVLWHEX
-    67153769U,	// EVLWHOS
-    134266006U,	// EVLWHOSX
-    67154611U,	// EVLWHOU
-    134266218U,	// EVLWHOUX
-    67154125U,	// EVLWHSPLAT
-    134266048U,	// EVLWHSPLATX
-    67154165U,	// EVLWWSPLAT
-    134266091U,	// EVLWWSPLATX
+    134265207U,	// EVLWHEX
+    67153784U,	// EVLWHOS
+    134266021U,	// EVLWHOSX
+    67154626U,	// EVLWHOU
+    134266233U,	// EVLWHOUX
+    67154140U,	// EVLWHSPLAT
+    134266063U,	// EVLWHSPLATX
+    67154180U,	// EVLWWSPLAT
+    134266106U,	// EVLWWSPLATX
     2147522574U,	// EVMERGEHI
-    2147524575U,	// EVMERGEHILO
-    2147524564U,	// EVMERGELO
+    2147524583U,	// EVMERGEHILO
+    2147524572U,	// EVMERGELO
     2147522585U,	// EVMERGELOHI
     2147519417U,	// EVMHEGSMFAA
-    2147524081U,	// EVMHEGSMFAN
+    2147524089U,	// EVMHEGSMFAN
     2147519465U,	// EVMHEGSMIAA
-    2147524129U,	// EVMHEGSMIAN
+    2147524137U,	// EVMHEGSMIAN
     2147519502U,	// EVMHEGUMIAA
-    2147524166U,	// EVMHEGUMIAN
+    2147524174U,	// EVMHEGUMIAN
     2147521761U,	// EVMHESMF
     2147519550U,	// EVMHESMFA
-    2147529646U,	// EVMHESMFAAW
-    2147530190U,	// EVMHESMFANW
+    2147529661U,	// EVMHESMFAAW
+    2147530205U,	// EVMHESMFANW
     2147522676U,	// EVMHESMI
     2147519642U,	// EVMHESMIA
-    2147529711U,	// EVMHESMIAAW
-    2147530242U,	// EVMHESMIANW
+    2147529726U,	// EVMHESMIAAW
+    2147530257U,	// EVMHESMIANW
     2147521864U,	// EVMHESSF
     2147519593U,	// EVMHESSFA
-    2147529672U,	// EVMHESSFAAW
-    2147530216U,	// EVMHESSFANW
-    2147529843U,	// EVMHESSIAAW
-    2147530320U,	// EVMHESSIANW
+    2147529687U,	// EVMHESSFAAW
+    2147530231U,	// EVMHESSFANW
+    2147529858U,	// EVMHESSIAAW
+    2147530335U,	// EVMHESSIANW
     2147522715U,	// EVMHEUMI
     2147519685U,	// EVMHEUMIA
-    2147529777U,	// EVMHEUMIAAW
-    2147530281U,	// EVMHEUMIANW
-    2147529909U,	// EVMHEUSIAAW
-    2147530359U,	// EVMHEUSIANW
+    2147529792U,	// EVMHEUMIAAW
+    2147530296U,	// EVMHEUMIANW
+    2147529924U,	// EVMHEUSIAAW
+    2147530374U,	// EVMHEUSIANW
     2147519430U,	// EVMHOGSMFAA
-    2147524094U,	// EVMHOGSMFAN
+    2147524102U,	// EVMHOGSMFAN
     2147519478U,	// EVMHOGSMIAA
-    2147524142U,	// EVMHOGSMIAN
+    2147524150U,	// EVMHOGSMIAN
     2147519515U,	// EVMHOGUMIAA
-    2147524179U,	// EVMHOGUMIAN
+    2147524187U,	// EVMHOGUMIAN
     2147521781U,	// EVMHOSMF
     2147519572U,	// EVMHOSMFA
-    2147529659U,	// EVMHOSMFAAW
-    2147530203U,	// EVMHOSMFANW
+    2147529674U,	// EVMHOSMFAAW
+    2147530218U,	// EVMHOSMFANW
     2147522696U,	// EVMHOSMI
     2147519664U,	// EVMHOSMIA
-    2147529751U,	// EVMHOSMIAAW
-    2147530268U,	// EVMHOSMIANW
+    2147529766U,	// EVMHOSMIAAW
+    2147530283U,	// EVMHOSMIANW
     2147521884U,	// EVMHOSSF
     2147519615U,	// EVMHOSSFA
-    2147529685U,	// EVMHOSSFAAW
-    2147530229U,	// EVMHOSSFANW
-    2147529883U,	// EVMHOSSIAAW
-    2147530346U,	// EVMHOSSIANW
+    2147529700U,	// EVMHOSSFAAW
+    2147530244U,	// EVMHOSSFANW
+    2147529898U,	// EVMHOSSIAAW
+    2147530361U,	// EVMHOSSIANW
     2147522745U,	// EVMHOUMI
     2147519718U,	// EVMHOUMIA
-    2147529817U,	// EVMHOUMIAAW
-    2147530307U,	// EVMHOUMIANW
-    2147529949U,	// EVMHOUSIAAW
-    2147530385U,	// EVMHOUSIANW
+    2147529832U,	// EVMHOUMIAAW
+    2147530322U,	// EVMHOUMIANW
+    2147529964U,	// EVMHOUSIAAW
+    2147530400U,	// EVMHOUSIANW
     36203U,	// EVMRA
     2147521771U,	// EVMWHSMF
     2147519561U,	// EVMWHSMFA
@@ -3029,70 +3031,70 @@ static MnemonicBitsInfo getMnemonic(MCInst *MI, SStream *O) {
     2147519604U,	// EVMWHSSFA
     2147522725U,	// EVMWHUMI
     2147519696U,	// EVMWHUMIA
-    2147529738U,	// EVMWLSMIAAW
-    2147530255U,	// EVMWLSMIANW
-    2147529870U,	// EVMWLSSIAAW
-    2147530333U,	// EVMWLSSIANW
+    2147529753U,	// EVMWLSMIAAW
+    2147530270U,	// EVMWLSMIANW
+    2147529885U,	// EVMWLSSIAAW
+    2147530348U,	// EVMWLSSIANW
     2147522735U,	// EVMWLUMI
     2147519707U,	// EVMWLUMIA
-    2147529804U,	// EVMWLUMIAAW
-    2147530294U,	// EVMWLUMIANW
-    2147529936U,	// EVMWLUSIAAW
-    2147530372U,	// EVMWLUSIANW
+    2147529819U,	// EVMWLUMIAAW
+    2147530309U,	// EVMWLUMIANW
+    2147529951U,	// EVMWLUSIAAW
+    2147530387U,	// EVMWLUSIANW
     2147521791U,	// EVMWSMF
     2147519583U,	// EVMWSMFA
     2147519443U,	// EVMWSMFAA
-    2147524107U,	// EVMWSMFAN
+    2147524115U,	// EVMWSMFAN
     2147522706U,	// EVMWSMI
     2147519675U,	// EVMWSMIA
     2147519491U,	// EVMWSMIAA
-    2147524155U,	// EVMWSMIAN
+    2147524163U,	// EVMWSMIAN
     2147521894U,	// EVMWSSF
     2147519626U,	// EVMWSSFA
     2147519454U,	// EVMWSSFAA
-    2147524118U,	// EVMWSSFAN
+    2147524126U,	// EVMWSSFAN
     2147522755U,	// EVMWUMI
     2147519729U,	// EVMWUMIA
     2147519528U,	// EVMWUMIAA
-    2147524192U,	// EVMWUMIAN
+    2147524200U,	// EVMWUMIAN
     2147521188U,	// EVNAND
     38394U,	// EVNEG
-    2147527806U,	// EVNOR
-    2147527819U,	// EVOR
+    2147527821U,	// EVNOR
+    2147527834U,	// EVOR
     2147520739U,	// EVORC
-    2147530156U,	// EVRLW
+    2147530171U,	// EVRLW
     2147523013U,	// EVRLWI
-    46366U,	// EVRNDW
-    2164309888U,	// EVSEL
-    2147530163U,	// EVSLW
+    46381U,	// EVRNDW
+    2164309903U,	// EVSEL
+    2147530178U,	// EVSLW
     2147523039U,	// EVSLWI
     402692099U,	// EVSPLATFI
     402692459U,	// EVSPLATI
-    2147528517U,	// EVSRWIS
-    2147529378U,	// EVSRWIU
-    2147528714U,	// EVSRWS
-    2147529478U,	// EVSRWU
+    2147528532U,	// EVSRWIS
+    2147529393U,	// EVSRWIU
+    2147528729U,	// EVSRWS
+    2147529493U,	// EVSRWU
     67146212U,	// EVSTDD
-    134265101U,	// EVSTDDX
+    134265116U,	// EVSTDDX
     67147288U,	// EVSTDH
-    134265249U,	// EVSTDHX
-    67155238U,	// EVSTDW
-    134266338U,	// EVSTDWX
+    134265264U,	// EVSTDHX
+    67155253U,	// EVSTDW
+    134266353U,	// EVSTDWX
     67146845U,	// EVSTWHE
-    134265201U,	// EVSTWHEX
-    67149771U,	// EVSTWHO
-    134265568U,	// EVSTWHOX
+    134265216U,	// EVSTWHEX
+    67149779U,	// EVSTWHO
+    134265583U,	// EVSTWHOX
     67146941U,	// EVSTWWE
-    134265225U,	// EVSTWWEX
-    67149987U,	// EVSTWWO
-    134265578U,	// EVSTWWOX
-    46076U,	// EVSUBFSMIAAW
-    46208U,	// EVSUBFSSIAAW
-    46142U,	// EVSUBFUMIAAW
-    46274U,	// EVSUBFUSIAAW
-    2147530047U,	// EVSUBFW
-    2583737672U,	// EVSUBIFW
-    2147527857U,	// EVXOR
+    134265240U,	// EVSTWWEX
+    67149995U,	// EVSTWWO
+    134265593U,	// EVSTWWOX
+    46091U,	// EVSUBFSMIAAW
+    46223U,	// EVSUBFSSIAAW
+    46157U,	// EVSUBFUMIAAW
+    46289U,	// EVSUBFUSIAAW
+    2147530062U,	// EVSUBFW
+    2583737687U,	// EVSUBIFW
+    2147527872U,	// EVXOR
     36663U,	// EXTSB
     36663U,	// EXTSB8
     36663U,	// EXTSB8_32_64
@@ -3103,365 +3105,365 @@ static MnemonicBitsInfo getMnemonic(MCInst *MI, SStream *O) {
     38565U,	// EXTSH8_32_64
     33618U,	// EXTSH8_rec
     33618U,	// EXTSH_rec
-    46892U,	// EXTSW
+    46907U,	// EXTSW
     2147522624U,	// EXTSWSLI
     2147522624U,	// EXTSWSLI_32_64
     2147517427U,	// EXTSWSLI_32_64_rec
     2147517427U,	// EXTSWSLI_rec
-    46892U,	// EXTSW_32
-    46892U,	// EXTSW_32_64
+    46907U,	// EXTSW_32
+    46907U,	// EXTSW_32_64
     35097U,	// EXTSW_32_64_rec
     35097U,	// EXTSW_rec
-    19774U,	// EnforceIEIO
-    44330U,	// FABSD
+    19789U,	// EnforceIEIO
+    44345U,	// FABSD
     34719U,	// FABSD_rec
-    44330U,	// FABSS
+    44345U,	// FABSS
     34719U,	// FABSS_rec
     2147520871U,	// FADD
-    2147528142U,	// FADDS
+    2147528157U,	// FADDS
     2147518426U,	// FADDS_rec
     2147516926U,	// FADD_rec
     0U,	// FADDrtz
     37410U,	// FCFID
-    44576U,	// FCFIDS
+    44591U,	// FCFIDS
     34805U,	// FCFIDS_rec
-    45672U,	// FCFIDU
-    44988U,	// FCFIDUS
+    45687U,	// FCFIDU
+    45003U,	// FCFIDUS
     34881U,	// FCFIDUS_rec
     34934U,	// FCFIDU_rec
     33331U,	// FCFID_rec
-    2147524612U,	// FCMPOD
-    2147524612U,	// FCMPOS
-    2147529411U,	// FCMPUD
-    2147529411U,	// FCMPUS
-    2147524216U,	// FCPSGND
+    2147524620U,	// FCMPOD
+    2147524620U,	// FCMPOS
+    2147529426U,	// FCMPUD
+    2147529426U,	// FCMPUS
+    2147524224U,	// FCPSGND
     2147517668U,	// FCPSGND_rec
-    2147524216U,	// FCPSGNS
+    2147524224U,	// FCPSGNS
     2147517668U,	// FCPSGNS_rec
     37429U,	// FCTID
-    45682U,	// FCTIDU
-    48948U,	// FCTIDUZ
+    45697U,	// FCTIDU
+    48963U,	// FCTIDUZ
     35286U,	// FCTIDUZ_rec
     34943U,	// FCTIDU_rec
-    48773U,	// FCTIDZ
+    48788U,	// FCTIDZ
     35252U,	// FCTIDZ_rec
     33339U,	// FCTID_rec
-    46460U,	// FCTIW
-    45822U,	// FCTIWU
-    48959U,	// FCTIWUZ
+    46475U,	// FCTIW
+    45837U,	// FCTIWU
+    48974U,	// FCTIWUZ
     35296U,	// FCTIWUZ_rec
     34987U,	// FCTIWU_rec
-    48970U,	// FCTIWZ
+    48985U,	// FCTIWZ
     35306U,	// FCTIWZ_rec
     35058U,	// FCTIW_rec
-    2147529549U,	// FDIV
-    2147528707U,	// FDIVS
+    2147529564U,	// FDIV
+    2147528722U,	// FDIVS
     2147518548U,	// FDIVS_rec
     2147518668U,	// FDIV_rec
-    18884U,	// FENCE
+    18899U,	// FENCE
     2147520888U,	// FMADD
-    2147528151U,	// FMADDS
+    2147528166U,	// FMADDS
     2147518434U,	// FMADDS_rec
     2147516943U,	// FMADD_rec
-    44094U,	// FMR
+    44109U,	// FMR
     34678U,	// FMR_rec
     2147520460U,	// FMSUB
-    2147528121U,	// FMSUBS
+    2147528136U,	// FMSUBS
     2147518400U,	// FMSUBS_rec
     2147516745U,	// FMSUB_rec
-    2147523469U,	// FMUL
-    2147528536U,	// FMULS
+    2147523477U,	// FMUL
+    2147528551U,	// FMULS
     2147518504U,	// FMULS_rec
     2147517606U,	// FMUL_rec
-    44356U,	// FNABSD
+    44371U,	// FNABSD
     34736U,	// FNABSD_rec
-    44356U,	// FNABSS
+    44371U,	// FNABSS
     34736U,	// FNABSS_rec
     38371U,	// FNEGD
     33590U,	// FNEGD_rec
     38371U,	// FNEGS
     33590U,	// FNEGS_rec
     2147520907U,	// FNMADD
-    2147528161U,	// FNMADDS
+    2147528176U,	// FNMADDS
     2147518443U,	// FNMADDS_rec
     2147516962U,	// FNMADD_rec
     2147520479U,	// FNMSUB
-    2147528131U,	// FNMSUBS
+    2147528146U,	// FNMSUBS
     2147518409U,	// FNMSUBS_rec
     2147516764U,	// FNMSUB_rec
     38028U,	// FRE
-    44684U,	// FRES
+    44699U,	// FRES
     34823U,	// FRES_rec
     33505U,	// FRE_rec
-    40203U,	// FRIMD
+    40211U,	// FRIMD
     33976U,	// FRIMD_rec
-    40203U,	// FRIMS
+    40211U,	// FRIMS
     33976U,	// FRIMS_rec
-    40585U,	// FRIND
+    40593U,	// FRIND
     34050U,	// FRIND_rec
-    40585U,	// FRINS
+    40593U,	// FRINS
     34050U,	// FRINS_rec
-    42191U,	// FRIPD
+    42199U,	// FRIPD
     34346U,	// FRIPD_rec
-    42191U,	// FRIPS
+    42199U,	// FRIPS
     34346U,	// FRIPS_rec
-    48856U,	// FRIZD
+    48871U,	// FRIZD
     35270U,	// FRIZD_rec
-    48856U,	// FRIZS
+    48871U,	// FRIZS
     35270U,	// FRIZS_rec
-    43173U,	// FRSP
+    43181U,	// FRSP
     34384U,	// FRSP_rec
     38054U,	// FRSQRTE
-    44692U,	// FRSQRTES
+    44707U,	// FRSQRTES
     34830U,	// FRSQRTES_rec
     33523U,	// FRSQRTE_rec
     2147523299U,	// FSELD
     2147517573U,	// FSELD_rec
     2147523299U,	// FSELS
     2147517573U,	// FSELS_rec
-    45513U,	// FSQRT
-    44978U,	// FSQRTS
+    45528U,	// FSQRT
+    44993U,	// FSQRTS
     34864U,	// FSQRTS_rec
     34917U,	// FSQRT_rec
     2147520443U,	// FSUB
-    2147528112U,	// FSUBS
+    2147528127U,	// FSUBS
     2147518392U,	// FSUBS_rec
     2147516728U,	// FSUB_rec
-    2147529572U,	// FTDIV
-    45520U,	// FTSQRT
-    19235U,	// GETtlsADDR
-    16841U,	// GETtlsADDR32
-    19489U,	// GETtlsADDR32AIX
-    19525U,	// GETtlsADDR64AIX
-    19004U,	// GETtlsADDRPCREL
-    19505U,	// GETtlsTpointer32AIX
-    19221U,	// GETtlsldADDR
-    16826U,	// GETtlsldADDR32
-    18985U,	// GETtlsldADDRPCREL
+    2147529587U,	// FTDIV
+    45535U,	// FTSQRT
+    19250U,	// GETtlsADDR
+    16856U,	// GETtlsADDR32
+    19504U,	// GETtlsADDR32AIX
+    19540U,	// GETtlsADDR64AIX
+    19019U,	// GETtlsADDRPCREL
+    19520U,	// GETtlsTpointer32AIX
+    19236U,	// GETtlsldADDR
+    16841U,	// GETtlsldADDR32
+    19000U,	// GETtlsldADDRPCREL
     469801608U,	// HASHCHK
     469801608U,	// HASHCHK8
-    469804245U,	// HASHCHKP
-    469804245U,	// HASHCHKP8
-    469807623U,	// HASHST
-    469807623U,	// HASHST8
-    469805371U,	// HASHSTP
-    469805371U,	// HASHSTP8
-    19673U,	// HRFID
+    469804253U,	// HASHCHKP
+    469804253U,	// HASHCHKP8
+    469807638U,	// HASHST
+    469807638U,	// HASHST8
+    469805379U,	// HASHSTP
+    469805379U,	// HASHSTP8
+    19688U,	// HRFID
     1120089U,	// ICBI
-    1123300U,	// ICBIEP
+    1123308U,	// ICBIEP
     561344U,	// ICBLC
     558771U,	// ICBLQ
-    569620U,	// ICBT
-    569166U,	// ICBTLS
+    569635U,	// ICBT
+    569181U,	// ICBTLS
     38781U,	// ICCCI
     2147523305U,	// ISEL
     2147523305U,	// ISEL8
-    19637U,	// ISYNC
+    19652U,	// ISYNC
     503352668U,	// LA
     503352668U,	// LA8
-    134265707U,	// LBARX
-    134265707U,	// LBARXL
-    134265588U,	// LBEPX
-    67157608U,	// LBZ
-    67157608U,	// LBZ8
-    2147531264U,	// LBZCIX
-    536916765U,	// LBZU
-    536916765U,	// LBZU8
-    570473901U,	// LBZUX
-    570473901U,	// LBZUX8
-    134266413U,	// LBZX
-    134266413U,	// LBZX8
-    2147532333U,	// LBZXTLS
-    2147532333U,	// LBZXTLS_
-    2147532333U,	// LBZXTLS_32
+    134265722U,	// LBARX
+    134265722U,	// LBARXL
+    134265603U,	// LBEPX
+    67157623U,	// LBZ
+    67157623U,	// LBZ8
+    2147531279U,	// LBZCIX
+    536916780U,	// LBZU
+    536916780U,	// LBZU8
+    570473916U,	// LBZUX
+    570473916U,	// LBZUX8
+    134266428U,	// LBZX
+    134266428U,	// LBZX8
+    2147532348U,	// LBZXTLS
+    2147532348U,	// LBZXTLS_
+    2147532348U,	// LBZXTLS_32
     67146313U,	// LD
-    134265714U,	// LDARX
-    134265714U,	// LDARXL
-    2147528883U,	// LDAT
-    134265742U,	// LDBRX
-    2147531233U,	// LDCIX
-    536916602U,	// LDU
-    570473798U,	// LDUX
-    134265132U,	// LDX
-    2147531052U,	// LDXTLS
-    2147531052U,	// LDXTLS_
-    19072U,	// LDgotTprelL
-    16723U,	// LDgotTprelL32
-    19649U,	// LDtoc
-    19411U,	// LDtocBA
-    19411U,	// LDtocCPT
-    18965U,	// LDtocJTI
-    19021U,	// LDtocL
+    134265729U,	// LDARX
+    134265729U,	// LDARXL
+    2147528898U,	// LDAT
+    134265757U,	// LDBRX
+    2147531248U,	// LDCIX
+    536916617U,	// LDU
+    570473813U,	// LDUX
+    134265147U,	// LDX
+    2147531067U,	// LDXTLS
+    2147531067U,	// LDXTLS_
+    19087U,	// LDgotTprelL
+    16738U,	// LDgotTprelL32
+    19664U,	// LDtoc
+    19426U,	// LDtocBA
+    19426U,	// LDtocCPT
+    18980U,	// LDtocJTI
+    19036U,	// LDtocL
     67146238U,	// LFD
-    134265603U,	// LFDEPX
-    536916552U,	// LFDU
-    570473781U,	// LFDUX
-    134265112U,	// LFDX
-    2147531032U,	// LFDXTLS
-    2147531032U,	// LFDXTLS_
-    134264991U,	// LFIWAX
-    134266436U,	// LFIWZX
-    67153581U,	// LFS
-    536916682U,	// LFSU
-    570473867U,	// LFSUX
-    134265981U,	// LFSX
-    2147531901U,	// LFSXTLS
-    2147531901U,	// LFSXTLS_
+    134265618U,	// LFDEPX
+    536916567U,	// LFDU
+    570473796U,	// LFDUX
+    134265127U,	// LFDX
+    2147531047U,	// LFDXTLS
+    2147531047U,	// LFDXTLS_
+    134265006U,	// LFIWAX
+    134266451U,	// LFIWZX
+    67153596U,	// LFS
+    536916697U,	// LFSU
+    570473882U,	// LFSUX
+    134265996U,	// LFSX
+    2147531916U,	// LFSXTLS
+    2147531916U,	// LFSXTLS_
     67144853U,	// LHA
     67144853U,	// LHA8
-    134265721U,	// LHARX
-    134265721U,	// LHARXL
-    536916540U,	// LHAU
-    536916540U,	// LHAU8
-    570473737U,	// LHAUX
-    570473737U,	// LHAUX8
-    134264974U,	// LHAX
-    134264974U,	// LHAX8
-    2147530894U,	// LHAXTLS
-    2147530894U,	// LHAXTLS_
-    2147530894U,	// LHAXTLS_32
-    134265757U,	// LHBRX
-    134265757U,	// LHBRX8
-    134265620U,	// LHEPX
-    67157679U,	// LHZ
-    67157679U,	// LHZ8
-    2147531272U,	// LHZCIX
-    536916771U,	// LHZU
-    536916771U,	// LHZU8
-    570473908U,	// LHZUX
-    570473908U,	// LHZUX8
-    134266428U,	// LHZX
-    134266428U,	// LHZX8
-    2147532348U,	// LHZXTLS
-    2147532348U,	// LHZXTLS_
-    2147532348U,	// LHZXTLS_32
-    67155386U,	// LMW
-    67152444U,	// LQ
-    134265728U,	// LQARX
-    134265728U,	// LQARXL
-    19106U,	// LQX_PSEUDO
+    134265736U,	// LHARX
+    134265736U,	// LHARXL
+    536916555U,	// LHAU
+    536916555U,	// LHAU8
+    570473752U,	// LHAUX
+    570473752U,	// LHAUX8
+    134264989U,	// LHAX
+    134264989U,	// LHAX8
+    2147530909U,	// LHAXTLS
+    2147530909U,	// LHAXTLS_
+    2147530909U,	// LHAXTLS_32
+    134265772U,	// LHBRX
+    134265772U,	// LHBRX8
+    134265635U,	// LHEPX
+    67157694U,	// LHZ
+    67157694U,	// LHZ8
+    2147531287U,	// LHZCIX
+    536916786U,	// LHZU
+    536916786U,	// LHZU8
+    570473923U,	// LHZUX
+    570473923U,	// LHZUX8
+    134266443U,	// LHZX
+    134266443U,	// LHZX8
+    2147532363U,	// LHZXTLS
+    2147532363U,	// LHZXTLS_
+    2147532363U,	// LHZXTLS_32
+    67155401U,	// LMW
+    67152452U,	// LQ
+    134265743U,	// LQARX
+    134265743U,	// LQARXL
+    19121U,	// LQX_PSEUDO
     2147523094U,	// LSWI
-    134265014U,	// LVEBX
-    134265258U,	// LVEHX
-    134266347U,	// LVEWX
-    134257525U,	// LVSL
-    134261984U,	// LVSR
-    134266306U,	// LVX
-    134257594U,	// LVXL
+    134265029U,	// LVEBX
+    134265273U,	// LVEHX
+    134266362U,	// LVEWX
+    134257533U,	// LVSL
+    134261999U,	// LVSR
+    134266321U,	// LVX
+    134257602U,	// LVXL
     67145081U,	// LWA
-    134265735U,	// LWARX
-    134265735U,	// LWARXL
-    2147528961U,	// LWAT
-    570473744U,	// LWAUX
-    134265008U,	// LWAX
-    2147530928U,	// LWAXTLS
-    2147530928U,	// LWAXTLS_
-    2147530928U,	// LWAXTLS_32
-    134265008U,	// LWAX_32
+    134265750U,	// LWARX
+    134265750U,	// LWARXL
+    2147528976U,	// LWAT
+    570473759U,	// LWAUX
+    134265023U,	// LWAX
+    2147530943U,	// LWAXTLS
+    2147530943U,	// LWAXTLS_
+    2147530943U,	// LWAXTLS_32
+    134265023U,	// LWAX_32
     67145081U,	// LWA_32
-    134265791U,	// LWBRX
-    134265791U,	// LWBRX8
-    134265635U,	// LWEPX
-    67157843U,	// LWZ
-    67157843U,	// LWZ8
-    2147531280U,	// LWZCIX
-    536916777U,	// LWZU
-    536916777U,	// LWZU8
-    570473915U,	// LWZUX
-    570473915U,	// LWZUX8
-    134266453U,	// LWZX
-    134266453U,	// LWZX8
-    2147532373U,	// LWZXTLS
-    2147532373U,	// LWZXTLS_
-    2147532373U,	// LWZXTLS_32
-    19665U,	// LWZtoc
-    19039U,	// LWZtocL
+    134265806U,	// LWBRX
+    134265806U,	// LWBRX8
+    134265650U,	// LWEPX
+    67157858U,	// LWZ
+    67157858U,	// LWZ8
+    2147531295U,	// LWZCIX
+    536916792U,	// LWZU
+    536916792U,	// LWZU8
+    570473930U,	// LWZUX
+    570473930U,	// LWZUX8
+    134266468U,	// LWZX
+    134266468U,	// LWZX8
+    2147532388U,	// LWZXTLS
+    2147532388U,	// LWZXTLS_
+    2147532388U,	// LWZXTLS_32
+    19680U,	// LWZtoc
+    19054U,	// LWZtocL
     67146572U,	// LXSD
-    134265164U,	// LXSDX
-    134266404U,	// LXSIBZX
-    134266419U,	// LXSIHZX
-    134264999U,	// LXSIWAX
-    134266444U,	// LXSIWZX
-    67152070U,	// LXSSP
-    134265675U,	// LXSSPX
-    67154830U,	// LXV
-    134264938U,	// LXVB16X
-    134264904U,	// LXVD2X
-    134265964U,	// LXVDSX
-    134264957U,	// LXVH8X
-    436251187U,	// LXVKQ
-    2147523501U,	// LXVL
+    134265179U,	// LXSDX
+    134266419U,	// LXSIBZX
+    134266434U,	// LXSIHZX
+    134265014U,	// LXSIWAX
+    134266459U,	// LXSIWZX
+    67152078U,	// LXSSP
+    134265690U,	// LXSSPX
+    67154845U,	// LXV
+    134264953U,	// LXVB16X
+    134264919U,	// LXVD2X
+    134265979U,	// LXVDSX
+    134264972U,	// LXVH8X
+    436251195U,	// LXVKQ
+    2147523509U,	// LXVL
     2147523376U,	// LXVLL
-    67152197U,	// LXVP
-    2147523398U,	// LXVPRL
+    67152205U,	// LXVP
+    2147523406U,	// LXVPRL
     2147523340U,	// LXVPRLL
-    134265692U,	// LXVPX
-    134265038U,	// LXVRBX
-    134265147U,	// LXVRDX
-    134265282U,	// LXVRHX
-    2147523423U,	// LXVRL
+    134265707U,	// LXVPX
+    134265053U,	// LXVRBX
+    134265162U,	// LXVRDX
+    134265297U,	// LXVRHX
+    2147523431U,	// LXVRL
     2147523359U,	// LXVRLL
-    134266381U,	// LXVRWX
-    134264921U,	// LXVW4X
-    134266026U,	// LXVWSX
-    134266317U,	// LXVX
+    134266396U,	// LXVRWX
+    134264936U,	// LXVW4X
+    134266041U,	// LXVWSX
+    134266332U,	// LXVX
     2147521041U,	// MADDHD
-    2147529301U,	// MADDHDU
+    2147529316U,	// MADDHDU
     2147521101U,	// MADDLD
     2147521101U,	// MADDLD8
-    1584028U,	// MBAR
+    1584036U,	// MBAR
     38152U,	// MCRF
-    44722U,	// MCRFS
-    1092859U,	// MCRXR
-    1096778U,	// MCRXRX
+    44737U,	// MCRFS
+    1092874U,	// MCRXR
+    1096793U,	// MCRXRX
     604017696U,	// MFBHRBE
-    1092561U,	// MFCR
-    1092561U,	// MFCR8
-    1092845U,	// MFCTR
-    1092845U,	// MFCTR8
-    43964U,	// MFDCR
-    1093286U,	// MFFS
-    40775U,	// MFFSCDRN
+    1092576U,	// MFCR
+    1092576U,	// MFCR8
+    1092860U,	// MFCTR
+    1092860U,	// MFCTR8
+    43979U,	// MFDCR
+    1093301U,	// MFFS
+    40783U,	// MFFSCDRN
     637573352U,	// MFFSCDRNI
     1086505U,	// MFFSCE
-    40766U,	// MFFSCRN
+    40774U,	// MFFSCRN
     268474590U,	// MFFSCRNI
-    1088366U,	// MFFSL
+    1088374U,	// MFFSL
     1083417U,	// MFFS_rec
-    1092649U,	// MFLR
-    1092649U,	// MFLR8
-    1092812U,	// MFMSR
+    1092664U,	// MFLR
+    1092664U,	// MFLR8
+    1092827U,	// MFMSR
     671126798U,	// MFOCRF
     671126798U,	// MFOCRF8
-    44105U,	// MFPMR
-    44216U,	// MFSPR
-    44216U,	// MFSPR8
-    704687302U,	// MFSR
-    40591U,	// MFSRIN
+    44120U,	// MFPMR
+    44231U,	// MFSPR
+    44231U,	// MFSPR8
+    704687317U,	// MFSR
+    40599U,	// MFSRIN
     36684U,	// MFTB
-    17870008U,	// MFTB8
-    18918584U,	// MFUDSCR
+    17870023U,	// MFTB8
+    18918599U,	// MFUDSCR
     37606U,	// MFVRD
-    19967160U,	// MFVRSAVE
-    19967160U,	// MFVRSAVEv
-    48984U,	// MFVRWZ
-    1092575U,	// MFVSCR
+    19967175U,	// MFVRSAVE
+    19967175U,	// MFVRSAVEv
+    48999U,	// MFVRWZ
+    1092590U,	// MFVSCR
     37606U,	// MFVSRD
     37476U,	// MFVSRLD
-    48984U,	// MFVSRWZ
+    48999U,	// MFVSRWZ
     2147521271U,	// MODSD
-    2147530426U,	// MODSW
+    2147530441U,	// MODSW
     2147521434U,	// MODUD
-    2147530636U,	// MODUW
-    19629U,	// MSGSYNC
-    19643U,	// MSYNC
+    2147530651U,	// MODUW
+    19644U,	// MSGSYNC
+    19658U,	// MSYNC
     38174U,	// MTCRF
     38174U,	// MTCRF8
-    1092852U,	// MTCTR
-    1092852U,	// MTCTR8
-    1092852U,	// MTCTR8loop
-    1092852U,	// MTCTRloop
-    235318218U,	// MTDCR
+    1092867U,	// MTCTR
+    1092867U,	// MTCTR8
+    1092867U,	// MTCTR8loop
+    1092867U,	// MTCTRloop
+    235318233U,	// MTDCR
     1575435U,	// MTFSB0
     1575517U,	// MTFSB1
     2147521857U,	// MTFSF
@@ -3470,78 +3472,78 @@ static MnemonicBitsInfo getMnemonic(MCInst *MI, SStream *O) {
     793319410U,	// MTFSFIb
     2147517221U,	// MTFSF_rec
     38209U,	// MTFSFb
-    1092655U,	// MTLR
-    1092655U,	// MTLR8
-    201370835U,	// MTMSR
+    1092670U,	// MTLR
+    1092670U,	// MTLR8
+    201370850U,	// MTMSR
     201364190U,	// MTMSRD
     627990U,	// MTOCRF
     627990U,	// MTOCRF8
-    44112U,	// MTPMR
-    44223U,	// MTSPR
-    44223U,	// MTSPR8
-    666842U,	// MTSR
-    40599U,	// MTSRIN
+    44127U,	// MTPMR
+    44238U,	// MTSPR
+    44238U,	// MTSPR8
+    666857U,	// MTSR
+    40607U,	// MTSRIN
     1081451U,	// MTUDSCR
     37614U,	// MTVRD
     1081461U,	// MTVRSAVE
     1474677U,	// MTVRSAVEv
     36222U,	// MTVRWA
-    48993U,	// MTVRWZ
-    1092583U,	// MTVSCR
-    39907U,	// MTVSRBM
+    49008U,	// MTVRWZ
+    1092598U,	// MTVSCR
+    39915U,	// MTVSRBM
     805345354U,	// MTVSRBMI
     37614U,	// MTVSRD
     2147520987U,	// MTVSRDD
-    39979U,	// MTVSRDM
-    40085U,	// MTVSRHM
-    40252U,	// MTVSRQM
+    39987U,	// MTVSRDM
+    40093U,	// MTVSRHM
+    40260U,	// MTVSRQM
     36222U,	// MTVSRWA
-    40373U,	// MTVSRWM
-    45074U,	// MTVSRWS
-    48993U,	// MTVSRWZ
+    40381U,	// MTVSRWM
+    45089U,	// MTVSRWS
+    49008U,	// MTVSRWZ
     2147521049U,	// MULHD
-    2147529310U,	// MULHDU
+    2147529325U,	// MULHDU
     2147518573U,	// MULHDU_rec
     2147516971U,	// MULHD_rec
-    2147530090U,	// MULHW
-    2147529460U,	// MULHWU
+    2147530105U,	// MULHW
+    2147529475U,	// MULHWU
     2147518626U,	// MULHWU_rec
     2147518698U,	// MULHW_rec
     2147521110U,	// MULLD
-    2147524462U,	// MULLDO
+    2147524470U,	// MULLDO
     2147517747U,	// MULLDO_rec
     2147516995U,	// MULLD_rec
     2147522612U,	// MULLI
     2147522612U,	// MULLI8
-    2147530142U,	// MULLW
-    2147524756U,	// MULLWO
+    2147530157U,	// MULLW
+    2147524764U,	// MULLWO
     2147517890U,	// MULLWO_rec
     2147518714U,	// MULLW_rec
-    19270U,	// MoveGOTtoLR
-    19258U,	// MovePCtoLR
-    18290U,	// MovePCtoLR8
+    19285U,	// MoveGOTtoLR
+    19273U,	// MovePCtoLR
+    18305U,	// MovePCtoLR8
     2147521174U,	// NAND
     2147521174U,	// NAND8
     2147517009U,	// NAND8_rec
     2147517009U,	// NAND_rec
-    19780U,	// NAP
+    19795U,	// NAP
     38356U,	// NEG
     38356U,	// NEG8
-    40901U,	// NEG8O
+    40909U,	// NEG8O
     34197U,	// NEG8O_rec
     33584U,	// NEG8_rec
-    40901U,	// NEGO
+    40909U,	// NEGO
     34197U,	// NEGO_rec
     33584U,	// NEG_rec
-    19789U,	// NOP
-    16425U,	// NOP_GT_PWR6
-    16437U,	// NOP_GT_PWR7
-    2147527794U,	// NOR
-    2147527794U,	// NOR8
+    19804U,	// NOP
+    16440U,	// NOP_GT_PWR6
+    16452U,	// NOP_GT_PWR7
+    2147527809U,	// NOR
+    2147527809U,	// NOR8
     2147518332U,	// NOR8_rec
     2147518332U,	// NOR_rec
-    2147527787U,	// OR
-    2147527787U,	// OR8
+    2147527802U,	// OR
+    2147527802U,	// OR8
     2147518333U,	// OR8_rec
     2147520727U,	// ORC
     2147520727U,	// ORC8
@@ -3549,13 +3551,13 @@ static MnemonicBitsInfo getMnemonic(MCInst *MI, SStream *O) {
     2147516875U,	// ORC_rec
     2147522851U,	// ORI
     2147522851U,	// ORI8
-    2147528511U,	// ORIS
-    2147528511U,	// ORIS8
+    2147528526U,	// ORIS
+    2147528526U,	// ORIS8
     2147518333U,	// OR_rec
     2147522451U,	// PADDI
     2147522451U,	// PADDI8
     838899603U,	// PADDI8pc
-    19724U,	// PADDIdtprel
+    19739U,	// PADDIdtprel
     838899603U,	// PADDIpc
     2147521226U,	// PDEPD
     2147521416U,	// PEXTD
@@ -3563,14 +3565,14 @@ static MnemonicBitsInfo getMnemonic(MCInst *MI, SStream *O) {
     872451430U,	// PLA8
     906005862U,	// PLA8pc
     906005862U,	// PLApc
-    3087056487U,	// PLBZ
-    3087056487U,	// PLBZ8
-    939572839U,	// PLBZ8nopc
-    906018407U,	// PLBZ8onlypc
-    973127271U,	// PLBZ8pc
-    939572839U,	// PLBZnopc
-    906018407U,	// PLBZonlypc
-    973127271U,	// PLBZpc
+    3087056502U,	// PLBZ
+    3087056502U,	// PLBZ8
+    939572854U,	// PLBZ8nopc
+    906018422U,	// PLBZ8onlypc
+    973127286U,	// PLBZ8pc
+    939572854U,	// PLBZnopc
+    906018422U,	// PLBZonlypc
+    973127286U,	// PLBZpc
     3087045215U,	// PLD
     939561567U,	// PLDnopc
     906007135U,	// PLDonlypc
@@ -3579,10 +3581,10 @@ static MnemonicBitsInfo getMnemonic(MCInst *MI, SStream *O) {
     939561469U,	// PLFDnopc
     906007037U,	// PLFDonlypc
     973115901U,	// PLFDpc
-    3087052460U,	// PLFS
-    939568812U,	// PLFSnopc
-    906014380U,	// PLFSonlypc
-    973123244U,	// PLFSpc
+    3087052475U,	// PLFS
+    939568827U,	// PLFSnopc
+    906014395U,	// PLFSonlypc
+    973123259U,	// PLFSpc
     3087043732U,	// PLHA
     3087043732U,	// PLHA8
     939560084U,	// PLHA8nopc
@@ -3591,14 +3593,14 @@ static MnemonicBitsInfo getMnemonic(MCInst *MI, SStream *O) {
     939560084U,	// PLHAnopc
     906005652U,	// PLHAonlypc
     973114516U,	// PLHApc
-    3087056558U,	// PLHZ
-    3087056558U,	// PLHZ8
-    939572910U,	// PLHZ8nopc
-    906018478U,	// PLHZ8onlypc
-    973127342U,	// PLHZ8pc
-    939572910U,	// PLHZnopc
-    906018478U,	// PLHZonlypc
-    973127342U,	// PLHZpc
+    3087056573U,	// PLHZ
+    3087056573U,	// PLHZ8
+    939572925U,	// PLHZ8nopc
+    906018493U,	// PLHZ8onlypc
+    973127357U,	// PLHZ8pc
+    939572925U,	// PLHZnopc
+    906018493U,	// PLHZonlypc
+    973127357U,	// PLHZpc
     906008635U,	// PLI
     906008635U,	// PLI8
     3087043960U,	// PLWA
@@ -3609,111 +3611,111 @@ static MnemonicBitsInfo getMnemonic(MCInst *MI, SStream *O) {
     939560312U,	// PLWAnopc
     906005880U,	// PLWAonlypc
     973114744U,	// PLWApc
-    3087056722U,	// PLWZ
-    3087056722U,	// PLWZ8
-    939573074U,	// PLWZ8nopc
-    906018642U,	// PLWZ8onlypc
-    973127506U,	// PLWZ8pc
-    939573074U,	// PLWZnopc
-    906018642U,	// PLWZonlypc
-    973127506U,	// PLWZpc
+    3087056737U,	// PLWZ
+    3087056737U,	// PLWZ8
+    939573089U,	// PLWZ8nopc
+    906018657U,	// PLWZ8onlypc
+    973127521U,	// PLWZ8pc
+    939573089U,	// PLWZnopc
+    906018657U,	// PLWZonlypc
+    973127521U,	// PLWZpc
     3087045451U,	// PLXSD
     939561803U,	// PLXSDnopc
     906007371U,	// PLXSDonlypc
     973116235U,	// PLXSDpc
-    3087050949U,	// PLXSSP
-    939567301U,	// PLXSSPnopc
-    906012869U,	// PLXSSPonlypc
-    973121733U,	// PLXSSPpc
-    3087053709U,	// PLXV
-    3087051076U,	// PLXVP
-    939567428U,	// PLXVPnopc
-    906012996U,	// PLXVPonlypc
-    973121860U,	// PLXVPpc
-    939570061U,	// PLXVnopc
-    906015629U,	// PLXVonlypc
-    973124493U,	// PLXVpc
+    3087050957U,	// PLXSSP
+    939567309U,	// PLXSSPnopc
+    906012877U,	// PLXSSPonlypc
+    973121741U,	// PLXSSPpc
+    3087053724U,	// PLXV
+    3087051084U,	// PLXVP
+    939567436U,	// PLXVPnopc
+    906013004U,	// PLXVPonlypc
+    973121868U,	// PLXVPpc
+    939570076U,	// PLXVnopc
+    906015644U,	// PLXVonlypc
+    973124508U,	// PLXVpc
     2147519182U,	// PMXVBF16GER2
-    2449514143U,	// PMXVBF16GER2NN
-    2449515751U,	// PMXVBF16GER2NP
-    2449514202U,	// PMXVBF16GER2PN
-    2449515810U,	// PMXVBF16GER2PP
+    2449514151U,	// PMXVBF16GER2NN
+    2449515759U,	// PMXVBF16GER2NP
+    2449514210U,	// PMXVBF16GER2PN
+    2449515818U,	// PMXVBF16GER2PP
     2147519182U,	// PMXVBF16GER2W
-    2449514143U,	// PMXVBF16GER2WNN
-    2449515751U,	// PMXVBF16GER2WNP
-    2449514202U,	// PMXVBF16GER2WPN
-    2449515810U,	// PMXVBF16GER2WPP
+    2449514151U,	// PMXVBF16GER2WNN
+    2449515759U,	// PMXVBF16GER2WNP
+    2449514210U,	// PMXVBF16GER2WPN
+    2449515818U,	// PMXVBF16GER2WPP
     2147519196U,	// PMXVF16GER2
-    2449514159U,	// PMXVF16GER2NN
-    2449515767U,	// PMXVF16GER2NP
-    2449514218U,	// PMXVF16GER2PN
-    2449515826U,	// PMXVF16GER2PP
+    2449514167U,	// PMXVF16GER2NN
+    2449515775U,	// PMXVF16GER2NP
+    2449514226U,	// PMXVF16GER2PN
+    2449515834U,	// PMXVF16GER2PP
     2147519196U,	// PMXVF16GER2W
-    2449514159U,	// PMXVF16GER2WNN
-    2449515767U,	// PMXVF16GER2WNP
-    2449514218U,	// PMXVF16GER2WPN
-    2449515826U,	// PMXVF16GER2WPP
-    2147527663U,	// PMXVF32GER
-    2449514174U,	// PMXVF32GERNN
-    2449515782U,	// PMXVF32GERNP
-    2449514244U,	// PMXVF32GERPN
-    2449515884U,	// PMXVF32GERPP
-    2147527663U,	// PMXVF32GERW
-    2449514174U,	// PMXVF32GERWNN
-    2449515782U,	// PMXVF32GERWNP
-    2449514244U,	// PMXVF32GERWPN
-    2449515884U,	// PMXVF32GERWPP
-    2147527675U,	// PMXVF64GER
-    2449514188U,	// PMXVF64GERNN
-    2449515796U,	// PMXVF64GERNP
-    2449514258U,	// PMXVF64GERPN
-    2449515898U,	// PMXVF64GERPP
-    2147527675U,	// PMXVF64GERW
-    2449514188U,	// PMXVF64GERWNN
-    2449515796U,	// PMXVF64GERWNP
-    2449514258U,	// PMXVF64GERWPN
-    2449515898U,	// PMXVF64GERWPP
+    2449514167U,	// PMXVF16GER2WNN
+    2449515775U,	// PMXVF16GER2WNP
+    2449514226U,	// PMXVF16GER2WPN
+    2449515834U,	// PMXVF16GER2WPP
+    2147527678U,	// PMXVF32GER
+    2449514182U,	// PMXVF32GERNN
+    2449515790U,	// PMXVF32GERNP
+    2449514252U,	// PMXVF32GERPN
+    2449515892U,	// PMXVF32GERPP
+    2147527678U,	// PMXVF32GERW
+    2449514182U,	// PMXVF32GERWNN
+    2449515790U,	// PMXVF32GERWNP
+    2449514252U,	// PMXVF32GERWPN
+    2449515892U,	// PMXVF32GERWPP
+    2147527690U,	// PMXVF64GER
+    2449514196U,	// PMXVF64GERNN
+    2449515804U,	// PMXVF64GERNP
+    2449514266U,	// PMXVF64GERPN
+    2449515906U,	// PMXVF64GERPP
+    2147527690U,	// PMXVF64GERW
+    2449514196U,	// PMXVF64GERWNN
+    2449515804U,	// PMXVF64GERWNP
+    2449514266U,	// PMXVF64GERWPN
+    2449515906U,	// PMXVF64GERWPP
     2147519209U,	// PMXVI16GER2
-    2449515841U,	// PMXVI16GER2PP
-    2147527938U,	// PMXVI16GER2S
-    2449515912U,	// PMXVI16GER2SPP
-    2147527938U,	// PMXVI16GER2SW
-    2449515912U,	// PMXVI16GER2SWPP
+    2449515849U,	// PMXVI16GER2PP
+    2147527953U,	// PMXVI16GER2S
+    2449515920U,	// PMXVI16GER2SPP
+    2147527953U,	// PMXVI16GER2SW
+    2449515920U,	// PMXVI16GER2SWPP
     2147519209U,	// PMXVI16GER2W
-    2449515841U,	// PMXVI16GER2WPP
+    2449515849U,	// PMXVI16GER2WPP
     2147519343U,	// PMXVI4GER8
-    2449515870U,	// PMXVI4GER8PP
+    2449515878U,	// PMXVI4GER8PP
     2147519343U,	// PMXVI4GER8W
-    2449515870U,	// PMXVI4GER8WPP
+    2449515878U,	// PMXVI4GER8WPP
     2147519222U,	// PMXVI8GER4
-    2449515856U,	// PMXVI8GER4PP
-    2449515928U,	// PMXVI8GER4SPP
+    2449515864U,	// PMXVI8GER4PP
+    2449515936U,	// PMXVI8GER4SPP
     2147519222U,	// PMXVI8GER4W
-    2449515856U,	// PMXVI8GER4WPP
-    2449515928U,	// PMXVI8GER4WSPP
+    2449515864U,	// PMXVI8GER4WPP
+    2449515936U,	// PMXVI8GER4WSPP
     36699U,	// POPCNTB
     36699U,	// POPCNTB8
     37742U,	// POPCNTD
-    46933U,	// POPCNTW
-    19388U,	// PPC32GOT
-    19398U,	// PPC32PICGOT
-    16872U,	// PREPARE_PROBED_ALLOCA_32
-    17293U,	// PREPARE_PROBED_ALLOCA_64
-    16920U,	// PREPARE_PROBED_ALLOCA_NEGSIZE_SAME_REG_32
-    17341U,	// PREPARE_PROBED_ALLOCA_NEGSIZE_SAME_REG_64
-    16854U,	// PROBED_ALLOCA_32
-    17275U,	// PROBED_ALLOCA_64
-    16898U,	// PROBED_STACKALLOC_32
-    17319U,	// PROBED_STACKALLOC_64
+    46948U,	// POPCNTW
+    19403U,	// PPC32GOT
+    19413U,	// PPC32PICGOT
+    16887U,	// PREPARE_PROBED_ALLOCA_32
+    17308U,	// PREPARE_PROBED_ALLOCA_64
+    16935U,	// PREPARE_PROBED_ALLOCA_NEGSIZE_SAME_REG_32
+    17356U,	// PREPARE_PROBED_ALLOCA_NEGSIZE_SAME_REG_64
+    16869U,	// PROBED_ALLOCA_32
+    17290U,	// PROBED_ALLOCA_64
+    16913U,	// PROBED_STACKALLOC_32
+    17334U,	// PROBED_STACKALLOC_64
     39576U,	// PSC_DCBZL
     1006672529U,	// PSQ_L
-    1006678699U,	// PSQ_LU
-    2147532129U,	// PSQ_LUX
-    2147531313U,	// PSQ_LX
-    1006678488U,	// PSQ_ST
-    1006678763U,	// PSQ_STU
-    2147532188U,	// PSQ_STUX
-    2147532032U,	// PSQ_STX
+    1006678714U,	// PSQ_LU
+    2147532144U,	// PSQ_LUX
+    2147531328U,	// PSQ_LX
+    1006678503U,	// PSQ_ST
+    1006678778U,	// PSQ_STU
+    2147532203U,	// PSQ_STUX
+    2147532047U,	// PSQ_STX
     3087044462U,	// PSTB
     3087044462U,	// PSTB8
     939560814U,	// PSTB8nopc
@@ -3730,10 +3732,10 @@ static MnemonicBitsInfo getMnemonic(MCInst *MI, SStream *O) {
     939561475U,	// PSTFDnopc
     906007043U,	// PSTFDonlypc
     973115907U,	// PSTFDpc
-    3087052473U,	// PSTFS
-    939568825U,	// PSTFSnopc
-    906014393U,	// PSTFSonlypc
-    973123257U,	// PSTFSpc
+    3087052488U,	// PSTFS
+    939568840U,	// PSTFSnopc
+    906014408U,	// PSTFSonlypc
+    973123272U,	// PSTFSpc
     3087046352U,	// PSTH
     3087046352U,	// PSTH8
     939562704U,	// PSTH8nopc
@@ -3742,31 +3744,31 @@ static MnemonicBitsInfo getMnemonic(MCInst *MI, SStream *O) {
     939562704U,	// PSTHnopc
     906008272U,	// PSTHonlypc
     973117136U,	// PSTHpc
-    3087054707U,	// PSTW
-    3087054707U,	// PSTW8
-    939571059U,	// PSTW8nopc
-    906016627U,	// PSTW8onlypc
-    973125491U,	// PSTW8pc
-    939571059U,	// PSTWnopc
-    906016627U,	// PSTWonlypc
-    973125491U,	// PSTWpc
+    3087054722U,	// PSTW
+    3087054722U,	// PSTW8
+    939571074U,	// PSTW8nopc
+    906016642U,	// PSTW8onlypc
+    973125506U,	// PSTW8pc
+    939571074U,	// PSTWnopc
+    906016642U,	// PSTWonlypc
+    973125506U,	// PSTWpc
     3087045458U,	// PSTXSD
     939561810U,	// PSTXSDnopc
     906007378U,	// PSTXSDonlypc
     973116242U,	// PSTXSDpc
-    3087050957U,	// PSTXSSP
-    939567309U,	// PSTXSSPnopc
-    906012877U,	// PSTXSSPonlypc
-    973121741U,	// PSTXSSPpc
-    3087053715U,	// PSTXV
-    3087051083U,	// PSTXVP
-    939567435U,	// PSTXVPnopc
-    906013003U,	// PSTXVPonlypc
-    973121867U,	// PSTXVPpc
-    939570067U,	// PSTXVnopc
-    906015635U,	// PSTXVonlypc
-    973124499U,	// PSTXVpc
-    44312U,	// PS_ABS
+    3087050965U,	// PSTXSSP
+    939567317U,	// PSTXSSPnopc
+    906012885U,	// PSTXSSPonlypc
+    973121749U,	// PSTXSSPpc
+    3087053730U,	// PSTXV
+    3087051091U,	// PSTXVP
+    939567443U,	// PSTXVPnopc
+    906013011U,	// PSTXVPonlypc
+    973121875U,	// PSTXVPpc
+    939570082U,	// PSTXVnopc
+    906015650U,	// PSTXVonlypc
+    973124514U,	// PSTXVpc
+    44327U,	// PS_ABS
     34710U,	// PS_ABSo
     2147520853U,	// PS_ADD
     2147516908U,	// PS_ADDo
@@ -3774,7 +3776,7 @@ static MnemonicBitsInfo getMnemonic(MCInst *MI, SStream *O) {
     2147519086U,	// PS_CMPO1
     2147519035U,	// PS_CMPU0
     2147519117U,	// PS_CMPU1
-    2147529533U,	// PS_DIV
+    2147529548U,	// PS_DIV
     2147518652U,	// PS_DIVo
     2147520877U,	// PS_MADD
     2147519014U,	// PS_MADDS0
@@ -3790,17 +3792,17 @@ static MnemonicBitsInfo getMnemonic(MCInst *MI, SStream *O) {
     2147516558U,	// PS_MERGE10o
     2147519057U,	// PS_MERGE11
     2147516617U,	// PS_MERGE11o
-    44085U,	// PS_MR
+    44100U,	// PS_MR
     34670U,	// PS_MRo
     2147520449U,	// PS_MSUB
     2147516735U,	// PS_MSUBo
-    2147523451U,	// PS_MUL
+    2147523459U,	// PS_MUL
     2147519025U,	// PS_MULS0
     2147516593U,	// PS_MULS0o
     2147519107U,	// PS_MULS1
     2147516652U,	// PS_MULS1o
     2147517590U,	// PS_MULo
-    44336U,	// PS_NABS
+    44351U,	// PS_NABS
     34726U,	// PS_NABSo
     38353U,	// PS_NEG
     33581U,	// PS_NEGo
@@ -3808,7 +3810,7 @@ static MnemonicBitsInfo getMnemonic(MCInst *MI, SStream *O) {
     2147516951U,	// PS_NMADDo
     2147520467U,	// PS_NMSUB
     2147516753U,	// PS_NMSUBo
-    44674U,	// PS_RES
+    44689U,	// PS_RES
     34814U,	// PS_RESo
     38041U,	// PS_RSQRTE
     33511U,	// PS_RSQRTEo
@@ -3820,189 +3822,189 @@ static MnemonicBitsInfo getMnemonic(MCInst *MI, SStream *O) {
     2147516571U,	// PS_SUM0o
     2147519077U,	// PS_SUM1
     2147516630U,	// PS_SUM1o
-    19131U,	// PseudoEIEIO
+    19146U,	// PseudoEIEIO
     2147522772U,	// QVALIGNI
     2147522772U,	// QVALIGNIb
     2147522772U,	// QVALIGNIs
     2147522912U,	// QVESPLATI
     2147522912U,	// QVESPLATIb
     2147522912U,	// QVESPLATIs
-    44328U,	// QVFABS
-    44328U,	// QVFABSs
+    44343U,	// QVFABS
+    44343U,	// QVFABSs
     2147520869U,	// QVFADD
-    2147528140U,	// QVFADDS
-    2147528140U,	// QVFADDSs
+    2147528155U,	// QVFADDS
+    2147528155U,	// QVFADDSs
     37408U,	// QVFCFID
-    44574U,	// QVFCFIDS
-    45670U,	// QVFCFIDU
-    44986U,	// QVFCFIDUS
+    44589U,	// QVFCFIDS
+    45685U,	// QVFCFIDU
+    45001U,	// QVFCFIDUS
     37408U,	// QVFCFIDb
-    2147527096U,	// QVFCMPEQ
-    2147527096U,	// QVFCMPEQb
-    2147527096U,	// QVFCMPEQbs
-    2147529014U,	// QVFCMPGT
-    2147529014U,	// QVFCMPGTb
-    2147529014U,	// QVFCMPGTbs
-    2147529092U,	// QVFCMPLT
-    2147529092U,	// QVFCMPLTb
-    2147529092U,	// QVFCMPLTbs
-    2147524214U,	// QVFCPSGN
-    2147524214U,	// QVFCPSGNs
+    2147527104U,	// QVFCMPEQ
+    2147527104U,	// QVFCMPEQb
+    2147527104U,	// QVFCMPEQbs
+    2147529029U,	// QVFCMPGT
+    2147529029U,	// QVFCMPGTb
+    2147529029U,	// QVFCMPGTbs
+    2147529107U,	// QVFCMPLT
+    2147529107U,	// QVFCMPLTb
+    2147529107U,	// QVFCMPLTbs
+    2147524222U,	// QVFCPSGN
+    2147524222U,	// QVFCPSGNs
     37427U,	// QVFCTID
-    45680U,	// QVFCTIDU
-    48946U,	// QVFCTIDUZ
-    48771U,	// QVFCTIDZ
+    45695U,	// QVFCTIDU
+    48961U,	// QVFCTIDUZ
+    48786U,	// QVFCTIDZ
     37427U,	// QVFCTIDb
-    46458U,	// QVFCTIW
-    45820U,	// QVFCTIWU
-    48957U,	// QVFCTIWUZ
-    48968U,	// QVFCTIWZ
+    46473U,	// QVFCTIW
+    45835U,	// QVFCTIWU
+    48972U,	// QVFCTIWUZ
+    48983U,	// QVFCTIWZ
     2147523232U,	// QVFLOGICAL
     2147523232U,	// QVFLOGICALb
     2147523232U,	// QVFLOGICALs
     2147520886U,	// QVFMADD
-    2147528149U,	// QVFMADDS
-    2147528149U,	// QVFMADDSs
-    44092U,	// QVFMR
-    44092U,	// QVFMRb
-    44092U,	// QVFMRs
+    2147528164U,	// QVFMADDS
+    2147528164U,	// QVFMADDSs
+    44107U,	// QVFMR
+    44107U,	// QVFMRb
+    44107U,	// QVFMRs
     2147520458U,	// QVFMSUB
-    2147528119U,	// QVFMSUBS
-    2147528119U,	// QVFMSUBSs
-    2147523467U,	// QVFMUL
-    2147528534U,	// QVFMULS
-    2147528534U,	// QVFMULSs
-    44354U,	// QVFNABS
-    44354U,	// QVFNABSs
+    2147528134U,	// QVFMSUBS
+    2147528134U,	// QVFMSUBSs
+    2147523475U,	// QVFMUL
+    2147528549U,	// QVFMULS
+    2147528549U,	// QVFMULSs
+    44369U,	// QVFNABS
+    44369U,	// QVFNABSs
     38369U,	// QVFNEG
     38369U,	// QVFNEGs
     2147520905U,	// QVFNMADD
-    2147528159U,	// QVFNMADDS
-    2147528159U,	// QVFNMADDSs
+    2147528174U,	// QVFNMADDS
+    2147528174U,	// QVFNMADDSs
     2147520477U,	// QVFNMSUB
-    2147528129U,	// QVFNMSUBS
-    2147528129U,	// QVFNMSUBSs
-    2147523959U,	// QVFPERM
-    2147523959U,	// QVFPERMs
+    2147528144U,	// QVFNMSUBS
+    2147528144U,	// QVFNMSUBSs
+    2147523967U,	// QVFPERM
+    2147523967U,	// QVFPERMs
     38026U,	// QVFRE
-    44682U,	// QVFRES
-    44682U,	// QVFRESs
-    40201U,	// QVFRIM
-    40201U,	// QVFRIMs
-    40583U,	// QVFRIN
-    40583U,	// QVFRINs
-    42189U,	// QVFRIP
-    42189U,	// QVFRIPs
-    48854U,	// QVFRIZ
-    48854U,	// QVFRIZs
-    43171U,	// QVFRSP
-    43171U,	// QVFRSPs
+    44697U,	// QVFRES
+    44697U,	// QVFRESs
+    40209U,	// QVFRIM
+    40209U,	// QVFRIMs
+    40591U,	// QVFRIN
+    40591U,	// QVFRINs
+    42197U,	// QVFRIP
+    42197U,	// QVFRIPs
+    48869U,	// QVFRIZ
+    48869U,	// QVFRIZs
+    43179U,	// QVFRSP
+    43179U,	// QVFRSPs
     38052U,	// QVFRSQRTE
-    44690U,	// QVFRSQRTES
-    44690U,	// QVFRSQRTESs
+    44705U,	// QVFRSQRTES
+    44705U,	// QVFRSQRTESs
     2147523297U,	// QVFSEL
     2147523297U,	// QVFSELb
     2147523297U,	// QVFSELbb
     2147523297U,	// QVFSELbs
     2147520441U,	// QVFSUB
-    2147528110U,	// QVFSUBS
-    2147528110U,	// QVFSUBSs
-    2147524203U,	// QVFTSTNAN
-    2147524203U,	// QVFTSTNANb
-    2147524203U,	// QVFTSTNANbs
+    2147528125U,	// QVFSUBS
+    2147528125U,	// QVFSUBSs
+    2147524211U,	// QVFTSTNAN
+    2147524211U,	// QVFTSTNANb
+    2147524211U,	// QVFTSTNANbs
     2147520942U,	// QVFXMADD
-    2147528199U,	// QVFXMADDS
-    2147523492U,	// QVFXMUL
-    2147528543U,	// QVFXMULS
+    2147528214U,	// QVFXMADDS
+    2147523500U,	// QVFXMUL
+    2147528558U,	// QVFXMULS
     2147520915U,	// QVFXXCPNMADD
-    2147528170U,	// QVFXXCPNMADDS
+    2147528185U,	// QVFXXCPNMADDS
     2147520952U,	// QVFXXMADD
-    2147528210U,	// QVFXXMADDS
+    2147528225U,	// QVFXXMADDS
     2147520929U,	// QVFXXNPMADD
-    2147528185U,	// QVFXXNPMADDS
+    2147528200U,	// QVFXXNPMADDS
     1040226180U,	// QVGPCI
-    134266142U,	// QVLFCDUX
+    134266157U,	// QVLFCDUX
     134254050U,	// QVLFCDUXA
-    134265074U,	// QVLFCDX
+    134265089U,	// QVLFCDX
     134253970U,	// QVLFCDXA
-    134266228U,	// QVLFCSUX
+    134266243U,	// QVLFCSUX
     134254094U,	// QVLFCSUXA
-    134265945U,	// QVLFCSX
+    134265960U,	// QVLFCSX
     134254010U,	// QVLFCSXA
-    134265945U,	// QVLFCSXs
-    570473779U,	// QVLFDUX
+    134265960U,	// QVLFCSXs
+    570473794U,	// QVLFDUX
     134254073U,	// QVLFDUXA
-    134265110U,	// QVLFDX
+    134265125U,	// QVLFDX
     134253991U,	// QVLFDXA
-    134265110U,	// QVLFDXb
-    134264989U,	// QVLFIWAX
+    134265125U,	// QVLFDXb
+    134265004U,	// QVLFIWAX
     134253959U,	// QVLFIWAXA
-    134266434U,	// QVLFIWZX
+    134266449U,	// QVLFIWZX
     134254149U,	// QVLFIWZXA
-    570473865U,	// QVLFSUX
+    570473880U,	// QVLFSUX
     134254117U,	// QVLFSUXA
-    134265979U,	// QVLFSX
+    134265994U,	// QVLFSX
     134254031U,	// QVLFSXA
-    134265979U,	// QVLFSXb
-    134265979U,	// QVLFSXs
-    134265127U,	// QVLPCLDX
-    134265996U,	// QVLPCLSX
-    22068364U,	// QVLPCLSXint
-    134265137U,	// QVLPCRDX
-    134266016U,	// QVLPCRSX
-    134266152U,	// QVSTFCDUX
+    134265994U,	// QVLFSXb
+    134265994U,	// QVLFSXs
+    134265142U,	// QVLPCLDX
+    134266011U,	// QVLPCLSX
+    22068379U,	// QVLPCLSXint
+    134265152U,	// QVLPCRDX
+    134266031U,	// QVLPCRSX
+    134266167U,	// QVSTFCDUX
     134254061U,	// QVSTFCDUXA
     134257234U,	// QVSTFCDUXI
     134253865U,	// QVSTFCDUXIA
-    134265083U,	// QVSTFCDX
+    134265098U,	// QVSTFCDX
     134253980U,	// QVSTFCDXA
     134257192U,	// QVSTFCDXI
     134253819U,	// QVSTFCDXIA
-    134266238U,	// QVSTFCSUX
+    134266253U,	// QVSTFCSUX
     134254105U,	// QVSTFCSUXA
     134257257U,	// QVSTFCSUXI
     134253890U,	// QVSTFCSUXIA
-    134265954U,	// QVSTFCSX
+    134265969U,	// QVSTFCSX
     134254020U,	// QVSTFCSXA
     134257213U,	// QVSTFCSXI
     134253842U,	// QVSTFCSXIA
-    134265954U,	// QVSTFCSXs
-    570867004U,	// QVSTFDUX
+    134265969U,	// QVSTFCSXs
+    570867019U,	// QVSTFDUX
     134254083U,	// QVSTFDUXA
     134257246U,	// QVSTFDUXI
     134253878U,	// QVSTFDUXIA
-    134265118U,	// QVSTFDX
+    134265133U,	// QVSTFDX
     134254000U,	// QVSTFDXA
     134257203U,	// QVSTFDXI
     134253831U,	// QVSTFDXIA
-    134265118U,	// QVSTFDXb
-    134266362U,	// QVSTFIWX
+    134265133U,	// QVSTFDXb
+    134266377U,	// QVSTFIWX
     134254138U,	// QVSTFIWXA
-    570867090U,	// QVSTFSUX
+    570867105U,	// QVSTFSUX
     134254127U,	// QVSTFSUXA
     134257269U,	// QVSTFSUXI
     134253903U,	// QVSTFSUXIA
-    570867090U,	// QVSTFSUXs
-    134265987U,	// QVSTFSX
+    570867105U,	// QVSTFSUXs
+    134266002U,	// QVSTFSX
     134254040U,	// QVSTFSXA
     134257224U,	// QVSTFSXI
     134253854U,	// QVSTFSXIA
-    134265987U,	// QVSTFSXs
-    18528U,	// RESTORE_ACC
-    19167U,	// RESTORE_CR
-    19322U,	// RESTORE_CRBIT
-    18821U,	// RESTORE_QUADWORD
-    18476U,	// RESTORE_UACC
-    18502U,	// RESTORE_WACC
-    19700U,	// RFCI
-    19711U,	// RFDI
+    134266002U,	// QVSTFSXs
+    18543U,	// RESTORE_ACC
+    19182U,	// RESTORE_CR
+    19337U,	// RESTORE_CRBIT
+    18836U,	// RESTORE_QUADWORD
+    18491U,	// RESTORE_UACC
+    18517U,	// RESTORE_WACC
+    19715U,	// RFCI
+    19726U,	// RFDI
     691799U,	// RFEBB
-    19716U,	// RFI
-    19674U,	// RFID
-    19705U,	// RFMCI
+    19731U,	// RFI
+    19689U,	// RFID
+    19720U,	// RFMCI
     2147523266U,	// RLDCL
     2147517547U,	// RLDCL_rec
-    2147527619U,	// RLDCR
+    2147527634U,	// RLDCR
     2147518291U,	// RLDCR_rec
     2147520662U,	// RLDIC
     2147523273U,	// RLDICL
@@ -4010,8 +4012,8 @@ static MnemonicBitsInfo getMnemonic(MCInst *MI, SStream *O) {
     2147523273U,	// RLDICL_32_64
     2147517555U,	// RLDICL_32_rec
     2147517555U,	// RLDICL_rec
-    2147527639U,	// RLDICR
-    2147527639U,	// RLDICR_32
+    2147527654U,	// RLDICR
+    2147527654U,	// RLDICR_32
     2147518299U,	// RLDICR_rec
     2147516844U,	// RLDIC_rec
     2449512540U,	// RLDIMI
@@ -4020,246 +4022,246 @@ static MnemonicBitsInfo getMnemonic(MCInst *MI, SStream *O) {
     2449512548U,	// RLWIMI8
     2449507335U,	// RLWIMI8_rec
     2449507335U,	// RLWIMI_rec
-    2147523865U,	// RLWINM
-    2147523865U,	// RLWINM8
+    2147523873U,	// RLWINM
+    2147523873U,	// RLWINM8
     2147517631U,	// RLWINM8_rec
     2147517631U,	// RLWINM_rec
-    2147523882U,	// RLWNM
-    2147523882U,	// RLWNM8
+    2147523890U,	// RLWNM
+    2147523890U,	// RLWNM8
     2147517640U,	// RLWNM8_rec
     2147517640U,	// RLWNM_rec
-    18468U,	// ReadTB
+    18483U,	// ReadTB
     1085674U,	// SC
-    1094447U,	// SCV
-    17558U,	// SELECT_CC_F16
-    17480U,	// SELECT_CC_F4
-    18019U,	// SELECT_CC_F8
-    17505U,	// SELECT_CC_I4
-    18064U,	// SELECT_CC_I8
-    18562U,	// SELECT_CC_QBRC
-    18591U,	// SELECT_CC_QFRC
-    18680U,	// SELECT_CC_QSRC
-    18906U,	// SELECT_CC_SPE
-    17451U,	// SELECT_CC_SPE4
-    18651U,	// SELECT_CC_VRRC
-    18620U,	// SELECT_CC_VSFRC
-    18740U,	// SELECT_CC_VSRC
-    18709U,	// SELECT_CC_VSSRC
-    17573U,	// SELECT_F16
-    17494U,	// SELECT_F4
-    18033U,	// SELECT_F8
-    17519U,	// SELECT_I4
-    18238U,	// SELECT_I8
-    18578U,	// SELECT_QBRC
-    18607U,	// SELECT_QFRC
-    18696U,	// SELECT_QSRC
-    18921U,	// SELECT_SPE
-    17467U,	// SELECT_SPE4
-    18667U,	// SELECT_VRRC
-    18637U,	// SELECT_VSFRC
-    18756U,	// SELECT_VSRC
-    18726U,	// SELECT_VSSRC
+    1094462U,	// SCV
+    17573U,	// SELECT_CC_F16
+    17495U,	// SELECT_CC_F4
+    18034U,	// SELECT_CC_F8
+    17520U,	// SELECT_CC_I4
+    18079U,	// SELECT_CC_I8
+    18577U,	// SELECT_CC_QBRC
+    18606U,	// SELECT_CC_QFRC
+    18695U,	// SELECT_CC_QSRC
+    18921U,	// SELECT_CC_SPE
+    17466U,	// SELECT_CC_SPE4
+    18666U,	// SELECT_CC_VRRC
+    18635U,	// SELECT_CC_VSFRC
+    18755U,	// SELECT_CC_VSRC
+    18724U,	// SELECT_CC_VSSRC
+    17588U,	// SELECT_F16
+    17509U,	// SELECT_F4
+    18048U,	// SELECT_F8
+    17534U,	// SELECT_I4
+    18253U,	// SELECT_I8
+    18593U,	// SELECT_QBRC
+    18622U,	// SELECT_QFRC
+    18711U,	// SELECT_QSRC
+    18936U,	// SELECT_SPE
+    17482U,	// SELECT_SPE4
+    18682U,	// SELECT_VRRC
+    18652U,	// SELECT_VSFRC
+    18771U,	// SELECT_VSRC
+    18741U,	// SELECT_VSSRC
     36678U,	// SETB
     36678U,	// SETB8
     36929U,	// SETBC
     36929U,	// SETBC8
-    43956U,	// SETBCR
-    43956U,	// SETBCR8
-    19098U,	// SETFLM
+    43971U,	// SETBCR
+    43971U,	// SETBCR8
+    19113U,	// SETFLM
     36921U,	// SETNBC
     36921U,	// SETNBC8
-    43947U,	// SETNBCR
-    43947U,	// SETNBCR8
-    18797U,	// SETRND
-    19691U,	// SETRNDi
+    43962U,	// SETNBCR
+    43962U,	// SETNBCR8
+    18812U,	// SETRND
+    19706U,	// SETRNDi
     33471U,	// SLBFEE_rec
-    19585U,	// SLBIA
+    19600U,	// SLBIA
     1086566U,	// SLBIE
     38345U,	// SLBIEG
     37950U,	// SLBMFEE
-    45876U,	// SLBMFEV
+    45891U,	// SLBMFEV
     38033U,	// SLBMTE
-    19613U,	// SLBSYNC
+    19628U,	// SLBSYNC
     2147521140U,	// SLD
     2147517003U,	// SLD_rec
-    2147530165U,	// SLW
-    2147530165U,	// SLW8
+    2147530180U,	// SLW
+    2147530180U,	// SLW8
     2147518722U,	// SLW8_rec
     2147518722U,	// SLW_rec
-    67157843U,	// SPELWZ
-    134266453U,	// SPELWZX
-    67155828U,	// SPESTW
-    134266398U,	// SPESTWX
-    18541U,	// SPILL_ACC
-    19179U,	// SPILL_CR
-    19337U,	// SPILL_CRBIT
-    18839U,	// SPILL_QUADWORD
-    18490U,	// SPILL_UACC
-    18516U,	// SPILL_WACC
-    18855U,	// SPLIT_QUADWORD
+    67157858U,	// SPELWZ
+    134266468U,	// SPELWZX
+    67155843U,	// SPESTW
+    134266413U,	// SPESTWX
+    18556U,	// SPILL_ACC
+    19194U,	// SPILL_CR
+    19352U,	// SPILL_CRBIT
+    18854U,	// SPILL_QUADWORD
+    18505U,	// SPILL_UACC
+    18531U,	// SPILL_WACC
+    18870U,	// SPLIT_QUADWORD
     2147520806U,	// SRAD
     2147522444U,	// SRADI
     2147522444U,	// SRADI_32
     2147517339U,	// SRADI_rec
     2147516892U,	// SRAD_rec
-    2147529975U,	// SRAW
+    2147529990U,	// SRAW
     2147522989U,	// SRAWI
     2147517464U,	// SRAWI_rec
     2147518681U,	// SRAW_rec
     2147521249U,	// SRD
     2147517040U,	// SRD_rec
-    2147530420U,	// SRW
-    2147530420U,	// SRW8
+    2147530435U,	// SRW
+    2147530435U,	// SRW8
     2147518728U,	// SRW8_rec
     2147518728U,	// SRW_rec
     67145583U,	// STB
     67145583U,	// STB8
-    2147531225U,	// STBCIX
+    2147531240U,	// STBCIX
     134252891U,	// STBCX
-    134265595U,	// STBEPX
-    537309762U,	// STBU
-    537309762U,	// STBU8
-    570866967U,	// STBUX
-    570866967U,	// STBUX8
-    134265055U,	// STBX
-    134265055U,	// STBX8
-    2147530975U,	// STBXTLS
-    2147530975U,	// STBXTLS_
-    2147530975U,	// STBXTLS_32
+    134265610U,	// STBEPX
+    537309777U,	// STBU
+    537309777U,	// STBU8
+    570866982U,	// STBUX
+    570866982U,	// STBUX8
+    134265070U,	// STBX
+    134265070U,	// STBX8
+    2147530990U,	// STBXTLS
+    2147530990U,	// STBXTLS_
+    2147530990U,	// STBXTLS_32
     67146626U,	// STD
-    2147528889U,	// STDAT
-    134265749U,	// STDBRX
-    2147531240U,	// STDCIX
+    2147528904U,	// STDAT
+    134265764U,	// STDBRX
+    2147531255U,	// STDCIX
     134252899U,	// STDCX
-    537309823U,	// STDU
-    570867020U,	// STDUX
-    134265179U,	// STDX
-    2147531099U,	// STDXTLS
-    2147531099U,	// STDXTLS_
+    537309838U,	// STDU
+    570867035U,	// STDUX
+    134265194U,	// STDX
+    2147531114U,	// STDXTLS
+    2147531114U,	// STDXTLS_
     67146244U,	// STFD
-    134265611U,	// STFDEPX
-    537309774U,	// STFDU
-    570867006U,	// STFDUX
-    134265120U,	// STFDX
-    2147531040U,	// STFDXTLS
-    2147531040U,	// STFDXTLS_
-    134266364U,	// STFIWX
-    67153594U,	// STFS
-    537309904U,	// STFSU
-    570867092U,	// STFSUX
-    134265989U,	// STFSX
-    2147531909U,	// STFSXTLS
-    2147531909U,	// STFSXTLS_
+    134265626U,	// STFDEPX
+    537309789U,	// STFDU
+    570867021U,	// STFDUX
+    134265135U,	// STFDX
+    2147531055U,	// STFDXTLS
+    2147531055U,	// STFDXTLS_
+    134266379U,	// STFIWX
+    67153609U,	// STFS
+    537309919U,	// STFSU
+    570867107U,	// STFSUX
+    134266004U,	// STFSX
+    2147531924U,	// STFSXTLS
+    2147531924U,	// STFSXTLS_
     67147473U,	// STH
     67147473U,	// STH8
-    134265764U,	// STHBRX
-    2147531248U,	// STHCIX
+    134265779U,	// STHBRX
+    2147531263U,	// STHCIX
     134252907U,	// STHCX
-    134265627U,	// STHEPX
-    537309852U,	// STHU
-    537309852U,	// STHU8
-    570867034U,	// STHUX
-    570867034U,	// STHUX8
-    134265299U,	// STHX
-    134265299U,	// STHX8
-    2147531219U,	// STHXTLS
-    2147531219U,	// STHXTLS_
-    2147531219U,	// STHXTLS_32
-    67155391U,	// STMW
-    19828U,	// STOP
-    67152578U,	// STQ
+    134265642U,	// STHEPX
+    537309867U,	// STHU
+    537309867U,	// STHU8
+    570867049U,	// STHUX
+    570867049U,	// STHUX8
+    134265314U,	// STHX
+    134265314U,	// STHX8
+    2147531234U,	// STHXTLS
+    2147531234U,	// STHXTLS_
+    2147531234U,	// STHXTLS_32
+    67155406U,	// STMW
+    19843U,	// STOP
+    67152586U,	// STQ
     134252915U,	// STQCX
-    19118U,	// STQX_PSEUDO
+    19133U,	// STQX_PSEUDO
     2147523100U,	// STSWI
-    134265021U,	// STVEBX
-    134265265U,	// STVEHX
-    134266354U,	// STVEWX
-    134266311U,	// STVX
-    134257600U,	// STVXL
-    67155828U,	// STW
-    67155828U,	// STW8
-    2147528967U,	// STWAT
-    134265798U,	// STWBRX
-    2147531256U,	// STWCIX
+    134265036U,	// STVEBX
+    134265280U,	// STVEHX
+    134266369U,	// STVEWX
+    134266326U,	// STVX
+    134257608U,	// STVXL
+    67155843U,	// STW
+    67155843U,	// STW8
+    2147528982U,	// STWAT
+    134265813U,	// STWBRX
+    2147531271U,	// STWCIX
     134252923U,	// STWCX
-    134265642U,	// STWEPX
-    537309966U,	// STWU
-    537309966U,	// STWU8
-    570867110U,	// STWUX
-    570867110U,	// STWUX8
-    134266398U,	// STWX
-    134266398U,	// STWX8
-    2147532318U,	// STWXTLS
-    2147532318U,	// STWXTLS_
-    2147532318U,	// STWXTLS_32
+    134265657U,	// STWEPX
+    537309981U,	// STWU
+    537309981U,	// STWU8
+    570867125U,	// STWUX
+    570867125U,	// STWUX8
+    134266413U,	// STWX
+    134266413U,	// STWX8
+    2147532333U,	// STWXTLS
+    2147532333U,	// STWXTLS_
+    2147532333U,	// STWXTLS_32
     67146579U,	// STXSD
-    134265171U,	// STXSDX
-    134265029U,	// STXSIBX
-    134265029U,	// STXSIBXv
-    134265273U,	// STXSIHX
-    134265273U,	// STXSIHXv
-    134266372U,	// STXSIWX
-    67152078U,	// STXSSP
-    134265683U,	// STXSSPX
-    67154836U,	// STXV
-    134264947U,	// STXVB16X
-    134264912U,	// STXVD2X
-    134264965U,	// STXVH8X
-    2147523507U,	// STXVL
+    134265186U,	// STXSDX
+    134265044U,	// STXSIBX
+    134265044U,	// STXSIBXv
+    134265288U,	// STXSIHX
+    134265288U,	// STXSIHXv
+    134266387U,	// STXSIWX
+    67152086U,	// STXSSP
+    134265698U,	// STXSSPX
+    67154851U,	// STXV
+    134264962U,	// STXVB16X
+    134264927U,	// STXVD2X
+    134264980U,	// STXVH8X
+    2147523515U,	// STXVL
     2147523383U,	// STXVLL
-    67152204U,	// STXVP
-    2147523406U,	// STXVPRL
+    67152212U,	// STXVP
+    2147523414U,	// STXVPRL
     2147523349U,	// STXVPRLL
-    134265699U,	// STXVPX
-    134265046U,	// STXVRBX
-    134265155U,	// STXVRDX
-    134265290U,	// STXVRHX
-    2147523430U,	// STXVRL
+    134265714U,	// STXVPX
+    134265061U,	// STXVRBX
+    134265170U,	// STXVRDX
+    134265305U,	// STXVRHX
+    2147523438U,	// STXVRL
     2147523367U,	// STXVRLL
-    134266389U,	// STXVRWX
-    134264929U,	// STXVW4X
-    134266323U,	// STXVX
+    134266404U,	// STXVRWX
+    134264944U,	// STXVW4X
+    134266338U,	// STXVX
     2147521755U,	// SUBF
     2147521755U,	// SUBF8
-    2147524542U,	// SUBF8O
+    2147524550U,	// SUBF8O
     2147517837U,	// SUBF8O_rec
     2147517214U,	// SUBF8_rec
     2147520641U,	// SUBFC
     2147520641U,	// SUBFC8
-    2147524448U,	// SUBFC8O
+    2147524456U,	// SUBFC8O
     2147517731U,	// SUBFC8O_rec
     2147516820U,	// SUBFC8_rec
-    2147524448U,	// SUBFCO
+    2147524456U,	// SUBFCO
     2147517731U,	// SUBFCO_rec
     2147516820U,	// SUBFC_rec
     2147521614U,	// SUBFE
     2147521614U,	// SUBFE8
-    2147524492U,	// SUBFE8O
+    2147524500U,	// SUBFE8O
     2147517781U,	// SUBFE8O_rec
     2147517128U,	// SUBFE8_rec
-    2147524492U,	// SUBFEO
+    2147524500U,	// SUBFEO
     2147517781U,	// SUBFEO_rec
     2147517128U,	// SUBFE_rec
     2147520669U,	// SUBFIC
     2147520669U,	// SUBFIC8
     38011U,	// SUBFME
     38011U,	// SUBFME8
-    40860U,	// SUBFME8O
+    40868U,	// SUBFME8O
     34151U,	// SUBFME8O_rec
     33496U,	// SUBFME8_rec
-    40860U,	// SUBFMEO
+    40868U,	// SUBFMEO
     34151U,	// SUBFMEO_rec
     33496U,	// SUBFME_rec
-    2147524542U,	// SUBFO
+    2147524550U,	// SUBFO
     2147517837U,	// SUBFO_rec
-    1073786839U,	// SUBFUS
+    1073786854U,	// SUBFUS
     1073776715U,	// SUBFUS_rec
     38093U,	// SUBFZE
     38093U,	// SUBFZE8
-    40885U,	// SUBFZE8O
+    40893U,	// SUBFZE8O
     34179U,	// SUBFZE8O_rec
     33557U,	// SUBFZE8_rec
-    40885U,	// SUBFZEO
+    40893U,	// SUBFZEO
     34179U,	// SUBFZEO_rec
     33557U,	// SUBFZE_rec
     2147517214U,	// SUBF_rec
@@ -4274,93 +4276,93 @@ static MnemonicBitsInfo getMnemonic(MCInst *MI, SStream *O) {
     1183316U,	// TAILB8
     1215541U,	// TAILBA
     1215541U,	// TAILBA8
-    19837U,	// TAILBCTR
-    19837U,	// TAILBCTR8
+    19852U,	// TAILBCTR
+    19852U,	// TAILBCTR8
     689401U,	// TBEGIN
-    19295U,	// TBEGIN_RET
+    19310U,	// TBEGIN_RET
     1088128U,	// TCHECK
-    19283U,	// TCHECK_RET
+    19298U,	// TCHECK_RET
     2263980U,	// TCRETURNai
     2263877U,	// TCRETURNai8
     2232588U,	// TCRETURNdi
     2231123U,	// TCRETURNdi8
-    2141071U,	// TCRETURNri
+    2141079U,	// TCRETURNri
     2132833U,	// TCRETURNri8
     2148012897U,	// TD
     2148014053U,	// TDI
     688728U,	// TEND
-    19591U,	// TLBIA
+    19606U,	// TLBIA
     252089453U,	// TLBIE
     1088209U,	// TLBIEL
-    2148219496U,	// TLBILX
-    47252U,	// TLBIVAX
+    2148219511U,	// TLBILX
+    47267U,	// TLBIVAX
     1086022U,	// TLBLD
     1087526U,	// TLBLI
-    19679U,	// TLBRE
+    19694U,	// TLBRE
     2147521667U,	// TLBRE2
-    48210U,	// TLBSX
-    2147531858U,	// TLBSX2
+    48225U,	// TLBSX
+    2147531873U,	// TLBSX2
     2147518883U,	// TLBSX2D
-    19621U,	// TLBSYNC
-    19685U,	// TLBWE
+    19636U,	// TLBSYNC
+    19700U,	// TLBWE
     2147521711U,	// TLBWE2
-    19541U,	// TLSGDAIX
-    18359U,	// TLSGDAIX8
-    19784U,	// TRAP
-    16415U,	// TRECHKPT
+    19556U,	// TLSGDAIX
+    18374U,	// TLSGDAIX8
+    19799U,	// TRAP
+    16430U,	// TRECHKPT
     1082541U,	// TRECLAIM
     690064U,	// TSR
-    2148022087U,	// TW
+    2148022102U,	// TW
     2148014627U,	// TWI
-    19141U,	// UNENCODED_NOP
-    19156U,	// UpdateGBR
+    19156U,	// UNENCODED_NOP
+    19171U,	// UpdateGBR
     2147520372U,	// VABSDUB
     2147522262U,	// VABSDUH
-    2147530643U,	// VABSDUW
-    2147527397U,	// VADDCUQ
-    2147530626U,	// VADDCUW
-    2147527428U,	// VADDECUQ
-    2147523949U,	// VADDEUQM
-    2147525692U,	// VADDFP
-    2147528073U,	// VADDSBS
-    2147528426U,	// VADDSHS
-    2147528750U,	// VADDSWS
-    2147523585U,	// VADDUBM
-    2147528101U,	// VADDUBS
-    2147523657U,	// VADDUDM
-    2147523784U,	// VADDUHM
-    2147528454U,	// VADDUHS
-    2147523930U,	// VADDUQM
-    2147524051U,	// VADDUWM
-    2147528777U,	// VADDUWS
+    2147530658U,	// VABSDUW
+    2147527405U,	// VADDCUQ
+    2147530641U,	// VADDCUW
+    2147527436U,	// VADDECUQ
+    2147523957U,	// VADDEUQM
+    2147525700U,	// VADDFP
+    2147528088U,	// VADDSBS
+    2147528441U,	// VADDSHS
+    2147528765U,	// VADDSWS
+    2147523593U,	// VADDUBM
+    2147528116U,	// VADDUBS
+    2147523665U,	// VADDUDM
+    2147523792U,	// VADDUHM
+    2147528469U,	// VADDUHS
+    2147523938U,	// VADDUQM
+    2147524059U,	// VADDUWM
+    2147528792U,	// VADDUWS
     2147521204U,	// VAND
     2147520626U,	// VANDC
     2147520246U,	// VAVGSB
     2147522148U,	// VAVGSH
-    2147530451U,	// VAVGSW
+    2147530466U,	// VAVGSW
     2147520390U,	// VAVGUB
     2147522280U,	// VAVGUH
-    2147530670U,	// VAVGUW
+    2147530685U,	// VAVGUW
     2147521145U,	// VBPERMD
-    2147527245U,	// VBPERMQ
-    2449521780U,	// VCFSX
-    2147531892U,	// VCFSX_0
+    2147527253U,	// VBPERMQ
+    2449521795U,	// VCFSX
+    2147531907U,	// VCFSX_0
     2147521004U,	// VCFUGED
-    2449522003U,	// VCFUX
-    2147532115U,	// VCFUX_0
-    2147527697U,	// VCIPHER
-    2147529198U,	// VCIPHERLAST
+    2449522018U,	// VCFUX
+    2147532130U,	// VCFUX_0
+    2147527712U,	// VCIPHER
+    2147529213U,	// VCIPHERLAST
     2147520167U,	// VCLRLB
     2147520223U,	// VCLRRB
     36907U,	// VCLZB
     37890U,	// VCLZD
-    2147523688U,	// VCLZDM
+    2147523696U,	// VCLZDM
     38718U,	// VCLZH
     36464U,	// VCLZLSBB
-    47144U,	// VCLZW
-    2147525656U,	// VCMPBFP
+    47159U,	// VCLZW
+    2147525664U,	// VCMPBFP
     2147517951U,	// VCMPBFP_rec
-    2147525755U,	// VCMPEQFP
+    2147525763U,	// VCMPEQFP
     2147517972U,	// VCMPEQFP_rec
     2147520415U,	// VCMPEQUB
     2147516699U,	// VCMPEQUB_rec
@@ -4368,13 +4370,13 @@ static MnemonicBitsInfo getMnemonic(MCInst *MI, SStream *O) {
     2147517057U,	// VCMPEQUD_rec
     2147522305U,	// VCMPEQUH
     2147517274U,	// VCMPEQUH_rec
-    2147527482U,	// VCMPEQUQ
+    2147527490U,	// VCMPEQUQ
     2147518205U,	// VCMPEQUQ_rec
-    2147530704U,	// VCMPEQUW
+    2147530719U,	// VCMPEQUW
     2147518753U,	// VCMPEQUW_rec
-    2147525709U,	// VCMPGEFP
+    2147525717U,	// VCMPGEFP
     2147517961U,	// VCMPGEFP_rec
-    2147525765U,	// VCMPGTFP
+    2147525773U,	// VCMPGTFP
     2147517983U,	// VCMPGTFP_rec
     2147520299U,	// VCMPGTSB
     2147516680U,	// VCMPGTSB_rec
@@ -4382,9 +4384,9 @@ static MnemonicBitsInfo getMnemonic(MCInst *MI, SStream *O) {
     2147517046U,	// VCMPGTSD_rec
     2147522201U,	// VCMPGTSH
     2147517255U,	// VCMPGTSH_rec
-    2147527344U,	// VCMPGTSQ
+    2147527352U,	// VCMPGTSQ
     2147518194U,	// VCMPGTSQ_rec
-    2147530530U,	// VCMPGTSW
+    2147530545U,	// VCMPGTSW
     2147518734U,	// VCMPGTSW_rec
     2147520516U,	// VCMPGTUB
     2147516773U,	// VCMPGTUB_rec
@@ -4392,678 +4394,680 @@ static MnemonicBitsInfo getMnemonic(MCInst *MI, SStream *O) {
     2147517068U,	// VCMPGTUD_rec
     2147522327U,	// VCMPGTUH
     2147517285U,	// VCMPGTUH_rec
-    2147527492U,	// VCMPGTUQ
+    2147527500U,	// VCMPGTUQ
     2147518216U,	// VCMPGTUQ_rec
-    2147530739U,	// VCMPGTUW
+    2147530754U,	// VCMPGTUW
     2147518764U,	// VCMPGTUW_rec
     2147520132U,	// VCMPNEB
     2147516670U,	// VCMPNEB_rec
     2147522080U,	// VCMPNEH
     2147517245U,	// VCMPNEH_rec
-    2147530038U,	// VCMPNEW
+    2147530053U,	// VCMPNEW
     2147518688U,	// VCMPNEW_rec
     2147520545U,	// VCMPNEZB
     2147516784U,	// VCMPNEZB_rec
     2147522356U,	// VCMPNEZH
     2147517296U,	// VCMPNEZH_rec
-    2147530782U,	// VCMPNEZW
+    2147530797U,	// VCMPNEZW
     2147518782U,	// VCMPNEZW_rec
-    2147527336U,	// VCMPSQ
-    2147527474U,	// VCMPUQ
+    2147527344U,	// VCMPSQ
+    2147527482U,	// VCMPUQ
     2147520094U,	// VCNTMBB
     2147520819U,	// VCNTMBD
     2147522056U,	// VCNTMBH
-    2147529981U,	// VCNTMBW
-    2449518755U,	// VCTSXS
-    2147528867U,	// VCTSXS_0
-    2449518763U,	// VCTUXS
-    2147528875U,	// VCTUXS_0
+    2147529996U,	// VCNTMBW
+    2449518770U,	// VCTSXS
+    2147528882U,	// VCTSXS_0
+    2449518778U,	// VCTUXS
+    2147528890U,	// VCTUXS_0
     36914U,	// VCTZB
     37905U,	// VCTZD
-    2147523705U,	// VCTZDM
+    2147523713U,	// VCTZDM
     38725U,	// VCTZH
     36474U,	// VCTZLSBB
-    47161U,	// VCTZW
+    47176U,	// VCTZW
     2147521287U,	// VDIVESD
-    2147527327U,	// VDIVESQ
-    2147530442U,	// VDIVESW
+    2147527335U,	// VDIVESQ
+    2147530457U,	// VDIVESW
     2147521450U,	// VDIVEUD
-    2147527457U,	// VDIVEUQ
-    2147530661U,	// VDIVEUW
+    2147527465U,	// VDIVEUQ
+    2147530676U,	// VDIVEUW
     2147521339U,	// VDIVSD
-    2147527354U,	// VDIVSQ
-    2147530547U,	// VDIVSW
+    2147527362U,	// VDIVSQ
+    2147530562U,	// VDIVSW
     2147521505U,	// VDIVUD
-    2147527502U,	// VDIVUQ
-    2147530749U,	// VDIVUW
-    2147529601U,	// VEQV
-    39886U,	// VEXPANDBM
-    39968U,	// VEXPANDDM
-    40074U,	// VEXPANDHM
-    40241U,	// VEXPANDQM
-    40362U,	// VEXPANDWM
-    42078U,	// VEXPTEFP
-    2147531398U,	// VEXTDDVLX
-    2147531776U,	// VEXTDDVRX
-    2147531386U,	// VEXTDUBVLX
-    2147531764U,	// VEXTDUBVRX
-    2147531419U,	// VEXTDUHVLX
-    2147531797U,	// VEXTDUHVRX
-    2147531441U,	// VEXTDUWVLX
-    2147531819U,	// VEXTDUWVRX
-    39916U,	// VEXTRACTBM
+    2147527510U,	// VDIVUQ
+    2147530764U,	// VDIVUW
+    2147529616U,	// VEQV
+    39894U,	// VEXPANDBM
+    39976U,	// VEXPANDDM
+    40082U,	// VEXPANDHM
+    40249U,	// VEXPANDQM
+    40370U,	// VEXPANDWM
+    42086U,	// VEXPTEFP
+    2147531413U,	// VEXTDDVLX
+    2147531791U,	// VEXTDDVRX
+    2147531401U,	// VEXTDUBVLX
+    2147531779U,	// VEXTDUBVRX
+    2147531434U,	// VEXTDUHVLX
+    2147531812U,	// VEXTDUHVRX
+    2147531456U,	// VEXTDUWVLX
+    2147531834U,	// VEXTDUWVRX
+    39924U,	// VEXTRACTBM
     2449511258U,	// VEXTRACTD
-    39988U,	// VEXTRACTDM
-    40104U,	// VEXTRACTHM
-    40261U,	// VEXTRACTQM
+    39996U,	// VEXTRACTDM
+    40112U,	// VEXTRACTHM
+    40269U,	// VEXTRACTQM
     2449510392U,	// VEXTRACTUB
     2449512203U,	// VEXTRACTUH
-    2449520602U,	// VEXTRACTUW
-    40382U,	// VEXTRACTWM
+    2449520617U,	// VEXTRACTUW
+    40390U,	// VEXTRACTWM
     37102U,	// VEXTSB2D
     37102U,	// VEXTSB2Ds
-    45978U,	// VEXTSB2W
-    45978U,	// VEXTSB2Ws
-    43356U,	// VEXTSD2Q
+    45993U,	// VEXTSB2W
+    45993U,	// VEXTSB2Ws
+    43364U,	// VEXTSD2Q
     37112U,	// VEXTSH2D
     37112U,	// VEXTSH2Ds
-    45988U,	// VEXTSH2W
-    45988U,	// VEXTSH2Ws
+    46003U,	// VEXTSH2W
+    46003U,	// VEXTSH2Ws
     37122U,	// VEXTSW2D
     37122U,	// VEXTSW2Ds
-    2147531330U,	// VEXTUBLX
-    2147531701U,	// VEXTUBRX
-    2147531358U,	// VEXTUHLX
-    2147531744U,	// VEXTUHRX
-    2147531462U,	// VEXTUWLX
-    2147531840U,	// VEXTUWRX
+    2147531345U,	// VEXTUBLX
+    2147531716U,	// VEXTUBRX
+    2147531373U,	// VEXTUHLX
+    2147531759U,	// VEXTUHRX
+    2147531477U,	// VEXTUWLX
+    2147531855U,	// VEXTUWRX
     37164U,	// VGBBD
     2147520196U,	// VGNB
-    2449521209U,	// VINSBLX
-    2449521580U,	// VINSBRX
-    2449521264U,	// VINSBVLX
-    2449521642U,	// VINSBVRX
+    2449521224U,	// VINSBLX
+    2449521595U,	// VINSBRX
+    2449521279U,	// VINSBVLX
+    2449521657U,	// VINSBVRX
     1107333921U,	// VINSD
-    2449521228U,	// VINSDLX
-    2449521614U,	// VINSDRX
+    2449521243U,	// VINSDLX
+    2449521629U,	// VINSDRX
     1107332964U,	// VINSERTB
     2449511287U,	// VINSERTD
     1107334854U,	// VINSERTH
-    2449520478U,	// VINSERTW
-    2449521237U,	// VINSHLX
-    2449521623U,	// VINSHRX
-    2449521297U,	// VINSHVLX
-    2449521675U,	// VINSHVRX
-    1107343122U,	// VINSW
-    2449521341U,	// VINSWLX
-    2449521719U,	// VINSWRX
-    2449521319U,	// VINSWVLX
-    2449521697U,	// VINSWVRX
-    42052U,	// VLOGEFP
-    2147525683U,	// VMADDFP
-    2147525775U,	// VMAXFP
+    2449520493U,	// VINSERTW
+    2449521252U,	// VINSHLX
+    2449521638U,	// VINSHRX
+    2449521312U,	// VINSHVLX
+    2449521690U,	// VINSHVRX
+    1107343137U,	// VINSW
+    2449521356U,	// VINSWLX
+    2449521734U,	// VINSWRX
+    2449521334U,	// VINSWVLX
+    2449521712U,	// VINSWVRX
+    42060U,	// VLOGEFP
+    2147525691U,	// VMADDFP
+    2147525783U,	// VMAXFP
     2147520318U,	// VMAXSB
     2147521347U,	// VMAXSD
     2147522220U,	// VMAXSH
-    2147530555U,	// VMAXSW
+    2147530570U,	// VMAXSW
     2147520526U,	// VMAXUB
     2147521513U,	// VMAXUD
     2147522337U,	// VMAXUH
-    2147530757U,	// VMAXUW
-    2147528403U,	// VMHADDSHS
-    2147528414U,	// VMHRADDSHS
-    2147525747U,	// VMINFP
+    2147530772U,	// VMAXUW
+    2147528418U,	// VMHADDSHS
+    2147528429U,	// VMHRADDSHS
+    2147525755U,	// VMINFP
     2147520282U,	// VMINSB
     2147521305U,	// VMINSD
     2147522184U,	// VMINSH
-    2147530506U,	// VMINSW
+    2147530521U,	// VMINSW
     2147520398U,	// VMINUB
     2147521468U,	// VMINUD
     2147522288U,	// VMINUH
-    2147530687U,	// VMINUW
-    2147523773U,	// VMLADDUHM
+    2147530702U,	// VMINUW
+    2147523781U,	// VMLADDUHM
     2147521270U,	// VMODSD
-    2147527319U,	// VMODSQ
-    2147530425U,	// VMODSW
+    2147527327U,	// VMODSQ
+    2147530440U,	// VMODSW
     2147521433U,	// VMODUD
-    2147527438U,	// VMODUQ
-    2147530635U,	// VMODUW
-    2147530030U,	// VMRGEW
+    2147527446U,	// VMODUQ
+    2147530650U,	// VMODUW
+    2147530045U,	// VMRGEW
     2147520141U,	// VMRGHB
     2147522089U,	// VMRGHH
-    2147530073U,	// VMRGHW
+    2147530088U,	// VMRGHW
     2147520159U,	// VMRGLB
     2147522097U,	// VMRGLH
-    2147530125U,	// VMRGLW
-    2147530398U,	// VMRGOW
+    2147530140U,	// VMRGLW
+    2147530413U,	// VMRGOW
     2147521423U,	// VMSUMCUD
-    2147523545U,	// VMSUMMBM
-    2147523742U,	// VMSUMSHM
-    2147528435U,	// VMSUMSHS
-    2147523594U,	// VMSUMUBM
-    2147523666U,	// VMSUMUDM
-    2147523793U,	// VMSUMUHM
-    2147528463U,	// VMSUMUHS
-    43729U,	// VMUL10CUQ
-    2147527406U,	// VMUL10ECUQ
-    2147527446U,	// VMUL10EUQ
-    43719U,	// VMUL10UQ
+    2147523553U,	// VMSUMMBM
+    2147523750U,	// VMSUMSHM
+    2147528450U,	// VMSUMSHS
+    2147523602U,	// VMSUMUBM
+    2147523674U,	// VMSUMUDM
+    2147523801U,	// VMSUMUHM
+    2147528478U,	// VMSUMUHS
+    43737U,	// VMUL10CUQ
+    2147527414U,	// VMUL10ECUQ
+    2147527454U,	// VMUL10EUQ
+    43727U,	// VMUL10UQ
     2147520237U,	// VMULESB
     2147521278U,	// VMULESD
     2147522139U,	// VMULESH
-    2147530433U,	// VMULESW
+    2147530448U,	// VMULESW
     2147520381U,	// VMULEUB
     2147521441U,	// VMULEUD
     2147522271U,	// VMULEUH
-    2147530652U,	// VMULEUW
+    2147530667U,	// VMULEUW
     2147521296U,	// VMULHSD
-    2147530468U,	// VMULHSW
+    2147530483U,	// VMULHSW
     2147521459U,	// VMULHUD
-    2147530678U,	// VMULHUW
+    2147530693U,	// VMULHUW
     2147521109U,	// VMULLD
     2147520290U,	// VMULOSB
     2147521320U,	// VMULOSD
     2147522192U,	// VMULOSH
-    2147530521U,	// VMULOSW
+    2147530536U,	// VMULOSW
     2147520406U,	// VMULOUB
     2147521476U,	// VMULOUD
     2147522296U,	// VMULOUH
-    2147530695U,	// VMULOUW
-    2147524060U,	// VMULUWM
+    2147530710U,	// VMULOUW
+    2147524068U,	// VMULUWM
     2147521189U,	// VNAND
-    2147527687U,	// VNCIPHER
-    2147529184U,	// VNCIPHERLAST
+    2147527702U,	// VNCIPHER
+    2147529199U,	// VNCIPHERLAST
     37386U,	// VNEGD
-    46418U,	// VNEGW
-    2147525665U,	// VNMSUBFP
-    2147527807U,	// VNOR
-    2147527820U,	// VOR
+    46433U,	// VNEGW
+    2147525673U,	// VNMSUBFP
+    2147527822U,	// VNOR
+    2147527835U,	// VOR
     2147520740U,	// VORC
     2147521225U,	// VPDEPD
-    2147523968U,	// VPERM
-    2147527767U,	// VPERMR
-    2147527840U,	// VPERMXOR
+    2147523976U,	// VPERM
+    2147527782U,	// VPERMR
+    2147527855U,	// VPERMXOR
     2147521415U,	// VPEXTD
-    2147531579U,	// VPKPX
-    2147528579U,	// VPKSDSS
-    2147528645U,	// VPKSDUS
-    2147528588U,	// VPKSHSS
-    2147528671U,	// VPKSHUS
-    2147528597U,	// VPKSWSS
-    2147528689U,	// VPKSWUS
-    2147523983U,	// VPKUDUM
-    2147528654U,	// VPKUDUS
-    2147523992U,	// VPKUHUM
-    2147528680U,	// VPKUHUS
-    2147524001U,	// VPKUWUM
-    2147528698U,	// VPKUWUS
+    2147531594U,	// VPKPX
+    2147528594U,	// VPKSDSS
+    2147528660U,	// VPKSDUS
+    2147528603U,	// VPKSHSS
+    2147528686U,	// VPKSHUS
+    2147528612U,	// VPKSWSS
+    2147528704U,	// VPKSWUS
+    2147523991U,	// VPKUDUM
+    2147528669U,	// VPKUDUS
+    2147524000U,	// VPKUHUM
+    2147528695U,	// VPKUHUS
+    2147524009U,	// VPKUWUM
+    2147528713U,	// VPKUWUS
     2147520187U,	// VPMSUMB
     2147521154U,	// VPMSUMD
     2147522117U,	// VPMSUMH
-    2147530181U,	// VPMSUMW
+    2147530196U,	// VPMSUMW
     36698U,	// VPOPCNTB
     37741U,	// VPOPCNTD
     38588U,	// VPOPCNTH
-    46932U,	// VPOPCNTW
+    46947U,	// VPOPCNTW
     37180U,	// VPRTYBD
-    43387U,	// VPRTYBQ
-    46342U,	// VPRTYBW
-    42071U,	// VREFP
-    40167U,	// VRFIM
-    40576U,	// VRFIN
-    42155U,	// VRFIP
-    48820U,	// VRFIZ
+    43395U,	// VPRTYBQ
+    46357U,	// VPRTYBW
+    42079U,	// VREFP
+    40175U,	// VRFIM
+    40584U,	// VRFIN
+    42163U,	// VRFIP
+    48835U,	// VRFIZ
     2147520175U,	// VRLB
     2147521133U,	// VRLD
     2147522644U,	// VRLDMI
-    2147523857U,	// VRLDNM
+    2147523865U,	// VRLDNM
     2147522105U,	// VRLH
-    2147527226U,	// VRLQ
+    2147527234U,	// VRLQ
     2147522668U,	// VRLQMI
-    2147523873U,	// VRLQNM
-    2147530157U,	// VRLW
+    2147523881U,	// VRLQNM
+    2147530172U,	// VRLW
     2147522764U,	// VRLWMI
-    2147523881U,	// VRLWNM
-    42088U,	// VRSQRTEFP
-    47833U,	// VSBOX
+    2147523889U,	// VRLWNM
+    42096U,	// VRSQRTEFP
+    47848U,	// VSBOX
     2147523311U,	// VSEL
     2147520793U,	// VSHASIGMAD
-    2147529962U,	// VSHASIGMAW
-    2147523446U,	// VSL
+    2147529977U,	// VSHASIGMAW
+    2147523454U,	// VSL
     2147520181U,	// VSLB
     2147521139U,	// VSLD
     2147522399U,	// VSLDBI
     2147522803U,	// VSLDOI
     2147522111U,	// VSLH
-    2147524588U,	// VSLO
-    2147527232U,	// VSLQ
-    2147529579U,	// VSLV
-    2147530164U,	// VSLW
+    2147524596U,	// VSLO
+    2147527240U,	// VSLQ
+    2147529594U,	// VSLV
+    2147530179U,	// VSLW
     2449510226U,	// VSPLTB
     2449510226U,	// VSPLTBs
     2449512116U,	// VSPLTH
     2449512116U,	// VSPLTHs
     402689799U,	// VSPLTISB
     402691701U,	// VSPLTISH
-    402700013U,	// VSPLTISW
-    2449520451U,	// VSPLTW
-    2147527905U,	// VSR
+    402700028U,	// VSPLTISW
+    2449520466U,	// VSPLTW
+    2147527920U,	// VSR
     2147520080U,	// VSRAB
     2147520805U,	// VSRAD
     2147522049U,	// VSRAH
-    2147527014U,	// VSRAQ
-    2147529974U,	// VSRAW
+    2147527022U,	// VSRAQ
+    2147529989U,	// VSRAW
     2147520231U,	// VSRB
     2147521256U,	// VSRD
     2147522407U,	// VSRDBI
     2147522133U,	// VSRH
-    2147524716U,	// VSRO
-    2147527313U,	// VSRQ
-    2147529607U,	// VSRV
-    2147530419U,	// VSRW
+    2147524724U,	// VSRO
+    2147527321U,	// VSRQ
+    2147529622U,	// VSRV
+    2147530434U,	// VSRW
     39604U,	// VSTRIBL
     33889U,	// VSTRIBL_rec
-    43938U,	// VSTRIBR
+    43953U,	// VSTRIBR
     34633U,	// VSTRIBR_rec
     39683U,	// VSTRIHL
     33932U,	// VSTRIHL_rec
-    44058U,	// VSTRIHR
+    44073U,	// VSTRIHR
     34660U,	// VSTRIHR_rec
-    2147527388U,	// VSUBCUQ
-    2147530617U,	// VSUBCUW
-    2147527418U,	// VSUBECUQ
-    2147523939U,	// VSUBEUQM
-    2147525675U,	// VSUBFP
-    2147528064U,	// VSUBSBS
-    2147528394U,	// VSUBSHS
-    2147528741U,	// VSUBSWS
-    2147523576U,	// VSUBUBM
-    2147528092U,	// VSUBUBS
-    2147523648U,	// VSUBUDM
-    2147523764U,	// VSUBUHM
-    2147528445U,	// VSUBUHS
-    2147523921U,	// VSUBUQM
-    2147524042U,	// VSUBUWM
-    2147528768U,	// VSUBUWS
-    2147528731U,	// VSUM2SWS
-    2147528054U,	// VSUM4SBS
-    2147528384U,	// VSUM4SHS
-    2147528082U,	// VSUM4UBS
-    2147528759U,	// VSUMSWS
-    47922U,	// VUPKHPX
+    2147527396U,	// VSUBCUQ
+    2147530632U,	// VSUBCUW
+    2147527426U,	// VSUBECUQ
+    2147523947U,	// VSUBEUQM
+    2147525683U,	// VSUBFP
+    2147528079U,	// VSUBSBS
+    2147528409U,	// VSUBSHS
+    2147528756U,	// VSUBSWS
+    2147523584U,	// VSUBUBM
+    2147528107U,	// VSUBUBS
+    2147523656U,	// VSUBUDM
+    2147523772U,	// VSUBUHM
+    2147528460U,	// VSUBUHS
+    2147523929U,	// VSUBUQM
+    2147524050U,	// VSUBUWM
+    2147528783U,	// VSUBUWS
+    2147528746U,	// VSUM2SWS
+    2147528069U,	// VSUM4SBS
+    2147528399U,	// VSUM4SHS
+    2147528097U,	// VSUM4UBS
+    2147528774U,	// VSUMSWS
+    47937U,	// VUPKHPX
     36606U,	// VUPKHSB
     38508U,	// VUPKHSH
-    46811U,	// VUPKHSW
-    47938U,	// VUPKLPX
+    46826U,	// VUPKHSW
+    47953U,	// VUPKLPX
     36625U,	// VUPKLSB
     38527U,	// VUPKLSH
-    46839U,	// VUPKLSW
-    2147527858U,	// VXOR
-    2382408882U,	// V_SET0
-    2382408882U,	// V_SET0B
-    2382408882U,	// V_SET0H
-    24164077U,	// V_SETALLONES
-    24164077U,	// V_SETALLONESB
-    24164077U,	// V_SETALLONESH
-    1782132U,	// WAIT
-    271266164U,	// WAITP10
+    46854U,	// VUPKLSW
+    2147527873U,	// VXOR
+    2382408897U,	// V_SET0
+    2382408897U,	// V_SET0B
+    2382408897U,	// V_SET0H
+    24164092U,	// V_SETALLONES
+    24164092U,	// V_SETALLONESB
+    24164092U,	// V_SETALLONESH
+    1782147U,	// WAIT
+    271266179U,	// WAITP10
     1086535U,	// WRTEE
     1087466U,	// WRTEEI
-    2147527828U,	// XOR
-    2147527828U,	// XOR8
+    2147527843U,	// XOR
+    2147527843U,	// XOR8
     2147518338U,	// XOR8_rec
     2147522850U,	// XORI
     2147522850U,	// XORI8
-    2147528510U,	// XORIS
-    2147528510U,	// XORIS8
+    2147528525U,	// XORIS
+    2147528525U,	// XORIS8
     2147518338U,	// XOR_rec
-    41771U,	// XSABSDP
-    42661U,	// XSABSQP
-    2147524932U,	// XSADDDP
-    2147526137U,	// XSADDQP
-    2147524675U,	// XSADDQPO
-    2147526490U,	// XSADDSP
-    2147525377U,	// XSCMPEQDP
-    2147526268U,	// XSCMPEQQP
-    2147525345U,	// XSCMPEXPDP
-    2147526246U,	// XSCMPEXPQP
-    2147524994U,	// XSCMPGEDP
-    2147526166U,	// XSCMPGEQP
-    2147525444U,	// XSCMPGTDP
-    2147526318U,	// XSCMPGTQP
-    2147525275U,	// XSCMPODP
-    2147526216U,	// XSCMPOQP
-    2147525508U,	// XSCMPUDP
-    2147526339U,	// XSCMPUQP
-    2147525235U,	// XSCPSGNDP
-    2147526205U,	// XSCPSGNQP
-    42135U,	// XSCVDPHP
-    42578U,	// XSCVDPQP
-    43104U,	// XSCVDPSP
-    40749U,	// XSCVDPSPN
-    44602U,	// XSCVDPSXDS
-    44602U,	// XSCVDPSXDSs
-    45147U,	// XSCVDPSXWS
-    45147U,	// XSCVDPSXWSs
-    44638U,	// XSCVDPUXDS
-    44638U,	// XSCVDPUXDSs
-    45183U,	// XSCVDPUXWS
-    45183U,	// XSCVDPUXWSs
-    41637U,	// XSCVHPDP
-    41647U,	// XSCVQPDP
-    40946U,	// XSCVQPDPO
-    48792U,	// XSCVQPSDZ
-    48913U,	// XSCVQPSQZ
-    49002U,	// XSCVQPSWZ
-    48803U,	// XSCVQPUDZ
-    48924U,	// XSCVQPUQZ
-    49013U,	// XSCVQPUWZ
-    42498U,	// XSCVSDQP
-    41657U,	// XSCVSPDP
-    40697U,	// XSCVSPDPN
-    42631U,	// XSCVSQQP
-    41302U,	// XSCVSXDDP
-    42860U,	// XSCVSXDSP
-    42508U,	// XSCVUDQP
-    42641U,	// XSCVUQQP
-    41324U,	// XSCVUXDDP
-    42882U,	// XSCVUXDSP
-    2147525518U,	// XSDIVDP
-    2147526349U,	// XSDIVQP
-    2147524706U,	// XSDIVQPO
-    2147526912U,	// XSDIVSP
-    2147525325U,	// XSIEXPDP
-    2147526236U,	// XSIEXPQP
-    2449514738U,	// XSMADDADP
-    2449516316U,	// XSMADDASP
-    2449515101U,	// XSMADDMDP
-    2449516598U,	// XSMADDMSP
-    2449516015U,	// XSMADDQP
-    2449514552U,	// XSMADDQPO
-    2147524922U,	// XSMAXCDP
-    2147526106U,	// XSMAXCQP
-    2147525578U,	// XSMAXDP
-    2147525115U,	// XSMAXJDP
-    2147524912U,	// XSMINCDP
-    2147526096U,	// XSMINCQP
-    2147525257U,	// XSMINDP
-    2147525105U,	// XSMINJDP
-    2449514692U,	// XSMSUBADP
-    2449516270U,	// XSMSUBASP
-    2449515055U,	// XSMSUBMDP
-    2449516552U,	// XSMSUBMSP
-    2449515954U,	// XSMSUBQP
-    2449514519U,	// XSMSUBQPO
-    2147525125U,	// XSMULDP
-    2147526196U,	// XSMULQP
-    2147524685U,	// XSMULQPO
-    2147526622U,	// XSMULSP
-    41751U,	// XSNABSDP
-    41751U,	// XSNABSDPs
-    42651U,	// XSNABSQP
-    41408U,	// XSNEGDP
-    42529U,	// XSNEGQP
-    2449514714U,	// XSNMADDADP
-    2449516292U,	// XSNMADDASP
-    2449515077U,	// XSNMADDMDP
-    2449516574U,	// XSNMADDMSP
-    2449516004U,	// XSNMADDQP
-    2449514540U,	// XSNMADDQPO
-    2449514668U,	// XSNMSUBADP
-    2449516246U,	// XSNMSUBASP
-    2449515031U,	// XSNMSUBMDP
-    2449516528U,	// XSNMSUBMSP
-    2449515943U,	// XSNMSUBQP
-    2449514507U,	// XSNMSUBQPO
+    41779U,	// XSABSDP
+    42669U,	// XSABSQP
+    2147524940U,	// XSADDDP
+    2147526145U,	// XSADDQP
+    2147524683U,	// XSADDQPO
+    2147526498U,	// XSADDSP
+    2147525385U,	// XSCMPEQDP
+    2147526276U,	// XSCMPEQQP
+    2147525353U,	// XSCMPEXPDP
+    2147526254U,	// XSCMPEXPQP
+    2147525002U,	// XSCMPGEDP
+    2147526174U,	// XSCMPGEQP
+    2147525452U,	// XSCMPGTDP
+    2147526326U,	// XSCMPGTQP
+    2147525283U,	// XSCMPODP
+    2147526224U,	// XSCMPOQP
+    2147525516U,	// XSCMPUDP
+    2147526347U,	// XSCMPUQP
+    2147525243U,	// XSCPSGNDP
+    2147526213U,	// XSCPSGNQP
+    42143U,	// XSCVDPHP
+    42586U,	// XSCVDPQP
+    43112U,	// XSCVDPSP
+    40757U,	// XSCVDPSPN
+    44617U,	// XSCVDPSXDS
+    44617U,	// XSCVDPSXDSs
+    45162U,	// XSCVDPSXWS
+    45162U,	// XSCVDPSXWSs
+    44653U,	// XSCVDPUXDS
+    44653U,	// XSCVDPUXDSs
+    45198U,	// XSCVDPUXWS
+    45198U,	// XSCVDPUXWSs
+    41645U,	// XSCVHPDP
+    41655U,	// XSCVQPDP
+    40954U,	// XSCVQPDPO
+    48807U,	// XSCVQPSDZ
+    48928U,	// XSCVQPSQZ
+    49017U,	// XSCVQPSWZ
+    48818U,	// XSCVQPUDZ
+    48939U,	// XSCVQPUQZ
+    49028U,	// XSCVQPUWZ
+    42506U,	// XSCVSDQP
+    41665U,	// XSCVSPDP
+    40705U,	// XSCVSPDPN
+    42639U,	// XSCVSQQP
+    41310U,	// XSCVSXDDP
+    42868U,	// XSCVSXDSP
+    42516U,	// XSCVUDQP
+    42649U,	// XSCVUQQP
+    41332U,	// XSCVUXDDP
+    42890U,	// XSCVUXDSP
+    2147525526U,	// XSDIVDP
+    2147526357U,	// XSDIVQP
+    2147524714U,	// XSDIVQPO
+    2147526920U,	// XSDIVSP
+    2147525333U,	// XSIEXPDP
+    2147526244U,	// XSIEXPQP
+    2449514746U,	// XSMADDADP
+    2449516324U,	// XSMADDASP
+    2449515109U,	// XSMADDMDP
+    2449516606U,	// XSMADDMSP
+    2449516023U,	// XSMADDQP
+    2449514560U,	// XSMADDQPO
+    2147524930U,	// XSMAXCDP
+    2147526114U,	// XSMAXCQP
+    2147525586U,	// XSMAXDP
+    2147525123U,	// XSMAXJDP
+    2147524920U,	// XSMINCDP
+    2147526104U,	// XSMINCQP
+    2147525265U,	// XSMINDP
+    2147525113U,	// XSMINJDP
+    2449514700U,	// XSMSUBADP
+    2449516278U,	// XSMSUBASP
+    2449515063U,	// XSMSUBMDP
+    2449516560U,	// XSMSUBMSP
+    2449515962U,	// XSMSUBQP
+    2449514527U,	// XSMSUBQPO
+    2147525133U,	// XSMULDP
+    2147526204U,	// XSMULQP
+    2147524693U,	// XSMULQPO
+    2147526630U,	// XSMULSP
+    41759U,	// XSNABSDP
+    41759U,	// XSNABSDPs
+    42659U,	// XSNABSQP
+    41416U,	// XSNEGDP
+    42537U,	// XSNEGQP
+    2449514722U,	// XSNMADDADP
+    2449516300U,	// XSNMADDASP
+    2449515085U,	// XSNMADDMDP
+    2449516582U,	// XSNMADDMSP
+    2449516012U,	// XSNMADDQP
+    2449514548U,	// XSNMADDQPO
+    2449514676U,	// XSNMSUBADP
+    2449516254U,	// XSNMSUBASP
+    2449515039U,	// XSNMSUBMDP
+    2449516536U,	// XSNMSUBMSP
+    2449515951U,	// XSNMSUBQP
+    2449514515U,	// XSNMSUBQPO
     39163U,	// XSRDPI
     37029U,	// XSRDPIC
-    40174U,	// XSRDPIM
-    42162U,	// XSRDPIP
-    48827U,	// XSRDPIZ
-    41368U,	// XSREDP
-    42915U,	// XSRESP
+    40182U,	// XSRDPIM
+    42170U,	// XSRDPIP
+    48842U,	// XSRDPIZ
+    41376U,	// XSREDP
+    42923U,	// XSRESP
     335943947U,	// XSRQPI
-    335952424U,	// XSRQPIX
-    335948115U,	// XSRQPXP
-    43179U,	// XSRSP
-    41384U,	// XSRSQRTEDP
-    42931U,	// XSRSQRTESP
-    41818U,	// XSSQRTDP
-    42681U,	// XSSQRTQP
-    41047U,	// XSSQRTQPO
-    43233U,	// XSSQRTSP
-    2147524872U,	// XSSUBDP
-    2147526076U,	// XSSUBQP
-    2147524642U,	// XSSUBQPO
-    2147526450U,	// XSSUBSP
-    2147525527U,	// XSTDIVDP
-    41828U,	// XSTSQRTDP
-    2449514778U,	// XSTSTDCDP
-    2449515973U,	// XSTSTDCQP
-    2449516356U,	// XSTSTDCSP
-    41709U,	// XSXEXPDP
-    42610U,	// XSXEXPQP
-    41426U,	// XSXSIGDP
-    42538U,	// XSXSIGQP
-    41780U,	// XVABSDP
-    43196U,	// XVABSSP
-    2147524941U,	// XVADDDP
-    2147526499U,	// XVADDSP
+    335952439U,	// XSRQPIX
+    335948123U,	// XSRQPXP
+    43187U,	// XSRSP
+    41392U,	// XSRSQRTEDP
+    42939U,	// XSRSQRTESP
+    41826U,	// XSSQRTDP
+    42689U,	// XSSQRTQP
+    41055U,	// XSSQRTQPO
+    43241U,	// XSSQRTSP
+    2147524880U,	// XSSUBDP
+    2147526084U,	// XSSUBQP
+    2147524650U,	// XSSUBQPO
+    2147526458U,	// XSSUBSP
+    2147525535U,	// XSTDIVDP
+    41836U,	// XSTSQRTDP
+    2449514786U,	// XSTSTDCDP
+    2449515981U,	// XSTSTDCQP
+    2449516364U,	// XSTSTDCSP
+    41717U,	// XSXEXPDP
+    42618U,	// XSXEXPQP
+    41434U,	// XSXSIGDP
+    42546U,	// XSXSIGQP
+    41788U,	// XVABSDP
+    43204U,	// XVABSSP
+    2147524949U,	// XVADDDP
+    2147526507U,	// XVADDSP
     2147519184U,	// XVBF16GER2
-    2449514145U,	// XVBF16GER2NN
-    2449515753U,	// XVBF16GER2NP
-    2449514204U,	// XVBF16GER2PN
-    2449515812U,	// XVBF16GER2PP
+    2449514153U,	// XVBF16GER2NN
+    2449515761U,	// XVBF16GER2NP
+    2449514212U,	// XVBF16GER2PN
+    2449515820U,	// XVBF16GER2PP
     2147519184U,	// XVBF16GER2W
-    2449514145U,	// XVBF16GER2WNN
-    2449515753U,	// XVBF16GER2WNP
-    2449514204U,	// XVBF16GER2WPN
-    2449515812U,	// XVBF16GER2WPP
-    2147525388U,	// XVCMPEQDP
+    2449514153U,	// XVBF16GER2WNN
+    2449515761U,	// XVBF16GER2WNP
+    2449514212U,	// XVBF16GER2WPN
+    2449515820U,	// XVBF16GER2WPP
+    2147525396U,	// XVCMPEQDP
     2147517919U,	// XVCMPEQDP_rec
-    2147526802U,	// XVCMPEQSP
+    2147526810U,	// XVCMPEQSP
     2147518013U,	// XVCMPEQSP_rec
-    2147525005U,	// XVCMPGEDP
+    2147525013U,	// XVCMPGEDP
     2147517907U,	// XVCMPGEDP_rec
-    2147526552U,	// XVCMPGESP
+    2147526560U,	// XVCMPGESP
     2147518001U,	// XVCMPGESP_rec
-    2147525455U,	// XVCMPGTDP
+    2147525463U,	// XVCMPGTDP
     2147517939U,	// XVCMPGTDP_rec
-    2147526870U,	// XVCMPGTSP
+    2147526878U,	// XVCMPGTSP
     2147518039U,	// XVCMPGTSP_rec
-    2147525246U,	// XVCPSGNDP
-    2147526732U,	// XVCPSGNSP
-    40736U,	// XVCVBF16SPN
-    43114U,	// XVCVDPSP
-    44614U,	// XVCVDPSXDS
-    45159U,	// XVCVDPSXWS
-    44650U,	// XVCVDPUXDS
-    45195U,	// XVCVDPUXWS
-    43124U,	// XVCVHPSP
+    2147525254U,	// XVCPSGNDP
+    2147526740U,	// XVCPSGNSP
+    40744U,	// XVCVBF16SPN
+    43122U,	// XVCVDPSP
+    44629U,	// XVCVDPSXDS
+    45174U,	// XVCVDPSXWS
+    44665U,	// XVCVDPUXDS
+    45210U,	// XVCVDPUXWS
+    43132U,	// XVCVHPSP
     35608U,	// XVCVSPBF16
-    41667U,	// XVCVSPDP
-    42145U,	// XVCVSPHP
-    44626U,	// XVCVSPSXDS
-    45171U,	// XVCVSPSXWS
-    44662U,	// XVCVSPUXDS
-    45207U,	// XVCVSPUXWS
-    41313U,	// XVCVSXDDP
-    42871U,	// XVCVSXDSP
-    41908U,	// XVCVSXWDP
-    43292U,	// XVCVSXWSP
-    41335U,	// XVCVUXDDP
-    42893U,	// XVCVUXDSP
-    41919U,	// XVCVUXWDP
-    43303U,	// XVCVUXWSP
-    2147525547U,	// XVDIVDP
-    2147526931U,	// XVDIVSP
+    41675U,	// XVCVSPDP
+    42153U,	// XVCVSPHP
+    44641U,	// XVCVSPSXDS
+    45186U,	// XVCVSPSXWS
+    44677U,	// XVCVSPUXDS
+    45222U,	// XVCVSPUXWS
+    41321U,	// XVCVSXDDP
+    42879U,	// XVCVSXDSP
+    41916U,	// XVCVSXWDP
+    43300U,	// XVCVSXWSP
+    41343U,	// XVCVUXDDP
+    42901U,	// XVCVUXDSP
+    41927U,	// XVCVUXWDP
+    43311U,	// XVCVUXWSP
+    2147525555U,	// XVDIVDP
+    2147526939U,	// XVDIVSP
     2147519198U,	// XVF16GER2
-    2449514161U,	// XVF16GER2NN
-    2449515769U,	// XVF16GER2NP
-    2449514220U,	// XVF16GER2PN
-    2449515828U,	// XVF16GER2PP
+    2449514169U,	// XVF16GER2NN
+    2449515777U,	// XVF16GER2NP
+    2449514228U,	// XVF16GER2PN
+    2449515836U,	// XVF16GER2PP
     2147519198U,	// XVF16GER2W
-    2449514161U,	// XVF16GER2WNN
-    2449515769U,	// XVF16GER2WNP
-    2449514220U,	// XVF16GER2WPN
-    2449515828U,	// XVF16GER2WPP
-    2147527665U,	// XVF32GER
-    2449514176U,	// XVF32GERNN
-    2449515784U,	// XVF32GERNP
-    2449514246U,	// XVF32GERPN
-    2449515886U,	// XVF32GERPP
-    2147527665U,	// XVF32GERW
-    2449514176U,	// XVF32GERWNN
-    2449515784U,	// XVF32GERWNP
-    2449514246U,	// XVF32GERWPN
-    2449515886U,	// XVF32GERWPP
-    2147527677U,	// XVF64GER
-    2449514190U,	// XVF64GERNN
-    2449515798U,	// XVF64GERNP
-    2449514260U,	// XVF64GERPN
-    2449515900U,	// XVF64GERPP
-    2147527677U,	// XVF64GERW
-    2449514190U,	// XVF64GERWNN
-    2449515798U,	// XVF64GERWNP
-    2449514260U,	// XVF64GERWPN
-    2449515900U,	// XVF64GERWPP
+    2449514169U,	// XVF16GER2WNN
+    2449515777U,	// XVF16GER2WNP
+    2449514228U,	// XVF16GER2WPN
+    2449515836U,	// XVF16GER2WPP
+    2147527680U,	// XVF32GER
+    2449514184U,	// XVF32GERNN
+    2449515792U,	// XVF32GERNP
+    2449514254U,	// XVF32GERPN
+    2449515894U,	// XVF32GERPP
+    2147527680U,	// XVF32GERW
+    2449514184U,	// XVF32GERWNN
+    2449515792U,	// XVF32GERWNP
+    2449514254U,	// XVF32GERWPN
+    2449515894U,	// XVF32GERWPP
+    2147527692U,	// XVF64GER
+    2449514198U,	// XVF64GERNN
+    2449515806U,	// XVF64GERNP
+    2449514268U,	// XVF64GERPN
+    2449515908U,	// XVF64GERPP
+    2147527692U,	// XVF64GERW
+    2449514198U,	// XVF64GERWNN
+    2449515806U,	// XVF64GERWNP
+    2449514268U,	// XVF64GERWPN
+    2449515908U,	// XVF64GERWPP
     2147519211U,	// XVI16GER2
-    2449515843U,	// XVI16GER2PP
-    2147527940U,	// XVI16GER2S
-    2449515914U,	// XVI16GER2SPP
-    2147527940U,	// XVI16GER2SW
-    2449515914U,	// XVI16GER2SWPP
+    2449515851U,	// XVI16GER2PP
+    2147527955U,	// XVI16GER2S
+    2449515922U,	// XVI16GER2SPP
+    2147527955U,	// XVI16GER2SW
+    2449515922U,	// XVI16GER2SWPP
     2147519211U,	// XVI16GER2W
-    2449515843U,	// XVI16GER2WPP
+    2449515851U,	// XVI16GER2WPP
     2147519345U,	// XVI4GER8
-    2449515872U,	// XVI4GER8PP
+    2449515880U,	// XVI4GER8PP
     2147519345U,	// XVI4GER8W
-    2449515872U,	// XVI4GER8WPP
+    2449515880U,	// XVI4GER8WPP
     2147519224U,	// XVI8GER4
-    2449515858U,	// XVI8GER4PP
-    2449515930U,	// XVI8GER4SPP
+    2449515866U,	// XVI8GER4PP
+    2449515938U,	// XVI8GER4SPP
     2147519224U,	// XVI8GER4W
-    2449515858U,	// XVI8GER4WPP
-    2449515930U,	// XVI8GER4WSPP
-    2147525335U,	// XVIEXPDP
-    2147526782U,	// XVIEXPSP
-    2449514749U,	// XVMADDADP
-    2449516327U,	// XVMADDASP
-    2449515112U,	// XVMADDMDP
-    2449516609U,	// XVMADDMSP
-    2147525587U,	// XVMAXDP
-    2147526962U,	// XVMAXSP
-    2147525266U,	// XVMINDP
-    2147526743U,	// XVMINSP
-    2449514703U,	// XVMSUBADP
-    2449516281U,	// XVMSUBASP
-    2449515066U,	// XVMSUBMDP
-    2449516563U,	// XVMSUBMSP
-    2147525134U,	// XVMULDP
-    2147526631U,	// XVMULSP
-    41761U,	// XVNABSDP
-    43186U,	// XVNABSSP
-    41417U,	// XVNEGDP
-    42955U,	// XVNEGSP
-    2449514726U,	// XVNMADDADP
-    2449516304U,	// XVNMADDASP
-    2449515089U,	// XVNMADDMDP
-    2449516586U,	// XVNMADDMSP
-    2449514680U,	// XVNMSUBADP
-    2449516258U,	// XVNMSUBASP
-    2449515043U,	// XVNMSUBMDP
-    2449516540U,	// XVNMSUBMSP
+    2449515866U,	// XVI8GER4WPP
+    2449515938U,	// XVI8GER4WSPP
+    2147525343U,	// XVIEXPDP
+    2147526790U,	// XVIEXPSP
+    2449514757U,	// XVMADDADP
+    2449516335U,	// XVMADDASP
+    2449515120U,	// XVMADDMDP
+    2449516617U,	// XVMADDMSP
+    2147525595U,	// XVMAXDP
+    2147526970U,	// XVMAXSP
+    2147525274U,	// XVMINDP
+    2147526751U,	// XVMINSP
+    2449514711U,	// XVMSUBADP
+    2449516289U,	// XVMSUBASP
+    2449515074U,	// XVMSUBMDP
+    2449516571U,	// XVMSUBMSP
+    2147525142U,	// XVMULDP
+    2147526639U,	// XVMULSP
+    41769U,	// XVNABSDP
+    43194U,	// XVNABSSP
+    41425U,	// XVNEGDP
+    42963U,	// XVNEGSP
+    2449514734U,	// XVNMADDADP
+    2449516312U,	// XVNMADDASP
+    2449515097U,	// XVNMADDMDP
+    2449516594U,	// XVNMADDMSP
+    2449514688U,	// XVNMSUBADP
+    2449516266U,	// XVNMSUBASP
+    2449515051U,	// XVNMSUBMDP
+    2449516548U,	// XVNMSUBMSP
     39171U,	// XVRDPI
     37038U,	// XVRDPIC
-    40183U,	// XVRDPIM
-    42171U,	// XVRDPIP
-    48836U,	// XVRDPIZ
-    41376U,	// XVREDP
-    42923U,	// XVRESP
+    40191U,	// XVRDPIM
+    42179U,	// XVRDPIP
+    48851U,	// XVRDPIZ
+    41384U,	// XVREDP
+    42931U,	// XVRESP
     39187U,	// XVRSPI
     37047U,	// XVRSPIC
-    40192U,	// XVRSPIM
-    42180U,	// XVRSPIP
-    48845U,	// XVRSPIZ
-    41396U,	// XVRSQRTEDP
-    42943U,	// XVRSQRTESP
-    41850U,	// XVSQRTDP
-    43254U,	// XVSQRTSP
-    2147524881U,	// XVSUBDP
-    2147526459U,	// XVSUBSP
-    2147525537U,	// XVTDIVDP
-    2147526921U,	// XVTDIVSP
+    40200U,	// XVRSPIM
+    42188U,	// XVRSPIP
+    48860U,	// XVRSPIZ
+    41404U,	// XVRSQRTEDP
+    42951U,	// XVRSQRTESP
+    41858U,	// XVSQRTDP
+    43262U,	// XVSQRTSP
+    2147524889U,	// XVSUBDP
+    2147526467U,	// XVSUBSP
+    2147525545U,	// XVTDIVDP
+    2147526929U,	// XVTDIVSP
     36455U,	// XVTLSBB
-    41839U,	// XVTSQRTDP
-    43243U,	// XVTSQRTSP
-    2449514789U,	// XVTSTDCDP
-    2449516367U,	// XVTSTDCSP
-    41719U,	// XVXEXPDP
-    43144U,	// XVXEXPSP
-    41436U,	// XVXSIGDP
-    42964U,	// XVXSIGSP
+    41847U,	// XVTSQRTDP
+    43251U,	// XVTSQRTSP
+    2449514797U,	// XVTSTDCDP
+    2449516375U,	// XVTSTDCSP
+    41727U,	// XVXEXPDP
+    43152U,	// XVXEXPSP
+    41444U,	// XVXSIGDP
+    42972U,	// XVXSIGSP
     2147520534U,	// XXBLENDVB
     2147521521U,	// XXBLENDVD
     2147522345U,	// XXBLENDVH
-    2147530765U,	// XXBLENDVW
+    2147530780U,	// XXBLENDVW
     37591U,	// XXBRD
     38478U,	// XXBRH
-    43658U,	// XXBRQ
-    46764U,	// XXBRW
+    43666U,	// XXBRQ
+    46779U,	// XXBRW
     2147523244U,	// XXEVAL
-    2147530726U,	// XXEXTRACTUW
-    2147523604U,	// XXGENPCVBM
-    2147523676U,	// XXGENPCVDM
-    2147523803U,	// XXGENPCVHM
-    2147524069U,	// XXGENPCVWM
-    2449520488U,	// XXINSERTW
+    2147530741U,	// XXEXTRACTUW
+    2147523612U,	// XXGENPCVBM
+    2147523684U,	// XXGENPCVDM
+    2147523811U,	// XXGENPCVHM
+    2147524077U,	// XXGENPCVWM
+    2449520503U,	// XXINSERTW
     2147521163U,	// XXLAND
     2147520608U,	// XXLANDC
-    2147529585U,	// XXLEQV
-    2382410609U,	// XXLEQVOnes
+    2147529600U,	// XXLEQV
+    2382410624U,	// XXLEQVOnes
     2147521171U,	// XXLNAND
-    2147527791U,	// XXLNOR
-    2147527784U,	// XXLOR
+    2147527806U,	// XXLNOR
+    2147527799U,	// XXLOR
     2147520724U,	// XXLORC
-    2147527784U,	// XXLORf
-    2147527825U,	// XXLXOR
-    2382408849U,	// XXLXORdpz
-    2382408849U,	// XXLXORspz
-    2382408849U,	// XXLXORz
+    2147527799U,	// XXLORf
+    2147527840U,	// XXLXOR
+    2382408864U,	// XXLXORdpz
+    2382408864U,	// XXLXORspz
+    2382408864U,	// XXLXORz
     1478728U,	// XXMFACC
     1478728U,	// XXMFACCW
-    2147530081U,	// XXMRGHW
-    2147530133U,	// XXMRGLW
+    2147530096U,	// XXMRGHW
+    2147530148U,	// XXMRGLW
     1085521U,	// XXMTACC
     1085521U,	// XXMTACCW
-    2147523975U,	// XXPERM
+    2147523983U,	// XXPERM
     2147522484U,	// XXPERMDI
     2147522484U,	// XXPERMDIs
-    2147527775U,	// XXPERMR
-    2147531472U,	// XXPERMX
+    2147527790U,	// XXPERMR
+    2147531487U,	// XXPERMX
     2147523317U,	// XXSEL
-    1097325U,	// XXSETACCZ
-    1097325U,	// XXSETACCZW
+    1097340U,	// XXSETACCZ
+    1097340U,	// XXSETACCZW
     2147522996U,	// XXSLDWI
     2147522996U,	// XXSLDWIs
-    1140898021U,	// XXSPLTI32DX
+    1140898036U,	// XXSPLTI32DX
     1174441621U,	// XXSPLTIB
-    41446U,	// XXSPLTIDP
-    46467U,	// XXSPLTIW
-    2147530571U,	// XXSPLTW
-    2147530571U,	// XXSPLTWs
+    41454U,	// XXSPLTIDP
+    46482U,	// XXSPLTIW
+    2147530586U,	// XXSPLTW
+    2147530586U,	// XXSPLTWs
     2148012093U,	// gBC
     2148011065U,	// gBCA
-    25939069U,	// gBCAat
-    2148019430U,	// gBCCTR
-    2148014935U,	// gBCCTRL
+    25939084U,	// gBCAat
+    2148019445U,	// gBCCTR
+    2148014943U,	// gBCCTRL
     2148014781U,	// gBCL
     2148011360U,	// gBCLA
-    25939085U,	// gBCLAat
-    2148019235U,	// gBCLR
-    2148014911U,	// gBCLRL
-    26987784U,	// gBCLat
-    26987674U,	// gBCat
+    25939100U,	// gBCLAat
+    2148019250U,	// gBCLR
+    2148014919U,	// gBCLRL
+    26987799U,	// gBCLat
+    2148019114U,	// gBCTAR
+    2148014911U,	// gBCTARL
+    26987689U,	// gBCat
   };
 
   static const uint16_t OpInfo1[] = {
@@ -8091,6 +8095,8 @@ static MnemonicBitsInfo getMnemonic(MCInst *MI, SStream *O) {
     144U,	// gBCLR
     144U,	// gBCLRL
     0U,	// gBCLat
+    32U,	// gBCTAR
+    32U,	// gBCTARL
     0U,	// gBCat
   };
 
@@ -11119,6 +11125,8 @@ static MnemonicBitsInfo getMnemonic(MCInst *MI, SStream *O) {
     0U,	// gBCLR
     0U,	// gBCLRL
     0U,	// gBCLat
+    0U,	// gBCTAR
+    0U,	// gBCTARL
     0U,	// gBCat
   };
 
@@ -12024,7 +12032,7 @@ static void printInstruction(MCInst *MI, uint64_t Address, SStream *O) {
 /// for the specified register.
 static const char *getRegisterName(unsigned RegNo) {
 #ifndef CAPSTONE_DIET
-  CS_ASSERT_RET_VAL(RegNo && RegNo < 580 && "Invalid register number!", NULL);
+  CS_ASSERT_RET_VAL(RegNo && RegNo < 581 && "Invalid register number!", NULL);
 
   static const char AsmStrs[] = {
   /* 0 */ "**ROUNDING MODE**\0"
@@ -12427,14 +12435,15 @@ static const char *getRegisterName(unsigned RegNo) {
   /* 2272 */ "v9\0"
   /* 2275 */ "dmrrow9\0"
   /* 2283 */ "vrsave\0"
-  /* 2290 */ "spefscr\0"
-  /* 2298 */ "xer\0"
-  /* 2302 */ "lr\0"
-  /* 2305 */ "ctr\0"
+  /* 2290 */ "tar\0"
+  /* 2294 */ "spefscr\0"
+  /* 2302 */ "xer\0"
+  /* 2306 */ "lr\0"
+  /* 2309 */ "ctr\0"
 };
   static const uint16_t RegAsmOffset[] = {
-    36, 2298, 2305, 18, 2302, 0, 2290, 2283, 2298, 55, 282, 528, 781, 997, 
-    1230, 1426, 1653, 1849, 36, 326, 563, 825, 1032, 1268, 1455, 1691, 1878, 2305, 
+    36, 2302, 2309, 18, 2306, 0, 2294, 2283, 2302, 55, 282, 528, 781, 997,
+    1230, 1426, 1653, 1849, 36, 326, 563, 825, 1032, 1268, 1455, 1691, 1878, 2309,
     330, 567, 829, 1036, 1272, 1459, 1695, 1882, 342, 579, 841, 1048, 1284, 1471, 
     1707, 1894, 2109, 2275, 99, 385, 633, 884, 1102, 1327, 1525, 1750, 1948, 2152, 
     154, 429, 688, 928, 1157, 1371, 1580, 1794, 2003, 2196, 209, 473, 708, 942, 
@@ -12448,7 +12457,7 @@ static const char *getRegisterName(unsigned RegNo) {
     18, 299, 798, 1247, 1670, 2078, 61, 595, 1064, 1487, 1910, 116, 650, 1119, 
     1542, 1965, 171, 278, 524, 777, 993, 1226, 1422, 1649, 1845, 2072, 2247, 53, 
     350, 587, 849, 1056, 1292, 1479, 1715, 1902, 2117, 108, 394, 642, 893, 1111, 
-    1336, 1534, 1759, 1957, 2161, 163, 438, 2302, 323, 560, 822, 1029, 1265, 1452, 
+    1336, 1534, 1759, 1957, 2161, 163, 438, 2306, 323, 560, 822, 1029, 1265, 1452,
     1688, 1875, 2096, 2262, 82, 368, 616, 867, 1085, 1310, 1508, 1733, 1931, 2135, 
     137, 412, 671, 911, 1140, 1354, 1563, 1777, 1986, 2179, 192, 456, 327, 564, 
     826, 1033, 1269, 1456, 1692, 1879, 2099, 2265, 86, 372, 620, 871, 1089, 1314, 
@@ -12474,7 +12483,7 @@ static const char *getRegisterName(unsigned RegNo) {
     1481, 54, 1057, 1903, 643, 1535, 164, 352, 1294, 2119, 850, 1716, 395, 1337, 
     2162, 55, 1058, 1904, 588, 1480, 109, 1112, 1958, 851, 1717, 351, 1293, 2118, 
     894, 1760, 439, 327, 826, 1269, 1692, 2099, 86, 620, 1089, 1512, 1935, 141, 
-    675, 1144, 1567, 1990, 196, 
+    675, 1144, 1567, 1990, 196, 2290,
   };
 
   CS_ASSERT_RET_VAL(*(AsmStrs+RegAsmOffset[RegNo-1]) &&
@@ -12615,7 +12624,9 @@ static bool printAliasInstr(MCInst *MI, uint64_t Address, SStream *OS) {
     {PPC_gBCLR, 582, 17 },
     {PPC_gBCLRL, 599, 17 },
     {PPC_gBCLat, 616, 8 },
-    {PPC_gBCat, 624, 8 },
+    {PPC_gBCTAR, 624, 1 },
+    {PPC_gBCTARL, 625, 1 },
+    {PPC_gBCat, 626, 8 },
   {0},  };
 
   static const AliasPattern Patterns[] = {
@@ -13368,15 +13379,19 @@ static bool printAliasInstr(MCInst *MI, uint64_t Address, SStream *OS) {
     {6437, 1927, 4, 3 },
     {6449, 1930, 4, 3 },
     {6460, 1933, 4, 3 },
-    // PPC_gBCat - 624
-    {6472, 1936, 4, 3 },
-    {6491, 1939, 4, 3 },
-    {6510, 1942, 4, 3 },
-    {6519, 1945, 4, 3 },
-    {6529, 1948, 4, 3 },
-    {6539, 1951, 4, 3 },
-    {6550, 1954, 4, 3 },
-    {6560, 1957, 4, 3 },
+    // PPC_gBCTAR - 624
+    {6472, 1936, 3, 4 },
+    // PPC_gBCTARL - 625
+    {6477, 1940, 3, 4 },
+    // PPC_gBCat - 626
+    {6483, 1944, 4, 3 },
+    {6502, 1947, 4, 3 },
+    {6521, 1950, 4, 3 },
+    {6530, 1953, 4, 3 },
+    {6540, 1956, 4, 3 },
+    {6550, 1959, 4, 3 },
+    {6561, 1962, 4, 3 },
+    {6571, 1965, 4, 3 },
   {0},  };
 
   static const AliasPatternCond Conds[] = {
@@ -15940,35 +15955,45 @@ static bool printAliasInstr(MCInst *MI, uint64_t Address, SStream *OS) {
     {AliasPatternCond_K_Imm, (uint32_t)24},
     {AliasPatternCond_K_Imm, (uint32_t)2},
     {AliasPatternCond_K_Reg, PPC_CR0LT},
-    // (gBCat u5imm:$bo, 3, crbitrc:$bi, condbrtarget:$dst) - 1936
+    // (gBCTAR 20, CR0LT, 0) - 1936
+    {AliasPatternCond_K_Imm, (uint32_t)20},
+    {AliasPatternCond_K_Reg, PPC_CR0LT},
+    {AliasPatternCond_K_Imm, (uint32_t)0},
+    {AliasPatternCond_K_Feature, PPC_FeatureISA2_07},
+    // (gBCTARL 20, CR0LT, 0) - 1940
+    {AliasPatternCond_K_Imm, (uint32_t)20},
+    {AliasPatternCond_K_Reg, PPC_CR0LT},
+    {AliasPatternCond_K_Imm, (uint32_t)0},
+    {AliasPatternCond_K_Feature, PPC_FeatureISA2_07},
+    // (gBCat u5imm:$bo, 3, crbitrc:$bi, condbrtarget:$dst) - 1944
     {AliasPatternCond_K_Ignore, 0},
     {AliasPatternCond_K_Imm, (uint32_t)3},
     {AliasPatternCond_K_RegClass, PPC_CRBITRCRegClassID},
-    // (gBCat u5imm:$bo, 2, crbitrc:$bi, condbrtarget:$dst) - 1939
+    // (gBCat u5imm:$bo, 2, crbitrc:$bi, condbrtarget:$dst) - 1947
     {AliasPatternCond_K_Ignore, 0},
     {AliasPatternCond_K_Imm, (uint32_t)2},
     {AliasPatternCond_K_RegClass, PPC_CRBITRCRegClassID},
-    // (gBCat 18, 0, CR0LT, condbrtarget:$dst) - 1942
+    // (gBCat 18, 0, CR0LT, condbrtarget:$dst) - 1950
     {AliasPatternCond_K_Imm, (uint32_t)18},
     {AliasPatternCond_K_Imm, (uint32_t)0},
     {AliasPatternCond_K_Reg, PPC_CR0LT},
-    // (gBCat 16, 0, CR0LT, condbrtarget:$dst) - 1945
+    // (gBCat 16, 0, CR0LT, condbrtarget:$dst) - 1953
     {AliasPatternCond_K_Imm, (uint32_t)16},
     {AliasPatternCond_K_Imm, (uint32_t)0},
     {AliasPatternCond_K_Reg, PPC_CR0LT},
-    // (gBCat 27, 3, CR0LT, condbrtarget:$dst) - 1948
+    // (gBCat 27, 3, CR0LT, condbrtarget:$dst) - 1956
     {AliasPatternCond_K_Imm, (uint32_t)27},
     {AliasPatternCond_K_Imm, (uint32_t)3},
     {AliasPatternCond_K_Reg, PPC_CR0LT},
-    // (gBCat 25, 3, CR0LT, condbrtarget:$dst) - 1951
+    // (gBCat 25, 3, CR0LT, condbrtarget:$dst) - 1959
     {AliasPatternCond_K_Imm, (uint32_t)25},
     {AliasPatternCond_K_Imm, (uint32_t)3},
     {AliasPatternCond_K_Reg, PPC_CR0LT},
-    // (gBCat 26, 2, CR0LT, condbrtarget:$dst) - 1954
+    // (gBCat 26, 2, CR0LT, condbrtarget:$dst) - 1962
     {AliasPatternCond_K_Imm, (uint32_t)26},
     {AliasPatternCond_K_Imm, (uint32_t)2},
     {AliasPatternCond_K_Reg, PPC_CR0LT},
-    // (gBCat 24, 2, CR0LT, condbrtarget:$dst) - 1957
+    // (gBCat 24, 2, CR0LT, condbrtarget:$dst) - 1965
     {AliasPatternCond_K_Imm, (uint32_t)24},
     {AliasPatternCond_K_Imm, (uint32_t)2},
     {AliasPatternCond_K_Reg, PPC_CR0LT},
@@ -16528,14 +16553,16 @@ static bool printAliasInstr(MCInst *MI, uint64_t Address, SStream *OS) {
     /* 6437 */ "bdnzl+ $\xFF\x04\x02\0"
     /* 6449 */ "bdzl- $\xFF\x04\x02\0"
     /* 6460 */ "bdnzl- $\xFF\x04\x02\0"
-    /* 6472 */ "bc+ $\xFF\x01\x09, $\x03, $\xFF\x04\x02\0"
-    /* 6491 */ "bc- $\xFF\x01\x09, $\x03, $\xFF\x04\x02\0"
-    /* 6510 */ "bdz $\xFF\x04\x02\0"
-    /* 6519 */ "bdnz $\xFF\x04\x02\0"
-    /* 6529 */ "bdz+ $\xFF\x04\x02\0"
-    /* 6539 */ "bdnz+ $\xFF\x04\x02\0"
-    /* 6550 */ "bdz- $\xFF\x04\x02\0"
-    /* 6560 */ "bdnz- $\xFF\x04\x02\0"
+    /* 6472 */ "btar\0"
+    /* 6477 */ "btarl\0"
+    /* 6483 */ "bc+ $\xFF\x01\x09, $\x03, $\xFF\x04\x02\0"
+    /* 6502 */ "bc- $\xFF\x01\x09, $\x03, $\xFF\x04\x02\0"
+    /* 6521 */ "bdz $\xFF\x04\x02\0"
+    /* 6530 */ "bdnz $\xFF\x04\x02\0"
+    /* 6540 */ "bdz+ $\xFF\x04\x02\0"
+    /* 6550 */ "bdnz+ $\xFF\x04\x02\0"
+    /* 6561 */ "bdz- $\xFF\x04\x02\0"
+    /* 6571 */ "bdnz- $\xFF\x04\x02\0"
   ;
 
 #ifndef NDEBUG

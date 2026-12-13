@@ -23269,8 +23269,24 @@
   #endif
 },
 {
+  /* bctar $BO, $BI, $BH */
+  PPC_gBCTAR /* 3024 */, PPC_INS_BCTAR,
+  #ifndef CAPSTONE_DIET
+    { PPC_REG_TAR, 0 }, { 0 }, { PPC_GRP_JUMP, PPC_FEATURE_ISISA2_07, 0 }, 1, 1, { .ppc = { PPC_INSN_FORM_XLFORM_2 }}
+
+  #endif
+},
+{
+  /* bctarl $BO, $BI, $BH */
+  PPC_gBCTARL /* 3025 */, PPC_INS_BCTARL,
+  #ifndef CAPSTONE_DIET
+    { PPC_REG_TAR, 0 }, { PPC_REG_LR, 0 }, { PPC_GRP_CALL, PPC_FEATURE_ISISA2_07, 0 }, 1, 1, { .ppc = { PPC_INSN_FORM_XLFORM_2 }}
+
+  #endif
+},
+{
   /* bc$at $BO, $BI, $BD */
-  PPC_gBCat /* 3024 */, PPC_INS_BC,
+  PPC_gBCat /* 3026 */, PPC_INS_BC,
   #ifndef CAPSTONE_DIET
     { PPC_REG_CTR, PPC_REG_RM, 0 }, { PPC_REG_CTR, 0 }, { PPC_GRP_JUMP, PPC_GRP_BRANCH_RELATIVE, 0 }, 1, 0, { .ppc = { PPC_INSN_FORM_BFORM_3_AT }}
 
