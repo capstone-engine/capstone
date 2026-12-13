@@ -329,6 +329,7 @@ Nonetheless, we hope this additional information is useful to you.
 - New `cmake` option to choose between fat and thin binary for Apple.
 - Cross compilation support improved.
 - The static library (e.g., libcapstone.a) is now built with PIC to allow linking into shared libraries or PIE binaries.
+- Added an opt-in Doxygen CMake target (`CAPSTONE_BUILD_DOCS=ON`, `cmake --build build --target docs`) to generate HTML API documentation.
 
 **Code quality**
 
