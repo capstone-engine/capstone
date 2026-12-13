@@ -4,6 +4,7 @@
 #include "../../include/capstone/capstone.h"
 #include "../../utils.h"
 #include "unit_test.h"
+#include <inttypes.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -97,10 +98,83 @@ static bool test_arm_mode_switch(void)
 	return cs_close(&handle) == CS_ERR_OK && result;
 }
 
+static bool test_iter_alias_reset(void)
+{
+	if (cs_support(CS_SUPPORT_DIET))
+		return true;
+
+	const struct {
+		cs_arch arch;
+		cs_mode mode;
+		bool skipdata;
+		uint8_t code[8];
+		size_t size;
+		bool alias[2];
+	} cases[] = {
+		// b 0x10 (alias of beq $zero, $zero), then beq $v0, $v1, 0x10
+		{ CS_ARCH_MIPS,
+		  CS_MODE_MIPS32 | CS_MODE_BIG_ENDIAN,
+		  false,
+		  { 0x10, 0x00, 0x00, 0x03, 0x10, 0x43, 0x00, 0x02 },
+		  8,
+		  { true, false } },
+		// nop: the x86 printer never writes is_alias
+		{ CS_ARCH_X86, CS_MODE_32, false, { 0x90 }, 1, { false } },
+		// .byte: the skipdata path does not run the printer
+		{ CS_ARCH_ARM,
+		  CS_MODE_ARM,
+		  true,
+		  { 0xff, 0xff, 0xff, 0xff },
+		  4,
+		  { false } },
+	};
+	const uint64_t stale_alias_id = 0x5a5a;
+	bool result = true;
+	for (size_t c = 0; c < ARR_SIZE(cases); ++c) {
+		if (!cs_support(cases[c].arch))
+			continue;
+		csh handle;
+		if (cs_open(cases[c].arch, cases[c].mode, &handle) != CS_ERR_OK)
+			return false;
+		if (cases[c].skipdata)
+			cs_option(handle, CS_OPT_SKIPDATA, CS_OPT_ON);
+		cs_insn *insn = cs_malloc(handle);
+		const uint8_t *p = cases[c].code;
+		size_t size = cases[c].size;
+		uint64_t address = 0x1000;
+		size_t i = 0;
+		while (true) {
+			// Stale values from an earlier instruction or malloc.
+			insn->is_alias = true;
+			insn->alias_id = stale_alias_id;
+			if (!cs_disasm_iter(handle, &p, &size, &address, insn))
+				break;
+			bool alias = i < ARR_SIZE(cases[c].alias) &&
+				     cases[c].alias[i];
+			uint64_t id = insn->alias_id;
+			bool id_ok = alias ? id != 0 && id != stale_alias_id :
+					     id == 0;
+			if (insn->is_alias != alias || !id_ok) {
+				printf("iter case %zu step %zu: %s %s, is_alias %d, alias_id %" PRIu64
+				       "\n",
+				       c, i, insn->mnemonic, insn->op_str,
+				       insn->is_alias, insn->alias_id);
+				result = false;
+			}
+			++i;
+		}
+		cs_free(insn, 1);
+		if (cs_close(&handle) != CS_ERR_OK || size != 0)
+			result = false;
+	}
+	return result;
+}
+
 int main()
 {
 	bool result = true;
 	result &= test_arm_mode_switch();
+	result &= test_iter_alias_reset();
 	result &= test_cs_mem_setup_fail();
 
 	if (result) {
