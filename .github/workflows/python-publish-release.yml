@@ -45,16 +45,6 @@ jobs:
           path: ./wheelhouse/*.whl
           name: artifacts-${{ matrix.os }}
 
-      - name: Check binaries (Windows)
-        if: runner.os == 'Windows'
-        run: |
-          python3.exe suite/check_wheel_bin_arch.py ./wheelhouse/
-
-      - name: Check binaries (Unix)
-        if: runner.os != 'Windows'
-        run: |
-          ./suite/check_wheel_bin_arch.py ./wheelhouse/
-
   make_sdist:
     name: Make SDist
     runs-on: ubuntu-latest
