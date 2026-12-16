@@ -47,3 +47,12 @@ foreach(TSRC ${INTEGRATION_TEST_SRC})
     add_test(NAME "valgrind_integration_${TBIN}" COMMAND ${VALGRIND_BIN} --leak-check=full --error-exitcode=1 $<TARGET_FILE:${TBIN}>)
   endif()
 endforeach()
+
+if(CAPSTONE_BUILD_CSTOOL AND NOT CAPSTONE_BUILD_DIET)
+  find_package(Python3 COMPONENTS Interpreter)
+  if(Python3_Interpreter_FOUND)
+    add_test(NAME integration_cstool_output
+      COMMAND Python3::Interpreter "${TESTS_INTEGRATION_DIR}/test_cstool.py" $<TARGET_FILE:cstool>
+    )
+  endif()
+endif()
