@@ -299,7 +299,9 @@ def main() -> int:
     # 1. Check -v version output and enabled architectures
     ver = run_cstool(cstool_bin, ["-v"])
     if ver.returncode != 0 or "cstool for Capstone Disassembler," not in ver.stdout:
-        failures.append(f"version check failed (rc={ver.returncode}): {ver.stdout!r} {ver.stderr!r}")
+        failures.append(
+            f"version check failed (rc={ver.returncode}): {ver.stdout!r} {ver.stderr!r}"
+        )
         print("\n".join(failures), file=sys.stderr)
         return 1
 
