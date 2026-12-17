@@ -1,3 +1,19 @@
+!# issue 3216
+!# CS_ARCH_X86, CS_MODE_64, CS_OPT_DETAIL
+0xf0,0x48,0x0f,0xb1,0x35,0x00,0x00,0x00,0x00 == lock cmpxchg qword ptr [rip], rsi ; operands[0].access: READ | WRITE ; operands[1].access: READ ; Registers read: rax rip rsi ; Registers modified: rax rflags
+
+!# issue 3216
+!# CS_ARCH_X86, CS_MODE_64, CS_OPT_DETAIL
+0x0f,0xb1,0xda == cmpxchg edx, ebx ; operands[0].access: READ | WRITE ; Registers read: eax edx ebx ; Registers modified: eax rflags edx
+
+!# issue 3216
+!# CS_ARCH_X86, CS_MODE_64, CS_OPT_DETAIL
+0x0f,0xc7,0x0e == cmpxchg8b qword ptr [rsi] ; operands[0].access: READ | WRITE ; Registers read: eax ebx ecx edx rsi ; Registers modified: eax edx rflags
+
+!# issue 3216
+!# CS_ARCH_X86, CS_MODE_64, CS_OPT_DETAIL
+0xf0,0x48,0x0f,0xc7,0x0e == lock cmpxchg16b xmmword ptr [rsi] ; operands[0].access: READ | WRITE ; Registers read: rax rbx rcx rdx rsi ; Registers modified: rax rdx rflags
+
 !# issue 2062 repz Prefix
 !# CS_ARCH_X86, CS_MODE_64, CS_OPT_DETAIL
 0xf3,0xc3 == repz ret ; Prefix:0xf3 0x00 0x00 0x00
