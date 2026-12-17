@@ -59,14 +59,14 @@ bool Mips_getFeatureBits(unsigned int mode, unsigned int feature)
 		       (CS_MODE_MIPS3 | CS_MODE_MIPS4 | CS_MODE_MIPS5 |
 			CS_MODE_MIPS64 | CS_MODE_MIPS64R2 | CS_MODE_MIPS64R3 |
 			CS_MODE_MIPS64R5 | CS_MODE_MIPS64R6 | CS_MODE_OCTEON |
-			CS_MODE_OCTEONP);
+			CS_MODE_OCTEONP | CS_MODE_MIPS_EE);
 	case Mips_FeatureFP64Bit:
 		return mode &
 		       (CS_MODE_MIPS32R6 | CS_MODE_MIPS3 | CS_MODE_MIPS4 |
 			CS_MODE_MIPS5 | CS_MODE_MIPS32R2 | CS_MODE_MIPS32R3 |
 			CS_MODE_MIPS32R5 | CS_MODE_MIPS64 | CS_MODE_MIPS64R2 |
 			CS_MODE_MIPS64R3 | CS_MODE_MIPS64R5 | CS_MODE_MIPS64R6 |
-			CS_MODE_OCTEON | CS_MODE_OCTEONP);
+			CS_MODE_OCTEON | CS_MODE_OCTEONP | CS_MODE_MIPS_EE);
 	case Mips_FeatureNaN2008:
 		return mode & (CS_MODE_MIPS32R6 | CS_MODE_MIPS64R6);
 	case Mips_FeatureAbs2008:
@@ -78,7 +78,7 @@ bool Mips_getFeatureBits(unsigned int mode, unsigned int feature)
 			CS_MODE_MIPS32R6 | CS_MODE_MIPS3 | CS_MODE_MIPS4 |
 			CS_MODE_MIPS5 | CS_MODE_MIPS64 | CS_MODE_MIPS64R2 |
 			CS_MODE_MIPS64R3 | CS_MODE_MIPS64R5 | CS_MODE_MIPS64R6 |
-			CS_MODE_OCTEON | CS_MODE_OCTEONP);
+			CS_MODE_OCTEON | CS_MODE_OCTEONP | CS_MODE_MIPS_EE);
 	case Mips_FeatureMips2:
 		return mode &
 		       (CS_MODE_MIPS2 | CS_MODE_MIPS32 | CS_MODE_MIPS32R2 |
@@ -86,27 +86,28 @@ bool Mips_getFeatureBits(unsigned int mode, unsigned int feature)
 			CS_MODE_MIPS3 | CS_MODE_MIPS4 | CS_MODE_MIPS5 |
 			CS_MODE_MIPS64 | CS_MODE_MIPS64R2 | CS_MODE_MIPS64R3 |
 			CS_MODE_MIPS64R5 | CS_MODE_MIPS64R6 | CS_MODE_OCTEON |
-			CS_MODE_OCTEONP);
+			CS_MODE_OCTEONP | CS_MODE_MIPS_EE);
 	case Mips_FeatureMips3_32:
 		return mode &
 		       (CS_MODE_MIPS32 | CS_MODE_MIPS32R2 | CS_MODE_MIPS32R3 |
 			CS_MODE_MIPS32R5 | CS_MODE_MIPS32R6 | CS_MODE_MIPS3 |
 			CS_MODE_MIPS4 | CS_MODE_MIPS5 | CS_MODE_MIPS64 |
 			CS_MODE_MIPS64R2 | CS_MODE_MIPS64R3 | CS_MODE_MIPS64R5 |
-			CS_MODE_MIPS64R6 | CS_MODE_OCTEON | CS_MODE_OCTEONP);
+			CS_MODE_MIPS64R6 | CS_MODE_OCTEON | CS_MODE_OCTEONP |
+			CS_MODE_MIPS_EE);
 	case Mips_FeatureMips3_32r2:
 		return mode &
 		       (CS_MODE_MIPS32R2 | CS_MODE_MIPS32R3 | CS_MODE_MIPS32R5 |
 			CS_MODE_MIPS32R6 | CS_MODE_MIPS3 | CS_MODE_MIPS4 |
 			CS_MODE_MIPS5 | CS_MODE_MIPS64 | CS_MODE_MIPS64R2 |
 			CS_MODE_MIPS64R3 | CS_MODE_MIPS64R5 | CS_MODE_MIPS64R6 |
-			CS_MODE_OCTEON | CS_MODE_OCTEONP);
+			CS_MODE_OCTEON | CS_MODE_OCTEONP | CS_MODE_MIPS_EE);
 	case Mips_FeatureMips3:
 		return mode &
 		       (CS_MODE_MIPS3 | CS_MODE_MIPS4 | CS_MODE_MIPS5 |
 			CS_MODE_MIPS64 | CS_MODE_MIPS64R2 | CS_MODE_MIPS64R3 |
 			CS_MODE_MIPS64R5 | CS_MODE_MIPS64R6 | CS_MODE_OCTEON |
-			CS_MODE_OCTEONP);
+			CS_MODE_OCTEONP | CS_MODE_MIPS_EE);
 	case Mips_FeatureMips4_32:
 		return mode &
 		       (CS_MODE_MIPS32 | CS_MODE_MIPS32R2 | CS_MODE_MIPS32R3 |
@@ -188,6 +189,8 @@ bool Mips_getFeatureBits(unsigned int mode, unsigned int feature)
 		return mode & (CS_MODE_OCTEON | CS_MODE_OCTEONP);
 	case Mips_FeatureCnMipsP:
 		return mode & CS_MODE_OCTEONP;
+	case Mips_FeatureEmotionEngineExtension:
+		return mode & CS_MODE_MIPS_EE;
 	case Mips_FeaturePTR64Bit:
 		return mode & CS_MODE_MIPS_PTR64;
 	case Mips_FeatureSoftFloat:
@@ -1456,6 +1459,8 @@ static DecodeStatus getInstruction(MCInst *Instr, uint64_t *Size,
 	bool IsMips16 = Mips_getFeatureBits(mode, Mips_FeatureMips16);
 	bool IsCnMips = Mips_getFeatureBits(mode, Mips_FeatureCnMips);
 	bool IsCnMipsP = Mips_getFeatureBits(mode, Mips_FeatureCnMipsP);
+	bool IsEmotionEngine =
+		Mips_getFeatureBits(mode, Mips_FeatureEmotionEngineExtension);
 	bool IsFP64 = Mips_getFeatureBits(mode, Mips_FeatureFP64Bit);
 	bool IsGP64 = Mips_getFeatureBits(mode, Mips_FeatureGP64Bit);
 	bool IsPTR64 = Mips_getFeatureBits(mode, Mips_FeaturePTR64Bit);
@@ -1682,6 +1687,13 @@ static DecodeStatus getInstruction(MCInst *Instr, uint64_t *Size,
 	if (IsMips2 && IsPTR64) {
 		Result = decodeInstruction_4(DecoderTableMips32_64_PTR6432,
 					     Instr, Insn, Address, NULL);
+		if (Result != MCDisassembler_Fail)
+			return Result;
+	}
+
+	if (IsEmotionEngine) {
+		Result = decodeInstruction_4(DecoderTableEmotionEngine32, Instr,
+					     Insn, Address, NULL);
 		if (Result != MCDisassembler_Fail)
 			return Result;
 	}

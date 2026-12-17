@@ -16,6 +16,7 @@ typedef struct {
 	char *mem_base;
 	int64_t mem_disp;
 	tbool is_reglist;
+	uint8_t size;
 } TestDetailMipsOp;
 
 static const cyaml_schema_field_t test_detail_mips_op_mapping_schema[] = {
@@ -34,6 +35,7 @@ static const cyaml_schema_field_t test_detail_mips_op_mapping_schema[] = {
 			mem_disp),
 	CYAML_FIELD_INT("is_reglist", CYAML_FLAG_OPTIONAL, TestDetailMipsOp,
 			is_reglist),
+	CYAML_FIELD_UINT("size", CYAML_FLAG_OPTIONAL, TestDetailMipsOp, size),
 	CYAML_FIELD_END
 };
 

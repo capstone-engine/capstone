@@ -396,6 +396,8 @@ static struct {
 	  CS_MODE_OCTEONP },
 	{ "octeonp", "Octeon+ cnMIPS", CS_ARCH_MIPS,
 	  CS_MODE_OCTEONP | CS_MODE_BIG_ENDIAN },
+	{ "ee", "Emotion Engine (R5900), little endian", CS_ARCH_MIPS,
+	  CS_MODE_MIPS_EE },
 	{ "nanomips", "nanoMIPS", CS_ARCH_MIPS, CS_MODE_NANOMIPS },
 	{ "nms1", "nanoMIPS Subset", CS_ARCH_MIPS, CS_MODE_NMS1 },
 	{ "i7200", "nanoMIPS i7200", CS_ARCH_MIPS, CS_MODE_I7200 },

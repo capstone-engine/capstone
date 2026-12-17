@@ -1432,6 +1432,8 @@ def test_expected_mips(actual: CsInsn, expected: dict) -> bool:
         if aop.type == MIPS_OP_REG:
             if not compare_reg(actual, aop.reg, eop.get("reg"), "reg"):
                 return False
+            if not compare_uint8(aop.size, eop.get("size"), "size"):
+                return False
         elif aop.type == MIPS_OP_IMM:
             if not compare_uint64(aop.imm, eop.get("imm"), "imm"):
                 return False
