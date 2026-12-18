@@ -69,6 +69,22 @@ all_tests = (
         (CS_ARCH_ARC, CS_MODE_LITTLE_ENDIAN, ARC_CODE, "ARC", None),
         )
 
+
+def test_disasm_iter_with_detail():
+    code = b"\x48\x89\xd8\x90"
+    expected = [(0x1000, 3, "mov", "rax, rbx"), (0x1003, 1, "nop", "")]
+
+    md = Cs(CS_ARCH_X86, CS_MODE_64)
+    md.detail = True
+    assert list(md.disasm_iter(code, 0x1000)) == expected
+
+    md = Cs(CS_ARCH_X86, CS_MODE_64)
+    it = md.disasm_iter(code, 0x1000)
+    assert next(it) == expected[0]
+    md.detail = True
+    assert list(it) == expected[1:]
+
+
 # ## Test class Cs
 def test_class():
     errors = []
@@ -95,6 +111,7 @@ def test_class():
     return errors
 
 if __name__ == '__main__':
+    test_disasm_iter_with_detail()
     if test_class():
         print("Some errors happened. Please check the output")
         exit(1)

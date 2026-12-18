@@ -935,6 +935,7 @@ _setup_prototype(
     ctypes.c_size_t,
     ctypes.POINTER(ctypes.POINTER(_cs_insn)),
 )
+_setup_prototype(_cs, "cs_malloc", ctypes.POINTER(_cs_insn), ctypes.c_size_t)
 _setup_prototype(
     _cs,
     "cs_disasm_iter",
@@ -1811,7 +1812,6 @@ class Cs(object):
         if self._diet:
             # Diet engine cannot provide @mnemonic & @op_str
             raise CsError(CS_ERR_DIET)
-        insn = _cs_insn()
         size = ctypes.c_size_t(len(code))
 
         # Pass a bytearray by reference
@@ -1826,19 +1826,33 @@ class Cs(object):
         # the typical auto conversion, so we have to cast it here.
         code = ctypes.cast(code, ctypes.POINTER(ctypes.c_char))
         address = ctypes.c_uint64(offset)
-        while _cs.cs_disasm_iter(
-            self.csh,
-            ctypes.byref(code),
-            ctypes.byref(size),
-            ctypes.byref(address),
-            ctypes.byref(insn),
-        ):
-            yield (
-                insn.address,
-                insn.size,
-                insn.mnemonic.decode("ascii"),
-                insn.op_str.decode("ascii"),
-            )
+
+        while size.value:
+            insn = _cs.cs_malloc(self.csh)
+            if not insn:
+                raise CsError(self.errno())
+            try:
+                current = insn.contents
+                while _cs.cs_disasm_iter(
+                    self.csh,
+                    ctypes.byref(code),
+                    ctypes.byref(size),
+                    ctypes.byref(address),
+                    insn,
+                ):
+                    yield (
+                        current.address,
+                        current.size,
+                        current.mnemonic.decode("ascii"),
+                        current.op_str.decode("ascii"),
+                    )
+                    # Enabling detail between yields requires a new instruction slot.
+                    if self._detail and not current.detail:
+                        break
+                else:
+                    return
+            finally:
+                _cs.cs_free(insn, 1)
 
     # Light function to disassemble binary. This is about 20% faster than disasm() because
     # unlike disasm(), disasm_lite() only return tuples of (address, size, mnemonic, op_str),
