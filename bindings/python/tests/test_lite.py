@@ -59,8 +59,15 @@ all_tests = (
         )
 
 
-# ## Test cs_disasm_quick()
 def test_cs_disasm_quick():
+    insns = list(cs_disasm_quick(CS_ARCH_X86, CS_MODE_64, X86_CODE64, 0x1000, count=1))
+    assert len(insns) == 1
+    insn = insns[0]
+    assert (insn.mnemonic, insn.op_str) == ("push", "rbp")
+    assert insn.insn_name() == "push"
+
+
+def test_cs_disasm_lite():
     for (arch, mode, code, comment, syntax) in all_tests:
         print('*' * 40)
         print("Platform: %s" % comment)
@@ -97,9 +104,8 @@ def test_class():
     return errors
 
 
-# test_cs_disasm_quick()
-# print "*" * 40
 if __name__ == '__main__':
+    test_cs_disasm_quick()
     if test_class():
         print("Some errors happened. Please check the output")
         exit(1)

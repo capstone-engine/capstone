@@ -9,6 +9,7 @@ import test_riscv_sysreg
 import test_riscv_reg_access
 
 errors = []
+test_lite.test_cs_disasm_quick()
 errors.extend(test_lite.test_class())
 errors.extend(test_iter.test_class())
 errors.extend(test_skipdata.test_class())

@@ -1019,48 +1019,8 @@ def cs_support(query):
     return _cs.cs_support(query)
 
 
-# dummy class resembling Cs class, just for cs_disasm_quick()
-# this class only need to be referenced to via 2 fields: @csh & @arch
-class _dummy_cs(object):
-    def __init__(self, csh, arch):
-        self.csh = csh
-        self.arch = arch
-        self._detail = False
-
-
-# Quick & dirty Python function to disasm raw binary code
-# This function return CsInsn objects
-# NOTE: you might want to use more efficient Cs class & its methods.
 def cs_disasm_quick(arch, mode, code, offset, count=0):
-    # verify version compatibility with the core before doing anything
-    (major, minor, _combined) = cs_version()
-    if major != CS_API_MAJOR or minor != CS_API_MINOR:
-        # our binding version is different from the core's API version
-        raise CsError(CS_ERR_VERSION)
-
-    csh = ctypes.c_size_t()
-    status = _cs.cs_open(arch, mode, ctypes.byref(csh))
-    if status != CS_ERR_OK:
-        raise CsError(status)
-
-    all_insn = ctypes.POINTER(_cs_insn)()
-    res = _cs.cs_disasm(csh, code, len(code), offset, count, ctypes.byref(all_insn))
-    if res > 0:
-        try:
-            for i in range(res):
-                yield CsInsn(_dummy_cs(csh, arch), all_insn[i])
-        finally:
-            _cs.cs_free(all_insn, res)
-    else:
-        status = _cs.cs_errno(csh)
-        if status != CS_ERR_OK:
-            raise CsError(status)
-        return
-        yield
-
-    status = _cs.cs_close(ctypes.byref(csh))
-    if status != CS_ERR_OK:
-        raise CsError(status)
+    yield from Cs(arch, mode).disasm(code, offset, count)
 
 
 # Another quick, but lighter function to disasm raw binary code.
