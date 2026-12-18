@@ -180,6 +180,11 @@ static void patch_cs_details(MCInst *MI)
 		/* fall-thru */
 	case Mips_UDIV: /// divu $$zero, $rs, $rt
 		/* fall-thru */
+	/* Emotion Engine only */
+	case Mips_DIV1: /// div1 $$zero, $rs, $rt
+		/* fall-thru */
+	case Mips_DIVU1: /// divu1 $$zero, $rs, $rt
+		/* fall-thru */
 	/* microMIPS only */
 	case Mips_SDIV_MM: /// div $$zero, $rs, $rt
 		/* fall-thru */

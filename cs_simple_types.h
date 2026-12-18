@@ -885,4 +885,42 @@ static inline unsigned getVectorMinNumElements(cs_data_type SimpleTy)
 	}
 }
 
+/// Returns the size of a scalar or fixed length vector type in bits.
+/// Returns 0 for all other types.
+static inline unsigned getSizeInBits(cs_data_type SimpleTy)
+{
+	switch (SimpleTy) {
+	default:
+		break;
+	case CS_DATA_TYPE_i1:
+		return 1;
+	case CS_DATA_TYPE_i2:
+		return 2;
+	case CS_DATA_TYPE_i4:
+		return 4;
+	case CS_DATA_TYPE_i8:
+		return 8;
+	case CS_DATA_TYPE_i16:
+	case CS_DATA_TYPE_bf16:
+	case CS_DATA_TYPE_f16:
+		return 16;
+	case CS_DATA_TYPE_i32:
+	case CS_DATA_TYPE_f32:
+		return 32;
+	case CS_DATA_TYPE_i64:
+	case CS_DATA_TYPE_f64:
+		return 64;
+	case CS_DATA_TYPE_f80:
+		return 80;
+	case CS_DATA_TYPE_i128:
+	case CS_DATA_TYPE_f128:
+	case CS_DATA_TYPE_ppcf128:
+		return 128;
+	}
+	if (isFixedLengthVector(SimpleTy))
+		return getSizeInBits(getVectorElementType(SimpleTy)) *
+		       getVectorMinNumElements(SimpleTy);
+	return 0;
+}
+
 #endif // CS_SIMPLE_TYPES_H

@@ -144,6 +144,7 @@ static const cs_enum_id_map test_mode_map[] = {
 	{ .str = "CS_MODE_MIPS64R3", .val = CS_MODE_MIPS64R3 },
 	{ .str = "CS_MODE_MIPS64R5", .val = CS_MODE_MIPS64R5 },
 	{ .str = "CS_MODE_MIPS64R6", .val = CS_MODE_MIPS64R6 },
+	{ .str = "CS_MODE_MIPS_EE", .val = CS_MODE_MIPS_EE },
 	{ .str = "CS_MODE_MIPS_NOFLOAT", .val = CS_MODE_MIPS_NOFLOAT },
 	{ .str = "CS_MODE_MIPS_PTR64", .val = CS_MODE_MIPS_PTR64 },
 	{ .str = "CS_MODE_MODERN_AIX_AS", .val = CS_MODE_MODERN_AIX_AS },

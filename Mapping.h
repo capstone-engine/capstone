@@ -12,6 +12,7 @@
 #include <stddef.h>
 #endif
 #include "cs_priv.h"
+#include "cs_simple_types.h"
 #include <assert.h>
 #include <string.h>
 
@@ -78,6 +79,22 @@ const cs_ac_type mapping_get_op_access(MCInst *MI, unsigned OpNum,
 				      sizeof(insn_operands[0]))
 #else
 #define map_get_op_access(MI, OpNum) CS_AC_INVALID
+#endif
+
+/// Only usable by `auto-sync` archs!
+const cs_data_type mapping_get_op_dtype(MCInst *MI, unsigned OpNum,
+					const map_insn_ops *insn_ops_map,
+					size_t map_size);
+
+/// Macro for easier access of operand data types from the map.
+/// Assumes the istruction operands map is called "insn_operands"
+/// Only usable by `auto-sync` archs!
+#ifndef CAPSTONE_DIET
+#define map_get_op_dtype(MI, OpNum) \
+	mapping_get_op_dtype(MI, OpNum, (const map_insn_ops *)insn_operands, \
+			     sizeof(insn_operands) / sizeof(insn_operands[0]))
+#else
+#define map_get_op_dtype(MI, OpNum) CS_DATA_TYPE_INVALID_SIMPLE_VALUE_TYPE
 #endif
 
 ///< Map for ids to their string

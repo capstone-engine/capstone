@@ -244,6 +244,7 @@ typedef enum cs_mode {
 	CS_MODE_I7200 = ((1 << 22) | CS_MODE_NANOMIPS), ///< nanoMips I7200
 	CS_MODE_MIPS_NOFLOAT = 1 << 23, ///< Disable floating points ops
 	CS_MODE_MIPS_PTR64 = 1 << 24, ///< Mips pointers are 64-bit
+	CS_MODE_MIPS_EE = 1 << 25, ///< Emotion Engine (R5900) Support
 	CS_MODE_MICRO32R3 =
 		(CS_MODE_MICRO | CS_MODE_MIPS32R3), ///< microMips32r3
 	CS_MODE_MICRO32R6 =

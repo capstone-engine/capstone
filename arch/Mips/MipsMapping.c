@@ -307,6 +307,8 @@ static void Mips_set_detail_op_reg(MCInst *MI, unsigned OpNum, mips_reg Reg,
 	Mips_get_detail_op(MI, 0)->type = MIPS_OP_REG;
 	Mips_get_detail_op(MI, 0)->reg = Reg;
 	Mips_get_detail_op(MI, 0)->is_reglist = is_reglist;
+	Mips_get_detail_op(MI, 0)->size =
+		getSizeInBits(map_get_op_dtype(MI, OpNum)) / 8;
 	Mips_get_detail_op(MI, 0)->access = map_get_op_access(MI, OpNum);
 	Mips_inc_op_count(MI);
 }

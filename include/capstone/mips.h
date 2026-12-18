@@ -691,6 +691,7 @@ typedef struct cs_mips_op {
 	};
 	bool is_reglist; ///< defines if the register is part of a list
 	bool is_unsigned; ///< when true, the immediate value is unsigned
+	uint8_t size; ///< size of a REG operand in bytes, 0 if unknown
 
 	/// How is this operand accessed? (READ, WRITE or READ|WRITE)
 	/// NOTE: this field is irrelevant if engine is compiled in DIET mode.

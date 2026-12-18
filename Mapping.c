@@ -349,6 +349,21 @@ const cs_ac_type mapping_get_op_access(MCInst *MI, unsigned OpNum,
 	return access;
 }
 
+/// Returns the first data type of the operand from the mapping table.
+/// Operands whose register class has several types list all of them,
+/// but they are of the same size.
+const cs_data_type mapping_get_op_dtype(MCInst *MI, unsigned OpNum,
+					const map_insn_ops *insn_ops_map,
+					size_t map_size)
+{
+	assert(MI);
+	assert(MI->Opcode < map_size);
+	assert(OpNum < sizeof(insn_ops_map[MI->Opcode].ops) /
+			       sizeof(insn_ops_map[MI->Opcode].ops[0]));
+
+	return insn_ops_map[MI->Opcode].ops[OpNum].dtypes[0];
+}
+
 /// Returns the operand at detail->arch.operands[op_count + offset]
 /// Or NULL if detail is not set or the offset would be out of bounds.
 #define DEFINE_get_detail_op(arch, ARCH, ARCH_UPPER) \

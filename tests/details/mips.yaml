@@ -324,3 +324,2921 @@ test_cases:
                 type: MIPS_OP_MEM
                 mem_base: zero
                 mem_disp: -0x393
+  -
+    input:
+      bytes: [ 0x1a, 0x00, 0x85, 0x70, 0x1b, 0x00, 0x85, 0x70, 0x10, 0x00, 0xa4, 0x78, 0x20, 0x10, 0x85, 0x70, 0x21, 0x10, 0x85, 0x70, 0x10, 0x10, 0x00, 0x70, 0x12, 0x10, 0x00, 0x70, 0x28, 0x10, 0x00, 0x00, 0x11, 0x00, 0x80, 0x70, 0x13, 0x00, 0x80, 0x70, 0x29, 0x00, 0x80, 0x00, 0x05, 0x00, 0x98, 0x04, 0x05, 0x00, 0x99, 0x04, 0x18, 0x10, 0x85, 0x70, 0x19, 0x10, 0x85, 0x70, 0x68, 0x11, 0x04, 0x70, 0x68, 0x10, 0x04, 0x70, 0x08, 0x12, 0x85, 0x70, 0x08, 0x11, 0x85, 0x70, 0x08, 0x16, 0x85, 0x70, 0x08, 0x15, 0x85, 0x70, 0x08, 0x14, 0x85, 0x70, 0x28, 0x16, 0x85, 0x70, 0x28, 0x15, 0x85, 0x70, 0x28, 0x14, 0x85, 0x70, 0x08, 0x10, 0x85, 0x70, 0x28, 0x11, 0x85, 0x70, 0x89, 0x14, 0x85, 0x70, 0xa8, 0x12, 0x85, 0x70, 0xa8, 0x11, 0x85, 0x70, 0xa8, 0x10, 0x85, 0x70, 0x88, 0x12, 0x85, 0x70, 0x88, 0x11, 0x85, 0x70, 0x88, 0x10, 0x85, 0x70, 0xe9, 0x16, 0x04, 0x70, 0x89, 0x13, 0x85, 0x70, 0xa9, 0x13, 0x85, 0x70, 0x49, 0x07, 0x85, 0x70, 0x69, 0x03, 0x85, 0x70, 0x49, 0x03, 0x85, 0x70, 0xa9, 0x16, 0x04, 0x70, 0xa9, 0x17, 0x04, 0x70, 0x89, 0x16, 0x04, 0x70, 0x89, 0x17, 0x04, 0x70, 0x88, 0x17, 0x04, 0x70, 0x88, 0x16, 0x85, 0x70, 0x88, 0x15, 0x85, 0x70, 0x88, 0x14, 0x85, 0x70, 0xa8, 0x16, 0x85, 0x70, 0xa8, 0x15, 0x85, 0x70, 0xa8, 0x14, 0x85, 0x70, 0x49, 0x14, 0x85, 0x70, 0x49, 0x15, 0x85, 0x70, 0xa9, 0x12, 0x85, 0x70, 0x89, 0x12, 0x85, 0x70, 0x04, 0x10, 0x80, 0x70, 0x09, 0x14, 0x85, 0x70, 0x29, 0x10, 0x85, 0x70, 0x09, 0x10, 0x85, 0x70, 0xc8, 0x11, 0x85, 0x70, 0xc8, 0x10, 0x85, 0x70, 0x09, 0x12, 0x00, 0x70, 0xf0, 0x10, 0x00, 0x70, 0x30, 0x10, 0x00, 0x70, 0x30, 0x11, 0x00, 0x70, 0xb0, 0x10, 0x00, 0x70, 0x70, 0x10, 0x00, 0x70, 0x49, 0x12, 0x00, 0x70, 0xe8, 0x11, 0x85, 0x70, 0xe8, 0x10, 0x85, 0x70, 0x09, 0x15, 0x85, 0x70, 0x09, 0x11, 0x85, 0x70, 0x29, 0x02, 0x80, 0x70, 0x31, 0x00, 0x80, 0x70, 0x69, 0x02, 0x80, 0x70, 0x09, 0x17, 0x85, 0x70, 0x29, 0x13, 0x85, 0x70, 0x09, 0x13, 0x85, 0x70, 0xe9, 0x14, 0x85, 0x70, 0xa9, 0x14, 0x85, 0x70, 0xc8, 0x17, 0x04, 0x70, 0xc8, 0x16, 0x85, 0x70, 0xc8, 0x15, 0x85, 0x70, 0xc8, 0x14, 0x85, 0x70, 0xc9, 0x16, 0x04, 0x70, 0xc9, 0x17, 0x04, 0x70, 0xf4, 0x10, 0x04, 0x70, 0x89, 0x10, 0x85, 0x70, 0xfc, 0x10, 0x04, 0x70, 0xf7, 0x10, 0x04, 0x70, 0xe9, 0x10, 0x85, 0x70, 0xff, 0x10, 0x04, 0x70, 0xf6, 0x10, 0x04, 0x70, 0xc9, 0x10, 0x85, 0x70, 0xfe, 0x10, 0x04, 0x70, 0x48, 0x12, 0x85, 0x70, 0x48, 0x11, 0x85, 0x70, 0x48, 0x16, 0x85, 0x70, 0x48, 0x15, 0x85, 0x70, 0x48, 0x14, 0x85, 0x70, 0x68, 0x16, 0x85, 0x70, 0x68, 0x15, 0x85, 0x70, 0x68, 0x14, 0x85, 0x70, 0x48, 0x10, 0x85, 0x70, 0xc9, 0x14, 0x85, 0x70, 0xe8, 0x16, 0x85, 0x70, 0x10, 0x00, 0xa4, 0x7c ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_OPT_DETAIL, CS_MODE_MIPS_EE ]
+      address: 0x0
+    expected:
+      insns:
+      -
+        asm_text: "div1 $zero, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: zero
+                access: CS_AC_WRITE
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+          regs_read: [ a0, a1 ]
+          regs_write: [ hi1, lo1, zero ]
+      -
+        asm_text: "divu1 $zero, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: zero
+                access: CS_AC_WRITE
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+          regs_read: [ a0, a1 ]
+          regs_write: [ hi1, lo1, zero ]
+      -
+        asm_text: "lq $a0, 0x10($a1)"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_MEM
+                mem_base: a1
+                mem_disp: 0x10
+                access: CS_AC_READ
+          regs_read: [ a1 ]
+          regs_write: [ a0 ]
+      -
+        asm_text: "madd1 $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+          regs_read: [ hi1, lo1, a0, a1 ]
+          regs_write: [ hi1, lo1, v0 ]
+      -
+        asm_text: "maddu1 $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+          regs_read: [ hi1, lo1, a0, a1 ]
+          regs_write: [ hi1, lo1, v0 ]
+      -
+        asm_text: "mfhi1 $v0"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 8
+          regs_read: [ hi1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "mflo1 $v0"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 8
+          regs_read: [ lo1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "mfsa $v0"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 8
+          regs_read: [ sa ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "mthi1 $a0"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 8
+          regs_read: [ a0 ]
+          regs_write: [ hi1 ]
+      -
+        asm_text: "mtlo1 $a0"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 8
+          regs_read: [ a0 ]
+          regs_write: [ lo1 ]
+      -
+        asm_text: "mtsa $a0"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 8
+          regs_read: [ a0 ]
+          regs_write: [ sa ]
+      -
+        asm_text: "mtsab $a0, 5"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 8
+              -
+                type: MIPS_OP_IMM
+                imm: 0x5
+          regs_read: [ a0 ]
+          regs_write: [ sa ]
+      -
+        asm_text: "mtsah $a0, 5"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 8
+              -
+                type: MIPS_OP_IMM
+                imm: 0x5
+          regs_read: [ a0 ]
+          regs_write: [ sa ]
+      -
+        asm_text: "mult1 $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+          regs_read: [ a0, a1 ]
+          regs_write: [ hi1, lo1, v0 ]
+      -
+        asm_text: "multu1 $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+          regs_read: [ a0, a1 ]
+          regs_write: [ hi1, lo1, v0 ]
+      -
+        asm_text: "pabsh $v0, $a0"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "pabsw $v0, $a0"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "paddb $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "paddh $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "paddsb $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "paddsh $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "paddsw $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "paddub $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "padduh $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "padduw $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "paddw $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "padsbh $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "pand $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "pceqb $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "pceqh $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "pceqw $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "pcgtb $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "pcgth $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "pcgtw $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "pcpyh $v0, $a0"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "pcpyld $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 8
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 8
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "pcpyud $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "pdivbw $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 4
+          regs_read: [ a0, a1 ]
+          regs_write: [ ac0, ac0, hi1, lo1 ]
+      -
+        asm_text: "pdivuw $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ ac0, ac0, hi1, lo1 ]
+      -
+        asm_text: "pdivw $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ ac0, ac0, hi1, lo1 ]
+      -
+        asm_text: "pexch $v0, $a0"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "pexcw $v0, $a0"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "pexeh $v0, $a0"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "pexew $v0, $a0"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "pext5 $v0, $a0"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "pextlb $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 8
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 8
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "pextlh $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 8
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 8
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "pextlw $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 8
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 8
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "pextub $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "pextuh $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "pextuw $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "phmadh $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ ac0, ac0, hi1, lo1, v0 ]
+      -
+        asm_text: "phmsbh $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ ac0, ac0, hi1, lo1, v0 ]
+      -
+        asm_text: "pinteh $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "pinth $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 8
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "plzcw $v0, $a0"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 8
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 8
+          regs_read: [ a0 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "pmaddh $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ ac0, ac0, hi1, lo1, a0, a1 ]
+          regs_write: [ ac0, ac0, hi1, lo1, v0 ]
+      -
+        asm_text: "pmadduw $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ ac0, ac0, hi1, lo1, a0, a1 ]
+          regs_write: [ ac0, ac0, hi1, lo1, v0 ]
+      -
+        asm_text: "pmaddw $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ ac0, ac0, hi1, lo1, a0, a1 ]
+          regs_write: [ ac0, ac0, hi1, lo1, v0 ]
+      -
+        asm_text: "pmaxh $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "pmaxw $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "pmfhi $v0"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+          regs_read: [ ac0, hi1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "pmfhl.lh $v0"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+          regs_read: [ ac0, ac0, hi1, lo1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "pmfhl.lw $v0"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+          regs_read: [ ac0, ac0, hi1, lo1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "pmfhl.sh $v0"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+          regs_read: [ ac0, ac0, hi1, lo1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "pmfhl.slw $v0"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+          regs_read: [ ac0, ac0, hi1, lo1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "pmfhl.uw $v0"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+          regs_read: [ ac0, ac0, hi1, lo1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "pmflo $v0"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+          regs_read: [ ac0, lo1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "pminh $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "pminw $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "pmsubh $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ ac0, ac0, hi1, lo1, a0, a1 ]
+          regs_write: [ ac0, ac0, hi1, lo1, v0 ]
+      -
+        asm_text: "pmsubw $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ ac0, ac0, hi1, lo1, a0, a1 ]
+          regs_write: [ ac0, ac0, hi1, lo1, v0 ]
+      -
+        asm_text: "pmthi $a0"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0 ]
+          regs_write: [ ac0, hi1 ]
+      -
+        asm_text: "pmthl.lw $a0"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0 ]
+          regs_write: [ ac0, ac0, hi1, lo1 ]
+      -
+        asm_text: "pmtlo $a0"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0 ]
+          regs_write: [ ac0, lo1 ]
+      -
+        asm_text: "pmulth $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ ac0, ac0, hi1, lo1, v0 ]
+      -
+        asm_text: "pmultuw $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ ac0, ac0, hi1, lo1, v0 ]
+      -
+        asm_text: "pmultw $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ ac0, ac0, hi1, lo1, v0 ]
+      -
+        asm_text: "pnor $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "por $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "ppac5 $v0, $a0"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "ppacb $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "ppach $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "ppacw $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "prevh $v0, $a0"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "prot3w $v0, $a0"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "psllh $v0, $a0, 3"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_IMM
+                imm: 0x3
+                access: CS_AC_READ
+          regs_read: [ a0 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "psllvw $v0, $a1, $a0"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a1, a0 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "psllw $v0, $a0, 3"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_IMM
+                imm: 0x3
+                access: CS_AC_READ
+          regs_read: [ a0 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "psrah $v0, $a0, 3"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_IMM
+                imm: 0x3
+                access: CS_AC_READ
+          regs_read: [ a0 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "psravw $v0, $a1, $a0"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a1, a0 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "psraw $v0, $a0, 3"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_IMM
+                imm: 0x3
+                access: CS_AC_READ
+          regs_read: [ a0 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "psrlh $v0, $a0, 3"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_IMM
+                imm: 0x3
+                access: CS_AC_READ
+          regs_read: [ a0 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "psrlvw $v0, $a1, $a0"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a1, a0 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "psrlw $v0, $a0, 3"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_IMM
+                imm: 0x3
+                access: CS_AC_READ
+          regs_read: [ a0 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "psubb $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "psubh $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "psubsb $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "psubsh $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "psubsw $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "psubub $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "psubuh $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "psubuw $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "psubw $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "pxor $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "qfsrv $v0, $a0, $a1"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: v0
+                access: CS_AC_WRITE
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_REG
+                reg: a1
+                access: CS_AC_READ
+                size: 16
+          regs_read: [ sa, a0, a1 ]
+          regs_write: [ v0 ]
+      -
+        asm_text: "sq $a0, 0x10($a1)"
+        details:
+          mips:
+            operands:
+              -
+                type: MIPS_OP_REG
+                reg: a0
+                access: CS_AC_READ
+                size: 16
+              -
+                type: MIPS_OP_MEM
+                mem_base: a1
+                mem_disp: 0x10
+                access: CS_AC_WRITE
+          regs_read: [ a0, a1 ]
+  -
+    input:
+      bytes: [ 0x1a, 0x00, 0x85, 0x70, 0x1b, 0x00, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x20, 0x10, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x21, 0x10, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x10, 0x10, 0x00, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x12, 0x10, 0x00, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x28, 0x10, 0x00, 0x00 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x11, 0x00, 0x80, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x13, 0x00, 0x80, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x29, 0x00, 0x80, 0x00 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x05, 0x00, 0x98, 0x04 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x05, 0x00, 0x99, 0x04 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x18, 0x10, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x19, 0x10, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x68, 0x11, 0x04, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x68, 0x10, 0x04, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x08, 0x12, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x08, 0x11, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x08, 0x16, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x08, 0x15, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x08, 0x14, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x28, 0x16, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x28, 0x15, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x28, 0x14, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x08, 0x10, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x28, 0x11, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x89, 0x14, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0xa8, 0x12, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0xa8, 0x11, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0xa8, 0x10, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x88, 0x12, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x88, 0x11, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x88, 0x10, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0xe9, 0x16, 0x04, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x89, 0x13, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0xa9, 0x13, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x49, 0x07, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x69, 0x03, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x49, 0x03, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0xa9, 0x16, 0x04, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0xa9, 0x17, 0x04, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x89, 0x16, 0x04, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x89, 0x17, 0x04, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x88, 0x17, 0x04, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x88, 0x16, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x88, 0x15, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x88, 0x14, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0xa8, 0x16, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0xa8, 0x15, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0xa8, 0x14, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x49, 0x14, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x49, 0x15, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0xa9, 0x12, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x89, 0x12, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x04, 0x10, 0x80, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x09, 0x14, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x29, 0x10, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x09, 0x10, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0xc8, 0x11, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0xc8, 0x10, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x09, 0x12, 0x00, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0xf0, 0x10, 0x00, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x30, 0x10, 0x00, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x30, 0x11, 0x00, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0xb0, 0x10, 0x00, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x70, 0x10, 0x00, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x49, 0x12, 0x00, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0xe8, 0x11, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0xe8, 0x10, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x09, 0x15, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x09, 0x11, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x29, 0x02, 0x80, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x31, 0x00, 0x80, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x69, 0x02, 0x80, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x09, 0x17, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x29, 0x13, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x09, 0x13, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0xe9, 0x14, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0xa9, 0x14, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0xc8, 0x17, 0x04, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0xc8, 0x16, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0xc8, 0x15, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0xc8, 0x14, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0xc9, 0x16, 0x04, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0xc9, 0x17, 0x04, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0xf4, 0x10, 0x04, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x89, 0x10, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0xfc, 0x10, 0x04, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0xf7, 0x10, 0x04, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0xe9, 0x10, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0xff, 0x10, 0x04, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0xf6, 0x10, 0x04, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0xc9, 0x10, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0xfe, 0x10, 0x04, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x48, 0x12, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x48, 0x11, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x48, 0x16, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x48, 0x15, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x48, 0x14, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x68, 0x16, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x68, 0x15, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x68, 0x14, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x48, 0x10, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0xc9, 0x14, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0xe8, 0x16, 0x85, 0x70 ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
+  -
+    input:
+      bytes: [ 0x10, 0x00, 0xa4, 0x7c ]
+      arch: "CS_ARCH_MIPS"
+      options: [ CS_MODE_MIPS3 ]
+      address: 0x0
+    expected:
+      insns: []
