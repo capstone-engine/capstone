@@ -11,6 +11,7 @@ import test_riscv_reg_access
 errors = []
 errors.extend(test_lite.test_class())
 errors.extend(test_iter.test_class())
+test_iter.test_disasm_iter_with_detail()
 errors.extend(test_skipdata.test_class())
 errors.extend(test_customized_mnem.test())
 errors.extend(test_compatibility_layer.test_compatibility())
