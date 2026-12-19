@@ -217,6 +217,7 @@ set(HEADERS_ENGINE
     MCInst.h
     MCInstrDesc.h
     MCInstPrinter.h
+    MCInstPrinterAlias.h
     MCRegisterInfo.h
     SStream.h
     utils.h

@@ -54,13 +54,10 @@
 
 #define DEBUG_TYPE "asm-printer"
 
-static void printCustomAliasOperand(MCInst *MI, uint64_t Address,
-				    unsigned OpIdx, unsigned PrintMethodIdx,
-				    SStream *OS);
 static inline void printRegName(SStream *O, MCRegister Reg);
 static inline void printOperand(MCInst *MI, unsigned OpNo, SStream *O);
 // Include the auto-generated portion of the assembly writer.
-#define PRINT_ALIAS_INSTR
+#include "../../MCInstPrinterAlias.h"
 #include "RISCVGenAsmWriter.inc"
 
 // Print architectural register names rather than the ABI names (such as x2

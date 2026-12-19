@@ -30,6 +30,16 @@ env:
   MSAN_OPTIONS: "halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1"
 
 jobs:
+  Diet:
+    name: Clang Diet build
+    runs-on: ubuntu-24.04
+    steps:
+    - uses: actions/checkout@v7
+    - name: Build all architectures in Diet mode
+      run: |
+        cmake -S . -B build -DCMAKE_C_COMPILER=clang -DCMAKE_BUILD_TYPE=Release -DCAPSTONE_BUILD_DIET=ON
+        cmake --build build --parallel 2
+
   Linux:
     runs-on: ${{ matrix.config.os }}
     name: ${{ matrix.config.name }}
