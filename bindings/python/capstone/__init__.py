@@ -1020,48 +1020,8 @@ def cs_support(query):
     return _cs.cs_support(query)
 
 
-# dummy class resembling Cs class, just for cs_disasm_quick()
-# this class only need to be referenced to via 2 fields: @csh & @arch
-class _dummy_cs(object):
-    def __init__(self, csh, arch):
-        self.csh = csh
-        self.arch = arch
-        self._detail = False
-
-
-# Quick & dirty Python function to disasm raw binary code
-# This function return CsInsn objects
-# NOTE: you might want to use more efficient Cs class & its methods.
 def cs_disasm_quick(arch, mode, code, offset, count=0):
-    # verify version compatibility with the core before doing anything
-    (major, minor, _combined) = cs_version()
-    if major != CS_API_MAJOR or minor != CS_API_MINOR:
-        # our binding version is different from the core's API version
-        raise CsError(CS_ERR_VERSION)
-
-    csh = ctypes.c_size_t()
-    status = _cs.cs_open(arch, mode, ctypes.byref(csh))
-    if status != CS_ERR_OK:
-        raise CsError(status)
-
-    all_insn = ctypes.POINTER(_cs_insn)()
-    res = _cs.cs_disasm(csh, code, len(code), offset, count, ctypes.byref(all_insn))
-    if res > 0:
-        try:
-            for i in range(res):
-                yield CsInsn(_dummy_cs(csh, arch), all_insn[i])
-        finally:
-            _cs.cs_free(all_insn, res)
-    else:
-        status = _cs.cs_errno(csh)
-        if status != CS_ERR_OK:
-            raise CsError(status)
-        return
-        yield
-
-    status = _cs.cs_close(ctypes.byref(csh))
-    if status != CS_ERR_OK:
-        raise CsError(status)
+    yield from _CsHandle(arch, mode).disasm(code, offset, count)
 
 
 # Another quick, but lighter function to disasm raw binary code.
@@ -1532,13 +1492,14 @@ class CsInsn(object):
         return (regs_read, regs_write)
 
 
-class Cs(object):
+# Instructions keep the handle alive for name lookups after disassembly.
+class _CsHandle:
+    _diet = cs_support(CS_SUPPORT_DIET)
+    _detail = False
+
     def __init__(self, arch, mode):
-        # verify version compatibility with the core before doing anything
-        (major, minor, _combined) = cs_version()
-        if major != CS_API_MAJOR or minor != CS_API_MINOR:
-            self.csh = None
-            # our binding version is different from the core's API version
+        self.csh = None
+        if _cs.cs_version(None, None) != version_bind()[2]:
             raise CsError(CS_ERR_VERSION)
 
         self.arch, self._mode = arch, mode
@@ -1547,6 +1508,44 @@ class Cs(object):
         if status != CS_ERR_OK:
             self.csh = None
             raise CsError(status)
+
+    # destructor to be called automatically when object is destroyed.
+    def __del__(self):
+        if self.csh:
+            try:
+                status = _cs.cs_close(ctypes.byref(self.csh))
+                if status != CS_ERR_OK:
+                    raise CsError(status)
+            except:  # _cs might be pulled from under our feet
+                pass
+
+    def disasm(self, code, offset, count=0):
+        all_insn = ctypes.POINTER(_cs_insn)()
+        if isinstance(code, bytes):
+            size = len(code)
+        else:
+            view = memoryview(code)
+            size = view.nbytes
+            if view.readonly or not view.c_contiguous or not size:
+                code = view.tobytes()
+            else:
+                code = ctypes.byref(ctypes.c_char.from_buffer(view))
+        res = _cs.cs_disasm(self.csh, code, size, offset, count, ctypes.byref(all_insn))
+        if res > 0:
+            try:
+                for i in range(res):
+                    yield CsInsn(self, all_insn[i])
+            finally:
+                _cs.cs_free(all_insn, res)
+        else:
+            status = _cs.cs_errno(self.csh)
+            if status != CS_ERR_OK:
+                raise CsError(status)
+
+
+class Cs(_CsHandle):
+    def __init__(self, arch, mode):
+        super().__init__(arch, mode)
 
         try:
             from . import ccapstone
@@ -1562,11 +1561,9 @@ class Cs(object):
         else:
             self._syntax = None
 
-        self._detail = False  # by default, do not produce instruction details
         self._imm_unsigned = (
             False  # by default, print immediate operands as signed numbers
         )
-        self._diet = cs_support(CS_SUPPORT_DIET)
         self._x86reduce = cs_support(CS_SUPPORT_X86_REDUCE)
 
         # default mnemonic for SKIPDATA
@@ -1576,16 +1573,6 @@ class Cs(object):
         # because C code uses it by reference
         self._skipdata_opt = _cs_opt_skipdata()
         self._skipdata = False
-
-    # destructor to be called automatically when object is destroyed.
-    def __del__(self):
-        if self.csh:
-            try:
-                status = _cs.cs_close(ctypes.byref(self.csh))
-                if status != CS_ERR_OK:
-                    raise CsError(status)
-            except:  # _cs might be pulled from under our feet
-                pass
 
     def option(self, opt_type, opt_value):
         status = _cs.cs_option(self.csh, opt_type, opt_value)
@@ -1778,30 +1765,6 @@ class Cs(object):
             raise CsError(CS_ERR_DIET)
 
         return _ascii_name_or_default(_cs.cs_group_name(self.csh, group_id), default)
-
-    # Disassemble binary & return disassembled instructions in CsInsn objects
-    def disasm(self, code, offset, count=0):
-        all_insn = ctypes.POINTER(_cs_insn)()
-        # Pass a bytearray by reference
-        size = len(code)
-        view = memoryview(code)
-        if not view.readonly:
-            code = ctypes.byref(ctypes.c_char.from_buffer(view))
-        elif not isinstance(code, bytes):
-            code = view.tobytes()
-        res = _cs.cs_disasm(self.csh, code, size, offset, count, ctypes.byref(all_insn))
-        if res > 0:
-            try:
-                for i in range(res):
-                    yield CsInsn(self, all_insn[i])
-            finally:
-                _cs.cs_free(all_insn, res)
-        else:
-            status = _cs.cs_errno(self.csh)
-            if status != CS_ERR_OK:
-                raise CsError(status)
-            return
-            yield
 
     # This function matches the cs_disasm_iter implementation which
     # *should* be much faster via the C API due to pre-allocating
