@@ -977,14 +977,14 @@ test_cases:
           mnemonic: "add.w"
           op_str: "d0, d2"
           details:
-            regs_impl_read: [ d0 ]
+            regs_impl_read: [ d0, d2 ]
             regs_impl_write: [ d2 ]
         -
           asm_text: "or.w d3, (a2)+"
           mnemonic: "or.w"
           op_str: "d3, (a2)+"
           details:
-            regs_impl_read: [ d3 ]
+            regs_impl_read: [ d3, a2 ]
             regs_impl_write: [ a2 ]
         -
           asm_text: "nop"
