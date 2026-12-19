@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 
 # Capstone Python bindings, by Nguyen Anh Quynnh <aquynh@gmail.com>
+from array import array
+
 import pytest
 from capstone import *
 
@@ -166,3 +168,22 @@ def test_disasm_iter_with_detail():
     assert next(it) == expected[0]
     md.detail = True
     assert list(it) == expected[1:]
+
+
+@pytest.mark.parametrize(
+    "code",
+    [
+        b"",
+        bytearray(),
+        memoryview(b""),
+        array("B"),
+        memoryview(b"\x90\x90").cast("H"),
+        memoryview(bytearray(b"\x90\x00\x90"))[::2],
+    ],
+)
+def test_disasm_buffers(code):
+    md = Cs(CS_ARCH_X86, CS_MODE_64)
+    expected = [(0x1000 + i, 1, "nop", "") for i in range(memoryview(code).nbytes)]
+    assert list(md.disasm_iter(code, 0x1000)) == expected
+    assert list(md.disasm_lite(code, 0x1000)) == expected
+    assert list(cs_disasm_lite(CS_ARCH_X86, CS_MODE_64, code, 0x1000)) == expected
