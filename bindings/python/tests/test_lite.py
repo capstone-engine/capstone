@@ -110,6 +110,10 @@ def test_cs_disasm_quick():
     assert insn.insn_name() == "push"
 
 
+def test_cs_disasm_quick_empty_buffer():
+    assert list(cs_disasm_quick(CS_ARCH_X86, CS_MODE_64, bytearray(), 0x1000)) == []
+
+
 @pytest.mark.parametrize(
     "arch,mode,code,syntax",
     [

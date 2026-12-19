@@ -1524,10 +1524,10 @@ class _CsHandle:
         size = len(code)
         if not isinstance(code, bytes):
             view = memoryview(code)
-            if not view.readonly:
-                code = ctypes.byref(ctypes.c_char.from_buffer(view))
-            else:
+            if view.readonly or not size:
                 code = view.tobytes()
+            else:
+                code = ctypes.byref(ctypes.c_char.from_buffer(view))
         res = _cs.cs_disasm(self.csh, code, size, offset, count, ctypes.byref(all_insn))
         if res > 0:
             try:
