@@ -19,7 +19,7 @@ test_cases:
           asm_text: "ldabsh [skb-0x5ffff01]"
   -
     input:
-      bytes: [ 0x40, 0x10, 0x00, 0x00, 0xcc, 0x00, 0x00, 0x00 ]
+      bytes: [ 0x40, 0x01, 0x00, 0x00, 0xcc, 0x00, 0x00, 0x00 ]
       arch: "CS_ARCH_BPF"
       options: [ "CS_MODE_BPF_EXTENDED", "CS_MODE_BIG_ENDIAN" ]
     expected:
@@ -37,7 +37,7 @@ test_cases:
           asm_text: "lddw r0, 0xefbeadde0cb0cefa"
   -
     input:
-      bytes: [ 0x71, 0x13, 0x11, 0x00, 0x00, 0x00, 0x00, 0x00 ]
+      bytes: [ 0x71, 0x31, 0x11, 0x00, 0x00, 0x00, 0x00, 0x00 ]
       arch: "CS_ARCH_BPF"
       options: [ "CS_MODE_BPF_EXTENDED", "CS_MODE_BIG_ENDIAN" ]
     expected:
@@ -46,7 +46,7 @@ test_cases:
           asm_text: "ldxb r3, [r1+0x1100]"
   -
     input:
-      bytes: [ 0x94, 0x09, 0x00, 0x00, 0x37, 0x13, 0x03, 0x00 ]
+      bytes: [ 0x94, 0x90, 0x00, 0x00, 0x37, 0x13, 0x03, 0x00 ]
       arch: "CS_ARCH_BPF"
       options: [ "CS_MODE_BPF_EXTENDED", "CS_MODE_BIG_ENDIAN" ]
     expected:
@@ -55,7 +55,7 @@ test_cases:
           asm_text: "mod r9, 0x37130300"
   -
     input:
-      bytes: [ 0x84, 0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 ]
+      bytes: [ 0x84, 0x30, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 ]
       arch: "CS_ARCH_BPF"
       options: [ "CS_MODE_BPF_EXTENDED", "CS_MODE_BIG_ENDIAN" ]
     expected:
@@ -73,7 +73,7 @@ test_cases:
           asm_text: "neg64 r0"
   -
     input:
-      bytes: [ 0xdc, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x20 ]
+      bytes: [ 0xdc, 0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x20 ]
       arch: "CS_ARCH_BPF"
       options: [ "CS_MODE_BPF_EXTENDED", "CS_MODE_BIG_ENDIAN" ]
     expected:
@@ -91,7 +91,7 @@ test_cases:
           asm_text: "ja +0x800"
   -
     input:
-      bytes: [ 0xdd, 0x35, 0x30, 0x00, 0x00, 0x00, 0x00, 0x00 ]
+      bytes: [ 0xdd, 0x53, 0x30, 0x00, 0x00, 0x00, 0x00, 0x00 ]
       arch: "CS_ARCH_BPF"
       options: [ "CS_MODE_BPF_EXTENDED", "CS_MODE_BIG_ENDIAN" ]
     expected:
@@ -100,7 +100,7 @@ test_cases:
           asm_text: "jsle r5, r3, +0x3000"
   -
     input:
-      bytes: [ 0xa5, 0x35, 0x30, 0x00, 0x10, 0x00, 0x00, 0x00 ]
+      bytes: [ 0xa5, 0x53, 0x30, 0x00, 0x10, 0x00, 0x00, 0x00 ]
       arch: "CS_ARCH_BPF"
       options: [ "CS_MODE_BPF_EXTENDED", "CS_MODE_BIG_ENDIAN" ]
     expected:
@@ -116,3 +116,12 @@ test_cases:
       insns:
         -
           asm_text: "callx r2"
+  -
+    input:
+      bytes: [ 0x63, 0xa2, 0xff, 0xf8, 0x00, 0x00, 0x00, 0x00 ]
+      arch: "CS_ARCH_BPF"
+      options: [ "CS_MODE_BPF_EXTENDED", "CS_MODE_BIG_ENDIAN" ]
+    expected:
+      insns:
+        -
+          asm_text: "stxw [r10-0x8], r2"
