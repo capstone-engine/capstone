@@ -46,7 +46,7 @@
 
 #define DEBUG_TYPE "asm-printer"
 
-#define PRINT_ALIAS_INSTR
+#include "../../MCInstPrinterAlias.h"
 #include "MipsGenAsmWriter.inc"
 
 static bool isReg(const MCInst *MI, unsigned OpNo, unsigned R)

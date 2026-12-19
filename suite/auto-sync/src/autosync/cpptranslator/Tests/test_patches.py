@@ -382,6 +382,28 @@ public:
             filename=Path("filename"),
         )
 
+    def test_print_alias_instr(self):
+        self.check_patching_result(
+            Includes(0, "AArch64"),
+            b"#define GET_INSTRUCTION_NAME\n#define PRINT_ALIAS_INSTR\n",
+            b"",
+            filename=Path("AArch64InstPrinter.cpp"),
+        )
+        self.check_patching_result(
+            Includes(0, "AArch64"),
+            b'#include "AArch64GenAsmWriter.inc"\n',
+            b'#include "../../MCInstPrinterAlias.h"\n#include "AArch64GenAsmWriter.inc"\n\n',
+            filename=Path("AArch64InstPrinter.cpp"),
+        )
+        for arch in ("Alpha", "SystemZ"):
+            writer = f'#include "{arch}GenAsmWriter.inc"\n'.encode()
+            self.check_patching_result(
+                Includes(0, arch),
+                b"#define PRINT_ALIAS_INSTR\n" + writer,
+                writer + b"\n",
+                filename=Path(f"{arch}InstPrinter.cpp"),
+            )
+
     def test_inlinetostaticinline(self):
         patch = InlineToStaticInline(0)
         syntax = b"inline void FUNCTION() {}"

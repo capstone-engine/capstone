@@ -42,13 +42,10 @@
 
 #define DEBUG_TYPE "asm-printer"
 
-static void printCustomAliasOperand(MCInst *MI, uint64_t Address,
-				    unsigned OpIdx, unsigned PrintMethodIdx,
-				    SStream *OS);
 static void printOperand(MCInst *MI, int opNum, SStream *O);
 
 #define GET_INSTRUCTION_NAME
-#define PRINT_ALIAS_INSTR
+#include "../../MCInstPrinterAlias.h"
 #include "SparcGenAsmWriter.inc"
 
 static void printRegName(SStream *OS, MCRegister Reg)
