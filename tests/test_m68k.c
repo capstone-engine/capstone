@@ -2,6 +2,7 @@
 /* By Daniel Collin, 2013-2019 */
 
 #include <stdio.h>
+#include <stdlib.h>
 #include <assert.h>
 
 #include <capstone/platform.h>
@@ -149,6 +150,115 @@ static void print_insn_detail(cs_insn *ins)
 	printf("\n");
 }
 
+static bool regs_match(const cs_insn *insn, const uint16_t *read,
+		       const uint16_t *write)
+{
+	size_t i;
+	for (i = 0; read[i] != M68K_REG_INVALID; ++i) {
+		if (!cs_reg_read(handle, insn, read[i]))
+			return false;
+	}
+	if (i != insn->detail->regs_read_count)
+		return false;
+
+	for (i = 0; write[i] != M68K_REG_INVALID; ++i) {
+		if (!cs_reg_write(handle, insn, write[i]))
+			return false;
+	}
+	return i == insn->detail->regs_write_count;
+}
+
+static void test_register_access(void)
+{
+	// Each expected list ends with M68K_REG_INVALID.
+	static const struct {
+		uint8_t code[6];
+		uint16_t read[4], write[3];
+	} cases[] = {
+		{ { 0x4a, 0x88 }, { M68K_REG_A0 }, { 0 } }, // tst.l a0
+		{ { 0xe8, 0xc0, 0x07, 0x82 },
+		  { M68K_REG_D0 },
+		  { 0 } },				    // bftst d0{30:2}
+		{ { 0xe8, 0xc0, 0x08, 0xa3 },
+		  { M68K_REG_D2, M68K_REG_D3, M68K_REG_D0 },
+		  { 0 } },				    // bftst d0{d2:d3}
+		{ { 0xba, 0x84 },
+		  { M68K_REG_D4, M68K_REG_D5 },
+		  { 0 } },				    // cmp.l d4,d5
+		{ { 0x48, 0x80 }, { M68K_REG_D0 }, { M68K_REG_D0 } }, // ext.w d0
+		{ { 0xda, 0x00 },
+		  { M68K_REG_D0, M68K_REG_D5 },
+		  { M68K_REG_D5 } },		  // add.b d0,d5
+		{ { 0xe7, 0xac },
+		  { M68K_REG_D3, M68K_REG_D4 },
+		  { M68K_REG_D4 } },		  // lsl.l d3,d4
+		{ { 0x4c, 0x2f, 0x28, 0x00, 0x00, 0x10 },
+		  { M68K_REG_A7, M68K_REG_D2 },
+		  { M68K_REG_D2 } },		  // muls.l $10(a7),d2
+		{ { 0x4c, 0x01, 0x2c, 0x03 },
+		  { M68K_REG_D1, M68K_REG_D2 },
+		  { M68K_REG_D3, M68K_REG_D2 } }, // muls.l d1,d3:d2
+		{ { 0x51, 0xc8, 0xff, 0xb2 },
+		  { M68K_REG_D0 },
+		  { M68K_REG_D0 } },		  // dbra d0
+		{ { 0x50, 0xc8, 0x00, 0x02 }, { 0 }, { 0 } }, // dbt d0
+		{ { 0xf2, 0x48, 0x00, 0x00, 0x00, 0x00 },
+		  { M68K_REG_D0 },
+		  { M68K_REG_D0 } },			      // fdbf d0,$4
+		{ { 0xf2, 0x48, 0x00, 0x0f, 0x00, 0x00 }, { 0 }, { 0 } }, // fdbt
+		{ { 0xf2, 0x48, 0x00, 0x1f, 0x00, 0x00 },
+		  { 0 },
+		  { 0 } },			  // fdbst
+		{ { 0x24, 0x1f },
+		  { M68K_REG_A7 },
+		  { M68K_REG_A7, M68K_REG_D2 } }, // move.l (a7)+,d2
+		{ { 0x48, 0xe7, 0x80, 0x00 },
+		  { M68K_REG_D0, M68K_REG_A7 },
+		  { M68K_REG_A7 } },		  // movem.l d0,-(a7)
+		{ { 0xb1, 0x49 },
+		  { M68K_REG_A1, M68K_REG_A0 },
+		  { M68K_REG_A1, M68K_REG_A0 } }, // cmpm.w (a1)+,(a0)+
+		{ { 0x61, 0x02 }, { M68K_REG_A7 }, { M68K_REG_A7 } }, // bsr.b $4
+		{ { 0x4e, 0x97 }, { M68K_REG_A7 }, { M68K_REG_A7 } }, // jsr (a7)
+		{ { 0x4e, 0xae, 0xff, 0x3a },
+		  { M68K_REG_A6, M68K_REG_A7 },
+		  { M68K_REG_A7 } },		  // jsr -$c6(a6)
+		{ { 0x4e, 0xba, 0x22, 0x22 },
+		  { M68K_REG_PC, M68K_REG_A7 },
+		  { M68K_REG_A7 } },		  // jsr $2224(pc)
+		{ { 0x48, 0x6a, 0x00, 0x08 },
+		  { M68K_REG_A2, M68K_REG_A7 },
+		  { M68K_REG_A7 } },		  // pea.l $8(a2)
+		{ { 0x4e, 0x5e },
+		  { M68K_REG_A6 },
+		  { M68K_REG_A6, M68K_REG_A7 } }, // unlk a6
+		{ { 0x4e, 0x75 }, { M68K_REG_A7 }, { M68K_REG_A7 } }, // rts
+		{ { 0xe9, 0xc3, 0x25, 0x46 },
+		  { M68K_REG_D3 },
+		  { M68K_REG_D2 } }, // bfextu d3{21:6},d2
+	};
+	size_t i;
+	int errors = 0;
+
+	for (i = 0; i < sizeof(cases) / sizeof(cases[0]); ++i) {
+		cs_insn *insn;
+		if (cs_disasm(handle, cases[i].code, sizeof(cases[i].code), 0,
+			      1, &insn) != 1) {
+			fprintf(stderr, "Failed to decode M68K case %u\n",
+				(unsigned)i);
+			exit(1);
+		}
+		if (!regs_match(insn, cases[i].read, cases[i].write)) {
+			fprintf(stderr, "Incorrect register access for %s %s\n",
+				insn->mnemonic, insn->op_str);
+			++errors;
+		}
+		cs_free(insn, 1);
+	}
+	if (errors)
+		exit(1);
+}
+
 static void test()
 {
 #define M68K_CODE "\xf0\x10\xf0\x00\x48\xaf\xff\xff\x7f\xff\x11\xb0\x01\x37\x7f\xff\xff\xff\x12\x34\x56\x78\x01\x33\x10\x10\x10\x10\x32\x32\x32\x32\x4C\x00\x54\x04\x48\xe7\xe0\x30\x4C\xDF\x0C\x07\xd4\x40\x87\x5a\x4e\x71\x02\xb4\xc0\xde\xc0\xde\x5c\x00\x1d\x80\x71\x12\x01\x23\xf2\x3c\x44\x22\x40\x49\x0e\x56\x54\xc5\xf2\x3c\x44\x00\x44\x7a\x00\x00\xf2\x00\x0a\x28\x4E\xB9\x00\x00\x00\x12\x4E\x75"
@@ -175,6 +285,8 @@ static void test()
 		}
 
 		cs_option(handle, CS_OPT_DETAIL, CS_OPT_ON);
+		if (!cs_support(CS_SUPPORT_DIET))
+			test_register_access();
 
 		count = cs_disasm(handle, platforms[i].code, platforms[i].size, address, 0, &insn);
 		if (count) {

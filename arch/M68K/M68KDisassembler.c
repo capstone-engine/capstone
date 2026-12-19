@@ -820,6 +820,22 @@ static void build_d_d_ea(m68k_info *info, int opcode, int size)
 	get_ea_mode_op(info, op2, info->ir, size);
 }
 
+static void add_reg_to_rw_list(m68k_info *info, m68k_reg reg, unsigned access)
+{
+	if (reg == M68K_REG_INVALID)
+		return;
+
+	if ((access & CS_AC_READ) &&
+	    info->regs_read_count < ARR_SIZE(info->regs_read) &&
+	    !arr_exist(info->regs_read, info->regs_read_count, reg))
+		info->regs_read[info->regs_read_count++] = (uint16_t)reg;
+
+	if ((access & CS_AC_WRITE) &&
+	    info->regs_write_count < ARR_SIZE(info->regs_write) &&
+	    !arr_exist(info->regs_write, info->regs_write_count, reg))
+		info->regs_write[info->regs_write_count++] = (uint16_t)reg;
+}
+
 static void build_bitfield_ins(m68k_info *info, int opcode, int has_d_arg)
 {
 	uint8_t offset;
@@ -832,15 +848,20 @@ static void build_bitfield_ins(m68k_info *info, int opcode, int has_d_arg)
 	op_ea = &ext->operands[0];
 	op1 = &ext->operands[1];
 
-	if (BIT_B(extension))
+	// The operand stores the field values without the dynamic-register flags.
+	if (BIT_B(extension)) {
 		offset = (extension >> 6) & 7;
-	else
+		add_reg_to_rw_list(info, M68K_REG_D0 + offset, CS_AC_READ);
+	} else {
 		offset = (extension >> 6) & 31;
+	}
 
-	if (BIT_5(extension))
+	if (BIT_5(extension)) {
 		width = extension & 7;
-	else
+		add_reg_to_rw_list(info, M68K_REG_D0 + width, CS_AC_READ);
+	} else {
 		width = (uint8_t)g_5bit_data_table[extension & 31];
+	}
 
 	if (has_d_arg) {
 		ext->op_count = 2;
@@ -1842,6 +1863,10 @@ static void d68020_cpdbcc(m68k_info *info)
 	op1 = &ext->operands[1];
 
 	op0->reg = M68K_REG_D0 + (info->ir & 7);
+
+	// FDBT and FDBST leave the counter untouched.
+	if ((ext1 & 0xf) != 0xf)
+		add_reg_to_rw_list(info, op0->reg, CS_AC_READ | CS_AC_WRITE);
 
 	make_cpbcc_operand(op1, M68K_OP_BR_DISP_SIZE_WORD, make_int_16(ext2) + 2);
 
@@ -3401,57 +3426,24 @@ static int instruction_is_valid(m68k_info *info, const unsigned int word_check)
 	return 1;
 }
 
-static int exists_reg_list(uint16_t *regs, uint8_t count, m68k_reg reg)
-{
-	uint8_t i;
-
-	for (i = 0; i < count; ++i) {
-		if (regs[i] == (uint16_t)reg)
-			return 1;
-	}
-
-	return 0;
-}
-
-static void add_reg_to_rw_list(m68k_info *info, m68k_reg reg, int write)
-{
-	if (reg == M68K_REG_INVALID)
-		return;
-
-	if (write)
-	{
-		if (exists_reg_list(info->regs_write, info->regs_write_count, reg))
-			return;
-
-		info->regs_write[info->regs_write_count] = (uint16_t)reg;
-		info->regs_write_count++;
-	}
-	else
-	{
-		if (exists_reg_list(info->regs_read, info->regs_read_count, reg))
-			return;
-
-		info->regs_read[info->regs_read_count] = (uint16_t)reg;
-		info->regs_read_count++;
-	}
-}
-
-static void update_am_reg_list(m68k_info *info, cs_m68k_op *op, int write)
+static void update_am_reg_list(m68k_info *info, cs_m68k_op *op, unsigned access)
 {
 	switch (op->address_mode) {
 		case M68K_AM_REG_DIRECT_ADDR:
 		case M68K_AM_REG_DIRECT_DATA:
-			add_reg_to_rw_list(info, op->reg, write);
-			break;
-
-		case M68K_AM_REGI_ADDR_POST_INC:
-		case M68K_AM_REGI_ADDR_PRE_DEC:
-			add_reg_to_rw_list(info, op->reg, 1);
+			add_reg_to_rw_list(info, op->reg, access);
 			break;
 
 		case M68K_AM_REGI_ADDR:
+			add_reg_to_rw_list(info, op->reg, CS_AC_READ);
+			break;
+
 		case M68K_AM_REGI_ADDR_DISP:
-			add_reg_to_rw_list(info, op->reg, 0);
+			add_reg_to_rw_list(info, op->mem.base_reg, CS_AC_READ);
+			break;
+
+		case M68K_AM_PCI_DISP:
+			add_reg_to_rw_list(info, M68K_REG_PC, CS_AC_READ);
 			break;
 
 		case M68K_AM_AREGI_INDEX_8_BIT_DISP:
@@ -3462,8 +3454,8 @@ static void update_am_reg_list(m68k_info *info, cs_m68k_op *op, int write)
 		case M68K_AM_PCI_INDEX_BASE_DISP:
 		case M68K_AM_PC_MEMI_PRE_INDEX:
 		case M68K_AM_PC_MEMI_POST_INDEX:
-			add_reg_to_rw_list(info, op->mem.index_reg, 0);
-			add_reg_to_rw_list(info, op->mem.base_reg, 0);
+			add_reg_to_rw_list(info, op->mem.index_reg, CS_AC_READ);
+			add_reg_to_rw_list(info, op->mem.base_reg, CS_AC_READ);
 			break;
 
 		// no register(s) in the other addressing modes
@@ -3472,63 +3464,166 @@ static void update_am_reg_list(m68k_info *info, cs_m68k_op *op, int write)
 	}
 }
 
-static void update_bits_range(m68k_info *info, m68k_reg reg_start, uint8_t bits, int write)
+static void update_bits_range(m68k_info *info, m68k_reg reg_start, uint8_t bits,
+			      unsigned access)
 {
 	int i;
 
 	for (i = 0; i < 8; ++i) {
 		if (bits & (1 << i)) {
-			add_reg_to_rw_list(info, reg_start + i, write);
+			add_reg_to_rw_list(info, reg_start + i, access);
 		}
 	}
 }
 
-static void update_reg_list_regbits(m68k_info *info, cs_m68k_op *op, int write)
+static void update_reg_list_regbits(m68k_info *info, cs_m68k_op *op,
+				    unsigned access)
 {
 	uint32_t bits = op->register_bits;
-	update_bits_range(info, M68K_REG_D0, bits & 0xff, write);
-	update_bits_range(info, M68K_REG_A0, (bits >> 8) & 0xff, write);
-	update_bits_range(info, M68K_REG_FP0, (bits >> 16) & 0xff, write);
+	update_bits_range(info, M68K_REG_D0, bits & 0xff, access);
+	update_bits_range(info, M68K_REG_A0, (bits >> 8) & 0xff, access);
+	update_bits_range(info, M68K_REG_FP0, (bits >> 16) & 0xff, access);
 }
 
-static void update_op_reg_list(m68k_info *info, cs_m68k_op *op, int write)
+static void update_op_reg_list(m68k_info *info, cs_m68k_op *op, unsigned access)
 {
+	// CMPM and the predecrement forms of ADDX/SUBX use register operands.
+	if (op->address_mode == M68K_AM_REGI_ADDR_POST_INC ||
+	    op->address_mode == M68K_AM_REGI_ADDR_PRE_DEC) {
+		add_reg_to_rw_list(info, op->reg, CS_AC_READ | CS_AC_WRITE);
+		return;
+	}
+
 	switch ((int)op->type) {
 		case M68K_OP_REG:
-			add_reg_to_rw_list(info, op->reg, write);
+			add_reg_to_rw_list(info, op->reg, access);
 			break;
 
 		case M68K_OP_MEM:
-			update_am_reg_list(info, op, write);
+			update_am_reg_list(info, op, access);
 			break;
 
 		case M68K_OP_REG_BITS:
-			update_reg_list_regbits(info, op, write);
+			update_reg_list_regbits(info, op, access);
 			break;
 
 		case M68K_OP_REG_PAIR:
-			add_reg_to_rw_list(info, op->reg_pair.reg_0, write);
-			add_reg_to_rw_list(info, op->reg_pair.reg_1, write);
+			// In a 64-bit product, only the low register supplies a factor.
+			if (info->inst->Opcode == M68K_INS_MULS ||
+			    info->inst->Opcode == M68K_INS_MULU)
+				add_reg_to_rw_list(info, op->reg_pair.reg_0,
+						   CS_AC_WRITE);
+			else
+				add_reg_to_rw_list(info, op->reg_pair.reg_0,
+						   access);
+			add_reg_to_rw_list(info, op->reg_pair.reg_1, access);
 			break;
+	}
+}
+
+static unsigned operand_access(unsigned opcode, int index, int count)
+{
+	if (opcode == M68K_INS_DBT)
+		return CS_AC_INVALID;
+	if ((opcode >= M68K_INS_DBF && opcode <= M68K_INS_DBRA) ||
+	    opcode == M68K_INS_EXG || opcode == M68K_INS_LINK ||
+	    opcode == M68K_INS_UNLK)
+		return CS_AC_READ | CS_AC_WRITE;
+
+	if (index == 0 && count > 1)
+		return CS_AC_READ;
+
+	switch (opcode) {
+	case M68K_INS_TST:
+	case M68K_INS_BTST:
+	case M68K_INS_BFTST:
+	case M68K_INS_CMP:
+	case M68K_INS_CMPA:
+	case M68K_INS_CMPI:
+	case M68K_INS_CMP2:
+	case M68K_INS_CHK:
+	case M68K_INS_CHK2:
+		return CS_AC_READ;
+
+	case M68K_INS_EXT:
+	case M68K_INS_EXTB:
+	case M68K_INS_NEG:
+	case M68K_INS_NEGX:
+	case M68K_INS_NOT:
+	case M68K_INS_SWAP:
+	case M68K_INS_TAS:
+	case M68K_INS_ADD:
+	case M68K_INS_ADDA:
+	case M68K_INS_ADDI:
+	case M68K_INS_ADDQ:
+	case M68K_INS_ADDX:
+	case M68K_INS_SUB:
+	case M68K_INS_SUBA:
+	case M68K_INS_SUBI:
+	case M68K_INS_SUBQ:
+	case M68K_INS_SUBX:
+	case M68K_INS_AND:
+	case M68K_INS_ANDI:
+	case M68K_INS_OR:
+	case M68K_INS_ORI:
+	case M68K_INS_EOR:
+	case M68K_INS_EORI:
+	case M68K_INS_LSL:
+	case M68K_INS_LSR:
+	case M68K_INS_ASL:
+	case M68K_INS_ASR:
+	case M68K_INS_ROL:
+	case M68K_INS_ROR:
+	case M68K_INS_ROXL:
+	case M68K_INS_ROXR:
+	case M68K_INS_MULS:
+	case M68K_INS_MULU:
+	case M68K_INS_DIVS:
+	case M68K_INS_DIVU:
+	case M68K_INS_BCHG:
+	case M68K_INS_BCLR:
+	case M68K_INS_BSET:
+	case M68K_INS_BFCHG:
+	case M68K_INS_BFCLR:
+	case M68K_INS_BFSET:
+	case M68K_INS_BFINS:
+	case M68K_INS_ABCD:
+	case M68K_INS_SBCD:
+	case M68K_INS_NBCD:
+		return CS_AC_READ | CS_AC_WRITE;
+	default:
+		return CS_AC_WRITE;
 	}
 }
 
 static void build_regs_read_write_counts(m68k_info *info)
 {
+	unsigned opcode = info->inst->Opcode;
+	int count = info->extension.op_count;
 	int i;
 
-	if (!info->extension.op_count)
+	// v5 uses FDBF for every condition. d68020_cpdbcc handled the counter.
+	if (opcode == M68K_INS_FDBF)
 		return;
 
-	if (info->extension.op_count == 1) {
-		update_op_reg_list(info, &info->extension.operands[0], 1);
-	} else {
-		// first operand is always read
-		update_op_reg_list(info, &info->extension.operands[0], 0);
+	for (i = 0; i < count; ++i)
+		update_op_reg_list(info, &info->extension.operands[i],
+				   operand_access(opcode, i, count));
 
-		// remaning write
-		for (i = 1; i < info->extension.op_count; ++i)
-			update_op_reg_list(info, &info->extension.operands[i], 1);
+	switch (opcode) {
+	case M68K_INS_BSR:
+	case M68K_INS_JSR:
+	case M68K_INS_PEA:
+	case M68K_INS_LINK:
+	case M68K_INS_RTD:
+	case M68K_INS_RTE:
+	case M68K_INS_RTR:
+	case M68K_INS_RTS:
+		add_reg_to_rw_list(info, M68K_REG_A7, CS_AC_READ | CS_AC_WRITE);
+		break;
+	case M68K_INS_UNLK:
+		add_reg_to_rw_list(info, M68K_REG_A7, CS_AC_WRITE);
+		break;
 	}
 }
 
@@ -3650,7 +3745,8 @@ bool M68K_getInstruction(csh ud, const uint8_t* code, size_t code_len, MCInst* i
 		return false;
 	}
 
-	build_regs_read_write_counts(info);
+	if (instr->flat_insn->detail)
+		build_regs_read_write_counts(info);
 
 #ifdef M68K_DEBUG
 	SStream_Init(&ss);
