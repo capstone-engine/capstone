@@ -1521,10 +1521,12 @@ class _CsHandle:
 
     def disasm(self, code, offset, count=0):
         all_insn = ctypes.POINTER(_cs_insn)()
-        size = len(code)
-        if not isinstance(code, bytes):
+        if isinstance(code, bytes):
+            size = len(code)
+        else:
             view = memoryview(code)
-            if view.readonly or not size:
+            size = view.nbytes
+            if view.readonly or not view.c_contiguous or not size:
                 code = view.tobytes()
             else:
                 code = ctypes.byref(ctypes.c_char.from_buffer(view))
