@@ -1080,6 +1080,9 @@ def cs_disasm_lite(arch, mode, code, offset, count=0):
         # Diet engine cannot provide @mnemonic & @op_str
         raise CsError(CS_ERR_DIET)
 
+    if isinstance(code, (bytearray, memoryview)):
+        code = bytes(code)
+
     csh = ctypes.c_size_t()
     status = _cs.cs_open(arch, mode, ctypes.byref(csh))
     if status != CS_ERR_OK:
@@ -1816,7 +1819,8 @@ class Cs(object):
 
         # Pass a bytearray by reference
         view = memoryview(code)
-        code = ctypes.pointer(ctypes.c_char.from_buffer_copy(view))
+        if not size.value:
+            return
         if view.readonly:
             code = (ctypes.c_char * len(view)).from_buffer_copy(view)
         else:
@@ -1866,7 +1870,7 @@ class Cs(object):
         size = len(code)
         # Pass a bytearray by reference
         view = memoryview(code)
-        if not view.readonly:
+        if size and not view.readonly:
             code = ctypes.byref(ctypes.c_char.from_buffer(view))
         elif not isinstance(code, bytes):
             code = view.tobytes()

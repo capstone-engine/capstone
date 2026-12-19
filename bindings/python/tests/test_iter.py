@@ -166,3 +166,15 @@ def test_disasm_iter_with_detail():
     assert next(it) == expected[0]
     md.detail = True
     assert list(it) == expected[1:]
+
+
+@pytest.mark.parametrize("buffer", [bytes, bytearray, memoryview])
+@pytest.mark.parametrize(
+    "code,expected", [(b"", []), (b"\x90", [(0x1000, 1, "nop", "")])]
+)
+def test_disasm_buffers(buffer, code, expected):
+    md = Cs(CS_ARCH_X86, CS_MODE_64)
+    data = buffer(code)
+    assert list(md.disasm_iter(data, 0x1000)) == expected
+    assert list(md.disasm_lite(data, 0x1000)) == expected
+    assert list(cs_disasm_lite(CS_ARCH_X86, CS_MODE_64, data, 0x1000)) == expected
