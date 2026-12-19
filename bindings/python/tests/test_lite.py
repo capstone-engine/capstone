@@ -102,6 +102,27 @@ all_tests = (
 )
 
 
+def test_cs_disasm_quick():
+    insns = list(cs_disasm_quick(CS_ARCH_X86, CS_MODE_64, X86_CODE64, 0x1000, count=1))
+    assert len(insns) == 1
+    insn = insns[0]
+    assert (insn.mnemonic, insn.op_str) == ("push", "rbp")
+    assert insn.insn_name() == "push"
+
+
+@pytest.mark.parametrize(
+    "code,expected",
+    [
+        (bytearray(), []),
+        (memoryview(b"\x55\x90").cast("H"), ["push", "nop"]),
+        (memoryview(bytearray(b"\x55\x00\x90"))[::2], ["push", "nop"]),
+    ],
+)
+def test_cs_disasm_quick_buffers(code, expected):
+    insns = cs_disasm_quick(CS_ARCH_X86, CS_MODE_64, code, 0x1000)
+    assert [insn.mnemonic for insn in insns] == expected
+
+
 @pytest.mark.parametrize(
     "arch,mode,code,syntax",
     [
