@@ -1080,8 +1080,8 @@ def cs_disasm_lite(arch, mode, code, offset, count=0):
         # Diet engine cannot provide @mnemonic & @op_str
         raise CsError(CS_ERR_DIET)
 
-    if isinstance(code, (bytearray, memoryview)):
-        code = bytes(code)
+    if not isinstance(code, bytes):
+        code = memoryview(code).tobytes()
 
     csh = ctypes.c_size_t()
     status = _cs.cs_open(arch, mode, ctypes.byref(csh))
@@ -1815,14 +1815,15 @@ class Cs(object):
         if self._diet:
             # Diet engine cannot provide @mnemonic & @op_str
             raise CsError(CS_ERR_DIET)
-        size = ctypes.c_size_t(len(code))
-
-        # Pass a bytearray by reference
         view = memoryview(code)
-        if not size.value:
+        if not view.nbytes:
             return
+        size = ctypes.c_size_t(view.nbytes)
+
+        if not view.c_contiguous:
+            view = memoryview(bytearray(view))
         if view.readonly:
-            code = (ctypes.c_char * len(view)).from_buffer_copy(view)
+            code = (ctypes.c_char * view.nbytes).from_buffer_copy(view)
         else:
             code = ctypes.pointer(ctypes.c_char.from_buffer(view))
 
@@ -1867,13 +1868,15 @@ class Cs(object):
             raise CsError(CS_ERR_DIET)
 
         all_insn = ctypes.POINTER(_cs_insn)()
-        size = len(code)
-        # Pass a bytearray by reference
-        view = memoryview(code)
-        if size and not view.readonly:
-            code = ctypes.byref(ctypes.c_char.from_buffer(view))
-        elif not isinstance(code, bytes):
-            code = view.tobytes()
+        if isinstance(code, bytes):
+            size = len(code)
+        else:
+            view = memoryview(code)
+            size = view.nbytes
+            if view.readonly or not view.c_contiguous or not size:
+                code = view.tobytes()
+            else:
+                code = ctypes.byref(ctypes.c_char.from_buffer(view))
         res = _cs.cs_disasm(self.csh, code, size, offset, count, ctypes.byref(all_insn))
         if res > 0:
             try:
