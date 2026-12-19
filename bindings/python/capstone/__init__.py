@@ -1045,9 +1045,15 @@ def cs_disasm_lite(arch, mode, code, offset, count=0):
     if status != CS_ERR_OK:
         raise CsError(status)
 
-    all_insn = ctypes.POINTER(_cs_insn)()
-    res = _cs.cs_disasm(csh, code, len(code), offset, count, ctypes.byref(all_insn))
-    if res > 0:
+    try:
+        all_insn = ctypes.POINTER(_cs_insn)()
+        res = _cs.cs_disasm(csh, code, len(code), offset, count, ctypes.byref(all_insn))
+        if not res:
+            status = _cs.cs_errno(csh)
+            if status != CS_ERR_OK:
+                raise CsError(status)
+            return
+
         try:
             for i in range(res):
                 insn = all_insn[i]
@@ -1059,16 +1065,10 @@ def cs_disasm_lite(arch, mode, code, offset, count=0):
                 )
         finally:
             _cs.cs_free(all_insn, res)
-    else:
-        status = _cs.cs_errno(csh)
+    finally:
+        status = _cs.cs_close(ctypes.byref(csh))
         if status != CS_ERR_OK:
             raise CsError(status)
-        return
-        yield
-
-    status = _cs.cs_close(ctypes.byref(csh))
-    if status != CS_ERR_OK:
-        raise CsError(status)
 
 
 def _ascii_name_or_default(name, default):
