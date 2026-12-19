@@ -151,3 +151,18 @@ def test_disasm_iter(arch, mode, code, syntax):
         md.syntax = syntax
     insns = list(md.disasm_iter(code, 0x1000))
     assert insns
+
+
+def test_disasm_iter_with_detail():
+    code = b"\x48\x89\xd8\x90"
+    expected = [(0x1000, 3, "mov", "rax, rbx"), (0x1003, 1, "nop", "")]
+
+    md = Cs(CS_ARCH_X86, CS_MODE_64)
+    md.detail = True
+    assert list(md.disasm_iter(code, 0x1000)) == expected
+
+    md = Cs(CS_ARCH_X86, CS_MODE_64)
+    it = md.disasm_iter(code, 0x1000)
+    assert next(it) == expected[0]
+    md.detail = True
+    assert list(it) == expected[1:]
