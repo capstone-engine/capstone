@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 
 # Capstone Python bindings, by Nguyen Anh Quynnh <aquynh@gmail.com>
+from contextlib import closing
+from unittest.mock import patch
+
 import pytest
 from capstone import *
+from capstone import _cs
 
 X86_CODE16 = b"\x8d\x4c\x32\x08\x01\xd8\x81\xc6\x34\x12\x00\x00"
 X86_CODE32 = b"\xba\xcd\xab\x00\x00\x8d\x4c\x32\x08\x01\xd8\x81\xc6\x34\x12\x00\x00"
@@ -115,3 +119,18 @@ def test_disasm_lite(arch, mode, code, syntax):
         md.syntax = syntax
     insns = list(md.disasm_lite(code, 0x1000))
     assert insns
+
+
+@pytest.mark.parametrize(
+    "code,first",
+    [
+        (b"", None),
+        (b"\x0f", None),
+        (X86_CODE64, (0x1000, 1, "push", "rbp")),
+    ],
+)
+def test_cs_disasm_lite_closes_handle(code, first):
+    with patch.object(_cs, "cs_close", wraps=_cs.cs_close) as close:
+        with closing(cs_disasm_lite(CS_ARCH_X86, CS_MODE_64, code, 0x1000)) as it:
+            assert next(it, None) == first
+        close.assert_called_once()
