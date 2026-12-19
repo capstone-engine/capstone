@@ -3005,3 +3005,15 @@ test_cases:
                 mem_space: sr0
                 mem_base: sp
                 access: CS_AC_READ_WRITE
+  -
+    input:
+      name: "Performance monitor group has a name"
+      bytes: [ 0x8f, 0x06, 0x96, 0x33 ]
+      arch: "hppa"
+      options: [ CS_OPT_DETAIL, CS_MODE_HPPA_20 ]
+    expected:
+      insns:
+      -
+        asm_text: "pmenb"
+        details:
+          groups: [ perfmon ]

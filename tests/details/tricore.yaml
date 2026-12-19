@@ -1252,3 +1252,21 @@ test_cases:
             - type: TRICORE_OP_REG
               reg: e0
               access: CS_AC_READ
+  -
+    input:
+      name: "Immediate operand is not added to regs_read"
+      bytes: [ 0xa5, 0xe2, 0x76, 0x19 ]
+      arch: "tricore"
+      options: [ CS_MODE_TRICORE_162, CS_OPT_DETAIL ]
+    expected:
+      insns:
+      - asm_text: "st.a #0xe0001476, a2"
+        details:
+          regs_read: [ a2 ]
+          tricore:
+            operands:
+            - type: TRICORE_OP_IMM
+              imm: 0xe0001476
+            - type: TRICORE_OP_REG
+              reg: a2
+              access: CS_AC_READ
