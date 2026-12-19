@@ -642,8 +642,6 @@ static void printPackedMoveDestination(SStream *O, const m68k_info *info,
 	SStream_concat0(O, "}");
 }
 
-#endif
-
 static void printOpSize(SStream *O, const cs_m68k *ext)
 {
 	switch (ext->op_size.type) {
@@ -684,6 +682,7 @@ static void printOpSize(SStream *O, const cs_m68k *ext)
 		break;
 	}
 }
+#endif
 
 void M68K_printInst(MCInst *MI, SStream *O, void *PrinterInfo)
 {
