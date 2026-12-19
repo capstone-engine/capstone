@@ -173,7 +173,7 @@ static void test_register_access(void)
 	// Each expected list ends with M68K_REG_INVALID.
 	static const struct {
 		uint8_t code[6];
-		uint16_t read[4], write[3];
+		uint16_t read[7], write[3];
 	} cases[] = {
 		{ { 0x4a, 0x88 }, { M68K_REG_A0 }, { 0 } }, // tst.l a0
 		{ { 0xe8, 0xc0, 0x07, 0x82 },
@@ -185,6 +185,13 @@ static void test_register_access(void)
 		{ { 0xba, 0x84 },
 		  { M68K_REG_D4, M68K_REG_D5 },
 		  { 0 } },				    // cmp.l d4,d5
+		{ { 0x0c, 0xd0, 0x00, 0x40 },
+		  { M68K_REG_D0, M68K_REG_D1, M68K_REG_A0 },
+		  { M68K_REG_D0 } }, // cas.w d0,d1,(a0)
+		{ { 0x0c, 0xfc, 0x80, 0x80, 0x90, 0xc1 },
+		  { M68K_REG_D0, M68K_REG_D1, M68K_REG_D2, M68K_REG_D3,
+		    M68K_REG_A0, M68K_REG_A1 },
+		  { M68K_REG_D0, M68K_REG_D1 } }, // cas2.w d0:d1,d2:d3,(a0):(a1)
 		{ { 0x48, 0x80 }, { M68K_REG_D0 }, { M68K_REG_D0 } }, // ext.w d0
 		{ { 0xda, 0x00 },
 		  { M68K_REG_D0, M68K_REG_D5 },

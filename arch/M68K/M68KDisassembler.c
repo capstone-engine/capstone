@@ -3525,6 +3525,10 @@ static unsigned operand_access(unsigned opcode, int index, int count)
 {
 	if (opcode == M68K_INS_DBT)
 		return CS_AC_INVALID;
+	if (opcode == M68K_INS_CAS || opcode == M68K_INS_CAS2) {
+		// A failed comparison loads the memory value into Dc.
+		return index == 0 ? CS_AC_READ | CS_AC_WRITE : CS_AC_READ;
+	}
 	if ((opcode >= M68K_INS_DBF && opcode <= M68K_INS_DBRA) ||
 	    opcode == M68K_INS_EXG || opcode == M68K_INS_LINK ||
 	    opcode == M68K_INS_UNLK)
