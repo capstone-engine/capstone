@@ -5431,15 +5431,9 @@ static void add_reg_to_rw_list(m68k_info *info, m68k_reg reg, cs_ac_type access)
 		info->regs_write[info->regs_write_count++] = (uint16_t)reg;
 }
 
-static void update_am_reg_list(m68k_info *info, const cs_m68k_op *op,
-			       cs_ac_type access)
+static void update_am_reg_list(m68k_info *info, const cs_m68k_op *op)
 {
 	switch (op->address_mode) {
-	case M68K_AM_REG_DIRECT_ADDR:
-	case M68K_AM_REG_DIRECT_DATA:
-		add_reg_to_rw_list(info, op->reg, access);
-		break;
-
 	case M68K_AM_REGI_ADDR:
 	case M68K_AM_REGI_ADDR_DISP:
 		add_reg_to_rw_list(info, op->mem.base_reg, CS_AC_READ);
@@ -5513,7 +5507,7 @@ static void update_op_reg_list(m68k_info *info, const cs_m68k_op *op,
 		break;
 
 	case M68K_OP_MEM:
-		update_am_reg_list(info, op, access);
+		update_am_reg_list(info, op);
 		break;
 
 	case M68K_OP_REG_BITS:
@@ -5626,6 +5620,12 @@ static void build_regs_read_write_counts(m68k_info *info)
 	case M68K_INS_SWAP:
 	case M68K_INS_TAS:
 		dst = CS_AC_READ_WRITE;
+		break;
+	case M68K_INS_CAS:
+	case M68K_INS_CAS2:
+		/* A failed comparison loads the memory value into Dc. */
+		src = CS_AC_READ_WRITE;
+		dst = CS_AC_READ;
 		break;
 	case M68K_INS_EXG:
 		src = dst = CS_AC_READ_WRITE;

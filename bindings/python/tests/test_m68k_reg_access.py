@@ -22,6 +22,7 @@ from capstone import CS_ARCH_M68K, CS_MODE_BIG_ENDIAN, CS_MODE_M68K_020, Cs
         pytest.param("6010", [], [], id="bra"),
         pytest.param("50c80010", [], [], id="dbt"),
         pytest.param("f248000f0000", [], [], id="fdbt"),
+        pytest.param("f249001f0000", [], [], id="fdbst"),
     ],
 )
 def test_m68k_reg_access(code, reads, writes):

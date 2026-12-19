@@ -355,10 +355,10 @@ test_cases:
                   mem:
                     base_reg: a0
                   address_mode: M68K_AM_REGI_ADDR
-            regs_read: [d0, a0]
-            regs_write: [d1]
-            regs_impl_read: [d0, a0]
-            regs_impl_write: [d1]
+            regs_read: [d0, d1, a0]
+            regs_write: [d0]
+            regs_impl_read: [d0, d1, a0]
+            regs_impl_write: [d0]
   - input:
       bytes: [0x0c, 0xd0, 0x00, 0x40]
       arch: "m68k"
@@ -382,10 +382,10 @@ test_cases:
                   mem:
                     base_reg: a0
                   address_mode: M68K_AM_REGI_ADDR
-            regs_read: [d0, a0]
-            regs_write: [d1]
-            regs_impl_read: [d0, a0]
-            regs_impl_write: [d1]
+            regs_read: [d0, d1, a0]
+            regs_write: [d0]
+            regs_impl_read: [d0, d1, a0]
+            regs_impl_write: [d0]
   - input:
       bytes: [0x01, 0x88, 0x00, 0x10]
       arch: "m68k"
@@ -452,10 +452,10 @@ test_cases:
                 - type: M68K_OP_REG_PAIR
                   reg_pair_0: a0
                   reg_pair_1: a1
-            regs_read: [d0, d1]
-            regs_write: [d2, d3, a0, a1]
-            regs_impl_read: [d0, d1]
-            regs_impl_write: [d2, d3, a0, a1]
+            regs_read: [d0, d1, d2, d3, a0, a1]
+            regs_write: [d0, d1]
+            regs_impl_read: [d0, d1, d2, d3, a0, a1]
+            regs_impl_write: [d0, d1]
   - input:
       bytes: [0x0c, 0xfc, 0x80, 0x80, 0x90, 0xc1]
       arch: "m68k"
@@ -478,10 +478,10 @@ test_cases:
                 - type: M68K_OP_REG_PAIR
                   reg_pair_0: a0
                   reg_pair_1: a1
-            regs_read: [d0, d1]
-            regs_write: [d2, d3, a0, a1]
-            regs_impl_read: [d0, d1]
-            regs_impl_write: [d2, d3, a0, a1]
+            regs_read: [d0, d1, d2, d3, a0, a1]
+            regs_write: [d0, d1]
+            regs_impl_read: [d0, d1, d2, d3, a0, a1]
+            regs_impl_write: [d0, d1]
   - input:
       bytes: [0x02, 0xd0, 0x08, 0x00]
       arch: "m68k"
@@ -10106,7 +10106,7 @@ test_cases:
         - asm_text: "movem.l ([], d0.w), a0-a1"
 
   - input:
-      bytes: [0x51, 0xc8, 0xff, 0xb2, 0x56, 0xcb, 0x00, 0x08]
+      bytes: [0x51, 0xc8, 0xff, 0xb2, 0x56, 0xcb, 0x00, 0x08, 0xf2, 0x48, 0x00, 0x0f, 0x00, 0x0e]
       arch: "m68k"
       options: [CS_OPT_DETAIL, CS_MODE_BIG_ENDIAN, CS_MODE_M68K_020]
     expected:
@@ -10119,6 +10119,16 @@ test_cases:
           details:
             regs_read: [d3]
             regs_write: [d3]
+        - asm_text: "fdbt d0, $1a"
+          details:
+            m68k:
+              operands:
+                - type: M68K_OP_REG
+                  reg: d0
+                - type: M68K_OP_BR_DISP
+                  address_mode: M68K_AM_BRANCH_DISPLACEMENT
+                  br_disp: 16
+                  br_disp_size: 2
   - input:
       bytes: [0x24, 0x1f, 0x2f, 0x06, 0xb3, 0x48, 0xd3, 0x48, 0x93, 0x48, 0x20, 0x58]
       arch: "m68k"
