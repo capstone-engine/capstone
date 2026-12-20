@@ -1130,3 +1130,23 @@
 !# issue PPC branch hint minus
 !# CS_ARCH_PPC, CS_MODE_64 | CS_MODE_BIG_ENDIAN, CS_OPT_DETAIL
 0x40,0xc2,0x00,0x10 == bne- 0x10 ; Branch hint: 2
+
+!# issue 3196 M68K ROXR.B register count
+!# CS_ARCH_M68K, CS_MODE_BIG_ENDIAN | CS_MODE_M68K_040, None
+0xe4,0x34 == roxr.b d2, d4
+
+!# issue 3196 M68K AREGI 8-bit disp with index scale x2
+!# CS_ARCH_M68K, CS_MODE_BIG_ENDIAN | CS_MODE_M68K_040, None
+0x16,0x33,0xaa,0x10 == move.b $10(a3, a2.l * 2), d3
+
+!# issue 3196 M68K AREGI 8-bit disp with index scale x8
+!# CS_ARCH_M68K, CS_MODE_BIG_ENDIAN | CS_MODE_M68K_040, None
+0x9e,0xb7,0xae,0x56 == sub.l $56(a7, a2.l * 8), d7
+
+!# issue 3196 M68K PCI 8-bit disp with index scale x2
+!# CS_ARCH_M68K, CS_MODE_BIG_ENDIAN | CS_MODE_M68K_040, None
+0x16,0x3b,0xaa,0x10 == move.b $12(pc, a2.l * 2), d3
+
+!# issue 3196 M68K AREGI 8-bit disp without index scale
+!# CS_ARCH_M68K, CS_MODE_BIG_ENDIAN | CS_MODE_M68K_040, None
+0x16,0x33,0xa8,0x10 == move.b $10(a3, a2.l), d3
