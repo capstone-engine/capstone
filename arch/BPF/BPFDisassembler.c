@@ -58,8 +58,9 @@ static bpf_internal *fetch_ebpf(MCInst *instr, const uint8_t *code,
 		return NULL;
 
 	bpf->op = (uint16_t)code[0];
-	bpf->dst = code[1] & 0xf;
-	bpf->src = (code[1] & 0xf0) >> 4;
+	uint8_t regs = readNibble(instr, code[1]);
+	bpf->dst = regs & 0xf;
+	bpf->src = (regs & 0xf0) >> 4;
 
 	// eBPF has one 16-byte instruction: BPF_LD | BPF_DW | BPF_IMM,
 	// in this case imm is combined with the next block's imm.

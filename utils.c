@@ -190,6 +190,17 @@ uint16_t readBytes16(MCInst *MI, const uint8_t *Bytes)
 	return Insn;
 }
 
+/// Reads the two nibbles of a byte in the endian order specified in MI->cs->mode.
+/// In big-endian mode the nibbles are swapped.
+uint8_t readNibble(MCInst *MI, uint8_t Byte)
+{
+	assert(MI);
+	if (MODE_IS_BIG_ENDIAN(MI->csh->mode))
+		return (uint8_t)((Byte << 4) | (Byte >> 4));
+
+	return Byte;
+}
+
 /// @brief Appends the string @p src to the string @p str. @p src is put to lower case.
 /// @param str The string to append to.
 /// @param str_size The length of @p str
