@@ -29,7 +29,6 @@ void MCInst_Init(MCInst *inst, cs_arch arch)
 	inst->has_imm = false;
 	inst->op1_size = 0;
 	inst->ac_idx = 0;
-	inst->popcode_adjust = 0;
 	inst->assembly[0] = '\0';
 	inst->wasm_data.type = WASM_OP_INVALID;
 	inst->xAcquireRelease = 0;

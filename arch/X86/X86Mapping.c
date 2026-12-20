@@ -1240,6 +1240,9 @@ void X86_get_insn_id(cs_struct *h, cs_insn *insn, unsigned int id)
 			case X86_INS_OUTSB:
 			case X86_INS_OUTSW:
 			case X86_INS_OUTSD:
+				if (insn->id == X86_INS_CMPSD &&
+				    id != X86_CMPSL)
+					break;
 				switch (mode) {
 				default:
 					break;

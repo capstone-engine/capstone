@@ -225,6 +225,28 @@ test_cases:
         asm_text: "bswap64 r3"
   -
     input:
+      name: "issue 2195: SSE compare instruction IDs"
+      bytes: [ 0x66, 0x0f, 0xc2, 0xc8, 0x02, 0x0f, 0xc2, 0x08, 0x04, 0xf2, 0x0f, 0xc2, 0xc8, 0x07, 0xf3, 0x0f, 0xc2, 0x08, 0x03 ]
+      arch: "CS_ARCH_X86"
+      options: [ CS_MODE_32, CS_OPT_DETAIL, CS_OPT_SYNTAX_ATT ]
+    expected:
+      insns:
+      -
+        asm_text: "cmplepd %xmm0, %xmm1"
+        id: X86_INS_CMPPD
+      -
+        asm_text: "cmpneqps (%eax), %xmm1"
+        id: X86_INS_CMPPS
+      -
+        asm_text: "cmpordsd %xmm0, %xmm1"
+        id: X86_INS_CMPSD
+        details:
+          regs_read: [ xmm0, xmm1 ]
+      -
+        asm_text: "cmpunordss (%eax), %xmm1"
+        id: X86_INS_CMPSS
+  -
+    input:
       name: "issue 2258 vcmpunordss incorrect read/modified register"
       bytes: [ 0x62,0xd1,0x56,0x08,0xc2,0xca,0x03 ]
       arch: "CS_ARCH_X86"
