@@ -1353,11 +1353,6 @@ size_t CAPSTONE_API cs_disasm(csh ud, const uint8_t *buffer, size_t size,
 			fill_insn(handle, insn_cache, &ss, &mci,
 				  handle->post_printer, buffer);
 
-			// adjust for pseudo opcode (X86)
-			if (handle->arch == CS_ARCH_X86 &&
-			    insn_cache->id != X86_INS_VCMP)
-				insn_cache->id += mci.popcode_adjust;
-
 			next_offset = insn_size;
 		} else {
 			// encounter a broken instruction
@@ -1583,10 +1578,6 @@ bool CAPSTONE_API cs_disasm_iter(csh ud, const uint8_t **code, size_t *size,
 		handle->printer(&mci, &ss, handle->printer_info);
 
 		fill_insn(handle, insn, &ss, &mci, handle->post_printer, *code);
-
-		// adjust for pseudo opcode (X86)
-		if (handle->arch == CS_ARCH_X86)
-			insn->id += mci.popcode_adjust;
 
 		*code += insn_size;
 		*size -= insn_size;

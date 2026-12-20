@@ -181,8 +181,6 @@ void printSSEAVXCC(MCInst *MI, unsigned Op, SStream *O)
 		op_addAvxCC(MI, X86_AVX_CC_TRUE_US);
 		break;
 	}
-
-	MI->popcode_adjust = Imm + 1;
 }
 
 void printXOPCC(MCInst *MI, unsigned Op, SStream *O)
