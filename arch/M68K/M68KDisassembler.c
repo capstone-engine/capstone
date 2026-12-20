@@ -3017,7 +3017,7 @@ static void d68000_roxr_s_32(m68k_info *info)
 
 static void d68000_roxr_r_8(m68k_info *info)
 {
-	build_3bit_d(info, M68K_INS_ROXR, 4);
+	build_r(info, M68K_INS_ROXR, 1);
 }
 
 static void d68000_roxr_r_16(m68k_info *info)
