@@ -33,6 +33,8 @@ test_cases:
       -
         asm_text: "bdztla 4*cr5+eq, 0xffffff14"
         details:
+         regs_impl_read: [ ctr ]
+         regs_impl_write: [ lr, ctr ]
          ppc:
             operands:
               -
@@ -1750,6 +1752,8 @@ test_cases:
       -
         asm_text: "bc 0x10, 4*cr1+eq, 0x1014"
         details:
+         regs_impl_read: [ ctr ]
+         regs_impl_write: [ ctr ]
          ppc:
             operands:
               -
@@ -1769,6 +1773,7 @@ test_cases:
               bi_set: true
               bo: 16
               bo_set: true
+              crX_bit: PPC_BI_INVALID
               pred_cr: PPC_PRED_INVALID
               pred_ctr: PPC_PRED_NZ
       -
@@ -2006,6 +2011,23 @@ test_cases:
       options: [ CS_MODE_64, CS_MODE_PWR7 ]
     expected:
       insns: []
+  -
+    input:
+      name: "issue 2044: implicit compare and branch registers"
+      bytes: [ 0x2c, 0x03, 0x00, 0x00, 0x4d, 0x82, 0x04, 0x21 ]
+      arch: "ppc"
+      options: [ CS_MODE_BIG_ENDIAN, CS_MODE_32, CS_OPT_DETAIL ]
+    expected:
+      insns:
+      -
+        asm_text: "cmpwi r3, 0"
+        details:
+          regs_impl_write: [ cr0 ]
+      -
+        asm_text: "btctrl eq"
+        details:
+          regs_impl_read: [ ctr ]
+          regs_impl_write: [ lr ]
   -
     input:
       name: "issue 3108: branch register aliases"

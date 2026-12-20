@@ -1032,6 +1032,7 @@ static const cs_enum_id_map cs_enum_map[] = {
 	{ .str = "PPC_BH_RESERVED", .val = PPC_BH_RESERVED },
 	{ .str = "PPC_BH_SUBROUTINE_RET", .val = PPC_BH_SUBROUTINE_RET },
 	{ .str = "PPC_BI_GT", .val = PPC_BI_GT },
+	{ .str = "PPC_BI_INVALID", .val = PPC_BI_INVALID },
 	{ .str = "PPC_BI_LT", .val = PPC_BI_LT },
 	{ .str = "PPC_BI_SO", .val = PPC_BI_SO },
 	{ .str = "PPC_BI_Z", .val = PPC_BI_Z },

@@ -216,20 +216,23 @@ void PPC_check_updates_cr0(MCInst *MI)
 #endif // CAPSTONE_DIET
 }
 
-/// Parses and adds the branch predicate information and the BH field.
-static void PPC_add_branch_predicates(MCInst *MI, const uint8_t *Bytes,
-				      size_t BytesLen)
+/// B and XL branches need the encoded predicates to determine register use.
+static void PPC_set_implicit_regs(MCInst *MI, const uint8_t *Bytes,
+				  size_t BytesLen)
 {
 	if (!detail_is_set(MI))
 		return;
 #ifndef CAPSTONE_DIET
 	CS_ASSERT_RET(MI && Bytes);
-	if (BytesLen < 4)
-		return;
-
-	ppc_insn_form form = ppc_insns[MI->Opcode].suppl_info.ppc.form;
+	const insn_map *insn = &ppc_insns[MI->Opcode];
+	ppc_insn_form form = insn->suppl_info.ppc.form;
 	bool b_form = ppc_is_b_form(form);
-	if (!(b_form || form == PPC_INSN_FORM_XLFORM_2))
+	if (!insn->branch || (!b_form && form != PPC_INSN_FORM_XLFORM_2)) {
+		map_implicit_reads(MI, ppc_insns);
+		map_implicit_writes(MI, ppc_insns);
+		return;
+	}
+	if (BytesLen < 4)
 		return;
 
 	uint32_t Inst = readBytes32(MI, Bytes);
@@ -248,25 +251,36 @@ static void PPC_add_branch_predicates(MCInst *MI, const uint8_t *Bytes,
 
 	PPC_get_detail(MI)->bc.bo = bo;
 	PPC_get_detail(MI)->bc.bi = bi;
-	PPC_get_detail(MI)->bc.crX_bit = bi % 4;
-	PPC_get_detail(MI)->bc.crX = PPC_REG_CR0 + (bi / 4);
+	if (cs_ppc_bc_cr_is_tested(bo)) {
+		PPC_get_detail(MI)->bc.crX_bit = bi % 4;
+		PPC_get_detail(MI)->bc.crX = PPC_REG_CR0 + (bi / 4);
+	}
 	PPC_get_detail(MI)->bc.hint = PPC_get_hint(bo);
 	PPC_get_detail(MI)->bc.pred_cr = PPC_get_branch_pred(bi, bo, true);
 	PPC_get_detail(MI)->bc.pred_ctr = PPC_get_branch_pred(bi, bo, false);
 
-	if (ppc_is_b_form(form))
-		return;
-
-	uint8_t bh = (Inst & PPC_INSN_FORM_XL_BH_MASK) >> 11;
-	uint16_t xo = (Inst & PPC_INSN_FORM_XL_XO_MASK) >> 1;
-	// Pre-defined values for XO fields (PowerISA v3.1B)
-	uint16_t bcctr_xo_field = 528;
-	uint16_t bctar_xo_field = 560;
-	bool cond = (xo == bcctr_xo_field || xo == bctar_xo_field);
-	if (xo == bctar_xo_field && cs_ppc_bc_decr_ctr(bo)) {
+	ppc_reg target = PPC_REG_INVALID;
+	if (!b_form) {
+		unsigned id = insn->mapid;
+		if (id == PPC_INS_BCCTR || id == PPC_INS_BCCTRL)
+			target = PPC_REG_CTR;
+		else if (id == PPC_INS_BCTAR || id == PPC_INS_BCTARL)
+			target = PPC_REG_TAR;
+		else
+			target = PPC_REG_LR;
+		map_add_implicit_read(MI, target);
+	}
+	if (Inst & 1) // LK
+		map_add_implicit_write(MI, PPC_REG_LR);
+	if (cs_ppc_bc_decr_ctr(bo)) {
 		map_add_implicit_read(MI, PPC_REG_CTR);
 		map_add_implicit_write(MI, PPC_REG_CTR);
 	}
+	if (b_form)
+		return;
+
+	uint8_t bh = (Inst & PPC_INSN_FORM_XL_BH_MASK) >> 11;
+	bool cond = target != PPC_REG_LR;
 	switch (bh) {
 	default:
 		CS_ASSERT_RET(0 && "Invalid BH value.");
@@ -291,10 +305,8 @@ static void PPC_add_branch_predicates(MCInst *MI, const uint8_t *Bytes,
 void PPC_set_instr_map_data(MCInst *MI, const uint8_t *Bytes, size_t BytesLen)
 {
 	map_cs_id(MI, ppc_insns, ARR_SIZE(ppc_insns));
-	map_implicit_reads(MI, ppc_insns);
-	map_implicit_writes(MI, ppc_insns);
+	PPC_set_implicit_regs(MI, Bytes, BytesLen);
 	map_groups(MI, ppc_insns);
-	PPC_add_branch_predicates(MI, Bytes, BytesLen);
 	PPC_check_updates_cr0(MI);
 	const ppc_suppl_info *suppl_info = map_get_suppl_info(MI, ppc_insns);
 	if (suppl_info) {
@@ -319,38 +331,39 @@ void PPC_init_cs_detail(MCInst *MI)
 }
 
 #ifndef CAPSTONE_DIET
-static void PPC_set_branch_alias_detail(MCInst *MI)
+static void PPC_set_alias_detail(MCInst *MI)
 {
 	if (!detail_is_set(MI))
 		return;
 
-	ppc_reg target;
 	switch (MI->flat_insn->alias_id) {
+	case PPC_INS_ALIAS_CMPWI:
+	case PPC_INS_ALIAS_CMPW:
+	case PPC_INS_ALIAS_CMPLWI:
+	case PPC_INS_ALIAS_CMPLW:
+	case PPC_INS_ALIAS_CMPDI:
+	case PPC_INS_ALIAS_CMPD:
+	case PPC_INS_ALIAS_CMPLDI:
+	case PPC_INS_ALIAS_CMPLD:
+		if (MI->flat_insn->usesAliasDetails)
+			map_add_implicit_write(MI, PPC_REG_CR0);
+		return;
 	case PPC_INS_ALIAS_BLR:
 	case PPC_INS_ALIAS_BLRL:
-		target = PPC_REG_LR;
-		break;
 	case PPC_INS_ALIAS_BCTR:
 	case PPC_INS_ALIAS_BCTRL:
-		target = PPC_REG_CTR;
 		break;
 	default:
 		return;
 	}
 
-	// These unconditional forms neither test nor decrement CTR.
-	cs_detail *detail = get_detail(MI);
-	detail->regs_read_count = 0;
-	detail->regs_write_count = 0;
-	detail->groups_count = 0;
-	map_add_implicit_read(MI, target);
+	get_detail(MI)->groups_count = 0;
 	if (MI->flat_insn->id == PPC_INS_BCLRL ||
 	    MI->flat_insn->id == PPC_INS_BCCTRL) {
-		map_add_implicit_write(MI, PPC_REG_LR);
 		add_group(MI, PPC_GRP_CALL);
 	} else {
 		add_group(MI, PPC_GRP_JUMP);
-		if (target == PPC_REG_LR)
+		if (MI->flat_insn->id == PPC_INS_BCLR)
 			add_group(MI, PPC_GRP_RET);
 	}
 }
@@ -365,7 +378,7 @@ void PPC_printer(MCInst *MI, SStream *O, void * /* MCRegisterInfo* */ info)
 #ifndef CAPSTONE_DIET
 	map_set_alias_id(MI, O, insn_alias_mnem_map,
 			 ARR_SIZE(insn_alias_mnem_map));
-	PPC_set_branch_alias_detail(MI);
+	PPC_set_alias_detail(MI);
 #endif
 }
 
