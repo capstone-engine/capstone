@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: BSD-3-Clause
 
-import pytest
-
 import capstone as cs
 from capstone import aarch64_const as a64
 from capstone import mips_const as mips
@@ -10,9 +8,6 @@ from capstone import xtensa_const as xt
 
 
 def test_xtensa_litbase_and_op_layout():
-    if not cs.cs_support(cs.CS_ARCH_XTENSA) or cs.cs_support(cs.CS_SUPPORT_DIET):
-        pytest.skip("Xtensa non-diet build required")
-
     # Two Xtensa L32R instructions
     code = b"\x11\x00\x00\x11\xff\xff"
     md = cs.Cs(cs.CS_ARCH_XTENSA, cs.CS_MODE_XTENSA_ESP32)
@@ -37,9 +32,6 @@ def test_xtensa_litbase_and_op_layout():
 
 
 def test_aarch64_op_pred():
-    if not cs.cs_support(cs.CS_ARCH_AARCH64) or cs.cs_support(cs.CS_SUPPORT_DIET):
-        pytest.skip("AArch64 non-diet build required")
-
     # ld1w {za0h.s[w12, 0]}, p2/z, [x6]
     md = cs.Cs(cs.CS_ARCH_AARCH64, cs.CS_MODE_LITTLE_ENDIAN)
     md.detail = True
@@ -52,9 +44,6 @@ def test_aarch64_op_pred():
 
 
 def test_mips_op_uimm():
-    if not cs.cs_support(cs.CS_ARCH_MIPS) or cs.cs_support(cs.CS_SUPPORT_DIET):
-        pytest.skip("MIPS non-diet build required")
-
     # ori $v1, $v0, 0xffff
     md = cs.Cs(cs.CS_ARCH_MIPS, cs.CS_MODE_MIPS32 | cs.CS_MODE_BIG_ENDIAN)
     md.detail = True
