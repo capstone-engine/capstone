@@ -1023,3 +1023,103 @@ test_cases:
                 reg: l6
                 access: CS_AC_WRITE
           groups: [HasVIS3]
+  -
+    input:
+      bytes: [ 0xe0, 0x07, 0xbf, 0xf8 ]
+      arch: "sparc"
+      options: [ CS_OPT_DETAIL, CS_MODE_BIG_ENDIAN ]
+      address: 0x1000
+    expected:
+      insns:
+      -
+        asm_text: "ld [%fp-8], %l0"
+        details:
+          sparc:
+            operands:
+              -
+                type: SPARC_OP_MEM
+                mem_base: fp
+                mem_disp: -8
+              -
+                type: SPARC_OP_REG
+                reg: l0
+  -
+    input:
+      bytes: [ 0xe0, 0x27, 0xb0, 0x00 ]
+      arch: "sparc"
+      options: [ CS_OPT_DETAIL, CS_MODE_BIG_ENDIAN ]
+      address: 0x1000
+    expected:
+      insns:
+      -
+        asm_text: "st %l0, [%fp-0x1000]"
+        details:
+          sparc:
+            operands:
+              -
+                type: SPARC_OP_REG
+                reg: l0
+              -
+                type: SPARC_OP_MEM
+                mem_base: fp
+                mem_disp: -0x1000
+  -
+    input:
+      bytes: [ 0xe0, 0x07, 0xaf, 0xff ]
+      arch: "sparc"
+      options: [ CS_OPT_DETAIL, CS_MODE_BIG_ENDIAN ]
+      address: 0x1000
+    expected:
+      insns:
+      -
+        asm_text: "ld [%fp+0xfff], %l0"
+        details:
+          sparc:
+            operands:
+              -
+                type: SPARC_OP_MEM
+                mem_base: fp
+                mem_disp: 0xfff
+              -
+                type: SPARC_OP_REG
+                reg: l0
+  -
+    input:
+      bytes: [ 0x85, 0xc2, 0x7f, 0xf8 ]
+      arch: "sparc"
+      options: [ CS_OPT_DETAIL, CS_MODE_BIG_ENDIAN ]
+      address: 0x1000
+    expected:
+      insns:
+      -
+        asm_text: "jmpl %o1-8, %g2"
+        details:
+          sparc:
+            operands:
+              -
+                type: SPARC_OP_MEM
+                mem_base: o1
+                mem_disp: -8
+              -
+                type: SPARC_OP_REG
+                reg: g2
+  -
+    input:
+      bytes: [ 0xe0, 0x5f, 0xbf, 0xf8 ]
+      arch: "sparc"
+      options: [ CS_OPT_DETAIL, CS_MODE_BIG_ENDIAN, CS_MODE_V9 ]
+      address: 0x1000
+    expected:
+      insns:
+      -
+        asm_text: "ldx [%fp-8], %l0"
+        details:
+          sparc:
+            operands:
+              -
+                type: SPARC_OP_MEM
+                mem_base: fp
+                mem_disp: -8
+              -
+                type: SPARC_OP_REG
+                reg: l0
