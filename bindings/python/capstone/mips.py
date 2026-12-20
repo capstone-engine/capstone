@@ -33,6 +33,10 @@ class MipsOp(ctypes.Structure):
         return self.value.imm
 
     @property
+    def uimm(self):
+        return self.value.uimm
+
+    @property
     def reg(self):
         return self.value.reg
 

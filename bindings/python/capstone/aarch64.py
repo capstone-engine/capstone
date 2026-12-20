@@ -142,6 +142,10 @@ class AArch64Op(ctypes.Structure):
     def sme(self):
         return self.value.sme
 
+    @property
+    def pred(self):
+        return self.value.pred
+
 
 
 class CsAArch64(ctypes.Structure):
