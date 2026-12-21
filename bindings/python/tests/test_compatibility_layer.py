@@ -39,7 +39,23 @@ def test_compatibility_disasm(arch, mode, code):
 
 def test_aarch64_constants():
     assert capstone.arm64.ARM64_CC_AL == capstone.aarch64.AArch64CC_AL
+    assert capstone.arm64.ARM64_CC_INVALID == capstone.aarch64.AArch64CC_Invalid
     assert capstone.arm64.ARM64_INS_FDIV == capstone.aarch64.AARCH64_INS_FDIV
+
+
+def test_arm64_vector_arrangements():
+    md = Cs(CS_ARCH_ARM64, CS_MODE_ARM)
+    md.detail = True
+    code = bytes.fromhex(
+        "201c014e"  # mov v0.b[0], w1
+        "201c024e"  # mov v0.h[0], w1
+        "2084224e"  # add v0.16b, v1.16b, v2.16b
+    )
+    assert [i.operands[0].vas for i in md.disasm(code, 0)] == [
+        capstone.arm64.ARM64_VAS_1B,
+        capstone.arm64.ARM64_VAS_1H,
+        capstone.arm64.ARM64_VAS_16B,
+    ]
 
 
 def test_sysz_constants():
