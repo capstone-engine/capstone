@@ -47,10 +47,12 @@ typedef struct cs_wasm_op {
 	};
 } cs_wasm_op;
 
+#define WASM_OPERAND_COUNT 2
+
 /// Instruction structure
 typedef struct cs_wasm {
 	uint8_t op_count;
-	cs_wasm_op operands[2];
+	cs_wasm_op operands[WASM_OPERAND_COUNT];
 } cs_wasm;
 
 /// WASM instruction

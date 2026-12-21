@@ -419,12 +419,14 @@ typedef enum sh_insn {
 	SH_INS_ENDING, // <-- mark the end of the list of instructions
 } sh_insn;
 
+#define SH_OPERAND_COUNT 3
+
 /// Instruction structure
 typedef struct cs_sh {
 	sh_insn insn;
 	uint8_t size;
 	uint8_t op_count;
-	cs_sh_op operands[3];
+	cs_sh_op operands[SH_OPERAND_COUNT];
 } cs_sh;
 
 /// Group of SH instructions

@@ -697,14 +697,16 @@ typedef struct cs_mips_op {
 	cs_ac_type access;
 } cs_mips_op;
 
-#define NUM_MIPS_OPS 16
+#define MIPS_OPERAND_COUNT 16
+#define NUM_MIPS_OPS MIPS_OPERAND_COUNT
 
 /// Instruction structure
 typedef struct cs_mips {
 	/// Number of operands of this instruction,
 	/// or 0 when instruction has no operand.
 	uint8_t op_count;
-	cs_mips_op operands[NUM_MIPS_OPS]; ///< operands for this instruction.
+	cs_mips_op
+		operands[MIPS_OPERAND_COUNT]; ///< operands for this instruction.
 } cs_mips;
 
 /// MIPS instruction

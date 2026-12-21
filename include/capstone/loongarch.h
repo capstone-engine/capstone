@@ -177,7 +177,8 @@ typedef struct {
 		memory_access; ///< Memory access (none/read/write/read+write)
 } loongarch_suppl_info;
 
-#define NUM_LOONGARCH_OPS 8
+#define LOONGARCH_OPERAND_COUNT 8
+#define NUM_LOONGARCH_OPS LOONGARCH_OPERAND_COUNT
 
 /// Instruction structure
 typedef struct cs_loongarch {
@@ -187,8 +188,8 @@ typedef struct cs_loongarch {
 	/// Number of operands of this instruction,
 	/// or 0 when instruction has no operand.
 	uint8_t op_count;
-	cs_loongarch_op
-		operands[NUM_LOONGARCH_OPS]; ///< operands for this instruction.
+	cs_loongarch_op operands
+		[LOONGARCH_OPERAND_COUNT]; ///< operands for this instruction.
 } cs_loongarch;
 
 /// LoongArch registers

@@ -597,7 +597,8 @@ typedef struct cs_sparc_op {
 	cs_ac_type access; ///< The way the operand is accessed.
 } cs_sparc_op;
 
-#define NUM_SPARC_OPS 6
+#define SPARC_OPERAND_COUNT 6
+#define NUM_SPARC_OPS SPARC_OPERAND_COUNT
 
 /// Instruction structure
 typedef struct cs_sparc {
@@ -608,7 +609,8 @@ typedef struct cs_sparc {
 	/// Number of operands of this instruction,
 	/// or 0 when instruction has no operand.
 	uint8_t op_count;
-	cs_sparc_op operands[NUM_SPARC_OPS]; ///< operands for this instruction.
+	cs_sparc_op
+		operands[SPARC_OPERAND_COUNT]; ///< operands for this instruction.
 } cs_sparc;
 
 typedef struct {

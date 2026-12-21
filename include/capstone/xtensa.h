@@ -1715,11 +1715,12 @@ typedef struct cs_xtensa_op {
 	};
 } cs_xtensa_op;
 
-#define NUM_XTENSA_OPS 8
+#define XTENSA_OPERAND_COUNT 8
+#define NUM_XTENSA_OPS XTENSA_OPERAND_COUNT
 
 typedef struct cs_xtensa {
 	uint8_t op_count;
-	cs_xtensa_op operands[NUM_XTENSA_OPS];
+	cs_xtensa_op operands[XTENSA_OPERAND_COUNT];
 	xtensa_insn_form format;
 } cs_xtensa;
 
