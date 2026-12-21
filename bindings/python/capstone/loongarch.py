@@ -24,9 +24,9 @@ class LoongArchOpValue(ctypes.Union):
 
 class LoongArchOp(ctypes.Structure):
     _fields_ = (
-        ("type", ctypes.c_uint8),
+        ("type", ctypes.c_uint),
         ("value", LoongArchOpValue),
-        ("access", ctypes.c_uint8),
+        ("access", ctypes.c_uint),
     )
 
     @property

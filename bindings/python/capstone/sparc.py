@@ -25,7 +25,7 @@ class SparcOp(ctypes.Structure):
     _fields_ = (
         ('type', ctypes.c_uint),
         ('value', SparcOpValue),
-        ('access', ctypes.c_uint8),
+        ('access', ctypes.c_uint),
     )
 
     @property
@@ -56,7 +56,7 @@ class CsSparc(ctypes.Structure):
         ('hint', ctypes.c_uint),
         ('format', ctypes.c_uint),
         ('op_count', ctypes.c_uint8),
-        ('operands', SparcOp * 4),
+        ('operands', SparcOp * 6),
     )
 
 def get_arch_info(a):

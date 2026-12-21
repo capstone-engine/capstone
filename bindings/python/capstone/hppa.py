@@ -42,7 +42,7 @@ class HPPAOpValue(ctypes.Union):
 
 class HPPAOp(ctypes.Structure):
     _fields_ = (
-        ('type', ctypes.c_uint8),
+        ('type', ctypes.c_uint),
         ('value', HPPAOpValue),
         ('access', ctypes.c_uint)
     )
