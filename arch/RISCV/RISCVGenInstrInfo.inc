@@ -13122,8 +13122,6 @@ typedef struct RISCVInstrTable {
 #ifdef GET_INSTRINFO_MC_DESC
 #undef GET_INSTRINFO_MC_DESC
 
-static const unsigned RISCVImpOpBase = sizeof(MCOperandInfo) / (sizeof(MCPhysReg));
-
 static const RISCVInstrTable RISCVDescs = {
   {
   { 2, &RISCVDescs.OperandInfo[290] },  // Inst #13089 = ZIP_RV32

@@ -2429,8 +2429,6 @@ typedef struct LoongArchInstrTable {
 #ifdef GET_INSTRINFO_MC_DESC
 #undef GET_INSTRINFO_MC_DESC
 
-static const unsigned LoongArchImpOpBase = sizeof(MCOperandInfo) / (sizeof(MCPhysReg));
-
 static const LoongArchInstrTable LoongArchDescs = {
   {
   { 3, &LoongArchDescs.OperandInfo[369] },  // Inst #2396 = XVXOR_V

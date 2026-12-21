@@ -4497,8 +4497,6 @@ typedef struct ARMInstrTable {
 #ifdef GET_INSTRINFO_MC_DESC
 #undef GET_INSTRINFO_MC_DESC
 
-static const unsigned ARMImpOpBase = sizeof(MCOperandInfo) / (sizeof(MCPhysReg));
-
 static const ARMInstrTable ARMDescs = {
   {
   { 0, &ARMDescs.OperandInfo[1] },  // Inst #4464 = t__brkdiv0

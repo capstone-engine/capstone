@@ -3137,8 +3137,6 @@ typedef struct SystemZInstrTable {
 #ifdef GET_INSTRINFO_MC_DESC
 #undef GET_INSTRINFO_MC_DESC
 
-static const unsigned SystemZImpOpBase = sizeof(MCOperandInfo) / (sizeof(MCPhysReg));
-
 static const SystemZInstrTable SystemZDescs = {
   {
   { 6, &SystemZDescs.OperandInfo[532] },  // Inst #3104 = ZAP

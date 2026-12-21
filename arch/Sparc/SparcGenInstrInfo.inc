@@ -814,8 +814,6 @@ typedef struct SparcInstrTable {
 #ifdef GET_INSTRINFO_MC_DESC
 #undef GET_INSTRINFO_MC_DESC
 
-static const unsigned SparcImpOpBase = sizeof(MCOperandInfo) / (sizeof(MCPhysReg));
-
 static const SparcInstrTable SparcDescs = {
   {
   { 3, &SparcDescs.OperandInfo[164] },  // Inst #781 = XORrr

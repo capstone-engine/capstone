@@ -3166,8 +3166,6 @@ typedef struct MipsInstrTable {
 #ifdef GET_INSTRINFO_MC_DESC
 #undef GET_INSTRINFO_MC_DESC
 
-static const unsigned MipsImpOpBase = sizeof(MCOperandInfo) / (sizeof(MCPhysReg));
-
 static const MipsInstrTable MipsDescs = {
   {
   { 2, &MipsDescs.OperandInfo[416] },  // Inst #3133 = YIELD_NM
