@@ -98,6 +98,30 @@ static bool test_arm_mode_switch(void)
 	return cs_close(&handle) == CS_ERR_OK && result;
 }
 
+static bool test_ppc_percent_syntax(void)
+{
+	if (!cs_support(CS_ARCH_PPC))
+		return true;
+
+	const uint8_t code[] = { 0x0c, 0x10, 0x00, 0x97 };
+	csh handle;
+	if (cs_open(CS_ARCH_PPC, CS_MODE_32 | CS_MODE_LITTLE_ENDIAN, &handle) !=
+	    CS_ERR_OK)
+		return false;
+
+	bool result = cs_option(handle, CS_OPT_SYNTAX, CS_OPT_SYNTAX_PERCENT) ==
+		      CS_ERR_OK;
+	cs_insn *insn = NULL;
+	size_t count = cs_disasm(handle, code, sizeof(code), 0x1000, 1, &insn);
+	bool diet = cs_support(CS_SUPPORT_DIET);
+	result = result && count == 1 && insn->id == PPC_INS_STWU &&
+		 insn->size == sizeof(code) &&
+		 strcmp(insn->mnemonic, diet ? "" : "stwu") == 0 &&
+		 strcmp(insn->op_str, diet ? "" : "%r24, 0x100c(0)") == 0;
+	cs_free(insn, count);
+	return cs_close(&handle) == CS_ERR_OK && result;
+}
+
 static bool test_iter_alias_reset(void)
 {
 	if (cs_support(CS_SUPPORT_DIET))
@@ -174,6 +198,7 @@ int main()
 {
 	bool result = true;
 	result &= test_arm_mode_switch();
+	result &= test_ppc_percent_syntax();
 	result &= test_iter_alias_reset();
 	result &= test_cs_mem_setup_fail();
 

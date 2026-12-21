@@ -123,6 +123,9 @@ static inline void printOperand(MCInst *MI, unsigned OpNo, SStream *O)
 			MI, Reg, MI->MRI->RegEncodingTable[Reg]);
 		if (RegName == NULL)
 			RegName = getRegisterName(Reg);
+		// Diet builds omit register names.
+		if (RegName == NULL)
+			return;
 		if (showRegistersWithPercentPrefix(MI, RegName))
 			SStream_concat0(O, "%");
 		if (!showRegistersWithPrefix(MI))
