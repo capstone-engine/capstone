@@ -18,6 +18,7 @@ typedef struct {
 	int64_t mem_disp;
 } TestDetailLoongArchOp;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t test_detail_loongarch_op_mapping_schema[] = {
 	CYAML_FIELD_STRING_PTR("type", CYAML_FLAG_POINTER | CYAML_FLAG_OPTIONAL,
 			       TestDetailLoongArchOp, type, 0, CYAML_UNLIMITED),
@@ -42,6 +43,7 @@ static const cyaml_schema_value_t test_detail_loongarch_op_schema = {
 	CYAML_VALUE_MAPPING(CYAML_FLAG_POINTER, TestDetailLoongArchOp,
 			    test_detail_loongarch_op_mapping_schema),
 };
+#endif
 
 typedef struct {
 	char *format;
@@ -49,6 +51,7 @@ typedef struct {
 	uint32_t operands_count;
 } TestDetailLoongArch;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t test_detail_loongarch_mapping_schema[] = {
 	CYAML_FIELD_STRING_PTR("format",
 			       CYAML_FLAG_POINTER | CYAML_FLAG_OPTIONAL,
@@ -60,6 +63,7 @@ static const cyaml_schema_field_t test_detail_loongarch_mapping_schema[] = {
 			     CYAML_UNLIMITED), // 0-MAX options
 	CYAML_FIELD_END
 };
+#endif
 
 TestDetailLoongArch *test_detail_loongarch_new();
 TestDetailLoongArch *

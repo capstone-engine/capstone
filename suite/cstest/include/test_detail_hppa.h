@@ -18,6 +18,7 @@ typedef struct {
 	char *mem_space;
 } TestDetailHPPAOp;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t test_detail_hppa_op_mapping_schema[] = {
 	CYAML_FIELD_STRING_PTR("type", CYAML_FLAG_POINTER | CYAML_FLAG_OPTIONAL,
 			       TestDetailHPPAOp, type, 0, CYAML_UNLIMITED),
@@ -40,12 +41,14 @@ static const cyaml_schema_value_t test_detail_hppa_op_schema = {
 	CYAML_VALUE_MAPPING(CYAML_FLAG_POINTER, TestDetailHPPAOp,
 			    test_detail_hppa_op_mapping_schema),
 };
+#endif
 
 typedef struct {
 	TestDetailHPPAOp **operands;
 	uint32_t operands_count;
 } TestDetailHPPA;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t test_detail_hppa_mapping_schema[] = {
 	CYAML_FIELD_SEQUENCE(
 		"operands", CYAML_FLAG_POINTER | CYAML_FLAG_OPTIONAL,
@@ -53,6 +56,7 @@ static const cyaml_schema_field_t test_detail_hppa_mapping_schema[] = {
 		CYAML_UNLIMITED), // 0-MAX options
 	CYAML_FIELD_END
 };
+#endif
 
 TestDetailHPPA *test_detail_hppa_new();
 TestDetailHPPA *test_detail_hppa_clone(const TestDetailHPPA *detail);

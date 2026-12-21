@@ -25,10 +25,7 @@ typedef struct {
 	unsigned int mem_unit;
 } TestDetailTMS320c64xOp;
 
-static const cyaml_schema_value_t test_detail_tms320c64x_op_sys_psr_schema = {
-	CYAML_VALUE_STRING(CYAML_FLAG_POINTER, char, 0, CYAML_UNLIMITED),
-};
-
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t test_detail_tms320c64x_op_mapping_schema[] = {
 	CYAML_FIELD_STRING_PTR("type", CYAML_FLAG_POINTER | CYAML_FLAG_OPTIONAL,
 			       TestDetailTMS320c64xOp, type, 0,
@@ -71,6 +68,7 @@ static const cyaml_schema_value_t test_detail_tms320c64x_op_schema = {
 	CYAML_VALUE_MAPPING(CYAML_FLAG_POINTER, TestDetailTMS320c64xOp,
 			    test_detail_tms320c64x_op_mapping_schema),
 };
+#endif
 
 typedef struct {
 	char *cond_reg;
@@ -89,6 +87,7 @@ typedef struct {
 	uint32_t operands_count;
 } TestDetailTMS320c64x;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t test_detail_tms320c64x_mapping_schema[] = {
 	CYAML_FIELD_STRING_PTR(
 		"cond_reg", CYAML_FLAG_POINTER | CYAML_FLAG_OPTIONAL,
@@ -117,6 +116,7 @@ static const cyaml_schema_field_t test_detail_tms320c64x_mapping_schema[] = {
 			     CYAML_UNLIMITED), // 0-MAX options
 	CYAML_FIELD_END
 };
+#endif
 
 TestDetailTMS320c64x *test_detail_tms320c64x_new();
 TestDetailTMS320c64x *

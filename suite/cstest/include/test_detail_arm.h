@@ -38,6 +38,7 @@ typedef struct {
 	tbool subtracted;
 } TestDetailARMOp;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_value_t test_detail_arm_op_sys_psr_schema = {
 	CYAML_VALUE_STRING(CYAML_FLAG_POINTER, char, 0, CYAML_UNLIMITED),
 };
@@ -99,6 +100,7 @@ static const cyaml_schema_value_t test_detail_arm_op_schema = {
 	CYAML_VALUE_MAPPING(CYAML_FLAG_POINTER, TestDetailARMOp,
 			    test_detail_arm_op_mapping_schema),
 };
+#endif
 
 typedef struct {
 	int vector_size;
@@ -118,6 +120,7 @@ typedef struct {
 	uint32_t operands_count;
 } TestDetailARM;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t test_detail_arm_mapping_schema[] = {
 	CYAML_FIELD_INT("vector_size", CYAML_FLAG_OPTIONAL, TestDetailARM,
 			vector_size),
@@ -151,6 +154,7 @@ static const cyaml_schema_field_t test_detail_arm_mapping_schema[] = {
 		CYAML_UNLIMITED), // 0-MAX options
 	CYAML_FIELD_END
 };
+#endif
 
 TestDetailARM *test_detail_arm_new();
 TestDetailARM *test_detail_arm_clone(TestDetailARM *detail);

@@ -22,6 +22,7 @@ typedef struct {
 	uint64_t mem_length;
 } TestDetailSystemZOp;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t test_detail_systemz_op_mapping_schema[] = {
 	CYAML_FIELD_STRING_PTR("type", CYAML_FLAG_POINTER | CYAML_FLAG_OPTIONAL,
 			       TestDetailSystemZOp, type, 0, CYAML_UNLIMITED),
@@ -53,6 +54,7 @@ static const cyaml_schema_value_t test_detail_systemz_op_schema = {
 	CYAML_VALUE_MAPPING(CYAML_FLAG_POINTER, TestDetailSystemZOp,
 			    test_detail_systemz_op_mapping_schema),
 };
+#endif
 
 typedef struct {
 	char *format;
@@ -60,6 +62,7 @@ typedef struct {
 	uint32_t operands_count;
 } TestDetailSystemZ;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t test_detail_systemz_mapping_schema[] = {
 	CYAML_FIELD_STRING_PTR("format",
 			       CYAML_FLAG_POINTER | CYAML_FLAG_OPTIONAL,
@@ -70,6 +73,7 @@ static const cyaml_schema_field_t test_detail_systemz_mapping_schema[] = {
 		CYAML_UNLIMITED), // 0-MAX options
 	CYAML_FIELD_END
 };
+#endif
 
 TestDetailSystemZ *test_detail_systemz_new();
 TestDetailSystemZ *test_detail_systemz_clone(const TestDetailSystemZ *detail);

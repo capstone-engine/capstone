@@ -4,10 +4,12 @@
 #ifndef TEST_COMPARE_H
 #define TEST_COMPARE_H
 
+#include <stdbool.h>
 #include <stdint.h>
 #include <math.h>
-#include "test_mapping.h"
 #include "../../../utils.h"
+
+uint64_t test_enum_lookup(const char *id, bool *found);
 
 /// An integer encoding a boolean value from the test files.
 /// libcyaml saves 0 by default, if an optional value was not set.
@@ -159,8 +161,7 @@ typedef int32_t tbool;
 #define compare_enum_ret(actual, expected, ret_val) \
 	if (expected) { \
 		bool found = false; \
-		uint32_t eval = enum_map_bin_search( \
-			cs_enum_map, ARR_SIZE(cs_enum_map), expected, &found); \
+		uint32_t eval = test_enum_lookup(expected, &found); \
 		if (expected && (actual != eval || !found)) { \
 			fprintf(stderr, \
 				#actual " != " #expected ": %" PRId32 \
@@ -180,9 +181,8 @@ typedef int32_t tbool;
 	if (expected) { \
 		for (size_t cmp_i = 0; cmp_i < len; ++cmp_i) { \
 			bool found = false; \
-			uint32_t eval = enum_map_bin_search( \
-				cs_enum_map, ARR_SIZE(cs_enum_map), \
-				expected[cmp_i], &found); \
+			uint32_t eval = \
+				test_enum_lookup(expected[cmp_i], &found); \
 			if (!(actual & eval) || !found) { \
 				fprintf(stderr, \
 					#actual " != " #expected ": %" PRId32 \
@@ -203,9 +203,8 @@ typedef int32_t tbool;
 	if (expected) { \
 		for (size_t cmp_i = 0; cmp_i < len; ++cmp_i) { \
 			bool found = false; \
-			uint64_t eval = enum_map_bin_search( \
-				cs_enum_map, ARR_SIZE(cs_enum_map), \
-				expected[cmp_i], &found); \
+			uint64_t eval = \
+				test_enum_lookup(expected[cmp_i], &found); \
 			if (!(actual & eval) || !found) { \
 				fprintf(stderr, \
 					#actual " != " #expected ": %" PRId64 \

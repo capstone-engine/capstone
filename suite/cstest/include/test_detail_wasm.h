@@ -24,6 +24,7 @@ typedef struct {
 	uint32_t brt_default_target;
 } TestDetailWASMOp;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t test_detail_wasm_op_mapping_schema[] = {
 	CYAML_FIELD_STRING_PTR("type", CYAML_FLAG_POINTER | CYAML_FLAG_OPTIONAL,
 			       TestDetailWASMOp, type, 0, CYAML_UNLIMITED),
@@ -54,12 +55,14 @@ static const cyaml_schema_value_t test_detail_wasm_op_schema = {
 	CYAML_VALUE_MAPPING(CYAML_FLAG_POINTER, TestDetailWASMOp,
 			    test_detail_wasm_op_mapping_schema),
 };
+#endif
 
 typedef struct {
 	TestDetailWASMOp **operands;
 	uint32_t operands_count;
 } TestDetailWASM;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t test_detail_wasm_mapping_schema[] = {
 	CYAML_FIELD_SEQUENCE(
 		"operands", CYAML_FLAG_POINTER | CYAML_FLAG_OPTIONAL,
@@ -67,6 +70,7 @@ static const cyaml_schema_field_t test_detail_wasm_mapping_schema[] = {
 		CYAML_UNLIMITED), // 0-MAX options
 	CYAML_FIELD_END
 };
+#endif
 
 TestDetailWASM *test_detail_wasm_new();
 TestDetailWASM *test_detail_wasm_clone(const TestDetailWASM *detail);
