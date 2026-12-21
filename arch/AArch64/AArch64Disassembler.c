@@ -42,6 +42,9 @@
 #include "AArch64Linkage.h"
 #include "AArch64Mapping.h"
 
+#define GET_REGINFO_MC_DESC
+#include "AArch64GenRegisterInfo.inc"
+
 #define GET_INSTRINFO_MC_DESC
 #include "AArch64GenInstrInfo.inc"
 

@@ -43,6 +43,9 @@
 #include "PPCPredicates.h"
 #include "PPCRegisterInfo.h"
 
+#define GET_INSTRINFO_MC_DESC
+#include "PPCGenInstrInfo.inc"
+
 #define CONCAT(a, b) CONCAT_(a, b)
 #define CONCAT_(a, b) a##_##b
 

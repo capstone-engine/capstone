@@ -19,6 +19,9 @@
 #include "AArch64Linkage.h"
 #include "AArch64Mapping.h"
 
+#define GET_REGINFO_MC_DESC
+#include "AArch64GenRegisterInfo.inc"
+
 #define CHAR(c) #c[0]
 
 static float aarch64_exact_fp_to_fp(aarch64_exactfpimm exact)
