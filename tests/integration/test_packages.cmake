@@ -31,3 +31,20 @@ check_package_version(6.0.1 6.0.1 6.0.1 "")
 set(CPACK_DEBIAN_PACKAGE_RELEASE 7)
 set(CPACK_RPM_PACKAGE_RELEASE 7)
 check_package_version(6.0.0 6.0.0 6.0.0 7)
+
+function(check_package_architecture processor deb_arch)
+  set(CMAKE_SYSTEM_PROCESSOR "${processor}")
+  set(PROJECT_VERSION "6.0.0")
+  set(CPACK_PACKAGE_VERSION "${PROJECT_VERSION}")
+  include("${PROJECT_SOURCE_DIR}/CPackConfig.txt")
+
+  if(NOT CPACK_DEBIAN_PACKAGE_ARCHITECTURE STREQUAL deb_arch OR
+     NOT CPACK_RPM_PACKAGE_ARCHITECTURE STREQUAL processor)
+    message(SEND_ERROR "${processor}: got DEB ${CPACK_DEBIAN_PACKAGE_ARCHITECTURE}, "
+                       "RPM ${CPACK_RPM_PACKAGE_ARCHITECTURE}")
+  endif()
+endfunction()
+
+check_package_architecture(aarch64 arm64)
+check_package_architecture(x86_64 amd64)
+check_package_architecture(i686 i386)
