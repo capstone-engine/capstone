@@ -1718,6 +1718,28 @@ void TMS320C64x_get_insn_id(cs_struct *h, cs_insn *insn, unsigned int id)
 }
 
 #ifndef CAPSTONE_DIET
+tms320c64x_funit TMS320C64x_get_funit(cs_struct *h, unsigned int id)
+{
+	unsigned short i = insn_find(insns, ARR_SIZE(insns), id, &h->insn_cache);
+	unsigned int j;
+
+	for (j = 0; j < ARR_SIZE(insns[i].groups) && insns[i].groups[j]; j++) {
+		switch (insns[i].groups[j]) {
+		case TMS320C64X_GRP_FUNIT_D:
+			return TMS320C64X_FUNIT_D;
+		case TMS320C64X_GRP_FUNIT_L:
+			return TMS320C64X_FUNIT_L;
+		case TMS320C64X_GRP_FUNIT_M:
+			return TMS320C64X_FUNIT_M;
+		case TMS320C64X_GRP_FUNIT_S:
+			return TMS320C64X_FUNIT_S;
+		case TMS320C64X_GRP_FUNIT_NO:
+			return TMS320C64X_FUNIT_NO;
+		}
+	}
+	return TMS320C64X_FUNIT_INVALID;
+}
+
 //grep TMS320C64X_INS include/capstone/tms320c64x.h | awk '{print "{"$1 "\""tolower(substr($1, 16, length($1)-16))"\"""},"}'
 static const name_map insn_name_maps[] = {
 	{TMS320C64X_INS_INVALID, NULL},

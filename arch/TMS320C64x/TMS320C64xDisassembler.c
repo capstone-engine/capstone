@@ -354,226 +354,102 @@ static DecodeStatus DecodeRegPair4(MCInst *Inst, unsigned RegNo,
 static DecodeStatus DecodeCondRegister(MCInst *Inst, unsigned Val,
 		uint64_t Address, void *Decoder)
 {
-	DecodeStatus ret = MCDisassembler_Success;
+	static const tms320c64x_reg regs[] = {
+		TMS320C64X_REG_INVALID, TMS320C64X_REG_B0,
+		TMS320C64X_REG_B1, TMS320C64X_REG_B2,
+		TMS320C64X_REG_A1, TMS320C64X_REG_A2,
+		TMS320C64X_REG_A0, TMS320C64X_REG_INVALID,
+	};
 
-	if(!Inst->flat_insn->detail)
-		return MCDisassembler_Success;
+	if (Val >= ARR_SIZE(regs))
+		return MCDisassembler_Fail;
 
-	switch(Val) {
-		case 0:
-		case 7:
-			Inst->flat_insn->detail->tms320c64x.condition.reg = TMS320C64X_REG_INVALID;
-			break;
-		case 1:
-			Inst->flat_insn->detail->tms320c64x.condition.reg = TMS320C64X_REG_B0;
-			break;
-		case 2:
-			Inst->flat_insn->detail->tms320c64x.condition.reg = TMS320C64X_REG_B1;
-			break;
-		case 3:
-			Inst->flat_insn->detail->tms320c64x.condition.reg = TMS320C64X_REG_B2;
-			break;
-		case 4:
-			Inst->flat_insn->detail->tms320c64x.condition.reg = TMS320C64X_REG_A1;
-			break;
-		case 5:
-			Inst->flat_insn->detail->tms320c64x.condition.reg = TMS320C64X_REG_A2;
-			break;
-		case 6:
-			Inst->flat_insn->detail->tms320c64x.condition.reg = TMS320C64X_REG_A0;
-			break;
-		default:
-			Inst->flat_insn->detail->tms320c64x.condition.reg = TMS320C64X_REG_INVALID;
-			ret = MCDisassembler_Fail;
-			break;
-	}
-
-	return ret;
+	Inst->tms320c64x.condition_reg = regs[Val];
+	return MCDisassembler_Success;
 }
 
 static DecodeStatus DecodeCondRegisterZero(MCInst *Inst, unsigned Val,
 		uint64_t Address, void *Decoder)
 {
-	DecodeStatus ret = MCDisassembler_Success;
+	if (Val > 1)
+		return MCDisassembler_Fail;
 
-	if(!Inst->flat_insn->detail)
-		return MCDisassembler_Success;
+	Inst->tms320c64x.condition_zero = Val;
+	return MCDisassembler_Success;
+}
 
-	switch(Val) {
-		case 0:
-			Inst->flat_insn->detail->tms320c64x.condition.zero = 0;
-			break;
-		case 1:
-			Inst->flat_insn->detail->tms320c64x.condition.zero = 1;
-			break;
-		default:
-			Inst->flat_insn->detail->tms320c64x.condition.zero = 0;
-			ret = MCDisassembler_Fail;
-			break;
-	}
+static void swapRegisterBank(MCOperand *op)
+{
+	if (op->Kind != kRegister)
+		return;
 
-	return ret;
+	if (op->RegVal >= TMS320C64X_REG_A0 && op->RegVal <= TMS320C64X_REG_A31)
+		op->RegVal += TMS320C64X_REG_B0 - TMS320C64X_REG_A0;
+	else if (op->RegVal >= TMS320C64X_REG_B0 && op->RegVal <= TMS320C64X_REG_B31)
+		op->RegVal -= TMS320C64X_REG_B0 - TMS320C64X_REG_A0;
 }
 
 static DecodeStatus DecodeSide(MCInst *Inst, unsigned Val,
 		uint64_t Address, void *Decoder)
 {
-	DecodeStatus ret = MCDisassembler_Success;
-	MCOperand *op;
-	int i;
+	unsigned i;
 
-	/* This is pretty messy, probably we should find a better way */
-	if(Val == 1) {
-		for(i = 0; i < Inst->size; i++) {
-			op = &Inst->Operands[i];
-			if(op->Kind == kRegister) {
-				if((op->RegVal >= TMS320C64X_REG_A0) && (op->RegVal <= TMS320C64X_REG_A31))
-					op->RegVal = (op->RegVal - TMS320C64X_REG_A0 + TMS320C64X_REG_B0);
-				else if((op->RegVal >= TMS320C64X_REG_B0) && (op->RegVal <= TMS320C64X_REG_B31))
-					op->RegVal = (op->RegVal - TMS320C64X_REG_B0 + TMS320C64X_REG_A0);
-			}
-		}
+	if (Val > 1)
+		return MCDisassembler_Fail;
+
+	if (Val) {
+		for (i = 0; i < Inst->size; i++)
+			swapRegisterBank(&Inst->Operands[i]);
 	}
-
-	if(!Inst->flat_insn->detail)
-		return MCDisassembler_Success;
-
-	switch(Val) {
-		case 0:
-			Inst->flat_insn->detail->tms320c64x.funit.side = 1;
-			break;
-		case 1:
-			Inst->flat_insn->detail->tms320c64x.funit.side = 2;
-			break;
-		default:
-			Inst->flat_insn->detail->tms320c64x.funit.side = 0;
-			ret = MCDisassembler_Fail;
-			break;
-	}
-
-	return ret;
+	Inst->tms320c64x.side = Val + 1;
+	return MCDisassembler_Success;
 }
 
 static DecodeStatus DecodeParallel(MCInst *Inst, unsigned Val,
 		uint64_t Address, void *Decoder)
 {
-	DecodeStatus ret = MCDisassembler_Success;
+	if (Val > 1)
+		return MCDisassembler_Fail;
 
-	if(!Inst->flat_insn->detail)
-		return MCDisassembler_Success;
-
-	switch(Val) {
-		case 0:
-			Inst->flat_insn->detail->tms320c64x.parallel = 0;
-			break;
-		case 1:
-			Inst->flat_insn->detail->tms320c64x.parallel = 1;
-			break;
-		default:
-			Inst->flat_insn->detail->tms320c64x.parallel = -1;
-			ret = MCDisassembler_Fail;
-			break;
-	}
-
-	return ret;
+	Inst->tms320c64x.parallel = Val;
+	return MCDisassembler_Success;
 }
 
 static DecodeStatus DecodeCrosspathX1(MCInst *Inst, unsigned Val,
 		uint64_t Address, void *Decoder)
 {
-	DecodeStatus ret = MCDisassembler_Success;
-	MCOperand *op;
+	if (Val > 1)
+		return MCDisassembler_Fail;
 
-	if(!Inst->flat_insn->detail)
-		return MCDisassembler_Success;
-
-	switch(Val) {
-		case 0:
-			Inst->flat_insn->detail->tms320c64x.funit.crosspath = 0;
-			break;
-		case 1:
-			Inst->flat_insn->detail->tms320c64x.funit.crosspath = 1;
-			op = &Inst->Operands[0];
-			if(op->Kind == kRegister) {
-				if((op->RegVal >= TMS320C64X_REG_A0) && (op->RegVal <= TMS320C64X_REG_A31))
-					op->RegVal = (op->RegVal - TMS320C64X_REG_A0 + TMS320C64X_REG_B0);
-				else if((op->RegVal >= TMS320C64X_REG_B0) && (op->RegVal <= TMS320C64X_REG_B31))
-					op->RegVal = (op->RegVal - TMS320C64X_REG_B0 + TMS320C64X_REG_A0);
-			}
-			break;
-		default:
-			Inst->flat_insn->detail->tms320c64x.funit.crosspath = -1;
-			ret = MCDisassembler_Fail;
-			break;
-	}
-
-	return ret;
+	Inst->tms320c64x.crosspath = Val;
+	if (Val)
+		swapRegisterBank(&Inst->Operands[0]);
+	return MCDisassembler_Success;
 }
 
 static DecodeStatus DecodeCrosspathX2(MCInst *Inst, unsigned Val,
 		uint64_t Address, void *Decoder)
 {
-	DecodeStatus ret = MCDisassembler_Success;
-	MCOperand *op;
+	if (Val > 1)
+		return MCDisassembler_Fail;
 
-	if(!Inst->flat_insn->detail)
-		return MCDisassembler_Success;
-
-	switch(Val) {
-		case 0:
-			Inst->flat_insn->detail->tms320c64x.funit.crosspath = 0;
-			break;
-		case 1:
-			Inst->flat_insn->detail->tms320c64x.funit.crosspath = 1;
-			op = &Inst->Operands[1];
-			if(op->Kind == kRegister) {
-				if((op->RegVal >= TMS320C64X_REG_A0) && (op->RegVal <= TMS320C64X_REG_A31))
-					op->RegVal = (op->RegVal - TMS320C64X_REG_A0 + TMS320C64X_REG_B0);
-				else if((op->RegVal >= TMS320C64X_REG_B0) && (op->RegVal <= TMS320C64X_REG_B31))
-					op->RegVal = (op->RegVal - TMS320C64X_REG_B0 + TMS320C64X_REG_A0);
-			}
-			break;
-		default:
-			Inst->flat_insn->detail->tms320c64x.funit.crosspath = -1;
-			ret = MCDisassembler_Fail;
-			break;
-	}
-
-	return ret;
+	Inst->tms320c64x.crosspath = Val;
+	if (Val)
+		swapRegisterBank(&Inst->Operands[1]);
+	return MCDisassembler_Success;
 }
 
 static DecodeStatus DecodeCrosspathX3(MCInst *Inst, unsigned Val,
 		uint64_t Address, void *Decoder)
 {
-	DecodeStatus ret = MCDisassembler_Success;
-	MCOperand *op;
+	if (Val > 1)
+		return MCDisassembler_Fail;
 
-	if(!Inst->flat_insn->detail)
-		return MCDisassembler_Success;
-
-	switch(Val) {
-		case 0:
-			Inst->flat_insn->detail->tms320c64x.funit.crosspath = 0;
-			break;
-		case 1:
-			Inst->flat_insn->detail->tms320c64x.funit.crosspath = 2;
-			op = &Inst->Operands[2];
-			if(op->Kind == kRegister) {
-				if((op->RegVal >= TMS320C64X_REG_A0) && (op->RegVal <= TMS320C64X_REG_A31))
-					op->RegVal = (op->RegVal - TMS320C64X_REG_A0 + TMS320C64X_REG_B0);
-				else if((op->RegVal >= TMS320C64X_REG_B0) && (op->RegVal <= TMS320C64X_REG_B31))
-					op->RegVal = (op->RegVal - TMS320C64X_REG_B0 + TMS320C64X_REG_A0);
-			}
-			break;
-		default:
-			Inst->flat_insn->detail->tms320c64x.funit.crosspath = -1;
-			ret = MCDisassembler_Fail;
-			break;
-	}
-
-	return ret;
+	Inst->tms320c64x.crosspath = Val ? 2 : 0;
+	if (Val)
+		swapRegisterBank(&Inst->Operands[2]);
+	return MCDisassembler_Success;
 }
-
 
 static DecodeStatus DecodeNop(MCInst *Inst, unsigned Val,
 		uint64_t Address, void *Decoder)
@@ -604,6 +480,14 @@ bool TMS320C64x_getInstruction(csh ud, const uint8_t *code, size_t code_len,
 	result = decodeInstruction_4(DecoderTable32, MI, insn, address, info, 0);
 
 	if(result == MCDisassembler_Success) {
+		if (MI->flat_insn->detail) {
+			cs_tms320c64x *detail = &MI->flat_insn->detail->tms320c64x;
+			detail->condition.reg = MI->tms320c64x.condition_reg;
+			detail->condition.zero = MI->tms320c64x.condition_zero;
+			detail->funit.side = MI->tms320c64x.side;
+			detail->funit.crosspath = MI->tms320c64x.crosspath;
+			detail->parallel = MI->tms320c64x.parallel;
+		}
 		*size = 4;
 		return true;
 	}
