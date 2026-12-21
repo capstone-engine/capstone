@@ -12,6 +12,7 @@ int arm64(void)
 {
 	printf("\nARM64\n\n");
 	csh handle;
+	cs_arch_register_arm64();
 
 	if (cs_open(CS_ARCH_ARM64, CS_MODE_BIG_ENDIAN, &handle) != CS_ERR_OK) {
 		fprintf(stderr, "cs_open failed\n");
