@@ -10,6 +10,10 @@ int main()
 		printf("Failed the arm64 compatibility header test.\n");
 		return -1;
 	}
+	if (bpf() != 0) {
+		printf("Failed the BPF instruction type test.\n");
+		return -1;
+	}
 	if (sysz() != 0) {
 		printf("Failed the sysz compatibility header test.\n");
 		return -1;
