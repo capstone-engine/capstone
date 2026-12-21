@@ -2652,22 +2652,19 @@ void AArch64_set_detail_op_mem(MCInst *MI, unsigned OpNum, uint64_t Val)
 	case CS_OP_REG: {
 		bool is_index_reg = AArch64_get_detail_op(MI, 0)->mem.base !=
 				    AARCH64_REG_INVALID;
+		bool tied = MCInst_opIsTying(MI, OpNum);
 		if (is_index_reg)
 			AArch64_get_detail_op(MI, 0)->mem.index = Val;
 		else {
 			AArch64_get_detail_op(MI, 0)->mem.base = Val;
+			// A tie on a data register (e.g. Rs in CAS) does not
+			// imply writeback of the address register.
+			get_detail(MI)->writeback = tied;
 		}
 
-		if (MCInst_opIsTying(MI, OpNum)) {
-			// Especially base registers can be writeback registers.
-			// For this they tie an MC operand which has write
-			// access. But this one is never processed in the printer
-			// (because it is never emitted). Therefor it is never
-			// added to the modified list.
-			// Here we check for this case and add the memory register
-			// to the modified list.
+		// The printer omits the tied output register.
+		if (tied)
 			map_add_implicit_write(MI, MCInst_getOpVal(MI, OpNum));
-		}
 		break;
 	}
 	case CS_OP_IMM: {

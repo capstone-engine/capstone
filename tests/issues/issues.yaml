@@ -5687,7 +5687,7 @@ test_cases:
           groups: [ privilege ]
   -
     input:
-      name: "issue 2472 -- CASAL source operand has incorrectly the WRITE flag set"
+      name: "issues 2472 and 2589 -- CASAL returns the old value in Rs"
       bytes: [ 0x02, 0xfc, 0xe1, 0x88 ]
       arch: "CS_ARCH_AARCH64"
       options: [ CS_OPT_DETAIL ]
@@ -5702,7 +5702,7 @@ test_cases:
               -
                 type: AARCH64_OP_REG
                 reg: w1
-                access: CS_AC_READ
+                access: CS_AC_READ_WRITE
               -
                 type: AARCH64_OP_REG
                 reg: w2
@@ -5711,7 +5711,69 @@ test_cases:
                 type: AARCH64_OP_MEM
                 mem_base: x0
                 access: CS_AC_READ_WRITE
+          writeback: -1
           regs_read: [ w1, w2, x0 ]
+          regs_write: [ w1 ]
+  -
+    input:
+      name: "issue 2589 -- CAS leaves the base register unchanged"
+      bytes: [ 0x02, 0x7c, 0xa1, 0xc8 ]
+      arch: "CS_ARCH_AARCH64"
+      options: [ CS_OPT_DETAIL ]
+      address: 0x0
+    expected:
+      insns:
+      -
+        asm_text: "cas x1, x2, [x0]"
+        details:
+          writeback: -1
+          regs_read: [ x1, x2, x0 ]
+          regs_write: [ x1 ]
+  -
+    input:
+      name: "issue 2589 -- CASP writes the compare pair"
+      bytes: [ 0x82, 0x7c, 0x20, 0x48 ]
+      arch: "CS_ARCH_AARCH64"
+      options: [ CS_OPT_DETAIL ]
+      address: 0x0
+    expected:
+      insns:
+      -
+        asm_text: "casp x0, x1, x2, x3, [x4]"
+        details:
+          writeback: -1
+          regs_read: [ x0, x1, x2, x3, x4 ]
+          regs_write: [ x0, x1 ]
+  -
+    input:
+      name: "issue 2589 -- loading a lane preserves the other lanes"
+      bytes: [ 0x00, 0x04, 0x40, 0x4d ]
+      arch: "CS_ARCH_AARCH64"
+      options: [ CS_OPT_DETAIL ]
+      address: 0x0
+    expected:
+      insns:
+      -
+        asm_text: "ld1 { v0.b }[9], [x0]"
+        details:
+          writeback: -1
+          regs_read: [ q0, x0 ]
+          regs_write: [ q0 ]
+  -
+    input:
+      name: "issue 2589 -- a post-indexed lane load updates the base"
+      bytes: [ 0x00, 0x04, 0xdf, 0x4d ]
+      arch: "CS_ARCH_AARCH64"
+      options: [ CS_OPT_DETAIL ]
+      address: 0x0
+    expected:
+      insns:
+      -
+        asm_text: "ld1 { v0.b }[9], [x0], #1"
+        details:
+          writeback: 1
+          regs_read: [ q0, x0 ]
+          regs_write: [ q0, x0 ]
   -
     input:
       name: "issue ldr offset as imm: https://github.com/capstone-engine/capstone/issues/2015#issuecomment-2373660217"
