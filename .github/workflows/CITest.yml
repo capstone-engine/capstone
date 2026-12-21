@@ -30,13 +30,28 @@ env:
   MSAN_OPTIONS: "halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1"
 
 jobs:
-  Linux:
+  Unix:
     runs-on: ${{ matrix.config.os }}
     name: ${{ matrix.config.name }}
+    env:
+      # The disassembly tests check mnemonics and register names that Diet omits.
+      run_ctest: ${{ matrix.config.build-system == 'cmake' && matrix.config.diet-build == 'OFF' }}
     strategy:
       fail-fast: false
       matrix:
         config:
+          - {
+              name: 'macOS cstest',
+              os: macos-latest,
+              arch: arm64,
+              build-system: 'cmake',
+              diet-build: 'OFF',
+              enable-asan: 'OFF',
+              enable-msan: 'OFF',
+              enable-cov: 'OFF',
+              cc: 'clang',
+              build_type: 'Release'
+            }
           - {
               name: 'ubuntu-22.04 x64 make',
               os: ubuntu-22.04,
@@ -129,16 +144,16 @@ jobs:
 
     - name: Set up Python
       uses: actions/setup-python@v7
-      with:
-        python-version: ${{ matrix.config.python-version }}
 
     - name: Prepare fuzzing
+      if: runner.os == 'Linux' && matrix.config.diet-build == 'OFF'
       run: |
         export LD_LIBRARY_PATH=`pwd`/tests/:$LD_LIBRARY_PATH
         wget https://github.com/groundx/capstonefuzz/raw/master/corpus/corpus-libFuzzer-capstone_fuzz_disasmnext-latest.zip
         unzip -q corpus-libFuzzer-capstone_fuzz_disasmnext-latest.zip -d suite/fuzz
 
     - name: Install test dependencies
+      if: runner.os == 'Linux' && matrix.config.diet-build == 'OFF'
       run: |
         sudo apt-get -y update
         sudo apt-get -y install valgrind
@@ -153,11 +168,13 @@ jobs:
     - name: cmake
       if: startsWith(matrix.config.build-system, 'cmake')
       env:
+        install_prefix: ${{ runner.os == 'macOS' && '/usr/local' || '/usr' }}
         asan: ${{ matrix.config.enable-asan }}
         msan: ${{ matrix.config.enable-msan }}
         cov: ${{ matrix.config.enable-cov }}
         compiler: ${{ matrix.config.cc }}
-        build_option: ${{ matrix.config.build_option }}
+        diet_build: ${{ matrix.config.diet-build }}
+        build_options: ${{ matrix.config.build_options }}
         build_type: ${{ matrix.config.build_type }}
       run: |
         mkdir build && cd build
@@ -166,11 +183,11 @@ jobs:
           -DCMAKE_BUILD_TYPE=${build_type} \
           -DCAPSTONE_INSTALL=1 \
           -DCMAKE_C_COMPILER=${compiler} \
-          -DCMAKE_INSTALL_PREFIX=/usr \
+          -DCMAKE_INSTALL_PREFIX=$install_prefix \
           -DENABLE_COVERAGE=${cov} \
           -DENABLE_ASAN=${asan} \
           -DENABLE_MSAN=${msan} \
-          -DCAPSTONE_BUILD_DIET=${diet_build} ${build_option} ..
+          -DCAPSTONE_BUILD_DIET=${diet_build} ${build_options} ..
         cmake --build . --config ${build_type}
 
         # build shared library
@@ -179,14 +196,15 @@ jobs:
           -DCAPSTONE_INSTALL=1 \
           -DCAPSTONE_BUILD_SHARED_LIBS=1 \
           -DCMAKE_C_COMPILER=${compiler} \
-          -DCMAKE_INSTALL_PREFIX=/usr \
-          -DCAPSTONE_BUILD_CSTEST=ON \
+          -DCAPSTONE_BUILD_DIET=${diet_build} \
+          -DCAPSTONE_BUILD_CSTEST=${run_ctest} \
           -DENABLE_COVERAGE=${cov} \
           -DENABLE_ASAN=${asan} \
-          -DENABLE_MSAN=${msan} ${build_option} ..
+          -DENABLE_MSAN=${msan} ${build_options} ..
         sudo cmake --build . --config ${build_type} --target install
 
     - name: Lower number of KASL randomized address bits
+      if: runner.os == 'Linux'
       run: |
         # Work-around ASAN bug https://github.com/google/sanitizers/issues/1716
         sudo sysctl vm.mmap_rnd_bits=28
@@ -241,7 +259,9 @@ jobs:
         ctest --test-dir build --output-on-failure -R legacy*
 
     - name: Valgrind cstest
-      if: startsWith(matrix.config.build-system, 'cmake') && startsWith(matrix.config.enable-asan, 'OFF') && startsWith(matrix.config.enable-msan, 'OFF')
+      if: >-
+        runner.os == 'Linux' && env.run_ctest == 'true' &&
+        matrix.config.enable-asan == 'OFF' && matrix.config.enable-msan == 'OFF'
       run: |
         ctest --test-dir build --output-on-failure -R valgrind_*
 
@@ -277,18 +297,6 @@ jobs:
         directory: build/
         fail_ci_if_error: true
         verbose: true
-
-  macOS:
-    name: macOS cstest
-    runs-on: macos-latest
-    steps:
-    - uses: actions/checkout@v7
-    - name: Build
-      run: |
-        cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCAPSTONE_BUILD_CSTEST=ON
-        cmake --build build --parallel 4
-    - name: Run tests
-      run: ctest --test-dir build --output-on-failure
 
   Windows:
     runs-on: ${{ matrix.config.os }}
