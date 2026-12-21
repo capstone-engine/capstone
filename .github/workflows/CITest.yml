@@ -285,7 +285,7 @@ jobs:
     - uses: actions/checkout@v7
     - name: Build
       run: |
-        cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCAPSTONE_BUILD_MACOS_THIN=ON -DCAPSTONE_BUILD_CSTEST=ON
+        cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCAPSTONE_BUILD_CSTEST=ON
         cmake --build build --parallel 4
     - name: Run tests
       run: ctest --test-dir build --output-on-failure
