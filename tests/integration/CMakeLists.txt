@@ -47,3 +47,7 @@ foreach(TSRC ${INTEGRATION_TEST_SRC})
     add_test(NAME "valgrind_integration_${TBIN}" COMMAND ${VALGRIND_BIN} --leak-check=full --error-exitcode=1 $<TARGET_FILE:${TBIN}>)
   endif()
 endforeach()
+
+add_test(NAME integration_packages
+  COMMAND ${CMAKE_COMMAND} -P "${CMAKE_CURRENT_SOURCE_DIR}/test_packages.cmake"
+)
