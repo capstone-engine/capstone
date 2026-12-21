@@ -120,7 +120,7 @@ jobs:
         uses: docker/setup-qemu-action@v4
 
       - name: '🚧 cibuildwheel run'
-        timeout-minutes: 40
+        timeout-minutes: ${{ matrix.arch == 'riscv64' && 60 || 40 }}
         uses: pypa/cibuildwheel@v4.4.0
         env:
           CIBW_BUILD_FRONTEND: build
