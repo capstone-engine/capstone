@@ -2479,6 +2479,9 @@ static const MCRegisterClass MipsMCRegisterClasses[] = {
   { ACC128, ACC128Bits, sizeof(ACC128Bits) },
 };
 
+#ifdef GET_REGINFO_ENCODING
+#undef GET_REGINFO_ENCODING
+
 static const uint16_t MipsRegEncodingTable[] = {
   0,
   1,
@@ -3116,6 +3119,7 @@ static const uint16_t MipsRegEncodingTable[] = {
   3,
   356,
 };
+#endif // GET_REGINFO_ENCODING
 #endif // GET_REGINFO_MC_DESC
 
 

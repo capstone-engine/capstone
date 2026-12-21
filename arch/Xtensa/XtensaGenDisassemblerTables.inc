@@ -2436,6 +2436,9 @@ static const uint8_t DecoderTableESP32S332[] = {
   0
 };
 
+#ifdef GET_DECODER_TABLE_Fallback_16
+#undef GET_DECODER_TABLE_Fallback_16
+
 static const uint8_t DecoderTableFallback16[] = {
 /* 0 */       MCD_OPC_ExtractField, 0, 4,  // Inst{3-0} ...
 /* 3 */       MCD_OPC_FilterValue, 8, 9, 0, 0, // Skip to: 17
@@ -2447,6 +2450,10 @@ static const uint8_t DecoderTableFallback16[] = {
 /* 31 */      MCD_OPC_Fail,
   0
 };
+#endif // GET_DECODER_TABLE_Fallback_16
+
+#ifdef GET_DECODER_TABLE_Fallback_24
+#undef GET_DECODER_TABLE_Fallback_24
 
 static const uint8_t DecoderTableFallback24[] = {
 /* 0 */       MCD_OPC_ExtractField, 0, 4,  // Inst{3-0} ...
@@ -2469,6 +2476,7 @@ static const uint8_t DecoderTableFallback24[] = {
 /* 79 */      MCD_OPC_Fail,
   0
 };
+#endif // GET_DECODER_TABLE_Fallback_24
 
 static const uint8_t DecoderTableHIFI324[] = {
 /* 0 */       MCD_OPC_ExtractField, 20, 4,  // Inst{23-20} ...
@@ -4804,6 +4812,9 @@ static const uint8_t DecoderTableHIFI348[] = {
   0
 };
 
+#ifdef GET_DECODER_TABLE_HIFI3_64
+#undef GET_DECODER_TABLE_HIFI3_64
+
 static const uint8_t DecoderTableHIFI364[] = {
 /* 0 */       MCD_OPC_ExtractField, 58, 6,  // Inst{63-58} ...
 /* 3 */       MCD_OPC_FilterValue, 0, 98, 10, 0, // Skip to: 2666
@@ -7036,6 +7047,7 @@ static const uint8_t DecoderTableHIFI364[] = {
 /* 13161 */   MCD_OPC_Fail,
   0
 };
+#endif // GET_DECODER_TABLE_HIFI3_64
 
 static bool checkDecoderPredicate(MCInst *Inst, unsigned Idx) {
   switch (Idx) {

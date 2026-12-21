@@ -2331,6 +2331,9 @@ static const MCRegisterClass RISCVMCRegisterClasses[] = {
   { VRN8M1_with_sub_vrm1_0_in_VMV0, VRN8M1_with_sub_vrm1_0_in_VMV0Bits, sizeof(VRN8M1_with_sub_vrm1_0_in_VMV0Bits) },
 };
 
+#ifdef GET_REGINFO_ENCODING
+#undef GET_REGINFO_ENCODING
+
 static const uint16_t RISCVRegEncodingTable[] = {
   0,
   0,
@@ -2792,6 +2795,7 @@ static const uint16_t RISCVRegEncodingTable[] = {
   24,
   0,
 };
+#endif // GET_REGINFO_ENCODING
 #endif // GET_REGINFO_MC_DESC
 
 

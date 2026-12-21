@@ -523,6 +523,9 @@ static const MCRegisterClass LoongArchMCRegisterClasses[] = {
   { LASX256, LASX256Bits, sizeof(LASX256Bits) },
 };
 
+#ifdef GET_REGINFO_ENCODING
+#undef GET_REGINFO_ENCODING
+
 static const uint16_t LoongArchRegEncodingTable[] = {
   0,
   0,
@@ -702,6 +705,7 @@ static const uint16_t LoongArchRegEncodingTable[] = {
   30,
   31,
 };
+#endif // GET_REGINFO_ENCODING
 #endif // GET_REGINFO_MC_DESC
 
 

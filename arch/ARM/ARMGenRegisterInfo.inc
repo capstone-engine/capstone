@@ -2684,6 +2684,9 @@ static const MCRegisterClass ARMMCRegisterClasses[] = {
   { MQQQQPR_with_dsub_6_in_DPR_8, MQQQQPR_with_dsub_6_in_DPR_8Bits, sizeof(MQQQQPR_with_dsub_6_in_DPR_8Bits) },
 };
 
+#ifdef GET_REGINFO_ENCODING
+#undef GET_REGINFO_ENCODING
+
 static const uint16_t ARMRegEncodingTable[] = {
   0,
   15,
@@ -2982,6 +2985,7 @@ static const uint16_t ARMRegEncodingTable[] = {
   25,
   27,
 };
+#endif // GET_REGINFO_ENCODING
 #endif // GET_REGINFO_MC_DESC
 
 
