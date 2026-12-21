@@ -564,7 +564,7 @@ static inline void printTLSCall(MCInst *MI, unsigned OpNo, SStream *O)
 	set_mem_access(MI, false);
 }
 
-#include "../../MCInstPrinterAlias.h"
+#include "../../CSAliasPrinter.h"
 #include "PPCGenAsmWriter.inc"
 
 static void printInst(MCInst *MI, uint64_t Address, const char *Annot,

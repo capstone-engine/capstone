@@ -16,29 +16,18 @@ class Includes(Patch):
     """
 
     include_count = dict()
-    alias_printers = {"AArch64", "ARM", "LoongArch", "Mips", "PPC", "RISCV", "Sparc"}
 
     def __init__(self, priority: int, arch: str):
         self.arch = arch
         super().__init__(priority)
 
     def get_search_pattern(self) -> str:
-        pattern = "(preproc_include) @preproc_include"
-        if self.arch in self.alias_printers:
-            pattern += (
-                "\n((preproc_def) @preproc_include "
-                r'(#match? @preproc_include "^#define[ \t]+PRINT_ALIAS_INSTR[ \t\r\n]*$"))'
-            )
-        return pattern
+        return "(preproc_include) @preproc_include"
 
     def get_main_capture_name(self) -> str:
         return "preproc_include"
 
     def get_patch(self, captures: [(Node, str)], src: bytes, **kwargs) -> bytes:
-        if captures[0][0].type == "preproc_def":
-            # Only the primary asm writer needs the alias header.
-            return b""
-
         filename = kwargs["filename"]
         if filename not in self.include_count:
             self.include_count[filename] = 1
@@ -54,10 +43,7 @@ class Includes(Patch):
                 + b'GenDisassemblerTables.inc"\n\n'
             )
         elif b"GenAsmWriter.inc" in include_text:
-            writer = f'#include "{self.arch}GenAsmWriter.inc"\n\n'.encode()
-            if self.arch in self.alias_printers:
-                return b'#include "../../MCInstPrinterAlias.h"\n' + writer
-            return writer
+            return b'#include "' + bytes(self.arch, "utf8") + b'GenAsmWriter.inc"\n\n'
         elif b"GenSystemOperands.inc" in include_text:
             return (
                 b'#include "' + bytes(self.arch, "utf8") + b'GenSystemOperands.inc"\n\n'

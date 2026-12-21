@@ -45,7 +45,7 @@
 static void printOperand(MCInst *MI, int opNum, SStream *O);
 
 #define GET_INSTRUCTION_NAME
-#include "../../MCInstPrinterAlias.h"
+#include "../../CSAliasPrinter.h"
 #include "SparcGenAsmWriter.inc"
 
 static void printRegName(SStream *OS, MCRegister Reg)

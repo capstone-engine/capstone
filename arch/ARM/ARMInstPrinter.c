@@ -1675,7 +1675,7 @@ static inline void printMveSaturateOp(MCInst *MI, unsigned OpNum, SStream *O)
 	printUInt32Bang(O, (Val == 1 ? 48 : 64));
 }
 
-#include "../../MCInstPrinterAlias.h"
+#include "../../CSAliasPrinter.h"
 #include "ARMGenAsmWriter.inc"
 
 static void printInst(MCInst *MI, SStream *O, void *info)

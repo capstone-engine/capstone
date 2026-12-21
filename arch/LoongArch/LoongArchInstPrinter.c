@@ -47,7 +47,7 @@
 #define DEBUG_TYPE "loongarch-asm-printer"
 
 // Include the auto-generated portion of the assembly writer.
-#include "../../MCInstPrinterAlias.h"
+#include "../../CSAliasPrinter.h"
 #include "LoongArchGenAsmWriter.inc"
 
 static void printInst(MCInst *MI, uint64_t Address, const char *Annot,

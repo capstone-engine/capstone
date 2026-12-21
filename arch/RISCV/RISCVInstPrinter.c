@@ -57,7 +57,7 @@
 static inline void printRegName(SStream *O, MCRegister Reg);
 static inline void printOperand(MCInst *MI, unsigned OpNo, SStream *O);
 // Include the auto-generated portion of the assembly writer.
-#include "../../MCInstPrinterAlias.h"
+#include "../../CSAliasPrinter.h"
 #include "RISCVGenAsmWriter.inc"
 
 // Print architectural register names rather than the ABI names (such as x2

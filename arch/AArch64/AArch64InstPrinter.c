@@ -69,7 +69,7 @@ DECLARE_printComplexRotationOp(90, 0);
 // END Static declarations.
 
 #define GET_INSTRUCTION_NAME
-#include "../../MCInstPrinterAlias.h"
+#include "../../CSAliasPrinter.h"
 #include "AArch64GenAsmWriter.inc"
 
 void printRegName(SStream *OS, unsigned Reg)
