@@ -130,7 +130,7 @@ jobs:
           echo "path=$RUNNER_TEMP/cibw-host/bin/python" >> "$GITHUB_OUTPUT"
 
       - name: '🚧 cibuildwheel run'
-        timeout-minutes: ${{ matrix.arch == 'riscv64' && 60 || 40 }}
+        timeout-minutes: ${{ matrix.arch == 'riscv64' && 80 || 40 }}
         uses: pypa/cibuildwheel@v4.4.0
         env:
           CIBW_BUILD_FRONTEND: build
