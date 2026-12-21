@@ -30,6 +30,10 @@ cmake.exe --build build --config Release # For debug build change "Release" to "
 cmake.exe --install build
 ```
 
+When you build both libraries with MSVC, `capstone.lib` is the static library
+and `capstone_dll.lib` is the import library for `capstone.dll`. If you build
+only the DLL, the import library keeps its usual name, `capstone.lib`.
+
 ## Tailor Capstone to your needs.
 
 Enable and disable options in the "configure" step (first `cmake` command from above).
