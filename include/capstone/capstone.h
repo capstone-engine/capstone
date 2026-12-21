@@ -721,7 +721,7 @@ void CAPSTONE_API cs_arch_register_arm(void);
 CAPSTONE_EXPORT
 void CAPSTONE_API cs_arch_register_aarch64(void);
 #ifdef CAPSTONE_AARCH64_COMPAT_HEADER
-#define cs_arch_register_aarch64 cs_arch_register_arm64
+#define cs_arch_register_arm64 cs_arch_register_aarch64
 #endif
 CAPSTONE_EXPORT
 void CAPSTONE_API cs_arch_register_mips(void);
