@@ -170,9 +170,49 @@ static bool test_iter_alias_reset(void)
 	return result;
 }
 
+static bool test_cs_detail_off(void)
+{
+	if (!cs_support(CS_ARCH_X86) || cs_support(CS_SUPPORT_DIET))
+		return true;
+
+	const uint8_t code[] = { 0x89, 0xd8 }; // mov eax, ebx
+	const cs_opt_value options[] = { CS_OPT_ON | CS_OPT_DETAIL_ATT_ORDER,
+					 CS_OPT_OFF, CS_OPT_ON };
+	csh handle;
+	if (cs_open(CS_ARCH_X86, CS_MODE_64, &handle) != CS_ERR_OK)
+		return false;
+
+	bool result = true;
+	for (size_t i = 0; i < ARR_SIZE(options); ++i) {
+		if (cs_option(handle, CS_OPT_DETAIL, options[i]) != CS_ERR_OK) {
+			result = false;
+			break;
+		}
+		bool enabled = options[i] != CS_OPT_OFF;
+		cs_insn *single = cs_malloc(handle);
+		cs_insn *batch = NULL;
+		size_t count =
+			cs_disasm(handle, code, sizeof(code), 0, 1, &batch);
+		if (!single || (single->detail != NULL) != enabled ||
+		    count != 1 || (batch->detail != NULL) != enabled) {
+			printf("Unexpected detail allocation at step %zu\n", i);
+			result = false;
+		} else if (options[i] == CS_OPT_ON &&
+			   batch->detail->x86.operands[0].reg != X86_REG_EAX) {
+			printf("CS_OPT_OFF did not reset operand order\n");
+			result = false;
+		}
+		if (single)
+			cs_free(single, 1);
+		cs_free(batch, count);
+	}
+	return cs_close(&handle) == CS_ERR_OK && result;
+}
+
 int main()
 {
 	bool result = true;
+	result &= test_cs_detail_off();
 	result &= test_arm_mode_switch();
 	result &= test_iter_alias_reset();
 	result &= test_cs_mem_setup_fail();
