@@ -8,6 +8,7 @@
 #include <assert.h>
 #endif
 #include <capstone/capstone.h>
+#include <limits.h>
 
 #include "MCInst.h"
 #include "SStream.h"
@@ -140,6 +141,15 @@ extern cs_calloc_t cs_mem_calloc;
 extern cs_realloc_t cs_mem_realloc;
 extern cs_free_t cs_mem_free;
 extern cs_vsnprintf_t cs_vsnprintf;
+
+// Return zero if the next block would overflow the allocation.
+static inline unsigned int next_insn_cache_size(unsigned int count,
+						size_t total_size)
+{
+	const unsigned int next = count > UINT_MAX / 8 ? UINT_MAX :
+							 count * 8 / 5;
+	return next > (SIZE_MAX - total_size) / sizeof(cs_insn) ? 0 : next;
+}
 
 static inline bool cs_mem_is_setup()
 {

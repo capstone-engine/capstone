@@ -3,8 +3,25 @@
 
 #include "unit_test.h"
 #include "../utils.h"
+#include <inttypes.h>
 #include <stdio.h>
 #include <string.h>
+
+static bool test_insn_cache_growth(void)
+{
+	// A block of 32 instructions grows to 51. Check both sides of the
+	// allocation limit without actually allocating a large buffer.
+	const size_t limit = SIZE_MAX - 51 * sizeof(cs_insn);
+	CHECK_INT_EQUAL_RET_FALSE((size_t)next_insn_cache_size(32, 0), 51);
+	CHECK_INT_EQUAL_RET_FALSE((size_t)next_insn_cache_size(32, limit), 51);
+	CHECK_INT_EQUAL_RET_FALSE((size_t)next_insn_cache_size(32, limit + 1),
+				  0);
+
+	// The saturated count fits on 64-bit targets but not on 32-bit ones.
+	const unsigned int max_block =
+		SIZE_MAX / sizeof(cs_insn) >= UINT_MAX ? UINT_MAX : 0;
+	return next_insn_cache_size(UINT_MAX / 8 + 1, 0) == max_block;
+}
 
 static bool test_str_append_no_realloc()
 {
@@ -85,6 +102,7 @@ static bool test_append_to_str_lower()
 int main()
 {
 	bool result = true;
+	result &= test_insn_cache_growth();
 	result &= test_str_append();
 	result &= test_str_append_no_realloc();
 	result &= test_append_to_str_lower();
