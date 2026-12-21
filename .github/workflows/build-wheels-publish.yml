@@ -119,15 +119,16 @@ jobs:
         if: runner.os == 'Linux' && (matrix.arch == 'i686' || matrix.arch == 'riscv64') && steps.runner_arch.outputs.machine != 'riscv64'
         uses: docker/setup-qemu-action@v4
 
-      # cibuildwheel 4.4 needs pip 26.2 for its hashed constraints. On
-      # native RISC-V it uses the system Python instead of setup-python.
+      # cibuildwheel 4.4 needs pip 26.2 for its hashed constraints and falls
+      # back to the system Python on riscv64. Use setup-python with the RISE
+      # python-versions mirror, which ships riscv64 builds with a recent pip.
       - name: Set up Python for cibuildwheel on RISC-V
         if: steps.runner_arch.outputs.machine == 'riscv64'
         id: riscv_python
-        run: |
-          python3 -m venv --without-pip "$RUNNER_TEMP/cibw-host"
-          python3 -m pip --python "$RUNNER_TEMP/cibw-host" install 'pip>=26.2'
-          echo "path=$RUNNER_TEMP/cibw-host/bin/python" >> "$GITHUB_OUTPUT"
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.x'
+          mirror: https://raw.githubusercontent.com/riseproject-dev/python-versions/refs/heads/main
 
       - name: '🚧 cibuildwheel run'
         timeout-minutes: ${{ matrix.arch == 'riscv64' && 80 || 40 }}
@@ -145,7 +146,7 @@ jobs:
             python -m pip install pytest pytest-xdist pyyaml &&
             python -m pytest -n auto --dist worksteal {project}/bindings/python/tests
         with:
-          python-path: ${{ steps.riscv_python.outputs.path }}
+          python-path: ${{ steps.riscv_python.outputs.python-path }}
           package-dir: bindings/python
           output-dir: wheelhouse
 
