@@ -12,6 +12,8 @@ const char *TMS320C64x_reg_name(csh handle, unsigned int reg);
 // given internal insn id, return public instruction info
 void TMS320C64x_get_insn_id(cs_struct *h, cs_insn *insn, unsigned int id);
 
+tms320c64x_funit TMS320C64x_get_funit(cs_struct *h, unsigned int id);
+
 const char *TMS320C64x_insn_name(csh handle, unsigned int id);
 
 const char *TMS320C64x_group_name(csh handle, unsigned int id);

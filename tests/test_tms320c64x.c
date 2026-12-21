@@ -2,6 +2,7 @@
 /* TMS320C64x Backend by Fotis Loukos <me@fotisl.com> 2016 */
 
 #include <stdio.h>
+#include <string.h>
 
 #include <capstone/capstone.h>
 
@@ -185,9 +186,52 @@ static void test()
 	}
 }
 
+static int test_detail_toggle(void)
+{
+	static const struct {
+		uint8_t code[4];
+		const char *mnemonic;
+		const char *op_str;
+		unsigned int crosspath;
+	} cases[] = {
+		{ { 0x00, 0x41, 0xbd, 0x10 }, "b.S1", "0x20de8", 0 },
+		{ { 0x00, 0x40, 0x13, 0x62 }, "b.S2X", "a16", 1 },
+		{ { 0x01, 0xac, 0x98, 0x82 }, "mpylh.M2X", "b4, a11, b3", 1 },
+		{ { 0x96, 0x4a, 0x1a, 0x39 }, "[!a1] cmpeq.L1X", "b16, a19:a18, a12\t||", 2 },
+		{ { 0x02, 0x90, 0x32, 0x96 }, "ldbu.D1T2", "*++a4[1], b5", 0 },
+	};
+	cs_insn *insn;
+	size_t i, count;
+	int detail, failed = 0;
+
+	if (cs_support(CS_SUPPORT_DIET))
+		return 0;
+	if (cs_open(CS_ARCH_TMS320C64X, CS_MODE_BIG_ENDIAN, &handle) != CS_ERR_OK)
+		return 1;
+
+	for (detail = 0; detail <= 1; detail++) {
+		cs_option(handle, CS_OPT_DETAIL, detail ? CS_OPT_ON : CS_OPT_OFF);
+		for (i = 0; i < sizeof(cases) / sizeof(cases[0]); i++) {
+			count = cs_disasm(handle, cases[i].code, sizeof(cases[i].code), 0, 1, &insn);
+			if (!count || strcmp(insn->mnemonic, cases[i].mnemonic) ||
+				strcmp(insn->op_str, cases[i].op_str) ||
+				(insn->detail != NULL) != detail ||
+				(detail && insn->detail->tms320c64x.funit.crosspath != cases[i].crosspath)) {
+				fprintf(stderr, "Expected %s %s with detail %s\n",
+						cases[i].mnemonic, cases[i].op_str, detail ? "on" : "off");
+				failed = 1;
+			}
+			if (count)
+				cs_free(insn, count);
+		}
+	}
+	cs_close(&handle);
+	return failed;
+}
+
 int main()
 {
 	test();
 
-	return 0;
+	return test_detail_toggle();
 }

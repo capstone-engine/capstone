@@ -130,6 +130,13 @@ struct MCInst {
 	cs_wasm_op wasm_data;    // for WASM operand
 	MCRegisterInfo *MRI;
 	uint8_t xAcquireRelease;   // X86 xacquire/xrelease
+	struct {
+		uint8_t condition_reg;
+		bool condition_zero;
+		uint8_t side;
+		uint8_t crosspath;
+		bool parallel;
+	} tms320c64x;
 };
 
 void MCInst_Init(MCInst *inst);
