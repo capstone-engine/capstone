@@ -6,6 +6,7 @@
 #include <Availability.h>
 #include <libkern/libkern.h>
 #else
+#include <limits.h>
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -1416,8 +1417,29 @@ size_t CAPSTONE_API cs_disasm(csh ud, const uint8_t *buffer, size_t size,
 
 		if (f == cache_size) {
 			// full cache, so expand the cache to contain incoming insns
-			cache_size = cache_size * 8 / 5; // * 1.6 ~ golden ratio
 			size_t old_total_size = total_size;
+			unsigned int new_cache_size;
+
+			if (cache_size > UINT_MAX / 8) {
+				new_cache_size = UINT_MAX;
+			} else {
+				new_cache_size = cache_size * 8 / 5; // * 1.6 ~ golden ratio
+			}
+
+			if (new_cache_size > (SIZE_MAX - total_size) / sizeof(cs_insn)) {
+				if (handle->detail_opt) {
+					insn_cache = (cs_insn *)total;
+					for (i = 0; i < c; i++, insn_cache++)
+						cs_mem_free(insn_cache->detail);
+				}
+
+				cs_mem_free(total);
+				*insn = NULL;
+				handle->errnum = CS_ERR_MEM;
+				return 0;
+			}
+
+			cache_size = new_cache_size;
 			total_size += (sizeof(cs_insn) * cache_size);
 			tmp = cs_mem_realloc(total, total_size);
 			if (tmp == NULL) { // insufficient memory
