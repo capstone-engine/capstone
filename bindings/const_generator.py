@@ -153,6 +153,7 @@ def gen(lang):
         values = {}
         doc_lines = []
         rhs = ""
+        previous_name = None
 
         count = 0
         for line in lines:
@@ -171,10 +172,9 @@ def gen(lang):
                 doc_lines = []
                 pass
             elif re.search(r"^(\s*typedef\s+)?enum", line):
-                # First new enum value should be 0.
-                # Because `rhs` is incremented later, it must be set to -1 here.
-                # Everything about this code is so broken -.-
+                # The first implicit value in a new enum is zero.
                 rhs = "-1"
+                previous_name = None
 
             if line == '' or line.startswith('//'):
                 continue
@@ -218,15 +218,8 @@ def gen(lang):
                 elif len(f) > 1 and f[1] == '=':
                     rhs = ''.join(f[2:])
                 else:
-                    # Dirty fix: This line is reached for enum values which
-                    # have no value assigned (as in `ARCH_SOMETHING,`).
-                    # Because the binding constants require a fixed value,
-                    # `count` was used (as it is now the `except` case).
-                    # Which is of course incorrect,
-                    # because it doesn't match the actual value in the C code.
-                    # So we just test here if the previous `rhs` was an actual number,
-                    # and set `rhs = rhs + 1`. If it wasn't a number, we just continue the incorrect design and
-                    # set it to `str(count)`.
+                    # An implicit C enumerator follows the previous value, even
+                    # when that value was defined by an expression.
                     try:
                         if "0x" in rhs:
                             prev_val = int(rhs, 16)
@@ -235,8 +228,11 @@ def gen(lang):
                         prev_val += 1
                         rhs = str(prev_val)
                     except ValueError:
-                        rhs = str(count)
-                        count += 1
+                        if lang == 'python' and previous_name:
+                            rhs = '%s + 1' % previous_name
+                        else:
+                            rhs = str(count)
+                            count += 1
 
                 try:
                     count = int(rhs) + 1
@@ -313,6 +309,7 @@ def gen(lang):
                     line_format = templ['line_format']
 
                 outfile.write((line_format %(name, value)).encode("utf-8"))
+                previous_name = name
 
         if 'enum_footer' in templ:
             write_enum_extra_options(outfile, templ, enum, enums[enum])

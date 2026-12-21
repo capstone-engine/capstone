@@ -7,6 +7,11 @@ from capstone import mips_const as mips
 from capstone import xtensa_const as xt
 
 
+def test_aarch64_complete_vector_layout():
+    # The previous C enumerator, VL_8D, is (8 << 8) | 64.
+    assert a64.AARCH64LAYOUT_VL_COMPLETE == 2113
+
+
 def test_xtensa_litbase_and_op_layout():
     # Two Xtensa L32R instructions
     code = b"\x11\x00\x00\x11\xff\xff"
