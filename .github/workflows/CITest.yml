@@ -41,7 +41,7 @@ jobs:
       matrix:
         config:
           - {
-              name: 'macOS cstest',
+              name: 'macOS cstest (Homebrew libyaml)',
               os: macos-latest,
               arch: arm64,
               build-system: 'cmake',
@@ -50,7 +50,8 @@ jobs:
               enable-msan: 'OFF',
               enable-cov: 'OFF',
               cc: 'clang',
-              build_type: 'Release'
+              build_type: 'Release',
+              build_options: '-DCAPSTONE_BUILD_MACOS_THIN=ON'
             }
           - {
               name: 'ubuntu-22.04 x64 make',
@@ -152,6 +153,12 @@ jobs:
         wget https://github.com/groundx/capstonefuzz/raw/master/corpus/corpus-libFuzzer-capstone_fuzz_disasmnext-latest.zip
         unzip -q corpus-libFuzzer-capstone_fuzz_disasmnext-latest.zip -d suite/fuzz
 
+    - name: Install Homebrew libyaml
+      if: runner.os == 'macOS'
+      run: |
+        brew list --versions libyaml || brew install libyaml
+        echo "CMAKE_PREFIX_PATH=$(brew --prefix libyaml)" >> "$GITHUB_ENV"
+
     - name: Install test dependencies
       if: runner.os == 'Linux' && matrix.config.diet-build == 'OFF'
       run: |
@@ -222,6 +229,10 @@ jobs:
     - name: cstool - reaches disassembler engine
       run: |
         sh suite/run_invalid_cstool.sh
+
+    - name: Check that cstest links against Homebrew libyaml
+      if: runner.os == 'macOS'
+      run: otool -L build/suite/cstest/cstest | grep -F "$(brew --prefix libyaml)/lib/libyaml"
 
     - name: cstest negatives
       if: startsWith(matrix.config.build-system, 'cmake')
