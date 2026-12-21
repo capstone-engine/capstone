@@ -146,14 +146,14 @@ jobs:
       uses: actions/setup-python@v7
 
     - name: Prepare fuzzing
-      if: matrix.config.diet-build == 'OFF'
+      if: runner.os == 'Linux' && matrix.config.diet-build == 'OFF'
       run: |
         export LD_LIBRARY_PATH=`pwd`/tests/:$LD_LIBRARY_PATH
         wget https://github.com/groundx/capstonefuzz/raw/master/corpus/corpus-libFuzzer-capstone_fuzz_disasmnext-latest.zip
         unzip -q corpus-libFuzzer-capstone_fuzz_disasmnext-latest.zip -d suite/fuzz
 
     - name: Install test dependencies
-      if: matrix.config.diet-build == 'OFF'
+      if: runner.os == 'Linux' && matrix.config.diet-build == 'OFF'
       run: |
         sudo apt-get -y update
         sudo apt-get -y install valgrind
@@ -195,7 +195,6 @@ jobs:
           -DCAPSTONE_INSTALL=1 \
           -DCAPSTONE_BUILD_SHARED_LIBS=1 \
           -DCMAKE_C_COMPILER=${compiler} \
-          -DCMAKE_INSTALL_PREFIX=/usr \
           -DCAPSTONE_BUILD_DIET=${diet_build} \
           -DCAPSTONE_BUILD_CSTEST=${run_ctest} \
           -DENABLE_COVERAGE=${cov} \
@@ -262,7 +261,9 @@ jobs:
         ctest --test-dir build --output-on-failure -R legacy*
 
     - name: Valgrind cstest
-      if: env.run_ctest == 'true' && startsWith(matrix.config.enable-asan, 'OFF') && startsWith(matrix.config.enable-msan, 'OFF')
+      if: >-
+        runner.os == 'Linux' && env.run_ctest == 'true' &&
+        matrix.config.enable-asan == 'OFF' && matrix.config.enable-msan == 'OFF'
       run: |
         ctest --test-dir build --output-on-failure -R valgrind_*
 
