@@ -19,9 +19,6 @@
 #include "AArch64Linkage.h"
 #include "AArch64Mapping.h"
 
-#define GET_REGINFO_MC_DESC
-#include "AArch64GenRegisterInfo.inc"
-
 #define CHAR(c) #c[0]
 
 static float aarch64_exact_fp_to_fp(aarch64_exactfpimm exact)
@@ -97,15 +94,6 @@ static AArch64Layout_VectorLayout sme_reg_to_vas(aarch64_reg reg)
 	case AARCH64_REG_ZA:
 		return AARCH64LAYOUT_VL_COMPLETE;
 	}
-}
-
-void AArch64_init_mri(MCRegisterInfo *MRI)
-{
-	MCRegisterInfo_InitMCRegisterInfo(
-		MRI, AArch64RegDesc, AARCH64_REG_ENDING, 0, 0,
-		AArch64MCRegisterClasses, ARR_SIZE(AArch64MCRegisterClasses), 0,
-		0, AArch64RegDiffLists, 0, AArch64SubRegIdxLists,
-		ARR_SIZE(AArch64SubRegIdxLists), 0);
 }
 
 /// Sets up a new SME matrix operand at the currently active detail operand.

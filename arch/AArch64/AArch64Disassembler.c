@@ -410,6 +410,15 @@ static DecodeStatus getInstruction(csh handle, const uint8_t *Bytes,
 	return MCDisassembler_Fail;
 }
 
+void AArch64_init_mri(MCRegisterInfo *MRI)
+{
+	MCRegisterInfo_InitMCRegisterInfo(
+		MRI, AArch64RegDesc, AARCH64_REG_ENDING, 0, 0,
+		AArch64MCRegisterClasses, ARR_SIZE(AArch64MCRegisterClasses), 0,
+		0, AArch64RegDiffLists, 0, AArch64SubRegIdxLists,
+		ARR_SIZE(AArch64SubRegIdxLists), 0);
+}
+
 DecodeStatus AArch64_LLVM_getInstruction(csh handle, const uint8_t *Bytes,
 					 size_t ByteLen, MCInst *MI,
 					 uint16_t *Size, uint64_t Address,
