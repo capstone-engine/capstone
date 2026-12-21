@@ -95,7 +95,7 @@ static const short opcodes[256] = {
 	WASM_INS_I64_NE,
 	WASM_INS_I64_LT_S,
 	WASM_INS_I64_LT_U,
-	WASN_INS_I64_GT_S,
+	WASM_INS_I64_GT_S,
 	WASM_INS_I64_GT_U,
 	WASM_INS_I64_LE_S,
 	WASM_INS_I64_LE_U,
@@ -177,8 +177,8 @@ static const short opcodes[256] = {
 	WASM_INS_F64_MIN,
 	WASM_INS_F64_MAX,
 	WASM_INS_F64_COPYSIGN,
-	WASM_INS_I32_WARP_I64,
-	WASP_INS_I32_TRUNC_S_F32,
+	WASM_INS_I32_WRAP_I64,
+	WASM_INS_I32_TRUNC_S_F32,
 	WASM_INS_I32_TRUNC_U_F32,
 	WASM_INS_I32_TRUNC_S_F64,
 	WASM_INS_I32_TRUNC_U_F64,
@@ -774,7 +774,7 @@ bool WASM_getInstruction(csh ud, const uint8_t *code, size_t code_len,
 	case WASM_INS_I64_NE:
 	case WASM_INS_I64_LT_S:
 	case WASM_INS_I64_LT_U:
-	case WASN_INS_I64_GT_S:
+	case WASM_INS_I64_GT_S:
 	case WASM_INS_I64_GT_U:
 	case WASM_INS_I64_LE_S:
 	case WASM_INS_I64_LE_U:
@@ -856,8 +856,8 @@ bool WASM_getInstruction(csh ud, const uint8_t *code, size_t code_len,
 	case WASM_INS_F64_MIN:
 	case WASM_INS_F64_MAX:
 	case WASM_INS_F64_COPYSIGN:
-	case WASM_INS_I32_WARP_I64:
-	case WASP_INS_I32_TRUNC_S_F32:
+	case WASM_INS_I32_WRAP_I64:
+	case WASM_INS_I32_TRUNC_S_F32:
 	case WASM_INS_I32_TRUNC_U_F32:
 	case WASM_INS_I32_TRUNC_S_F64:
 	case WASM_INS_I32_TRUNC_U_F64:
