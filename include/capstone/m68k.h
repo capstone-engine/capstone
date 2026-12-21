@@ -174,6 +174,10 @@ typedef struct m68k_op_mem {
 	uint8_t in_disp_size; ///< 0 = word, 1 = long
 	uint8_t out_disp_size; ///< 0 = word, 1 = long
 	uint8_t disp_size; ///< 0 = byte, 1 = word
+	/// Offset in bytes from the instruction address to the PC used by a
+	/// PC-relative mode: its first extension word, which can follow other
+	/// extension words. 0 if the mode does not use the PC, also for ZPC.
+	uint8_t pc_offset;
 	uint64_t address; ///< absolute address for absolute MEM operands
 } m68k_op_mem;
 
@@ -696,6 +700,22 @@ typedef enum m68k_insn {
 	M68K_INS_MASAC,
 	M68K_INS_MSAAC,
 	M68K_INS_MSSAC,
+	M68K_INS_PBBS,
+	M68K_INS_PBBC,
+	M68K_INS_PBLS,
+	M68K_INS_PBLC,
+	M68K_INS_PBSS,
+	M68K_INS_PBSC,
+	M68K_INS_PBAS,
+	M68K_INS_PBAC,
+	M68K_INS_PBWS,
+	M68K_INS_PBWC,
+	M68K_INS_PBIS,
+	M68K_INS_PBIC,
+	M68K_INS_PBGS,
+	M68K_INS_PBGC,
+	M68K_INS_PBCS,
+	M68K_INS_PBCC,
 	M68K_INS_ENDING, // <-- mark the end of the list of instructions
 } m68k_insn;
 

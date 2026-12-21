@@ -1208,7 +1208,11 @@ cs_err CAPSTONE_API cs_option(csh ud, cs_opt_type type, uintptr_t value)
 	if (!arch_configs[handle->arch].arch_option)
 		return CS_ERR_ARCH;
 
-	return arch_configs[handle->arch].arch_option(handle, type, value);
+	cs_err err =
+		arch_configs[handle->arch].arch_option(handle, type, value);
+	if (type == CS_OPT_MODE && err == CS_ERR_OK && handle->skipdata_size)
+		handle->skipdata_size = skipdata_size(handle);
+	return err;
 }
 
 // generate @op_str for data instruction of SKIPDATA
@@ -1351,11 +1355,6 @@ size_t CAPSTONE_API cs_disasm(csh ud, const uint8_t *buffer, size_t size,
 			handle->printer(&mci, &ss, handle->printer_info);
 			fill_insn(handle, insn_cache, &ss, &mci,
 				  handle->post_printer, buffer);
-
-			// adjust for pseudo opcode (X86)
-			if (handle->arch == CS_ARCH_X86 &&
-			    insn_cache->id != X86_INS_VCMP)
-				insn_cache->id += mci.popcode_adjust;
 
 			next_offset = insn_size;
 		} else {
@@ -1557,6 +1556,10 @@ bool CAPSTONE_API cs_disasm_iter(csh ud, const uint8_t **code, size_t *size,
 	// save all the information for non-detailed mode
 	mci.flat_insn = insn;
 	mci.flat_insn->address = *address;
+	// Not every printer or the skipdata path writes these, and cs_malloc()
+	// does not zero them.
+	mci.flat_insn->is_alias = false;
+	mci.flat_insn->alias_id = 0;
 #ifdef CAPSTONE_DIET
 	// zero out mnemonic & op_str
 	mci.flat_insn->mnemonic[0] = '\0';
@@ -1578,10 +1581,6 @@ bool CAPSTONE_API cs_disasm_iter(csh ud, const uint8_t **code, size_t *size,
 		handle->printer(&mci, &ss, handle->printer_info);
 
 		fill_insn(handle, insn, &ss, &mci, handle->post_printer, *code);
-
-		// adjust for pseudo opcode (X86)
-		if (handle->arch == CS_ARCH_X86)
-			insn->id += mci.popcode_adjust;
 
 		*code += insn_size;
 		*size -= insn_size;

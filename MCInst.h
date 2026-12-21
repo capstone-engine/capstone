@@ -127,7 +127,6 @@ struct MCInst {
 		[MAX_MC_OPS]; ///< Tied operand indices. Index = Src op; Value: Dest op
 	// operand access index for list of registers sharing the same access right (for ARM)
 	uint8_t ac_idx;
-	uint8_t popcode_adjust; // Pseudo X86 instruction adjust
 	char assembly[8]; // for special instruction, so that we don't need printer
 	unsigned char evm_data[32]; // for EVM PUSH operand
 	cs_wasm_op wasm_data; // for WASM operand
@@ -137,6 +136,13 @@ struct MCInst {
 	bool isAliasInstr; // Flag if this MCInst is an alias.
 	bool fillDetailOps; // If set, detail->operands gets filled.
 	hppa_ext hppa_ext; ///< for HPPA operand. Contains info about modifiers and their effect on the instruction
+	struct {
+		tms320c64x_reg condition_reg;
+		bool condition_zero;
+		uint8_t side;
+		uint8_t crosspath;
+		bool parallel;
+	} tms320c64x;
 	MCAsmInfo MAI; ///< The equivalent to MCAsmInfo in LLVM. It holds flags relevant for the asm style to print.
 };
 

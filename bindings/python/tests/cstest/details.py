@@ -134,7 +134,7 @@ from capstone.arm_const import (
 )
 from capstone.xcore_const import XCORE_OP_REG, XCORE_OP_IMM, XCORE_OP_MEM
 
-from cstest_py.compare import (
+from cstest.compare import (
     compare_tbool,
     compare_uint8,
     compare_int8,
@@ -1240,6 +1240,10 @@ def test_expected_m68k(actual: CsInsn, expected: dict) -> bool:
             if not compare_uint8(aop.mem.width, eop["mem"].get("width"), "width"):
                 return False
             if not compare_uint8(aop.mem.offset, eop["mem"].get("offset"), "offset"):
+                return False
+            if not compare_uint8(
+                aop.mem.pc_offset, eop["mem"].get("pc_offset"), "pc_offset"
+            ):
                 return False
             if not compare_uint64(
                 aop.mem.address, eop["mem"].get("address"), "address"

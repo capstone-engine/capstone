@@ -43,6 +43,7 @@ bool arr_exist8(unsigned char *arr, unsigned char max, unsigned int id);
 bool arr_exist(uint16_t *arr, unsigned char max, unsigned int id);
 bool arr_exist_int(int *table, size_t table_size, int id);
 
+uint8_t readNibble(MCInst *MI, uint8_t Byte);
 uint16_t readBytes16(MCInst *MI, const uint8_t *Bytes);
 uint32_t readBytes24(MCInst *MI, const uint8_t *Bytes);
 uint32_t readBytes32(MCInst *MI, const uint8_t *Bytes);

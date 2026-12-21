@@ -91,12 +91,8 @@
   "bcdtrunc", // PPC_INS_BCDTRUNC
   "bcdus", // PPC_INS_BCDUS
   "bcdutrunc", // PPC_INS_BCDUTRUNC
-  "bctr", // PPC_INS_BCTR
-  "bctrl", // PPC_INS_BCTRL
   "bl", // PPC_INS_BL
   "bla", // PPC_INS_BLA
-  "blr", // PPC_INS_BLR
-  "blrl", // PPC_INS_BLRL
   "bpermd", // PPC_INS_BPERMD
   "brd", // PPC_INS_BRD
   "brh", // PPC_INS_BRH
@@ -1726,3 +1722,5 @@
   "bcla", // PPC_INS_BCLA
   "bclr", // PPC_INS_BCLR
   "bclrl", // PPC_INS_BCLRL
+  "bctar", // PPC_INS_BCTAR
+  "bctarl", // PPC_INS_BCTARL

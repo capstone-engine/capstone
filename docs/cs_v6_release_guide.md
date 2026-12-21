@@ -133,6 +133,7 @@ LLVM doesn't group the instruction formats perfectly aligned with the ISA.
 Nonetheless, we hope this additional information is useful to you.
 - Branching information in `cs_ppc->bc` is way more detailed now.
 - The Paired Single extension was added.
+- Added PowerPC `bctar` and `bctarl` support, including the `btar` and `btarl` aliases and `PPC_REG_TAR`.
 
 **SystemZ**
 
@@ -141,6 +142,7 @@ Nonetheless, we hope this additional information is useful to you.
 - Memory operands have now the address mode specified
 - Immediate operands have a new `imm_width` field. Storing the bit width if known.
 - CPU features can be enabled or disabled, grouped by architecture (arch8-arch14).
+- Alias support added. It is possible to choose between real and alias details ([`CS_OPT_DETAIL_REAL`](#instruction-alias)).
 
 **Mips**
 
@@ -307,7 +309,13 @@ Nonetheless, we hope this additional information is useful to you.
 - Expanded operand details for bitfield instructions, PC-relative addressing, immediate value types, and memory addressing metadata.
 - Added lossless detail operands for immediate 96-bit extended (`.x`) and packed-decimal (`.p`) values. Extended operands use `M68K_OP_FP_EXTENDED` with `sign_exp`, `reserved`, and `significand` in `fp_extended`; packed operands use `M68K_OP_FP_PACKED` with `header` and `fraction` in `fp_packed`.
 - Added `M68K_FPU_SIZE_PACKED` for `.p` operands. Packed register-to-memory moves expose their static immediate or dynamic data-register k-factor as a third detail operand.
+- MC68851 `PBcc`: Each of the 16 PMMU branch conditions has its own instruction ID and mnemonic. `insn.id` identifies the condition shown in the disassembly.
+- PC-relative memory operands (`M68K_AM_PCI_*`, `M68K_AM_PC_MEMI_*`) report the encoded `disp` or `in_disp`, as in v5. The PC they add is `insn.address + mem.pc_offset`, the first extension word of the effective address. `mem.pc_offset` is 0 when the PC is suppressed (`ZPC`), and the PC then contributes zero. The assembly text shows the computed target address and prints a suppressed PC as `zpc`.
 - Expanded integration tests and refactored invalid assembly edge cases.
+
+**M680X**
+
+- Added new registers for `HCS12X`: `TMP1`, `TMP2H`, `TMP2L`, `TMP3H`, `TMP3L`, `CCRH`, `CCRW`, `XH`, `XL`, `YH`, `YL`, `SPH`, `SPL`. Add support for them in transfer/exchange instructions `TFR` and `EXG`.
 
 **UX**
 
@@ -402,7 +410,6 @@ Such an instruction is ill-defined in LLVM and should be fixed upstream.
 
 **No or partial support for alias**
 
-- SystemZ: Not enabled by default in LLVM. Will be added in Beta.
 - LoongArch: Implemented but not handled yet. Will be added in Beta.
 
 - TriCore: No support in LLVM.
@@ -477,10 +484,22 @@ Such an instruction is ill-defined in LLVM and should be fixed upstream.
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
 | `PPC_BC`          | The branch conditions were completely rewritten and save now all detail known about the bits.                                         | More branch condition details were something missing.         |
 | Predicates        | Predicate enums were renamed due to the changes to the branch conditions.                                                             | See `PPC_BC`                                                  |
-| Instruction alias | Many instruction alias (e.g. `BF`) were removed from the instruction enum (see new alias feature below).                              | Alias information is provided separately in their own fields. |
+| Instruction alias | Several aliases, including `BF`, `BLR`, `BLRL`, `BCTR` and `BCTRL`, were removed from the instruction enum.                           | See [Instruction Alias](#instruction-alias).                  |
 | `crx`             | `ppc_ops_crx` was removed.                                                                                                            | It was never used in the first place.                         |
 | `(RA\|0)`         | The `(RA\|0)` cases (see ISA for details) for which `0` is used, the `PPC_REG_ZERO` register is used. The register name of it is `0`. | Mimics LLVM behavior.                                         |
 | `cr` `un/so` bit. | The verbose condition register names changes the `so` bit name to `un`. Just as LLVM does.                                            | Mimics LLVM behavior.                                         |
+
+To identify a branch alias, check `cs_insn->is_alias` and compare `cs_insn->alias_id` with the corresponding alias ID.
+`cs_insn->id` identifies the real instruction.
+
+| Removed ID      | `cs_insn->alias_id`   | `cs_insn->id`    |
+| --------------- | --------------------- | ---------------- |
+| `PPC_INS_BLR`   | `PPC_INS_ALIAS_BLR`   | `PPC_INS_BCLR`   |
+| `PPC_INS_BLRL`  | `PPC_INS_ALIAS_BLRL`  | `PPC_INS_BCLRL`  |
+| `PPC_INS_BCTR`  | `PPC_INS_ALIAS_BCTR`  | `PPC_INS_BCCTR`  |
+| `PPC_INS_BCTRL` | `PPC_INS_ALIAS_BCTRL` | `PPC_INS_BCCTRL` |
+
+Some values in `ppc_insn` and `ppc_insn_form` have changed. Recompile against the updated headers and use matching bindings.
 
 **Mips**
 
@@ -507,12 +526,18 @@ Such an instruction is ill-defined in LLVM and should be fixed upstream.
 | m68k_op_mem.in_disp, m68k_op_mem.out_disp           | These fields are now signed instead of unsigned.                                                        | The M68K architecture uses sign extended displacements for effective address calculation. |
 | m68k_op_mem.disp_size                               | Defines if the .disp field was encoded as a byte (false) or word (true)                                 | Necessary for accurate printing.                                                          |
 | m68k_op_mem.in_disp_size, m68k_op_mem.out_disp_size | Defines if the .in_disp and .out_disp fields respectively were encoded as words (false) or longs (true) | Necessary for accurate printing.                                                          |
+| m68k_op_mem.pc_offset                               | Offset from the instruction address to the PC of a PC-relative mode, its first extension word. 0 if the PC is not used, also for `ZPC`. Uses padding before `address`, so the struct layout is unchanged. | Immediates, register masks or FPU command words can precede the extension word, so the PC is not always `insn.address + 2`. |
 | `M68K_OP_MEM` storage                               | Memory operands now store base registers in `m68k_op_mem.base_reg` and absolute addresses in `m68k_op_mem.address`; `op->reg` and `op->imm` are only used for register and immediate operands. | Keeps memory-addressing details in `m68k_op_mem` consistently. |
 | `M68K_OP_FP_EXTENDED`, `cs_m68k_op.fp_extended`     | Immediate `.x` operands use a dedicated type with `sign_exp`, `reserved`, and `significand` fields. | Avoids losing precision or reserved bits by converting detail data to binary64. |
 | `M68K_OP_FP_PACKED`, `cs_m68k_op.fp_packed`         | Immediate `.p` operands use a dedicated type with `header` and `fraction` fields. | Preserves every packed-decimal digit, sign, exponent, and special-value encoding. |
 | `M68K_FPU_SIZE_PACKED`                              | Identifies `.p` operands separately from `M68K_FPU_SIZE_EXTENDED`; both external formats occupy 12 bytes. | Allows consumers and printers to distinguish packed decimal from extended precision. |
 | Packed register-to-memory `FMOVE` operands          | A static immediate or dynamic data-register k-factor is exposed as the third detail operand. | Preserves the formatting operand encoded for packed-decimal output. |
 
+**M680X**
+
+| Keyword           | Change                                                                                                                                                | Justification                  |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| HCS12X Immediates |  `ADE{D,X,Y}`, `EOR{X,Y}`, `OR{X,Y}`, `SBE{D,X,Y}` now have `{D,X,Y}` register as first operand plus a 16-bit immediate. Now 2 instead of 1 operand.  | Register involvment was wrong. |
 
 ### Notes about AArch64, SystemZ, ARM and RISC-V renaming
 

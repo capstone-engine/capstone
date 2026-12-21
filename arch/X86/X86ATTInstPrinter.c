@@ -787,6 +787,14 @@ static void printOperand(MCInst *MI, unsigned OpNo, SStream *O)
 			}
 			break;
 
+		case X86_INS_ENTER:
+			// ENTER imm16, imm8: both are unsigned
+			opsize = encsize = OpNo == 0 ? 2 : 1;
+			imm &= arch_masks[opsize];
+			SStream_concat0(O, "$");
+			printUInt64(O, imm);
+			break;
+
 		case X86_INS_LCALL:
 		case X86_INS_LJMP:
 		case X86_INS_JMP:
@@ -795,7 +803,9 @@ static void printOperand(MCInst *MI, unsigned OpNo, SStream *O)
 				imm = imm & 0xffff;
 				opsize = 2;
 			} else
-				opsize = 4;
+				opsize = MI->imm_size;
+			// the encoded immediate is the selector, read last
+			encsize = 2;
 			SStream_concat(O, "$0x%" PRIx64, imm);
 			break;
 
@@ -936,7 +946,13 @@ static void printMemReference(MCInst *MI, unsigned Op, SStream *O)
 		if (DispVal) {
 			if (MCOperand_getReg(IndexReg) ||
 			    MCOperand_getReg(BaseReg)) {
-				printInt64(O, DispVal);
+				// printInt64() enforces CS_OPT_UNSIGNED but
+				// displacements are signed as in Intel syntax
+				if (DispVal < 0) {
+					SStream_concat1(O, '-');
+					printUInt64(O, -DispVal);
+				} else
+					printUInt64(O, DispVal);
 			} else {
 				// only immediate as address of memory
 				if (DispVal < 0) {
@@ -1070,7 +1086,8 @@ static void att_printInst(MCInst *MI, SStream *OS, void *info)
 		if (MI->flat_insn->detail->x86.op_count > 1) {
 			if (MI->flat_insn->id != X86_INS_LCALL &&
 			    MI->flat_insn->id != X86_INS_LJMP &&
-			    MI->flat_insn->id != X86_INS_JMP) {
+			    MI->flat_insn->id != X86_INS_JMP &&
+			    MI->flat_insn->id != X86_INS_ENTER) {
 				for (i = 0;
 				     i < MI->flat_insn->detail->x86.op_count;
 				     i++) {
@@ -1183,7 +1200,8 @@ static void att_printInst(MCInst *MI, SStream *OS, void *info)
 			MI->flat_insn->detail->x86.operands[0].type =
 				X86_OP_IMM;
 			MI->flat_insn->detail->x86.operands[0].imm = 1;
-			MI->flat_insn->detail->x86.operands[0].size = 1;
+			MI->flat_insn->detail->x86.operands[0].size =
+				MI->flat_insn->detail->x86.operands[1].size;
 			MI->flat_insn->detail->x86.op_count++;
 		}
 

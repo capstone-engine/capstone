@@ -58,8 +58,9 @@ static bpf_internal *fetch_ebpf(MCInst *instr, const uint8_t *code,
 		return NULL;
 
 	bpf->op = (uint16_t)code[0];
-	bpf->dst = code[1] & 0xf;
-	bpf->src = (code[1] & 0xf0) >> 4;
+	uint8_t regs = readNibble(instr, code[1]);
+	bpf->dst = regs & 0xf;
+	bpf->src = (regs & 0xf0) >> 4;
 
 	// eBPF has one 16-byte instruction: BPF_LD | BPF_DW | BPF_IMM,
 	// in this case imm is combined with the next block's imm.
@@ -335,7 +336,10 @@ static bool decodeJump(MCInst *MI, bpf_internal *bpf)
 			}
 			if (bpf->op ==
 			    (BPF_CLASS_JMP | BPF_JUMP_CALL | BPF_SRC_X)) {
-				CHECK_READABLE_AND_PUSH(ud, MI, bpf->k);
+				/* LLVM before 19 has the register in imm.
+				 * GCC and newer LLVM have it in dst. */
+				uint64_t reg = bpf->k ? bpf->k : bpf->dst;
+				CHECK_READABLE_AND_PUSH(ud, MI, reg);
 				return true;
 			}
 			return false;

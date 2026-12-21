@@ -22,8 +22,8 @@ class XtensaOpValue(ctypes.Union):
 
 class XtensaOp(ctypes.Structure):
     _fields_ = (
-        ("type", ctypes.c_uint8),
-        ("access", ctypes.c_uint8),
+        ("type", ctypes.c_uint),
+        ("access", ctypes.c_uint),
         ("value", XtensaOpValue),
     )
 
@@ -50,4 +50,4 @@ class CsXtensa(ctypes.Structure):
 
 
 def get_arch_info(a):
-    return copy_ctypes_list(a.operands[: a.op_count])
+    return (a.format, copy_ctypes_list(a.operands[: a.op_count]))

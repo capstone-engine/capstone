@@ -1761,7 +1761,7 @@ test_cases:
               -
                 type: X86_OP_IMM
                 imm: 0x1234
-                size: 4
+                size: 2
           regs_read: [ esp, eip ]
           regs_write: [ esp, eip ]
       -
@@ -6805,7 +6805,8 @@ test_cases:
     input:
       # The implicit CL of the memory-form shift/rotate group is recorded in
       # AT&T mode too, and rcl no longer gets an immediate 1 in its place.
-      bytes: [0xd3, 0x23, 0xd3, 0x13]
+      # The implicit 1 of the by-one forms takes the destination size.
+      bytes: [0xd3, 0x23, 0xd3, 0x13, 0xd1, 0x23]
       arch: "x86"
       options: [ CS_OPT_DETAIL, CS_MODE_64, CS_OPT_SYNTAX_ATT ]
       address: 0x1000
@@ -6836,6 +6837,20 @@ test_cases:
                 reg: cl
                 size: 1
                 access: CS_AC_READ
+              -
+                type: X86_OP_MEM
+                mem_base: rbx
+                size: 4
+                access: CS_AC_READ_WRITE
+      -
+        asm_text: "shll (%rbx)"
+        details:
+          x86:
+            operands:
+              -
+                type: X86_OP_IMM
+                imm: 1
+                size: 4
               -
                 type: X86_OP_MEM
                 mem_base: rbx
@@ -7475,6 +7490,175 @@ test_cases:
                 type: X86_OP_IMM
                 imm: 0x48
                 size: 8
+  -
+    input:
+      # the encoded immediate is the selector; the offset follows the operand size
+      bytes: [ 0x66, 0xea, 0x11, 0x22, 0x33, 0x44 ]
+      arch: "x86"
+      options: [ CS_OPT_DETAIL, CS_MODE_32 ]
+      address: 0x1000
+    expected:
+      insns:
+      -
+        asm_text: "ljmp 0x4433:0x2211"
+        details:
+          x86:
+            enc_imm_offset: 4
+            enc_imm_size: 2
+            operands:
+              -
+                type: X86_OP_IMM
+                imm: 0x4433
+                size: 2
+              -
+                type: X86_OP_IMM
+                imm: 0x2211
+                size: 2
+  -
+    input:
+      bytes: [ 0x66, 0xea, 0x11, 0x22, 0x33, 0x44 ]
+      arch: "x86"
+      options: [ CS_OPT_DETAIL, CS_MODE_32, CS_OPT_SYNTAX_ATT ]
+      address: 0x1000
+    expected:
+      insns:
+      -
+        asm_text: "ljmpw $0x4433:$0x2211"
+        details:
+          x86:
+            enc_imm_offset: 4
+            enc_imm_size: 2
+            operands:
+              -
+                type: X86_OP_IMM
+                imm: 0x4433
+                size: 2
+              -
+                type: X86_OP_IMM
+                imm: 0x2211
+                size: 2
+  -
+    input:
+      # push has no previous operand, so the immediate size masks it
+      bytes: [ 0x6a, 0xff ]
+      arch: "x86"
+      options: [ CS_OPT_DETAIL, CS_MODE_32, CS_OPT_UNSIGNED ]
+      address: 0x1000
+    expected:
+      insns:
+      -
+        asm_text: "push 0xffffffff"
+        details:
+          x86:
+            operands:
+              -
+                type: X86_OP_IMM
+                imm: -0x1
+                size: 4
+  -
+    input:
+      bytes: [ 0x6a, 0xff ]
+      arch: "x86"
+      options: [ CS_OPT_DETAIL, CS_MODE_16, CS_OPT_UNSIGNED ]
+      address: 0x1000
+    expected:
+      insns:
+      -
+        asm_text: "push 0xffff"
+        details:
+          x86:
+            operands:
+              -
+                type: X86_OP_IMM
+                imm: -0x1
+                size: 2
+  -
+    input:
+      # only negative 16 and 32-bit immediates are masked
+      bytes: [ 0x6a, 0x7f, 0x6a, 0xff ]
+      arch: "x86"
+      options: [ CS_OPT_DETAIL, CS_MODE_64, CS_OPT_UNSIGNED ]
+      address: 0x1000
+    expected:
+      insns:
+      -
+        asm_text: "push 0x7f"
+        details:
+          x86:
+            operands:
+              -
+                type: X86_OP_IMM
+                imm: 0x7f
+                size: 8
+      -
+        asm_text: "push 0xffffffffffffffff"
+        details:
+          x86:
+            operands:
+              -
+                type: X86_OP_IMM
+                imm: -0x1
+                size: 8
+  -
+    input:
+      bytes: [ 0x6a, 0xff ]
+      arch: "x86"
+      options: [ CS_OPT_DETAIL, CS_MODE_32, CS_OPT_SYNTAX_MASM, CS_OPT_UNSIGNED ]
+      address: 0x1000
+    expected:
+      insns:
+      -
+        asm_text: "push 0ffffffffh"
+        details:
+          x86:
+            operands:
+              -
+                type: X86_OP_IMM
+                imm: -0x1
+                size: 4
+  -
+    input:
+      # ENTER takes an unsigned imm16 and imm8
+      bytes: [ 0xc8, 0xfe, 0xfe, 0xfe ]
+      arch: "x86"
+      options: [ CS_OPT_DETAIL, CS_MODE_32 ]
+      address: 0x1000
+    expected:
+      insns:
+      -
+        asm_text: "enter 0xfefe, 0xfe"
+        details:
+          x86:
+            operands:
+              -
+                type: X86_OP_IMM
+                imm: 0xfefe
+                size: 2
+              -
+                type: X86_OP_IMM
+                imm: 0xfe
+                size: 1
+  -
+    input:
+      bytes: [ 0xc8, 0xfe, 0xfe, 0xfe ]
+      arch: "x86"
+      options: [ CS_OPT_DETAIL, CS_MODE_32, CS_OPT_SYNTAX_ATT ]
+      address: 0x1000
+    expected:
+      insns:
+      -
+        asm_text: "enter $0xfefe, $0xfe"
+        details:
+          x86:
+            operands:
+              -
+                type: X86_OP_IMM
+                imm: 0xfefe
+                size: 2
+              -
+                type: X86_OP_IMM
+                imm: 0xfe
+                size: 1
   -
     input:
       # The size fixup must not overwrite the size printOperand derived from
@@ -8314,3 +8498,25 @@ test_cases:
                 reg: k1
                 access: CS_AC_READ
           regs_read: [ xmm0, rdx, k1 ]
+  -
+    input:
+      bytes: [ 0xa9, 0x01, 0x00, 0x00, 0x00 ]
+      arch: "x86"
+      options: [ CS_OPT_DETAIL, CS_MODE_32 ]
+      address: 0x1000
+    expected:
+      insns:
+      -
+        asm_text: "test eax, 1"
+        details:
+          x86:
+            operands:
+              -
+                type: X86_OP_REG
+                reg: eax
+                access: CS_AC_READ
+              -
+                type: X86_OP_IMM
+                imm: 0x1
+          regs_read: [ eax ]
+          regs_write: [ eflags ]
