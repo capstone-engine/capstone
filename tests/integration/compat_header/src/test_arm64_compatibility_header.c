@@ -21,10 +21,14 @@ int arm64(void)
 	cs_option(handle, CS_OPT_DETAIL, CS_OPT_ON);
 
 	cs_insn *insn;
-	uint8_t bytes[] = { 0x30, 0x78, 0x31, 0x61 };
+	uint8_t bytes[] = {
+		0x30, 0x78, 0x31, 0x61, // adr x1, 0xf162d
+		0x4e, 0x01, 0x1c, 0x20, // mov v0.b[0], w1
+		0x4e, 0x02, 0x1c, 0x20, // mov v0.h[0], w1
+	};
 	size_t count =
-		cs_disasm(handle, bytes, sizeof(bytes), 0x1000, 1, &insn);
-	if (count != 1) {
+		cs_disasm(handle, bytes, sizeof(bytes), 0x1000, 0, &insn);
+	if (count != 3) {
 		fprintf(stderr, "Failed to disassemble code.\n");
 		goto err;
 	}
@@ -64,6 +68,11 @@ int arm64(void)
 	arm64_vas test_vas =
 		insn[0].detail->arm64.operands[0].vas + ARM64_VAS_16B;
 	printf("test_vas = %" PRId32 "\n", test_vas);
+	if (insn[1].detail->arm64.operands[0].vas != ARM64_VAS_1B ||
+	    insn[2].detail->arm64.operands[0].vas != ARM64_VAS_1H) {
+		fprintf(stderr, "Wrong vector arrangement.\n");
+		goto err;
+	}
 
 	cs_free(insn, count);
 	cs_close(&handle);
