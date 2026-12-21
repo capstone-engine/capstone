@@ -23,6 +23,7 @@ int sysz(void)
 {
 	printf("\nSYSZ\n\n");
 	csh handle;
+	cs_arch_register_sysz();
 
 	if (cs_open(CS_ARCH_SYSZ, CS_MODE_BIG_ENDIAN, &handle) != CS_ERR_OK) {
 		fprintf(stderr, "cs_open failed\n");
