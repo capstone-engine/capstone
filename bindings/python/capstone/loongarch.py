@@ -47,7 +47,7 @@ class CsLoongArch(ctypes.Structure):
     _fields_ = (
         ("format", ctypes.c_int),
         ("op_count", ctypes.c_uint8),
-        ("operands", LoongArchOp * 8)
+        ("operands", LoongArchOp * LOONGARCH_OPERAND_COUNT)
     )
 
 

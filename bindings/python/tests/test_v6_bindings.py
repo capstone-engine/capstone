@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: BSD-3-Clause
 
 import ctypes
+from importlib import import_module
 
 import pytest
 
@@ -28,13 +29,20 @@ def test_riscv_reg_ending():
 
 
 def test_aarch64_complete_vector_layout():
-    # The previous C enumerator, VL_8D, is (8 << 8) | 64.
-    assert a64.AARCH64LAYOUT_VL_COMPLETE == 2113
+    assert a64.AARCH64LAYOUT_VL_COMPLETE == ((8 << 8) | 64) + 1
 
 
-def test_operand_array_sizes():
-    assert len(cs.aarch64.CsAArch64().operands) == 16
-    assert len(cs.sparc.CsSparc().operands) == 6
+@pytest.mark.parametrize(
+    "name, detail",
+    [
+        (name, detail)
+        for name, detail in cs._cs_arch._fields_
+        if hasattr(detail, "operands")
+    ],
+)
+def test_operand_array_sizes(name, detail):
+    constants = import_module(f"capstone.{name}_const")
+    assert len(detail().operands) == getattr(constants, f"{name.upper()}_OPERAND_COUNT")
 
 
 @pytest.mark.parametrize(

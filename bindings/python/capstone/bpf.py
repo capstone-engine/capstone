@@ -62,7 +62,7 @@ class BPFOp(ctypes.Structure):
 class CsBPF(ctypes.Structure):
     _fields_ = (
         ('op_count', ctypes.c_uint8),
-        ('operands', BPFOp * 4),
+        ('operands', BPFOp * BPF_OPERAND_COUNT),
     )
 
 def get_arch_info(a):

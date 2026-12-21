@@ -32,7 +32,7 @@ class ARCOp(ctypes.Structure):
 class CsARC(ctypes.Structure):
     _fields_ = (
         ('op_count', ctypes.c_uint8),
-        ('operands', ARCOp * 8),
+        ('operands', ARCOp * ARC_OPERAND_COUNT),
     )
 
 def get_arch_info(a):

@@ -42,7 +42,7 @@ class XcoreOp(ctypes.Structure):
 class CsXcore(ctypes.Structure):
     _fields_ = (
         ('op_count', ctypes.c_uint8),
-        ('operands', XcoreOp * 8),
+        ('operands', XcoreOp * XCORE_OPERAND_COUNT),
     )
 
 def get_arch_info(a):

@@ -77,7 +77,7 @@ class CsX86(ctypes.Structure):
         ('avx_rm', ctypes.c_uint),
         ('flags', X86Flags),
         ('op_count', ctypes.c_uint8),
-        ('operands', X86Op * 8),
+        ('operands', X86Op * X86_OPERAND_COUNT),
         ('encoding', CsX86Encoding),
     )
 

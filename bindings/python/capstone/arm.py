@@ -100,7 +100,7 @@ class CsArm(ctypes.Structure):
         ('mem_barrier', ctypes.c_int),
         ('pred_mask', ctypes.c_uint8),
         ('op_count', ctypes.c_uint8),
-        ('operands', ArmOp * 36),
+        ('operands', ArmOp * ARM_OPERAND_COUNT),
     )
 
 def get_arch_info(a):

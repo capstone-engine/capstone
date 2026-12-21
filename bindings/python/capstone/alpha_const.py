@@ -1,5 +1,6 @@
 from . import CS_OP_INVALID, CS_OP_REG, CS_OP_IMM, CS_OP_FP, CS_OP_PRED, CS_OP_SPECIAL, CS_OP_MEM, CS_OP_MEM_REG, CS_OP_MEM_IMM, UINT16_MAX, UINT8_MAX
 # For Capstone Engine. AUTO-GENERATED FILE, DO NOT EDIT [alpha_const.py]
+ALPHA_OPERAND_COUNT = 3
 
 # Operand type for instruction's operands
 ALPHA_OP_INVALID = CS_OP_INVALID

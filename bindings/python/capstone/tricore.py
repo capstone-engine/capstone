@@ -43,7 +43,7 @@ class TriCoreOp(ctypes.Structure):
 class CsTriCore(ctypes.Structure):
     _fields_ = (
         ('op_count', ctypes.c_uint8),
-        ('operands', TriCoreOp * 8),
+        ('operands', TriCoreOp * TRICORE_OPERAND_COUNT),
         ('update_flags', ctypes.c_bool),
     )
 

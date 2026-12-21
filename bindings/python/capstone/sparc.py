@@ -56,7 +56,7 @@ class CsSparc(ctypes.Structure):
         ('hint', ctypes.c_uint),
         ('format', ctypes.c_uint),
         ('op_count', ctypes.c_uint8),
-        ('operands', SparcOp * 6),
+        ('operands', SparcOp * SPARC_OPERAND_COUNT),
     )
 
 def get_arch_info(a):

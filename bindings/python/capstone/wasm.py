@@ -63,7 +63,7 @@ class WASMOp(ctypes.Structure):
 class CsWasm(ctypes.Structure):
     _fields_ = (
         ('op_count', ctypes.c_uint8),
-        ('operands', WASMOp * 2),
+        ('operands', WASMOp * WASM_OPERAND_COUNT),
     )
 
 def get_arch_info(a):

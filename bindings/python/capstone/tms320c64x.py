@@ -56,7 +56,7 @@ class TMS320C64xOp(ctypes.Structure):
 class CsTMS320C64x(ctypes.Structure):
     _fields_ = (
         ('op_count', ctypes.c_uint8),
-        ('operands', TMS320C64xOp * 8),
+        ('operands', TMS320C64xOp * TMS320C64X_OPERAND_COUNT),
         ('condition', TMS320C64xCondition),
         ('funit', TMS320C64xFunctionalUnit),
         ('parallel', ctypes.c_uint),
