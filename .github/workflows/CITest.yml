@@ -204,7 +204,10 @@ jobs:
 
     - name: Verify Diet mode
       if: matrix.config.diet-build == 'ON'
-      run: cstool -v | grep -w 'diet=1'
+      run: |
+        cstool -v | grep -w 'diet=1'
+        cstool ppc32+percentage 0c100097
+        cstool ppc32+noregname 0c100097
 
     - name: Lower number of KASL randomized address bits
       run: |

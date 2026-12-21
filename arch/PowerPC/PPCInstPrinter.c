@@ -124,14 +124,14 @@ static inline void printOperand(MCInst *MI, unsigned OpNo, SStream *O)
 		if (RegName == NULL)
 			RegName = getRegisterName(Reg);
 		// Diet builds omit register names.
-		if (RegName == NULL)
-			return;
-		if (showRegistersWithPercentPrefix(MI, RegName))
-			SStream_concat0(O, "%");
-		if (!showRegistersWithPrefix(MI))
-			RegName = PPCRegisterInfo_stripRegisterPrefix(RegName);
-
-		SStream_concat0(O, RegName);
+		if (RegName) {
+			if (showRegistersWithPercentPrefix(MI, RegName))
+				SStream_concat0(O, "%");
+			if (!showRegistersWithPrefix(MI))
+				RegName = PPCRegisterInfo_stripRegisterPrefix(
+					RegName);
+			SStream_concat0(O, RegName);
+		}
 		return;
 	}
 
