@@ -12,15 +12,24 @@ cmake --build build
 cmake --install build --prefix "<install-prefix>"
 ```
 
-To create rpm, debian and OSX packages, run the following
+On Debian or Ubuntu, build the DEB with the default library directory.
+
 ```bash
-cmake -B build -DCMAKE_BUILD_TYPE=Release -DCAPSTONE_BUILD_SHARED_LIBS=1 -DCMAKE_INSTALL_PREFIX=/usr
-cmake --build build
-cd build
-cpack -G DEB
-cpack -G RPM
-cpack -G DragNDrop
+cmake -S . -B build-deb -DCMAKE_BUILD_TYPE=Release -DCAPSTONE_BUILD_SHARED_LIBS=ON -DCMAKE_INSTALL_PREFIX=/usr
+cmake --build build-deb
+(cd build-deb && cpack -G DEB)
 ```
+
+When building an RPM for x86-64 Fedora or RHEL on the same host, use
+`lib64` so the dynamic linker and pkg-config can find Capstone.
+
+```bash
+cmake -S . -B build-rpm -DCMAKE_BUILD_TYPE=Release -DCAPSTONE_BUILD_SHARED_LIBS=ON -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib64
+cmake --build build-rpm
+(cd build-rpm && cpack -G RPM)
+```
+
+On macOS, run `cpack -G DragNDrop` from the build directory to create a disk image.
 
 **Windows**
 
