@@ -217,7 +217,6 @@ class AArch64Op(ctypes.Structure):
         return self.value.pred
 
 
-
 class CsAArch64(ctypes.Structure):
     cc: int
     update_flags: bool
