@@ -1130,3 +1130,35 @@
 !# issue PPC branch hint minus
 !# CS_ARCH_PPC, CS_MODE_64 | CS_MODE_BIG_ENDIAN, CS_OPT_DETAIL
 0x40,0xc2,0x00,0x10 == bne- 0x10 ; Branch hint: 2
+
+!# issue X86 movups store access
+!# CS_ARCH_X86, CS_MODE_64, CS_OPT_DETAIL
+0x0f,0x11,0x00 == movups xmmword ptr [rax], xmm0 ; operands[0].access: WRITE ; operands[1].access: READ
+
+!# issue X86 movupd store access
+!# CS_ARCH_X86, CS_MODE_64, CS_OPT_DETAIL
+0x66,0x0f,0x11,0x00 == movupd xmmword ptr [rax], xmm0 ; operands[0].access: WRITE ; operands[1].access: READ
+
+!# issue X86 vmovups store access
+!# CS_ARCH_X86, CS_MODE_64, CS_OPT_DETAIL
+0xc5,0xf8,0x11,0x00 == vmovups xmmword ptr [rax], xmm0 ; operands[0].access: WRITE ; operands[1].access: READ
+
+!# issue X86 vmovups YMM store access
+!# CS_ARCH_X86, CS_MODE_64, CS_OPT_DETAIL
+0xc5,0xfc,0x11,0x00 == vmovups ymmword ptr [rax], ymm0 ; operands[0].access: WRITE ; operands[1].access: READ
+
+!# issue X86 movq store access
+!# CS_ARCH_X86, CS_MODE_64, CS_OPT_DETAIL
+0x66,0x0f,0xd6,0x00 == movq qword ptr [rax], xmm0 ; operands[0].access: WRITE ; operands[1].access: READ
+
+!# issue X86 movlps store access
+!# CS_ARCH_X86, CS_MODE_64, CS_OPT_DETAIL
+0x0f,0x13,0x00 == movlps qword ptr [rax], xmm0 ; operands[0].access: WRITE ; operands[1].access: READ
+
+!# issue X86 movhps store access
+!# CS_ARCH_X86, CS_MODE_64, CS_OPT_DETAIL
+0x0f,0x17,0x00 == movhps qword ptr [rax], xmm0 ; operands[0].access: WRITE ; operands[1].access: READ
+
+!# issue X86 movntps store access
+!# CS_ARCH_X86, CS_MODE_64, CS_OPT_DETAIL
+0x0f,0x2b,0x00 == movntps xmmword ptr [rax], xmm0 ; operands[0].access: WRITE ; operands[1].access: READ
