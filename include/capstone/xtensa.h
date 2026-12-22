@@ -1611,9 +1611,9 @@ typedef enum xtensa_insn {
 
 typedef enum xtensa_feature {
 	XTENSA_GRP_INVALID = 0,
-	XTENSA_GRP_CALL,
-	XTENSA_GRP_JUMP,
-	XTENSA_GRP_RET,
+	XTENSA_GRP_JUMP, ///< = CS_GRP_JUMP
+	XTENSA_GRP_CALL, ///< = CS_GRP_CALL
+	XTENSA_GRP_RET, ///< = CS_GRP_RET
 	// generated content <XtensaGenCSFeatureEnum.inc> begin
 	// clang-format off
 
