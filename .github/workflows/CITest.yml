@@ -41,7 +41,7 @@ jobs:
       matrix:
         config:
           - {
-              name: 'macOS cstest (Homebrew libyaml)',
+              name: 'macOS arm64 cmake',
               os: macos-latest,
               arch: arm64,
               build-system: 'cmake',
