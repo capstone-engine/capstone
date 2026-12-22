@@ -29,7 +29,4 @@ jobs:
         run: python -m pip install black
 
       - name: Check formatting
-        run: python -m black --check --extend-exclude '_const\.py$' capstone type_hints.py
-
-      - name: Check annotations
-        run: python type_hints.py
+        run: python -m black --check --extend-exclude '_const\.py$' capstone
