@@ -34789,7 +34789,7 @@
   /* strb${p}	$Rt, $addr */
   ARM_tSTRBi /* 4445 */, ARM_INS_STRB,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { ARM_FEATURE_ISTHUMB, 0 }, 0, 0, { .aarch64 = { .mem_acc = CS_AC_READ_WRITE }}
+    { 0 }, { 0 }, { ARM_FEATURE_ISTHUMB, 0 }, 0, 0, { .aarch64 = { .mem_acc = CS_AC_WRITE }}
 
   #endif
 },
@@ -34797,7 +34797,7 @@
   /* strb${p}	$Rt, $addr */
   ARM_tSTRBr /* 4446 */, ARM_INS_STRB,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { ARM_FEATURE_ISTHUMB, 0 }, 0, 0, { .aarch64 = { .mem_acc = CS_AC_READ_WRITE }}
+    { 0 }, { 0 }, { ARM_FEATURE_ISTHUMB, 0 }, 0, 0, { .aarch64 = { .mem_acc = CS_AC_WRITE }}
 
   #endif
 },
@@ -34805,7 +34805,7 @@
   /* strh${p}	$Rt, $addr */
   ARM_tSTRHi /* 4447 */, ARM_INS_STRH,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { ARM_FEATURE_ISTHUMB, 0 }, 0, 0, { .aarch64 = { .mem_acc = CS_AC_READ_WRITE }}
+    { 0 }, { 0 }, { ARM_FEATURE_ISTHUMB, 0 }, 0, 0, { .aarch64 = { .mem_acc = CS_AC_WRITE }}
 
   #endif
 },
@@ -34813,7 +34813,7 @@
   /* strh${p}	$Rt, $addr */
   ARM_tSTRHr /* 4448 */, ARM_INS_STRH,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { ARM_FEATURE_ISTHUMB, 0 }, 0, 0, { .aarch64 = { .mem_acc = CS_AC_READ_WRITE }}
+    { 0 }, { 0 }, { ARM_FEATURE_ISTHUMB, 0 }, 0, 0, { .aarch64 = { .mem_acc = CS_AC_WRITE }}
 
   #endif
 },
@@ -34821,7 +34821,7 @@
   /* str${p}	$Rt, $addr */
   ARM_tSTRi /* 4449 */, ARM_INS_STR,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { ARM_FEATURE_ISTHUMB, 0 }, 0, 0, { .aarch64 = { .mem_acc = CS_AC_READ_WRITE }}
+    { 0 }, { 0 }, { ARM_FEATURE_ISTHUMB, 0 }, 0, 0, { .aarch64 = { .mem_acc = CS_AC_WRITE }}
 
   #endif
 },
@@ -34829,7 +34829,7 @@
   /* str${p}	$Rt, $addr */
   ARM_tSTRr /* 4450 */, ARM_INS_STR,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { ARM_FEATURE_ISTHUMB, 0 }, 0, 0, { .aarch64 = { .mem_acc = CS_AC_READ_WRITE }}
+    { 0 }, { 0 }, { ARM_FEATURE_ISTHUMB, 0 }, 0, 0, { .aarch64 = { .mem_acc = CS_AC_WRITE }}
 
   #endif
 },
