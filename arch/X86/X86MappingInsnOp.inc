@@ -7555,7 +7555,7 @@
 
 {	/* X86_MOVHPSmr, X86_INS_MOVHPS: movhps */
 	0,
-	{ CS_AC_READ, CS_AC_READ, 0 }
+	{ CS_AC_WRITE, CS_AC_READ, 0 }
 },
 
 {	/* X86_MOVHPSrm, X86_INS_MOVHPS: movhps */
@@ -7580,7 +7580,7 @@
 
 {	/* X86_MOVLPSmr, X86_INS_MOVLPS: movlps */
 	0,
-	{ CS_AC_READ, CS_AC_READ, 0 }
+	{ CS_AC_WRITE, CS_AC_READ, 0 }
 },
 
 {	/* X86_MOVLPSrm, X86_INS_MOVLPS: movlps */
@@ -7625,7 +7625,7 @@
 
 {	/* X86_MOVNTPSmr, X86_INS_MOVNTPS: movntps */
 	0,
-	{ CS_AC_READ, CS_AC_READ, 0 }
+	{ CS_AC_WRITE, CS_AC_READ, 0 }
 },
 
 {	/* X86_MOVNTSD, X86_INS_MOVNTSD: movntsd */
@@ -7650,7 +7650,7 @@
 
 {	/* X86_MOVPQI2QImr, X86_INS_MOVQ: movq */
 	0,
-	{ CS_AC_READ, CS_AC_READ, 0 }
+	{ CS_AC_WRITE, CS_AC_READ, 0 }
 },
 
 {	/* X86_MOVPQI2QIrr, X86_INS_MOVQ: movq	$dst $src */
@@ -7855,7 +7855,7 @@
 
 {	/* X86_MOVUPDmr, X86_INS_MOVUPD: movupd */
 	0,
-	{ CS_AC_READ, CS_AC_READ, 0 }
+	{ CS_AC_WRITE, CS_AC_READ, 0 }
 },
 
 {	/* X86_MOVUPDrm, X86_INS_MOVUPD: movupd */
@@ -7875,7 +7875,7 @@
 
 {	/* X86_MOVUPSmr, X86_INS_MOVUPS: movups */
 	0,
-	{ CS_AC_READ, CS_AC_READ, 0 }
+	{ CS_AC_WRITE, CS_AC_READ, 0 }
 },
 
 {	/* X86_MOVUPSrm, X86_INS_MOVUPS: movups */
@@ -39310,7 +39310,7 @@
 
 {	/* X86_VMOVUPSYmr, X86_INS_VMOVUPS: vmovups */
 	0,
-	{ CS_AC_READ, CS_AC_READ, 0 }
+	{ CS_AC_WRITE, CS_AC_READ, 0 }
 },
 
 {	/* X86_VMOVUPSYrm, X86_INS_VMOVUPS: vmovups */
@@ -39495,7 +39495,7 @@
 
 {	/* X86_VMOVUPSmr, X86_INS_VMOVUPS: vmovups */
 	0,
-	{ CS_AC_READ, CS_AC_READ, 0 }
+	{ CS_AC_WRITE, CS_AC_READ, 0 }
 },
 
 {	/* X86_VMOVUPSrm, X86_INS_VMOVUPS: vmovups */
