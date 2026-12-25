@@ -53,3 +53,16 @@ def test_mips_op_uimm():
     assert imm_op.type == mips.MIPS_OP_IMM
     assert imm_op.is_unsigned
     assert imm_op.uimm == 0xFFFF
+
+
+def test_wasm_numeric_instruction_ids():
+    from capstone import wasm_const as wasm
+
+    md = cs.Cs(cs.CS_ARCH_WASM, 0)
+    insns = list(md.disasm(b"\x55\xa7\xa8", 0))
+    assert [insn.id for insn in insns] == [
+        wasm.WASM_INS_I64_GT_S,
+        wasm.WASM_INS_I32_WRAP_I64,
+        wasm.WASM_INS_I32_TRUNC_S_F32,
+    ]
+    assert wasm.WASM_INS_I32_WARP_I64 == wasm.WASM_INS_I32_WRAP_I64
