@@ -46,7 +46,6 @@
 #include "AArch64GenSubtargetInfo.inc"
 
 #define GET_REGINFO_ENUM
-#define GET_REGINFO_MC_DESC
 #include "AArch64GenRegisterInfo.inc"
 
 #define GET_INSTRINFO_ENUM
@@ -965,22 +964,6 @@ static inline AArch64PACKey_ID AArch64StringToPACKeyID(const char *Name)
 	return AArch64PACKey_LAST;
 }
 
-// CS namespace begin: AArch64
-
-// The number of bits in a SVE register is architecturally defined
-// to be a multiple of this value.  If <M x t> has this number of bits,
-// a <n x M x t> vector can be stored in a SVE register without any
-// redundant bits.  If <M x t> has this number of bits divided by P,
-// a <n x M x t> vector is stored in a SVE register by placing index i
-// in index i*P of a <n x (M*P) x t> vector.  The other elements of the
-// <n x (M*P) x t> vector (such as index 1) are undefined.
-static const unsigned SVEBitsPerBlock = 128;
-
-static const unsigned SVEMaxBitsPerVector = 2048;
-
-// CS namespace end: AArch64
-
-// end namespace AArch64
 // end namespace llvm
 
 #endif

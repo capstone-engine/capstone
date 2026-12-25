@@ -42,6 +42,9 @@
 #include "AArch64Linkage.h"
 #include "AArch64Mapping.h"
 
+#define GET_REGINFO_MC_DESC
+#include "AArch64GenRegisterInfo.inc"
+
 #define GET_INSTRINFO_MC_DESC
 #include "AArch64GenInstrInfo.inc"
 
@@ -405,6 +408,15 @@ static DecodeStatus getInstruction(csh handle, const uint8_t *Bytes,
 	}
 
 	return MCDisassembler_Fail;
+}
+
+void AArch64_init_mri(MCRegisterInfo *MRI)
+{
+	MCRegisterInfo_InitMCRegisterInfo(
+		MRI, AArch64RegDesc, AARCH64_REG_ENDING, 0, 0,
+		AArch64MCRegisterClasses, ARR_SIZE(AArch64MCRegisterClasses), 0,
+		0, AArch64RegDiffLists, 0, AArch64SubRegIdxLists,
+		ARR_SIZE(AArch64SubRegIdxLists), 0);
 }
 
 DecodeStatus AArch64_LLVM_getInstruction(csh handle, const uint8_t *Bytes,
