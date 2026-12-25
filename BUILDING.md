@@ -129,6 +129,8 @@ QEMU_LD_PREFIX=/usr/s390x-redhat-linux/sys-root/fc40/usr/ qemu-s390x-static ./bu
 
 - `CAPSTONE_DEBUG`: Change this to ON to enable extra debug assertions. Automatically enabled with `Debug` build.
 - `CAPSTONE_BUILD_CSTEST`: Build `cstest` in `suite/cstest/`. **Note:** `cstest` requires `libyaml` on your system. It attempts to build it from source otherwise.
+- `CAPSTONE_BUILD_DOCS`: Build HTML API documentation with Doxygen (`cmake -B build -DCAPSTONE_BUILD_DOCS=ON && cmake --build build --target docs`).
+- `CAPSTONE_DOCS_WERROR`: Treat Doxygen warnings as errors when `CAPSTONE_BUILD_DOCS=ON`.
 - `CMAKE_EXPORT_COMPILE_COMMANDS`: To export `compile_commands.json` for `clangd` and other language servers.
 - `ENABLE_ASAN`: Compiles Capstone with the address sanitizer.
 - `ENABLE_COVERAGE`: Generate coverage files.

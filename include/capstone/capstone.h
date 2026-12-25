@@ -371,8 +371,8 @@ typedef struct cs_opt_mem {
 
 /// Customize mnemonic for instructions with alternative name.
 /// To reset existing customized instruction to its default mnemonic,
-/// call cs_option(CS_OPT_MNEMONIC) again with the same @id and NULL value
-/// for @mnemonic.
+/// call cs_option(CS_OPT_MNEMONIC) again with the same @p id and NULL value
+/// for @p mnemonic.
 typedef struct cs_opt_mnem {
 	/// ID of instruction to be customized.
 	unsigned int id;
@@ -470,15 +470,15 @@ typedef enum cs_group_type {
  User-defined callback function for SKIPDATA option.
  See tests/test_skipdata.c for sample code demonstrating this API.
 
- @code: the input buffer containing code to be disassembled.
+ @param code the input buffer containing code to be disassembled.
         This is the same buffer passed to cs_disasm().
- @code_size: size (in bytes) of the above @code buffer.
- @offset: the position of the currently-examining byte in the input
-      buffer @code mentioned above.
- @user_data: user-data passed to cs_option() via @user_data field in
+ @param code_size size (in bytes) of the above @p code buffer.
+ @param offset the position of the currently-examining byte in the input
+      buffer @p code mentioned above.
+ @param user_data user-data passed to cs_option() via @p user_data field in
       cs_opt_skipdata struct below.
 
- @return: return number of bytes to skip, or 0 to immediately stop disassembling.
+ @return return number of bytes to skip, or 0 to immediately stop disassembling.
 */
 typedef size_t(CAPSTONE_API *cs_skipdata_cb_t)(const uint8_t *code,
 					       size_t code_size, size_t offset,
@@ -488,7 +488,7 @@ typedef size_t(CAPSTONE_API *cs_skipdata_cb_t)(const uint8_t *code,
 typedef struct cs_opt_skipdata {
 	/// Capstone considers data to skip as special "instructions".
 	/// User can specify the string for this instruction's "mnemonic" here.
-	/// By default (if @mnemonic is NULL), Capstone use ".byte".
+	/// By default (if @p mnemonic is NULL), Capstone use ".byte".
 	const char *mnemonic;
 
 	/// User-defined callback function to be called when Capstone hits data.
@@ -517,7 +517,7 @@ typedef struct cs_opt_skipdata {
 	/// ARC: 	   2 bytes.
 	cs_skipdata_cb_t callback; // default value is NULL
 
-	/// User-defined data to be passed to @callback function pointer.
+	/// User-defined data to be passed to @p callback function pointer.
 	void *user_data;
 } cs_opt_skipdata;
 
@@ -621,7 +621,7 @@ typedef struct cs_insn {
 
 	/// If this instruction is an alias instruction, this member is set with
 	/// the alias ID.
-	/// Otherwise to <ARCH>_INS_INVALID (= 0).
+	/// Otherwise to `<ARCH>_INS_INVALID` (= 0).
 	/// -- Only supported by auto-sync archs --
 	uint64_t alias_id;
 
@@ -633,7 +633,7 @@ typedef struct cs_insn {
 	/// This information is available even when CS_OPT_DETAIL = CS_OPT_OFF
 	uint16_t size;
 
-	/// Machine bytes of this instruction, with number of bytes indicated by @size above
+	/// Machine bytes of this instruction, with number of bytes indicated by @p size above
 	/// This information is available even when CS_OPT_DETAIL = CS_OPT_OFF
 	uint8_t bytes[24];
 
@@ -699,19 +699,19 @@ typedef enum cs_err {
 /**
  Return combined API version & major and minor version numbers.
 
- @major: major number of API version
- @minor: minor number of API version
+ @param major major number of API version
+ @param minor minor number of API version
 
  @return hexical number as (major << 8 | minor), which encodes both
 	 major & minor versions.
 	 NOTE: This returned value can be compared with version number made
 	 with macro CS_MAKE_VERSION
 
- For example, second API version would return 1 in @major, and 1 in @minor
+ For example, second API version would return 1 in @p major, and 1 in @p minor
  The return value would be 0x0101
 
  NOTE: if you only care about returned value, but not major and minor values,
- set both @major & @minor arguments to NULL.
+ set both @p major & @p minor arguments to NULL.
 */
 CAPSTONE_EXPORT
 unsigned int CAPSTONE_API cs_version(int *major, int *minor);
@@ -770,11 +770,11 @@ void CAPSTONE_API cs_arch_register_arc(void);
  or check to see if the library was compile with 'diet' option (or called
  in 'diet' mode).
 
- To check if a particular arch is supported by this library, set @query to
+ To check if a particular arch is supported by this library, set @p query to
  arch mode (CS_ARCH_* value).
  To verify if this library supports all the archs, use CS_ARCH_ALL.
 
- To check if this library is in 'diet' mode, set @query to CS_SUPPORT_DIET.
+ To check if this library is in 'diet' mode, set @p query to CS_SUPPORT_DIET.
 
  @return True if this library supports the given arch, or in 'diet' mode.
 */
@@ -784,9 +784,9 @@ bool CAPSTONE_API cs_support(int query);
 /**
  Initialize CS handle: this must be done before any usage of CS.
 
- @arch: architecture type (CS_ARCH_*)
- @mode: hardware mode. This is combined of CS_MODE_*
- @handle: pointer to handle, which will be updated at return time
+ @param arch architecture type (CS_ARCH_*)
+ @param mode hardware mode. This is combined of CS_MODE_*
+ @param handle pointer to handle, which will be updated at return time
 
  @return CS_ERR_OK on success, or other value on failure (refer to cs_err enum
  for detailed error).
@@ -801,9 +801,9 @@ cs_err CAPSTONE_API cs_open(cs_arch arch, cs_mode mode, csh *handle);
  cached memory, thus access to any Capstone API after cs_close() might crash
  your application.
 
- In fact,this API invalidate @handle by ZERO out its value (i.e *handle = 0).
+ In fact,this API invalidate @p handle by ZERO out its value (i.e *handle = 0).
 
- @handle: pointer to a handle returned by cs_open()
+ @param handle pointer to a handle returned by cs_open()
 
  @return CS_ERR_OK on success, or other value on failure (refer to cs_err enum
  for detailed error).
@@ -814,11 +814,11 @@ cs_err CAPSTONE_API cs_close(csh *handle);
 /**
  Set option for disassembling engine at runtime
 
- @handle: handle returned by cs_open()
- @type: type of option to be set
- @value: option value corresponding with @type
+ @param handle handle returned by cs_open()
+ @param type type of option to be set
+ @param value option value corresponding with @p type
 
- @return: CS_ERR_OK on success, or other value on failure.
+ @return CS_ERR_OK on success, or other value on failure.
  Refer to cs_err enum for detailed error.
 
  NOTE: in the case of CS_OPT_MEM, handle's value can be anything,
@@ -832,9 +832,9 @@ cs_err CAPSTONE_API cs_option(csh handle, cs_opt_type type, uintptr_t value);
  Report the last error number when some API function fail.
  Like glibc's errno, cs_errno might not retain its old value once accessed.
 
- @handle: handle returned by cs_open()
+ @param handle handle returned by cs_open()
 
- @return: error code of cs_err enum type (CS_ERR_*, see above)
+ @return error code of cs_err enum type (CS_ERR_*, see above)
 */
 CAPSTONE_EXPORT
 cs_err CAPSTONE_API cs_errno(csh handle);
@@ -842,10 +842,10 @@ cs_err CAPSTONE_API cs_errno(csh handle);
 /**
  Return a string describing given error code.
 
- @code: error code (see CS_ERR_* above)
+ @param code error code (see CS_ERR_* above)
 
- @return: returns a pointer to a string that describes the error code
-	passed in the argument @code
+ @return returns a pointer to a string that describes the error code
+	passed in the argument @p code
 */
 CAPSTONE_EXPORT
 const char *CAPSTONE_API cs_strerror(cs_err code);
@@ -854,10 +854,10 @@ const char *CAPSTONE_API cs_strerror(cs_err code);
  Disassemble binary code, given the code buffer, size, address and number
  of instructions to be decoded.
  This API dynamically allocate memory to contain disassembled instruction.
- Resulting instructions will be put into @*insn
+ Resulting instructions will be put into `*insn`
 
  NOTE 1: this API will automatically determine memory needed to contain
- output disassembled instructions in @insn.
+ output disassembled instructions in @p insn.
 
  NOTE 2: caller must free the allocated memory itself to avoid memory leaking.
 
@@ -865,20 +865,20 @@ const char *CAPSTONE_API cs_strerror(cs_err code);
  OS kernel or firmware, the API cs_disasm_iter() might be a better choice than
  cs_disasm(). The reason is that with cs_disasm(), based on limited available
  memory, we have to calculate in advance how many instructions to be disassembled,
- which complicates things. This is especially troublesome for the case @count=0,
+ which complicates things. This is especially troublesome for the case `count=0`,
  when cs_disasm() runs uncontrollably (until either end of input buffer, or
  when it encounters an invalid instruction).
 
- @handle: handle returned by cs_open()
- @code: buffer containing raw binary code to be disassembled.
- @code_size: size of the above code buffer.
- @address: address of the first instruction in given raw code buffer.
- @insn: array of instructions filled in by this API.
-	   NOTE: @insn will be allocated by this function, and should be freed
+ @param handle handle returned by cs_open()
+ @param code buffer containing raw binary code to be disassembled.
+ @param code_size size of the above code buffer.
+ @param address address of the first instruction in given raw code buffer.
+ @param insn array of instructions filled in by this API.
+	   NOTE: @p insn will be allocated by this function, and should be freed
 	   with cs_free() API.
- @count: number of instructions to be disassembled, or 0 to get all of them
+ @param count number of instructions to be disassembled, or 0 to get all of them
 
- @return: the number of successfully disassembled instructions,
+ @return the number of successfully disassembled instructions,
  or 0 if this function failed to disassemble the given code
 
  On failure, call cs_errno() for error code.
@@ -888,10 +888,10 @@ size_t CAPSTONE_API cs_disasm(csh handle, const uint8_t *code, size_t code_size,
 			      uint64_t address, size_t count, cs_insn **insn);
 
 /**
- Free memory allocated by cs_malloc() or cs_disasm() (argument @insn)
+ Free memory allocated by cs_malloc() or cs_disasm() (argument @p insn)
 
- @insn: pointer returned by @insn argument in cs_disasm() or cs_malloc()
- @count: number of cs_insn structures returned by cs_disasm(), or 1
+ @param insn pointer returned by @p insn argument in cs_disasm() or cs_malloc()
+ @param count number of cs_insn structures returned by cs_disasm(), or 1
      to free memory allocated by cs_malloc().
 */
 CAPSTONE_EXPORT
@@ -900,7 +900,7 @@ void CAPSTONE_API cs_free(cs_insn *insn, size_t count);
 /**
  Allocate memory for 1 instruction to be used by cs_disasm_iter().
 
- @handle: handle returned by cs_open()
+ @param handle handle returned by cs_open()
 
  NOTE: when no longer in use, you can reclaim the memory allocated for
  this instruction with cs_free(insn, 1)
@@ -911,17 +911,17 @@ cs_insn *CAPSTONE_API cs_malloc(csh handle);
 /**
  Fast API to disassemble binary code, given the code buffer, size, address
  and number of instructions to be decoded.
- This API puts the resulting instruction into a given cache in @insn.
+ This API puts the resulting instruction into a given cache in @p insn.
  See tests/test_iter.c for sample code demonstrating this API.
 
- NOTE 1: this API will update @code, @size & @address to point to the next
+ NOTE 1: this API will update @p code, @p size & @p address to point to the next
  instruction in the input buffer. Therefore, it is convenient to use
  cs_disasm_iter() inside a loop to quickly iterate all the instructions.
  While decoding one instruction at a time can also be achieved with
  cs_disasm(count=1), some benchmarks shown that cs_disasm_iter() can be 30%
  faster on random input.
 
- NOTE 2: the cache in @insn can be created with cs_malloc() API.
+ NOTE 2: the cache in @p insn can be created with cs_malloc() API.
 
  NOTE 3: for system with scarce memory to be dynamically allocated such as
  OS kernel or firmware, this API is recommended over cs_disasm(), which
@@ -929,16 +929,16 @@ cs_insn *CAPSTONE_API cs_malloc(csh handle);
  The reason is that with cs_disasm(), based on limited available memory,
  we have to calculate in advance how many instructions to be disassembled,
  which complicates things. This is especially troublesome for the case
- @count=0, when cs_disasm() runs uncontrollably (until either end of input
+ `count=0`, when cs_disasm() runs uncontrollably (until either end of input
  buffer, or when it encounters an invalid instruction).
 
- @handle: handle returned by cs_open()
- @code: buffer containing raw binary code to be disassembled
- @size: size of above code
- @address: address of the first insn in given raw code buffer
- @insn: pointer to instruction to be filled in by this API.
+ @param handle handle returned by cs_open()
+ @param code buffer containing raw binary code to be disassembled
+ @param size size of above code
+ @param address address of the first insn in given raw code buffer
+ @param insn pointer to instruction to be filled in by this API.
 
- @return: true if this API successfully decode 1 instruction,
+ @return true if this API successfully decode 1 instruction,
  or false otherwise.
 
  On failure, call cs_errno() for error code.
@@ -955,10 +955,10 @@ bool CAPSTONE_API cs_disasm_iter(csh handle, const uint8_t **code, size_t *size,
  WARN: when in 'diet' mode, this API is irrelevant because engine does not
  store register name.
 
- @handle: handle returned by cs_open()
- @reg_id: register id
+ @param handle handle returned by cs_open()
+ @param reg_id register id
 
- @return: string name of the register, or NULL if @reg_id is invalid.
+ @return string name of the register, or NULL if @p reg_id is invalid.
 */
 CAPSTONE_EXPORT
 const char *CAPSTONE_API cs_reg_name(csh handle, unsigned int reg_id);
@@ -970,10 +970,10 @@ const char *CAPSTONE_API cs_reg_name(csh handle, unsigned int reg_id);
  WARN: when in 'diet' mode, this API is irrelevant because the engine does not
  store instruction name.
 
- @handle: handle returned by cs_open()
- @insn_id: instruction id
+ @param handle handle returned by cs_open()
+ @param insn_id instruction id
 
- @return: string name of the instruction, or NULL if @insn_id is invalid.
+ @return string name of the instruction, or NULL if @p insn_id is invalid.
 */
 CAPSTONE_EXPORT
 const char *CAPSTONE_API cs_insn_name(csh handle, unsigned int insn_id);
@@ -985,10 +985,10 @@ const char *CAPSTONE_API cs_insn_name(csh handle, unsigned int insn_id);
  WARN: when in 'diet' mode, this API is irrelevant because the engine does not
  store group name.
 
- @handle: handle returned by cs_open()
- @group_id: group id
+ @param handle handle returned by cs_open()
+ @param group_id group id
 
- @return: string name of the group, or NULL if @group_id is invalid.
+ @return string name of the group, or NULL if @p group_id is invalid.
 */
 CAPSTONE_EXPORT
 const char *CAPSTONE_API cs_group_name(csh handle, unsigned int group_id);
@@ -996,18 +996,18 @@ const char *CAPSTONE_API cs_group_name(csh handle, unsigned int group_id);
 /**
  Check if a disassembled instruction belong to a particular group.
  Find the group id from header file of corresponding architecture (arm.h for ARM, x86.h for X86, ...)
- Internally, this simply verifies if @group_id matches any member of insn->groups array.
+ Internally, this simply verifies if @p group_id matches any member of insn->groups array.
 
  NOTE: this API is only valid when detail option is ON (which is OFF by default).
 
  WARN: when in 'diet' mode, this API is irrelevant because the engine does not
- update @groups array.
+ update @p groups array.
 
- @handle: handle returned by cs_open()
- @insn: disassembled instruction structure received from cs_disasm() or cs_disasm_iter()
- @group_id: group that you want to check if this instruction belong to.
+ @param handle handle returned by cs_open()
+ @param insn disassembled instruction structure received from cs_disasm() or cs_disasm_iter()
+ @param group_id group that you want to check if this instruction belong to.
 
- @return: true if this instruction indeed belongs to the given group, or false otherwise.
+ @return true if this instruction indeed belongs to the given group, or false otherwise.
 */
 CAPSTONE_EXPORT
 bool CAPSTONE_API cs_insn_group(csh handle, const cs_insn *insn,
@@ -1016,17 +1016,18 @@ bool CAPSTONE_API cs_insn_group(csh handle, const cs_insn *insn,
 /**
  Check if a disassembled instruction IMPLICITLY used a particular register.
  Find the register id from header file of corresponding architecture (arm.h for ARM, x86.h for X86, ...)
- Internally, this simply verifies if @reg_id matches any member of insn->regs_read array.
+ Internally, this simply verifies if @p reg_id matches any member of insn->regs_read array.
 
  NOTE: this API is only valid when detail option is ON (which is OFF by default)
 
  WARN: when in 'diet' mode, this API is irrelevant because the engine does not
- update @regs_read array.
+ update @p regs_read array.
 
- @insn: disassembled instruction structure received from cs_disasm() or cs_disasm_iter()
- @reg_id: register that you want to check if this instruction used it.
+ @param handle handle returned by cs_open()
+ @param insn disassembled instruction structure received from cs_disasm() or cs_disasm_iter()
+ @param reg_id register that you want to check if this instruction used it.
 
- @return: true if this instruction indeed implicitly used the given register, or false otherwise.
+ @return true if this instruction indeed implicitly used the given register, or false otherwise.
 */
 CAPSTONE_EXPORT
 bool CAPSTONE_API cs_reg_read(csh handle, const cs_insn *insn,
@@ -1035,17 +1036,18 @@ bool CAPSTONE_API cs_reg_read(csh handle, const cs_insn *insn,
 /**
  Check if a disassembled instruction IMPLICITLY modified a particular register.
  Find the register id from header file of corresponding architecture (arm.h for ARM, x86.h for X86, ...)
- Internally, this simply verifies if @reg_id matches any member of insn->regs_write array.
+ Internally, this simply verifies if @p reg_id matches any member of insn->regs_write array.
 
  NOTE: this API is only valid when detail option is ON (which is OFF by default)
 
  WARN: when in 'diet' mode, this API is irrelevant because the engine does not
- update @regs_write array.
+ update @p regs_write array.
 
- @insn: disassembled instruction structure received from cs_disasm() or cs_disasm_iter()
- @reg_id: register that you want to check if this instruction modified it.
+ @param handle handle returned by cs_open()
+ @param insn disassembled instruction structure received from cs_disasm() or cs_disasm_iter()
+ @param reg_id register that you want to check if this instruction modified it.
 
- @return: true if this instruction indeed implicitly modified the given register, or false otherwise.
+ @return true if this instruction indeed implicitly modified the given register, or false otherwise.
 */
 CAPSTONE_EXPORT
 bool CAPSTONE_API cs_reg_write(csh handle, const cs_insn *insn,
@@ -1057,11 +1059,11 @@ bool CAPSTONE_API cs_reg_write(csh handle, const cs_insn *insn,
 
  NOTE: this API is only valid when detail option is ON (which is OFF by default)
 
- @handle: handle returned by cs_open()
- @insn: disassembled instruction structure received from cs_disasm() or cs_disasm_iter()
- @op_type: Operand type to be found.
+ @param handle handle returned by cs_open()
+ @param insn disassembled instruction structure received from cs_disasm() or cs_disasm_iter()
+ @param op_type Operand type to be found.
 
- @return: number of operands of given type @op_type in instruction @insn,
+ @return number of operands of given type @p op_type in instruction @p insn,
  or -1 on failure.
 */
 CAPSTONE_EXPORT
@@ -1069,20 +1071,20 @@ int CAPSTONE_API cs_op_count(csh handle, const cs_insn *insn,
 			     unsigned int op_type);
 
 /**
- Retrieve the position of operand of given type in <arch>.operands[] array.
+ Retrieve the position of operand of given type in `<arch>.operands[]` array.
  Later, the operand can be accessed using the returned position.
  Find the operand type in header file of corresponding architecture (arm.h for ARM, x86.h for X86, ...)
 
  NOTE: this API is only valid when detail option is ON (which is OFF by default)
 
- @handle: handle returned by cs_open()
- @insn: disassembled instruction structure received from cs_disasm() or cs_disasm_iter()
- @op_type: Operand type to be found.
- @position: position of the operand to be found. This must be in the range
+ @param handle handle returned by cs_open()
+ @param insn disassembled instruction structure received from cs_disasm() or cs_disasm_iter()
+ @param op_type Operand type to be found.
+ @param position position of the operand to be found. This must be in the range
 			[1, cs_op_count(handle, insn, op_type)]
 
- @return: index of operand of given type @op_type in <arch>.operands[] array
- in instruction @insn, or -1 on failure.
+ @return index of operand of given type @p op_type in `<arch>.operands[]` array
+ in instruction @p insn, or -1 on failure.
 */
 CAPSTONE_EXPORT
 int CAPSTONE_API cs_op_index(csh handle, const cs_insn *insn,
@@ -1098,12 +1100,12 @@ typedef uint16_t cs_regs[64];
  WARN: when in 'diet' mode, this API is irrelevant because engine does not
  store registers.
 
- @handle: handle returned by cs_open()
- @insn: disassembled instruction structure returned from cs_disasm() or cs_disasm_iter()
- @regs_read: on return, this array contains all registers read by instruction.
- @regs_read_count: number of registers kept inside @regs_read array.
- @regs_write: on return, this array contains all registers written by instruction.
- @regs_write_count: number of registers kept inside @regs_write array.
+ @param handle handle returned by cs_open()
+ @param insn disassembled instruction structure returned from cs_disasm() or cs_disasm_iter()
+ @param regs_read on return, this array contains all registers read by instruction.
+ @param regs_read_count number of registers kept inside @p regs_read array.
+ @param regs_write on return, this array contains all registers written by instruction.
+ @param regs_write_count number of registers kept inside @p regs_write array.
 
  @return CS_ERR_OK on success, or other value on failure (refer to cs_err enum
  for detailed error).
