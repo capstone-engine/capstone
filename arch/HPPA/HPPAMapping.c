@@ -23,6 +23,7 @@ static const name_map group_name_maps[] = {
 	{ HPPA_GRP_SYSCTRL, "system_control" },
 	{ HPPA_GRP_ASSIST, "assist" },
 	{ HPPA_GRP_FLOAT, "float" },
+	{ HPPA_GRP_PERFMON, "perfmon" },
 };
 #endif
 
