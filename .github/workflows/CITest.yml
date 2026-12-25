@@ -292,6 +292,7 @@ jobs:
             python-arch: x64
             python-version: '3.9'
             diet_build: false
+            shared_build: true
           - name: 'windows x64 MSVC 64bit DIET'
             os: windows-latest
             arch: x64
@@ -299,6 +300,7 @@ jobs:
             python-arch: x64
             python-version: '3.9'
             diet_build: true
+            shared_build: false
 
     steps:
     - uses: actions/checkout@v7
@@ -332,6 +334,7 @@ jobs:
       shell: bash
       run: |
         cmake --version
-        cmake --preset=${{ matrix.config.platform }}-x64${{ matrix.config.diet_build == true && '-diet' || '' }}
+        cmake --preset=${{ matrix.config.platform }}-x64${{ matrix.config.diet_build == true && '-diet' || '' }} \
+          -DCAPSTONE_BUILD_SHARED_LIBS=${{ matrix.config.shared_build }}
         cmake --build --preset build-${{ matrix.config.platform }}${{ matrix.config.diet_build == true && '-diet' || '' }}-release
         cmake --build --preset install-${{ matrix.config.platform }}${{ matrix.config.diet_build == true && '-diet' || '' }}-release
