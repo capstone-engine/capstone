@@ -52,12 +52,6 @@ extern const MCInstrDesc PPCInsts[];
 
 // Static function declarations. These are functions which have the same identifiers
 // over all architectures. Therefor they need to be static.
-#ifndef CAPSTONE_DIET
-static void printCustomAliasOperand(MCInst *MI, uint64_t Address,
-				    unsigned OpIdx, unsigned PrintMethodIdx,
-				    SStream *O);
-#endif
-
 static const char *getRegisterName(unsigned RegNo);
 
 /// showRegistersWithPercentPrefix - Check if this register name should be
@@ -129,12 +123,15 @@ static inline void printOperand(MCInst *MI, unsigned OpNo, SStream *O)
 			MI, Reg, MI->MRI->RegEncodingTable[Reg]);
 		if (RegName == NULL)
 			RegName = getRegisterName(Reg);
-		if (showRegistersWithPercentPrefix(MI, RegName))
-			SStream_concat0(O, "%");
-		if (!showRegistersWithPrefix(MI))
-			RegName = PPCRegisterInfo_stripRegisterPrefix(RegName);
-
-		SStream_concat0(O, RegName);
+		// Diet builds omit register names.
+		if (RegName) {
+			if (showRegistersWithPercentPrefix(MI, RegName))
+				SStream_concat0(O, "%");
+			if (!showRegistersWithPrefix(MI))
+				RegName = PPCRegisterInfo_stripRegisterPrefix(
+					RegName);
+			SStream_concat0(O, RegName);
+		}
 		return;
 	}
 
@@ -570,7 +567,7 @@ static inline void printTLSCall(MCInst *MI, unsigned OpNo, SStream *O)
 	set_mem_access(MI, false);
 }
 
-#define PRINT_ALIAS_INSTR
+#include "../../CSAliasPrinter.h"
 #include "PPCGenAsmWriter.inc"
 
 static void printInst(MCInst *MI, uint64_t Address, const char *Annot,

@@ -51,11 +51,6 @@
 
 // Static function declarations. These are functions which have the same identifiers
 // over all architectures. Therefor they need to be static.
-#ifndef CAPSTONE_DIET
-static void printCustomAliasOperand(MCInst *MI, uint64_t Address,
-				    unsigned OpIdx, unsigned PrintMethodIdx,
-				    SStream *O);
-#endif
 static const char *getRegisterName(unsigned RegNo, unsigned AltIdx);
 
 /// translateShiftImm - Convert shift immediate from 0-31 to 1-32 for printing.
@@ -867,6 +862,7 @@ printMandatoryRestrictedPredicateOperand(MCInst *MI, unsigned OpNum, SStream *O)
 		printMandatoryPredicateOperand(MI, OpNum, O);
 }
 
+#ifndef CAPSTONE_DIET
 static inline void
 printMandatoryInvertedPredicateOperand(MCInst *MI, unsigned OpNum, SStream *O)
 {
@@ -876,6 +872,7 @@ printMandatoryInvertedPredicateOperand(MCInst *MI, unsigned OpNum, SStream *O)
 		MCInst_getOperand(MI, (OpNum)));
 	SStream_concat0(O, ARMCondCodeToString(ARMCC_getOppositeCondition(CC)));
 }
+#endif
 
 static inline void printNoHashImmediate(MCInst *MI, unsigned OpNum, SStream *O)
 {
@@ -1678,7 +1675,7 @@ static inline void printMveSaturateOp(MCInst *MI, unsigned OpNum, SStream *O)
 	printUInt32Bang(O, (Val == 1 ? 48 : 64));
 }
 
-#define PRINT_ALIAS_INSTR
+#include "../../CSAliasPrinter.h"
 #include "ARMGenAsmWriter.inc"
 
 static void printInst(MCInst *MI, SStream *O, void *info)

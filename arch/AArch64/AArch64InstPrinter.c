@@ -58,10 +58,6 @@
 // are also defined in the ARM module.
 // If they are not static, we fail during linking.
 
-static void printCustomAliasOperand(MCInst *MI, uint64_t Address,
-				    unsigned OpIdx, unsigned PrintMethodIdx,
-				    SStream *OS);
-
 static void printFPImmOperand(MCInst *MI, unsigned OpNum, SStream *O);
 
 #define DECLARE_printComplexRotationOp(Angle, Remainder) \
@@ -73,7 +69,7 @@ DECLARE_printComplexRotationOp(90, 0);
 // END Static declarations.
 
 #define GET_INSTRUCTION_NAME
-#define PRINT_ALIAS_INSTR
+#include "../../CSAliasPrinter.h"
 #include "AArch64GenAsmWriter.inc"
 
 void printRegName(SStream *OS, unsigned Reg)

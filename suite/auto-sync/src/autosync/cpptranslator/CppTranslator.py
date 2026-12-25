@@ -64,6 +64,7 @@ from autosync.cpptranslator.patches.Patch import Patch
 from autosync.cpptranslator.patches.PredicateBlockFunctions import (
     PredicateBlockFunctions,
 )
+from autosync.cpptranslator.patches.PrintAliasInstr import PrintAliasInstr
 from autosync.cpptranslator.patches.PrintAnnotation import PrintAnnotation
 from autosync.cpptranslator.patches.PrintRegImmShift import PrintRegImmShift
 from autosync.cpptranslator.patches.QualifiedIdentifier import QualifiedIdentifier
@@ -138,6 +139,7 @@ class Translator:
         FeatureBits.__name__: 0,
         STIFeatureBits.__name__: 0,
         Includes.__name__: 0,
+        PrintAliasInstr.__name__: 1,  # Run after Includes removes unused writers.
         CreateOperand0.__name__: 0,  # ◁───┐ `CreateOperand0` removes most calls to MI.addOperand().
         AddOperand.__name__: 1,  # ────────┘ The ones left are fixed with the `AddOperand` patch.
         CreateOperand1.__name__: 0,
@@ -324,6 +326,8 @@ class Translator:
                     patch = GetNumOperands(p)
                 case AddOperand.__name__:
                     patch = AddOperand(p)
+                case PrintAliasInstr.__name__:
+                    patch = PrintAliasInstr(p)
                 case PrintAnnotation.__name__:
                     patch = PrintAnnotation(p)
                 case ConstMCInstParameter.__name__:

@@ -25,6 +25,17 @@
             "ARMAddressingModes.h"
           ]
         },
+        "PrintAliasInstr": {
+          "files": [
+            "AArch64InstPrinter.cpp",
+            "ARMInstPrinter.cpp",
+            "LoongArchInstPrinter.cpp",
+            "MipsInstPrinter.cpp",
+            "PPCInstPrinter.cpp",
+            "RISCVInstPrinter.cpp",
+            "SparcInstPrinter.cpp"
+          ]
+        },
         "PrintRegImmShift": {
           "files": [
             "ARMInstPrinter.cpp"
