@@ -6982,8 +6982,7 @@ test_cases:
                 access: CS_AC_READ
   -
     input:
-      # An xmm store keeps the Intel operand sizes (the memory access is not
-      # pinned: the Intel handle reports it wrong today).
+      # An xmm store keeps the Intel operand sizes.
       bytes: [0x66, 0x0f, 0xd6, 0x00]
       arch: "x86"
       options: [ CS_OPT_DETAIL, CS_MODE_64, CS_OPT_SYNTAX_ATT, CS_OPT_DETAIL_INTEL_ORDER ]
@@ -6999,6 +6998,7 @@ test_cases:
                 type: X86_OP_MEM
                 mem_base: rax
                 size: 8
+                access: CS_AC_WRITE
               -
                 type: X86_OP_REG
                 reg: xmm0
@@ -8520,3 +8520,76 @@ test_cases:
                 imm: 0x1
           regs_read: [ eax ]
           regs_write: [ eflags ]
+  -
+    input:
+      bytes: [0x0f, 0x11, 0x00, 0x66, 0x0f, 0x11, 0x00, 0xc5, 0xfc, 0x11, 0x00, 0x0f, 0x13, 0x00, 0x0f, 0x17, 0x00, 0x0f, 0x2b, 0x00]
+      arch: "x86"
+      options: [ CS_OPT_DETAIL, CS_MODE_64 ]
+    expected:
+      insns:
+      -
+        asm_text: "movups xmmword ptr [rax], xmm0"
+        details:
+          x86:
+            operands:
+              -
+                type: X86_OP_MEM
+                access: CS_AC_WRITE
+              -
+                type: X86_OP_REG
+                access: CS_AC_READ
+      -
+        asm_text: "movupd xmmword ptr [rax], xmm0"
+        details:
+          x86:
+            operands:
+              -
+                type: X86_OP_MEM
+                access: CS_AC_WRITE
+              -
+                type: X86_OP_REG
+                access: CS_AC_READ
+      -
+        asm_text: "vmovups ymmword ptr [rax], ymm0"
+        details:
+          x86:
+            operands:
+              -
+                type: X86_OP_MEM
+                access: CS_AC_WRITE
+              -
+                type: X86_OP_REG
+                access: CS_AC_READ
+      -
+        asm_text: "movlps qword ptr [rax], xmm0"
+        details:
+          x86:
+            operands:
+              -
+                type: X86_OP_MEM
+                access: CS_AC_WRITE
+              -
+                type: X86_OP_REG
+                access: CS_AC_READ
+      -
+        asm_text: "movhps qword ptr [rax], xmm0"
+        details:
+          x86:
+            operands:
+              -
+                type: X86_OP_MEM
+                access: CS_AC_WRITE
+              -
+                type: X86_OP_REG
+                access: CS_AC_READ
+      -
+        asm_text: "movntps xmmword ptr [rax], xmm0"
+        details:
+          x86:
+            operands:
+              -
+                type: X86_OP_MEM
+                access: CS_AC_WRITE
+              -
+                type: X86_OP_REG
+                access: CS_AC_READ
