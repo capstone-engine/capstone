@@ -1,0 +1,28 @@
+# CAS writes the old memory value to Rs (bits 20:16), not to the
+# address register Rn (bits 9:5). Decode the hidden output from Rs
+# and tie it to the first input, as in CASP and RCWCAS. See #2589.
+diff --git a/arch/AArch64/AArch64GenDisassemblerTables.inc b/arch/AArch64/AArch64GenDisassemblerTables.inc
+index b479a5ab..fb2fce62 100644
+--- a/arch/AArch64/AArch64GenDisassemblerTables.inc
++++ b/arch/AArch64/AArch64GenDisassemblerTables.inc
+@@ -31827,3 +31827,3 @@ static DecodeStatus fname(DecodeStatus S, unsigned Idx, InsnType insn, MCInst *M
+   case 330: \
+-    tmp = fieldname(insn, 5, 5); \
++    tmp = fieldname(insn, 16, 5); \
+     if (!Check(&S, DecodeGPR32RegisterClass(MI, tmp, Address, Decoder))) { return MCDisassembler_Fail; } \
+@@ -31856,3 +31856,3 @@ static DecodeStatus fname(DecodeStatus S, unsigned Idx, InsnType insn, MCInst *M
+   case 335: \
+-    tmp = fieldname(insn, 5, 5); \
++    tmp = fieldname(insn, 16, 5); \
+     if (!Check(&S, DecodeGPR64RegisterClass(MI, tmp, Address, Decoder))) { return MCDisassembler_Fail; } \
+diff --git a/arch/AArch64/AArch64GenInstrInfo.inc b/arch/AArch64/AArch64GenInstrInfo.inc
+index 73f2c354..ca3fcc16 100644
+--- a/arch/AArch64/AArch64GenInstrInfo.inc
++++ b/arch/AArch64/AArch64GenInstrInfo.inc
+@@ -16787,4 +16787,4 @@ static const AArch64InstrTable AArch64Descs = {
+     /* 756 */ { AArch64_ZPRRegClassID, 0, MCOI_OPERAND_REGISTER, 0 }, { AArch64_ZPRRegClassID, 0, MCOI_OPERAND_REGISTER, CONSTRAINT_MCOI_TIED_TO(0) }, { AArch64_ZPRRegClassID, 0, MCOI_OPERAND_REGISTER, 0 }, { -1, 0, MCOI_OPERAND_UNKNOWN, 0 },
+-    /* 760 */ { AArch64_GPR32RegClassID, 0, MCOI_OPERAND_REGISTER, 0 }, { AArch64_GPR32RegClassID, 0, MCOI_OPERAND_REGISTER, 0 }, { AArch64_GPR32RegClassID, 0, MCOI_OPERAND_REGISTER, 0 }, { AArch64_GPR64spRegClassID, 0, MCOI_OPERAND_REGISTER, CONSTRAINT_MCOI_TIED_TO(0) },
+-    /* 764 */ { AArch64_GPR64RegClassID, 0, MCOI_OPERAND_REGISTER, 0 }, { AArch64_GPR64RegClassID, 0, MCOI_OPERAND_REGISTER, 0 }, { AArch64_GPR64RegClassID, 0, MCOI_OPERAND_REGISTER, 0 }, { AArch64_GPR64spRegClassID, 0, MCOI_OPERAND_REGISTER, CONSTRAINT_MCOI_TIED_TO(0) },
++    /* 760 */ { AArch64_GPR32RegClassID, 0, MCOI_OPERAND_REGISTER, 0 }, { AArch64_GPR32RegClassID, 0, MCOI_OPERAND_REGISTER, CONSTRAINT_MCOI_TIED_TO(0) }, { AArch64_GPR32RegClassID, 0, MCOI_OPERAND_REGISTER, 0 }, { AArch64_GPR64spRegClassID, 0, MCOI_OPERAND_REGISTER, 0 },
++    /* 764 */ { AArch64_GPR64RegClassID, 0, MCOI_OPERAND_REGISTER, 0 }, { AArch64_GPR64RegClassID, 0, MCOI_OPERAND_REGISTER, CONSTRAINT_MCOI_TIED_TO(0) }, { AArch64_GPR64RegClassID, 0, MCOI_OPERAND_REGISTER, 0 }, { AArch64_GPR64spRegClassID, 0, MCOI_OPERAND_REGISTER, 0 },
+     /* 768 */ { AArch64_WSeqPairsClassRegClassID, 0, MCOI_OPERAND_REGISTER, 0 }, { AArch64_WSeqPairsClassRegClassID, 0, MCOI_OPERAND_REGISTER, CONSTRAINT_MCOI_TIED_TO(0) }, { AArch64_WSeqPairsClassRegClassID, 0, MCOI_OPERAND_REGISTER, 0 }, { AArch64_GPR64spRegClassID, 0, MCOI_OPERAND_REGISTER, 0 },

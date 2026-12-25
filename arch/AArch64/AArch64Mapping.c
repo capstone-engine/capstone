@@ -2501,6 +2501,41 @@ void AArch64_add_cs_detail_4(MCInst *MI, aarch64_op_group op_group,
 	}
 }
 
+// A tied input and output share an access mask when only one is printed
+// (e.g. the destination of FCVTN2). Keep their roles separate if both appear.
+static void AArch64_set_reg_access(MCInst *MI, unsigned OpNum)
+{
+	cs_aarch64_op *op = AArch64_get_detail_op(MI, 0);
+	op->access = map_get_op_access(MI, OpNum);
+	if (op->access != CS_AC_READ_WRITE)
+		return;
+
+	cs_aarch64 *detail = AArch64_get_detail(MI);
+	// These SVE aliases print operand 0 again for the tied input.
+	if (OpNum == 0 && detail->op_count == 1 &&
+	    (MI->Opcode == AArch64_AND_ZI || MI->Opcode == AArch64_EOR_ZI ||
+	     MI->Opcode == AArch64_ORR_ZI))
+		OpNum = 1;
+
+	if (OpNum == 0) {
+		// A vector list expands one MC operand into several registers.
+		if (detail->op_count == MI->ac_idx)
+			MI->ac_idx++;
+		return;
+	}
+	if (!MI->ac_idx || MI->tied_op_idx[OpNum] != 0)
+		return;
+
+	for (unsigned i = 0; i < MI->ac_idx; ++i) {
+		cs_aarch64_op *dst = &detail->operands[i];
+		if (dst->reg == op->reg) {
+			dst->access = CS_AC_WRITE;
+			op->access = CS_AC_READ;
+			return;
+		}
+	}
+}
+
 /// Adds a register AArch64 operand at position OpNum and increases the op_count by
 /// one.
 void AArch64_set_detail_op_reg(MCInst *MI, unsigned OpNum, aarch64_reg Reg)
@@ -2545,7 +2580,7 @@ void AArch64_set_detail_op_reg(MCInst *MI, unsigned OpNum, aarch64_reg Reg)
 
 	AArch64_get_detail_op(MI, 0)->type = AARCH64_OP_REG;
 	AArch64_get_detail_op(MI, 0)->reg = Reg;
-	AArch64_get_detail_op(MI, 0)->access = map_get_op_access(MI, OpNum);
+	AArch64_set_reg_access(MI, OpNum);
 	AArch64_inc_op_count(MI);
 }
 
@@ -2652,22 +2687,19 @@ void AArch64_set_detail_op_mem(MCInst *MI, unsigned OpNum, uint64_t Val)
 	case CS_OP_REG: {
 		bool is_index_reg = AArch64_get_detail_op(MI, 0)->mem.base !=
 				    AARCH64_REG_INVALID;
+		bool tied = MCInst_opIsTying(MI, OpNum);
 		if (is_index_reg)
 			AArch64_get_detail_op(MI, 0)->mem.index = Val;
 		else {
 			AArch64_get_detail_op(MI, 0)->mem.base = Val;
+			// A tie on a data register (e.g. Rs in CAS) does not
+			// imply writeback of the address register.
+			get_detail(MI)->writeback = tied;
 		}
 
-		if (MCInst_opIsTying(MI, OpNum)) {
-			// Especially base registers can be writeback registers.
-			// For this they tie an MC operand which has write
-			// access. But this one is never processed in the printer
-			// (because it is never emitted). Therefor it is never
-			// added to the modified list.
-			// Here we check for this case and add the memory register
-			// to the modified list.
+		// The printer omits the tied output register.
+		if (tied)
 			map_add_implicit_write(MI, MCInst_getOpVal(MI, OpNum));
-		}
 		break;
 	}
 	case CS_OP_IMM: {
