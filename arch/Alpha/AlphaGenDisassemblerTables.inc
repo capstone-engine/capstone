@@ -564,12 +564,19 @@ static const uint8_t DecoderTable32[] = {
   0
 };
 
+#ifdef GET_DECODER_TABLE_CondBranchF_32
+#undef GET_DECODER_TABLE_CondBranchF_32
+
 static const uint8_t DecoderTableCondBranchF32[] = {
 /* 0 */       MCD_OPC_CheckField, 26, 6, 0, 4, 0, 0, // Skip to: 11
 /* 7 */       MCD_OPC_Decode, 189, 2, 28, // Opcode: COND_BRANCH_F
 /* 11 */      MCD_OPC_Fail,
   0
 };
+#endif // GET_DECODER_TABLE_CondBranchF_32
+
+#ifdef GET_DECODER_TABLE_Cpys_32
+#undef GET_DECODER_TABLE_Cpys_32
 
 static const uint8_t DecoderTableCpys32[] = {
 /* 0 */       MCD_OPC_ExtractField, 5, 11,  // Inst{15-5} ...
@@ -585,6 +592,10 @@ static const uint8_t DecoderTableCpys32[] = {
 /* 51 */      MCD_OPC_Fail,
   0
 };
+#endif // GET_DECODER_TABLE_Cpys_32
+
+#ifdef GET_DECODER_TABLE_CpysET_32
+#undef GET_DECODER_TABLE_CpysET_32
 
 static const uint8_t DecoderTableCpysET32[] = {
 /* 0 */       MCD_OPC_CheckField, 26, 6, 23, 11, 0, 0, // Skip to: 18
@@ -593,6 +604,10 @@ static const uint8_t DecoderTableCpysET32[] = {
 /* 18 */      MCD_OPC_Fail,
   0
 };
+#endif // GET_DECODER_TABLE_CpysET_32
+
+#ifdef GET_DECODER_TABLE_CpysNS_32
+#undef GET_DECODER_TABLE_CpysNS_32
 
 static const uint8_t DecoderTableCpysNS32[] = {
 /* 0 */       MCD_OPC_CheckField, 26, 6, 23, 11, 0, 0, // Skip to: 18
@@ -601,6 +616,10 @@ static const uint8_t DecoderTableCpysNS32[] = {
 /* 18 */      MCD_OPC_Fail,
   0
 };
+#endif // GET_DECODER_TABLE_CpysNS_32
+
+#ifdef GET_DECODER_TABLE_CpysT_32
+#undef GET_DECODER_TABLE_CpysT_32
 
 static const uint8_t DecoderTableCpysT32[] = {
 /* 0 */       MCD_OPC_CheckField, 26, 6, 23, 11, 0, 0, // Skip to: 18
@@ -609,6 +628,10 @@ static const uint8_t DecoderTableCpysT32[] = {
 /* 18 */      MCD_OPC_Fail,
   0
 };
+#endif // GET_DECODER_TABLE_CpysT_32
+
+#ifdef GET_DECODER_TABLE_CpysTs_32
+#undef GET_DECODER_TABLE_CpysTs_32
 
 static const uint8_t DecoderTableCpysTs32[] = {
 /* 0 */       MCD_OPC_ExtractField, 5, 11,  // Inst{15-5} ...
@@ -621,6 +644,10 @@ static const uint8_t DecoderTableCpysTs32[] = {
 /* 35 */      MCD_OPC_Fail,
   0
 };
+#endif // GET_DECODER_TABLE_CpysTs_32
+
+#ifdef GET_DECODER_TABLE_Fcmov_32
+#undef GET_DECODER_TABLE_Fcmov_32
 
 static const uint8_t DecoderTableFcmov32[] = {
 /* 0 */       MCD_OPC_ExtractField, 5, 11,  // Inst{15-5} ...
@@ -645,6 +672,10 @@ static const uint8_t DecoderTableFcmov32[] = {
 /* 99 */      MCD_OPC_Fail,
   0
 };
+#endif // GET_DECODER_TABLE_Fcmov_32
+
+#ifdef GET_DECODER_TABLE_LDg_32
+#undef GET_DECODER_TABLE_LDg_32
 
 static const uint8_t DecoderTableLDg32[] = {
 /* 0 */       MCD_OPC_ExtractField, 26, 6,  // Inst{31-26} ...
@@ -655,6 +686,10 @@ static const uint8_t DecoderTableLDg32[] = {
 /* 21 */      MCD_OPC_Fail,
   0
 };
+#endif // GET_DECODER_TABLE_LDg_32
+
+#ifdef GET_DECODER_TABLE_LDl_32
+#undef GET_DECODER_TABLE_LDl_32
 
 static const uint8_t DecoderTableLDl32[] = {
 /* 0 */       MCD_OPC_CheckField, 26, 6, 41, 4, 0, 0, // Skip to: 11
@@ -662,6 +697,10 @@ static const uint8_t DecoderTableLDl32[] = {
 /* 11 */      MCD_OPC_Fail,
   0
 };
+#endif // GET_DECODER_TABLE_LDl_32
+
+#ifdef GET_DECODER_TABLE_LDr_32
+#undef GET_DECODER_TABLE_LDr_32
 
 static const uint8_t DecoderTableLDr32[] = {
 /* 0 */       MCD_OPC_ExtractField, 26, 6,  // Inst{31-26} ...
@@ -684,6 +723,10 @@ static const uint8_t DecoderTableLDr32[] = {
 /* 75 */      MCD_OPC_Fail,
   0
 };
+#endif // GET_DECODER_TABLE_LDr_32
+
+#ifdef GET_DECODER_TABLE_Ret_32
+#undef GET_DECODER_TABLE_Ret_32
 
 static const uint8_t DecoderTableRet32[] = {
 /* 0 */       MCD_OPC_CheckField, 0, 32, 129, 128, 234, 223, 6, 4, 0, 0, // Skip to: 15
@@ -691,6 +734,10 @@ static const uint8_t DecoderTableRet32[] = {
 /* 15 */      MCD_OPC_Fail,
   0
 };
+#endif // GET_DECODER_TABLE_Ret_32
+
+#ifdef GET_DECODER_TABLE_STr_32
+#undef GET_DECODER_TABLE_STr_32
 
 static const uint8_t DecoderTableSTr32[] = {
 /* 0 */       MCD_OPC_ExtractField, 26, 6,  // Inst{31-26} ...
@@ -709,6 +756,7 @@ static const uint8_t DecoderTableSTr32[] = {
 /* 57 */      MCD_OPC_Fail,
   0
 };
+#endif // GET_DECODER_TABLE_STr_32
 
 static bool checkDecoderPredicate(MCInst *Inst, unsigned Idx) {
   /* llvm_unreachable("Invalid index!"); */

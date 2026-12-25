@@ -904,6 +904,9 @@ static const MCRegisterClass SparcMCRegisterClasses[] = {
   { LowQFPRegs, LowQFPRegsBits, sizeof(LowQFPRegsBits) },
 };
 
+#ifdef GET_REGINFO_ENCODING
+#undef GET_REGINFO_ENCODING
+
 static const uint16_t SparcRegEncodingTable[] = {
   0,
   11,
@@ -1144,6 +1147,7 @@ static const uint16_t SparcRegEncodingTable[] = {
   12,
   14,
 };
+#endif // GET_REGINFO_ENCODING
 #endif // GET_REGINFO_MC_DESC
 
 

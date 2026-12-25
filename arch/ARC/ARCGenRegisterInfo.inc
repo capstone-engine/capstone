@@ -222,6 +222,9 @@ static const MCRegisterClass ARCMCRegisterClasses[] = {
   { GPR32_and_GPR_S, GPR32_and_GPR_SBits, sizeof(GPR32_and_GPR_SBits) },
 };
 
+#ifdef GET_REGINFO_ENCODING
+#undef GET_REGINFO_ENCODING
+
 static const uint16_t ARCRegEncodingTable[] = {
   0,
   31,
@@ -290,6 +293,7 @@ static const uint16_t ARCRegEncodingTable[] = {
   63,
   10,
 };
+#endif // GET_REGINFO_ENCODING
 #endif // GET_REGINFO_MC_DESC
 
 

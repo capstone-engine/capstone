@@ -1360,8 +1360,6 @@ typedef struct TriCoreInstrTable {
 #ifdef GET_INSTRINFO_MC_DESC
 #undef GET_INSTRINFO_MC_DESC
 
-static const unsigned TriCoreImpOpBase = sizeof(MCOperandInfo) / (sizeof(MCPhysReg));
-
 static const TriCoreInstrTable TriCoreDescs = {
   {
   { 2, &TriCoreDescs.OperandInfo[146] },  // Inst #1327 = XOR_srr
