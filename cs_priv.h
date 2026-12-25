@@ -57,6 +57,11 @@ struct insn_mnem {
 	struct insn_mnem *next; // linked list of customized mnemonics
 };
 
+typedef struct tricore_suppl_info {
+	cs_ac_type mem_acc;
+	bool writeback;
+} tricore_suppl_info;
+
 // map instruction to its characteristics
 typedef struct insn_map {
 	unsigned short id; // The LLVM instruction id
@@ -78,6 +83,7 @@ typedef struct insn_map {
 		arm_suppl_info arm;
 		xtensa_suppl_info xtensa;
 		sparc_suppl_info sparc;
+		tricore_suppl_info tricore;
 	} suppl_info; // Supplementary information for each instruction.
 #endif
 } insn_map;

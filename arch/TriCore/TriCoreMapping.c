@@ -116,23 +116,24 @@ void TriCore_set_access(MCInst *MI)
 
 	CS_ASSERT_RET(MI->Opcode < ARR_SIZE(insn_operands));
 
-	cs_detail *detail = get_detail(MI);
-	cs_tricore *tc = &(detail->tricore);
+	cs_tricore *tc = TriCore_get_detail(MI);
+	const tricore_suppl_info *info = map_get_suppl_info(MI, mapping_insns);
 	for (int i = 0; i < tc->op_count; ++i) {
-		cs_ac_type ac = map_get_op_access(MI, i);
 		cs_tricore_op *op = &tc->operands[i];
-		op->access = ac;
-		cs_op_type op_type = map_get_op_type(MI, i);
-		if (op_type != CS_OP_REG) {
+		if (op->type == TRICORE_OP_MEM && info->mem_acc) {
+			op->access = info->mem_acc;
+			map_add_implicit_read(MI, op->mem.base);
+			if (info->writeback)
+				map_add_implicit_write(MI, op->mem.base);
 			continue;
 		}
-		if (ac & CS_AC_READ) {
-			detail->regs_read[detail->regs_read_count++] = op->reg;
-		}
-		if (ac & CS_AC_WRITE) {
-			detail->regs_write[detail->regs_write_count++] =
-				op->reg;
-		}
+		op->access = map_get_op_access(MI, i);
+		if (map_get_op_type(MI, i) != CS_OP_REG)
+			continue;
+		if (op->access & CS_AC_READ)
+			map_add_implicit_read(MI, op->reg);
+		if (op->access & CS_AC_WRITE)
+			map_add_implicit_write(MI, op->reg);
 	}
 #endif
 }
