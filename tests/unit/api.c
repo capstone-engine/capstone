@@ -43,6 +43,33 @@ static bool test_cs_mem_setup_fail()
 	return true;
 }
 
+static bool test_xtensa_branch_groups(void)
+{
+	if (!cs_support(CS_ARCH_XTENSA) || cs_support(CS_SUPPORT_DIET))
+		return true;
+
+	const uint8_t code[] = {
+		0x66, 0xa5, 0xaa, // bnei
+		0x05, 0x00, 0x00, // call0
+	};
+	csh handle;
+	if (cs_open(CS_ARCH_XTENSA, CS_MODE_XTENSA_ESP32, &handle) != CS_ERR_OK)
+		return false;
+
+	cs_insn *insns = NULL;
+	bool result = cs_option(handle, CS_OPT_DETAIL, CS_OPT_ON) == CS_ERR_OK;
+	size_t count = cs_disasm(handle, code, sizeof(code), 0, 0, &insns);
+	result = result && count == 2 &&
+		 cs_insn_group(handle, &insns[0], CS_GRP_JUMP) &&
+		 !cs_insn_group(handle, &insns[0], CS_GRP_CALL) &&
+		 cs_insn_group(handle, &insns[1], CS_GRP_CALL) &&
+		 !cs_insn_group(handle, &insns[1], CS_GRP_JUMP);
+	if (!result)
+		fprintf(stderr, "Expected an Xtensa jump followed by a call\n");
+	cs_free(insns, count);
+	return cs_close(&handle) == CS_ERR_OK && result;
+}
+
 static bool test_arm_mode_switch(void)
 {
 	if (!cs_support(CS_ARCH_ARM) || cs_support(CS_SUPPORT_DIET))
@@ -175,6 +202,7 @@ int main()
 	bool result = true;
 	result &= test_arm_mode_switch();
 	result &= test_iter_alias_reset();
+	result &= test_xtensa_branch_groups();
 	result &= test_cs_mem_setup_fail();
 
 	if (result) {
