@@ -181,6 +181,7 @@ jobs:
           -DCMAKE_C_COMPILER=${compiler} \
           -DCMAKE_INSTALL_PREFIX=/usr \
           -DCAPSTONE_BUILD_CSTEST=ON \
+          -DCAPSTONE_BUILD_EXAMPLES=ON \
           -DENABLE_COVERAGE=${cov} \
           -DENABLE_ASAN=${asan} \
           -DENABLE_MSAN=${msan} ${build_option} ..
@@ -239,6 +240,11 @@ jobs:
       if: startsWith(matrix.config.build-system, 'cmake')
       run: |
         ctest --test-dir build --output-on-failure -R legacy*
+
+    - name: Example programs
+      if: startsWith(matrix.config.build-system, 'cmake')
+      run: |
+        ctest --test-dir build --output-on-failure -R "^example_"
 
     - name: Valgrind cstest
       if: startsWith(matrix.config.build-system, 'cmake') && startsWith(matrix.config.enable-asan, 'OFF') && startsWith(matrix.config.enable-msan, 'OFF')
