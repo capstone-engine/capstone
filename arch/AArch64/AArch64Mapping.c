@@ -978,7 +978,17 @@ void AArch64_printer(MCInst *MI, SStream *O, void * /* MCRegisterInfo* */ info)
 	MI->MRI = MRI;
 	MI->fillDetailOps = detail_is_set(MI);
 	MI->flat_insn->usesAliasDetails = map_use_alias_details(MI);
-	AArch64_LLVM_printInstruction(MI, O, info);
+	int syntax_opt = MI->csh->syntax;
+	bool split_real_alias = (syntax_opt & CS_OPT_SYNTAX_REAL) &&
+				MI->flat_insn->usesAliasDetails;
+	SStream alias_os;
+	SStream *detail_os = O;
+	if (split_real_alias) {
+		SStream_Init(&alias_os);
+		SStream_opt_unum(&alias_os, MI->csh->imm_unsigned);
+		detail_os = &alias_os;
+	}
+	AArch64_LLVM_printInstruction(MI, detail_os, info);
 	if (detail_is_set(MI)) {
 		if (AArch64_get_detail(MI)->is_doing_sme) {
 			// Last operand still needs to be closed.
@@ -986,18 +996,21 @@ void AArch64_printer(MCInst *MI, SStream *O, void * /* MCRegisterInfo* */ info)
 			AArch64_inc_op_count(MI);
 		}
 		AArch64_get_detail(MI)->post_index =
-			AArch64_check_post_index_am(MI, O);
+			AArch64_check_post_index_am(MI, detail_os);
 	}
 	AArch64_check_updates_flags(MI);
 	AArch64_add_sysreg_alias_access(MI);
-	map_set_alias_id(MI, O, insn_alias_mnem_map,
+	map_set_alias_id(MI, detail_os, insn_alias_mnem_map,
 			 ARR_SIZE(insn_alias_mnem_map) - 1);
-	int syntax_opt = MI->csh->syntax;
+	if (split_real_alias) {
+		map_set_fill_detail_ops(MI, false);
+		AArch64_LLVM_printRealInstruction(MI, O, info);
+	}
 	if (syntax_opt & CS_OPT_SYNTAX_CS_REG_ALIAS)
 		patch_cs_reg_alias(O->buffer);
-	AArch64_add_not_defined_ops(MI, O);
+	AArch64_add_not_defined_ops(MI, detail_os);
 	AArch64_add_cs_groups(MI);
-	AArch64_add_vas(MI, O);
+	AArch64_add_vas(MI, detail_os);
 	AArch64_correct_mem_access(MI);
 }
 
