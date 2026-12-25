@@ -558,7 +558,7 @@ test_cases:
           asm_text: "bdnzlrl+"
           mnemonic: "bdnzlrl+"
           details:
-            regs_impl_read: [ "ctr", "lr", "**ROUNDING MODE**" ]
+            regs_impl_read: [ lr, ctr ]
             regs_impl_write: [ lr, ctr ]
             groups: [ jump ]
         -
@@ -566,16 +566,14 @@ test_cases:
           mnemonic: "bflrl-"
           op_str: "4*cr2+lt"
           details:
-            regs_impl_read: [ "ctr", "lr", "**ROUNDING MODE**" ]
-            regs_impl_write: [ lr, ctr ]
+            regs_impl_read: [ lr ]
+            regs_impl_write: [ lr ]
             groups: [ jump ]
         -
           asm_text: "bf eq, 0x103c"
           mnemonic: "bf"
           op_str: "eq, 0x103c"
           details:
-            regs_impl_read: [ "ctr", "**ROUNDING MODE**" ]
-            regs_impl_write: [ ctr ]
             groups: [ jump, branch_relative ]
   -
     input:
