@@ -30,6 +30,7 @@
 #include <capstone/platform.h>
 
 #include "../../MCInstPrinter.h"
+#include "../../MathExtras.h"
 #include "../../Mapping.h"
 #include "SparcInstPrinter.h"
 #include "SparcLinkage.h"
@@ -225,6 +226,17 @@ void printMemOperand(MCInst *MI, int opNum, SStream *O)
 		 (MCOperand_isImm(Op2) && MCOperand_getImm(Op2) == 0));
 
 	if (!SkipSecondOperand) {
+		if (MCOperand_isImm(Op2)) {
+			// The decoder keeps the simm13 offset as an unsigned field.
+			int32_t Offset = (int32_t)SignExtend64(
+				MCOperand_getImm(Op2), 13);
+			if (PrintedFirstOperand && Offset >= 0)
+				SStream_concat0(O, "+");
+			Sparc_add_cs_detail_0(MI, Sparc_OP_GROUP_Operand,
+					      opNum + 1);
+			printInt32(O, Offset);
+			return;
+		}
 		if (PrintedFirstOperand)
 			SStream_concat0(O, "+");
 
