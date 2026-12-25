@@ -56,10 +56,13 @@ jobs:
           - { os: ubuntu-24.04-arm, arch: aarch64, cibw_build: 'cp*-manylinux*', cibw_skip: '' }
           # aarch64 - musllinux
           - { os: ubuntu-24.04-arm, arch: aarch64, cibw_build: 'cp*-musllinux*', cibw_skip: '' }
-          # riscv64 - manylinux
-          # - { os: ubuntu-latest, arch: riscv64, cibw_build: 'cp*-manylinux*', cibw_skip: '' }
-          # riscv64 - musllinux
-          # - { os: ubuntu-latest, arch: riscv64, cibw_build: 'cp*-musllinux*', cibw_skip: '' }
+          # riscv64 - native RISC-V runner: uses the RISCV_RUNNER repo
+          # variable when set (e.g. 'ubuntu-24.04-riscv' via the RISE
+          # riscv-runner GitHub App), defaults to the native runner on
+          # capstone-engine/capstone, otherwise falls back to
+          # ubuntu-latest + QEMU.
+          - { os: "${{ vars.RISCV_RUNNER || (github.repository == 'capstone-engine/capstone' && 'ubuntu-24.04-riscv') || 'ubuntu-latest' }}", arch: riscv64, cibw_build: 'cp*-manylinux*', cibw_skip: '' }
+          - { os: "${{ vars.RISCV_RUNNER || (github.repository == 'capstone-engine/capstone' && 'ubuntu-24.04-riscv') || 'ubuntu-latest' }}", arch: riscv64, cibw_build: 'cp*-musllinux*', cibw_skip: '' }
           # macos - x86_64
           - { os: macos-15-intel, arch: x86_64, cibw_build: 'cp*', cibw_skip: '' }
           # macos - arm64
@@ -107,12 +110,28 @@ jobs:
         with:
           arch: amd64_arm64
 
+      - name: Detect runner architecture
+        id: runner_arch
+        shell: bash
+        run: echo "machine=$(uname -m)" >> "$GITHUB_OUTPUT"
+
       - name: '🛠️ Set up QEMU'
-        if: runner.os == 'Linux' && (matrix.arch == 'i686' || matrix.arch == 'riscv64')
+        if: runner.os == 'Linux' && (matrix.arch == 'i686' || matrix.arch == 'riscv64') && steps.runner_arch.outputs.machine != 'riscv64'
         uses: docker/setup-qemu-action@v4
 
+      # cibuildwheel 4.4 needs pip 26.2 for its hashed constraints and falls
+      # back to the system Python on riscv64. Use setup-python with the RISE
+      # python-versions mirror, which ships riscv64 builds with a recent pip.
+      - name: Set up Python for cibuildwheel on RISC-V
+        if: steps.runner_arch.outputs.machine == 'riscv64'
+        id: riscv_python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.x'
+          mirror: https://raw.githubusercontent.com/riseproject-dev/python-versions/refs/heads/main
+
       - name: '🚧 cibuildwheel run'
-        timeout-minutes: 40
+        timeout-minutes: ${{ matrix.arch == 'riscv64' && 80 || 40 }}
         uses: pypa/cibuildwheel@v4.4.0
         env:
           CIBW_BUILD_FRONTEND: build
@@ -127,6 +146,7 @@ jobs:
             python -m pip install pytest pytest-xdist pyyaml &&
             python -m pytest -n auto --dist worksteal {project}/bindings/python/tests
         with:
+          python-path: ${{ steps.riscv_python.outputs.python-path }}
           package-dir: bindings/python
           output-dir: wheelhouse
 
