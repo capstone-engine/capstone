@@ -3007,3 +3007,149 @@ test_cases:
                 access: CS_AC_WRITE
           regs_read: [ r1 ]
           regs_write: [ s8, s9, s10, s11, s12, s13, s14, s15 ]
+  -
+    input:
+      bytes: [ 0x23, 0x70 ]
+      arch: "CS_ARCH_ARM"
+      options: [ CS_MODE_THUMB, CS_OPT_DETAIL ]
+      address: 0x0
+    expected:
+      insns:
+      -
+        asm_text: "strb r3, [r4]"
+        details:
+          arm:
+            operands:
+              -
+                type: ARM_OP_REG
+                reg: r3
+                access: CS_AC_READ
+              -
+                type: ARM_OP_MEM
+                mem_base: r4
+                access: CS_AC_WRITE
+          regs_read: [ r3, r4 ]
+          groups: [ IsThumb ]
+  -
+    input:
+      bytes: [ 0xfe, 0x60 ]
+      arch: "CS_ARCH_ARM"
+      options: [ CS_MODE_THUMB, CS_OPT_DETAIL ]
+      address: 0x0
+    expected:
+      insns:
+      -
+        asm_text: "str r6, [r7, #0xc]"
+        details:
+          arm:
+            operands:
+              -
+                type: ARM_OP_REG
+                reg: r6
+                access: CS_AC_READ
+              -
+                type: ARM_OP_MEM
+                mem_base: r7
+                mem_disp: 0xc
+                access: CS_AC_WRITE
+          regs_read: [ r6, r7 ]
+          groups: [ IsThumb ]
+  -
+    input:
+      bytes: [ 0x54, 0x70 ]
+      arch: "CS_ARCH_ARM"
+      options: [ CS_MODE_THUMB, CS_OPT_DETAIL ]
+      address: 0x0
+    expected:
+      insns:
+      -
+        asm_text: "strb r4, [r2, #1]"
+        details:
+          arm:
+            operands:
+              -
+                type: ARM_OP_REG
+                reg: r4
+                access: CS_AC_READ
+              -
+                type: ARM_OP_MEM
+                mem_base: r2
+                mem_disp: 0x1
+                access: CS_AC_WRITE
+          regs_read: [ r4, r2 ]
+          groups: [ IsThumb ]
+  -
+    input:
+      bytes: [ 0x26, 0x52 ]
+      arch: "CS_ARCH_ARM"
+      options: [ CS_MODE_THUMB, CS_OPT_DETAIL ]
+      address: 0x0
+    expected:
+      insns:
+      -
+        asm_text: "strh r6, [r4, r0]"
+        details:
+          arm:
+            operands:
+              -
+                type: ARM_OP_REG
+                reg: r6
+                access: CS_AC_READ
+              -
+                type: ARM_OP_MEM
+                mem_base: r4
+                mem_index: r0
+                mem_scale: 1
+                access: CS_AC_WRITE
+          regs_read: [ r6, r4, r0 ]
+          groups: [ IsThumb ]
+  -
+    input:
+      bytes: [ 0x90, 0xf9, 0x03, 0x60 ]
+      arch: "CS_ARCH_ARM"
+      options: [ CS_MODE_THUMB, CS_OPT_DETAIL ]
+      address: 0x0
+    expected:
+      insns:
+      -
+        asm_text: "ldrsb.w r6, [r0, #3]"
+        details:
+          arm:
+            operands:
+              -
+                type: ARM_OP_REG
+                reg: r6
+                access: CS_AC_WRITE
+              -
+                type: ARM_OP_MEM
+                mem_base: r0
+                mem_disp: 0x3
+                access: CS_AC_READ
+          regs_read: [ r0 ]
+          regs_write: [ r6 ]
+          groups: [ IsThumb2 ]
+  -
+    input:
+      bytes: [ 0x96, 0xf8, 0x20, 0x50 ]
+      arch: "CS_ARCH_ARM"
+      options: [ CS_MODE_THUMB, CS_OPT_DETAIL ]
+      address: 0x0
+    expected:
+      insns:
+      -
+        asm_text: "ldrb.w r5, [r6, #0x20]"
+        details:
+          arm:
+            operands:
+              -
+                type: ARM_OP_REG
+                reg: r5
+                access: CS_AC_WRITE
+              -
+                type: ARM_OP_MEM
+                mem_base: r6
+                mem_disp: 0x20
+                access: CS_AC_READ
+          regs_read: [ r6 ]
+          regs_write: [ r5 ]
+          groups: [ IsThumb2 ]
