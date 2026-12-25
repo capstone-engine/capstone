@@ -17,7 +17,10 @@ extern "C" {
 #pragma warning(disable : 4201)
 #endif
 
+#define BPF_OPERAND_COUNT 4
+// NUM_BPF_OPS has always been 3, but cs_bpf reserves four slots.
 #define NUM_BPF_OPS 3
+
 /// Operand type for instruction's operands
 typedef enum bpf_op_type {
 	BPF_OP_INVALID = CS_OP_INVALID,
@@ -92,7 +95,7 @@ typedef struct cs_bpf_op {
 /// Instruction structure
 typedef struct cs_bpf {
 	uint8_t op_count;
-	cs_bpf_op operands[4];
+	cs_bpf_op operands[BPF_OPERAND_COUNT];
 } cs_bpf;
 
 /// BPF instruction

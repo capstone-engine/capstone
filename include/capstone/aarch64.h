@@ -2866,7 +2866,8 @@ typedef struct {
 		mem_acc; ///< CGI memory access according to mayLoad and mayStore
 } aarch64_suppl_info;
 
-#define NUM_AARCH64_OPS 16
+#define AARCH64_OPERAND_COUNT 16
+#define NUM_AARCH64_OPS AARCH64_OPERAND_COUNT
 
 /// Instruction structure
 typedef struct cs_aarch64 {
@@ -2879,8 +2880,8 @@ typedef struct cs_aarch64 {
 	/// or 0 when instruction has no operand.
 	uint8_t op_count;
 
-	cs_aarch64_op
-		operands[NUM_AARCH64_OPS]; ///< operands for this instruction.
+	cs_aarch64_op operands
+		[AARCH64_OPERAND_COUNT]; ///< operands for this instruction.
 } cs_aarch64;
 
 /// AArch64 instruction

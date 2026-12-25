@@ -905,7 +905,8 @@ typedef struct {
 		mem_acc; ///< CGI memory access according to mayLoad and mayStore
 } arm_suppl_info;
 
-#define NUM_ARM_OPS 36
+#define ARM_OPERAND_COUNT 36
+#define NUM_ARM_OPS ARM_OPERAND_COUNT
 
 /// Instruction structure
 typedef struct cs_arm {
@@ -928,7 +929,7 @@ typedef struct cs_arm {
 	/// or 0 when instruction has no operand.
 	uint8_t op_count;
 
-	cs_arm_op operands[NUM_ARM_OPS]; ///< operands for this instruction.
+	cs_arm_op operands[ARM_OPERAND_COUNT]; ///< operands for this instruction.
 } cs_arm;
 
 /// ARM instruction

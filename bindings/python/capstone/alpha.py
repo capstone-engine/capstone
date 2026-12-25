@@ -36,7 +36,7 @@ class AlphaOp(ctypes.Structure):
 class CsAlpha(ctypes.Structure):
     _fields_ = (
         ('op_count', ctypes.c_uint8),
-        ('operands', AlphaOp * 3)
+        ('operands', AlphaOp * ALPHA_OPERAND_COUNT)
     )
 
 def get_arch_info(a):

@@ -19,7 +19,8 @@ extern "C" {
 #pragma warning(disable : 4201)
 #endif
 
-#define NUM_ALPHA_OPS 3
+#define ALPHA_OPERAND_COUNT 3
+#define NUM_ALPHA_OPS ALPHA_OPERAND_COUNT
 
 //> Operand type for instruction's operands
 typedef enum alpha_op_type {
@@ -43,7 +44,8 @@ typedef struct cs_alpha {
 	// Number of operands of this instruction,
 	// or 0 when instruction has no operand.
 	uint8_t op_count;
-	cs_alpha_op operands[NUM_ALPHA_OPS]; // operands for this instruction.
+	cs_alpha_op
+		operands[ALPHA_OPERAND_COUNT]; // operands for this instruction.
 } cs_alpha;
 
 //> Alpha registers

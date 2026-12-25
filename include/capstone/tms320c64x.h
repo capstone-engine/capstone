@@ -65,9 +65,12 @@ typedef struct cs_tms320c64x_op {
 	};
 } cs_tms320c64x_op;
 
+#define TMS320C64X_OPERAND_COUNT 8
+
 typedef struct cs_tms320c64x {
 	uint8_t op_count;
-	cs_tms320c64x_op operands[8]; ///< operands for this instruction.
+	cs_tms320c64x_op operands
+		[TMS320C64X_OPERAND_COUNT]; ///< operands for this instruction.
 	struct {
 		unsigned int reg;
 		unsigned int zero;

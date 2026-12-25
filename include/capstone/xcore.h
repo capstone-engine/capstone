@@ -82,12 +82,15 @@ typedef struct cs_xcore_op {
 	};
 } cs_xcore_op;
 
+#define XCORE_OPERAND_COUNT 8
+
 /// Instruction structure
 typedef struct cs_xcore {
 	/// Number of operands of this instruction,
 	/// or 0 when instruction has no operand.
 	uint8_t op_count;
-	cs_xcore_op operands[8]; ///< operands for this instruction.
+	cs_xcore_op
+		operands[XCORE_OPERAND_COUNT]; ///< operands for this instruction.
 } cs_xcore;
 
 /// XCore instruction

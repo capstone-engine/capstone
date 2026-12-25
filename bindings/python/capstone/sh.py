@@ -58,7 +58,7 @@ class CsSH(ctypes.Structure):
         ('insn', ctypes.c_uint),
         ('size', ctypes.c_uint8),
         ('op_count', ctypes.c_uint8),
-        ('operands', SHOp * 3),
+        ('operands', SHOp * SH_OPERAND_COUNT),
     )
 
 def get_arch_info(a):

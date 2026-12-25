@@ -56,7 +56,7 @@ class CsRISCV(ctypes.Structure):
     _fields_ = (
         ("need_effective_addr", ctypes.c_bool),
         ("op_count", ctypes.c_uint8),
-        ("operands", RISCVOp * 8),
+        ("operands", RISCVOp * RISCV_OPERAND_COUNT),
         ("rounding_mode", ctypes.c_uint),
     )
 

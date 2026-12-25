@@ -338,7 +338,8 @@ typedef systemz_op_mem sysz_op_mem;
 
 typedef cs_systemz_op cs_sysz_op;
 
-#define NUM_SYSZ_OPS 6
+#define SYSZ_OPERAND_COUNT 6
+#define NUM_SYSZ_OPS SYSZ_OPERAND_COUNT
 
 typedef cs_systemz cs_sysz;
 

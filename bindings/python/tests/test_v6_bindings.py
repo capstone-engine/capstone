@@ -1,10 +1,61 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: BSD-3-Clause
 
+import ctypes
+from importlib import import_module
+
+import pytest
+
 import capstone as cs
 from capstone import aarch64_const as a64
 from capstone import mips_const as mips
+from capstone import riscv_const as riscv
 from capstone import xtensa_const as xt
+
+
+def test_arch_max():
+    assert cs.CS_ARCH[cs.CS_ARCH_ARC] == "CS_ARCH_ARC"
+    assert cs.CS_ARCH_MAX == len(cs._cs_arch._fields_)
+    assert "CS_ARCH_MAX" in cs.__all__
+
+
+def test_operand_bound_flag():
+    assert cs.CS_OP_BOUND == 0x40
+    assert "CS_OP_BOUND" in cs.__all__
+
+
+def test_riscv_reg_ending():
+    assert riscv.RISCV_REG_ENDING == riscv.RISCV_REG_V0_V1_V2_V3_V4_V5_V6_V7 + 1
+
+
+def test_aarch64_complete_vector_layout():
+    assert a64.AARCH64LAYOUT_VL_COMPLETE == ((8 << 8) | 64) + 1
+
+
+@pytest.mark.parametrize(
+    "name, detail",
+    [
+        (name, detail)
+        for name, detail in cs._cs_arch._fields_
+        if hasattr(detail, "operands")
+    ],
+)
+def test_operand_array_sizes(name, detail):
+    constants = import_module(f"capstone.{name}_const")
+    assert len(detail().operands) == getattr(constants, f"{name.upper()}_OPERAND_COUNT")
+
+
+@pytest.mark.parametrize(
+    "operand, field",
+    [
+        (cs.sparc.SparcOp, "access"),
+        (cs.hppa.HPPAOp, "type"),
+        (cs.loongarch.LoongArchOp, "type"),
+        (cs.loongarch.LoongArchOp, "access"),
+    ],
+)
+def test_operand_enum_width(operand, field):
+    assert ctypes.sizeof(dict(operand._fields_)[field]) == ctypes.sizeof(ctypes.c_uint)
 
 
 def test_xtensa_litbase_and_op_layout():

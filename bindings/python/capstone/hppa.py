@@ -42,7 +42,7 @@ class HPPAOpValue(ctypes.Union):
 
 class HPPAOp(ctypes.Structure):
     _fields_ = (
-        ('type', ctypes.c_uint8),
+        ('type', ctypes.c_uint),
         ('value', HPPAOpValue),
         ('access', ctypes.c_uint)
     )
@@ -64,7 +64,7 @@ class HPPAOp(ctypes.Structure):
 class CsHPPA(ctypes.Structure):
     _fields_ = (
         ('op_count', ctypes.c_uint8),
-        ('operands', HPPAOp * 5)
+        ('operands', HPPAOp * HPPA_OPERAND_COUNT)
     )
 
 def get_arch_info(a):

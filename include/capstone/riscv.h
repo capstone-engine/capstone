@@ -66,7 +66,8 @@ typedef struct cs_riscv_op {
 		access; ///< How is this operand accessed? (READ, WRITE or READ|WRITE)
 } cs_riscv_op;
 
-#define NUM_RISCV_OPS 8
+#define RISCV_OPERAND_COUNT 8
+#define NUM_RISCV_OPS RISCV_OPERAND_COUNT
 
 // Instruction structure
 typedef struct cs_riscv {
@@ -75,7 +76,8 @@ typedef struct cs_riscv {
 	// Number of operands of this instruction,
 	// or 0 when instruction has no operand.
 	uint8_t op_count;
-	cs_riscv_op operands[NUM_RISCV_OPS]; // operands for this instruction.
+	cs_riscv_op
+		operands[RISCV_OPERAND_COUNT]; // operands for this instruction.
 	// FP rounding mode, or RISCV_RM_INVALID.
 	riscv_rounding_mode rounding_mode;
 } cs_riscv;

@@ -80,7 +80,7 @@ class CsM680x(ctypes.Structure):
     _fields_ = (
         ('flags', ctypes.c_uint8),
         ('op_count', ctypes.c_uint8),
-        ('operands', M680xOp * 9),
+        ('operands', M680xOp * M680X_OPERAND_COUNT),
     )
 
 def get_arch_info(a):

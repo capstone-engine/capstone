@@ -2660,7 +2660,8 @@ typedef cs_aarch64_op cs_arm64_op;
 
 typedef aarch64_suppl_info arm64_suppl_info;
 
-#define NUM_ARM64_OPS 16
+#define ARM64_OPERAND_COUNT 16
+#define NUM_ARM64_OPS ARM64_OPERAND_COUNT
 
 typedef cs_aarch64 cs_arm64;
 

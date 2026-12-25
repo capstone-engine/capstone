@@ -48,13 +48,14 @@ typedef struct cs_tricore_op {
 		access; ///< How is this operand accessed? (READ, WRITE or READ|WRITE)
 } cs_tricore_op;
 
-#define NUM_TRICORE_OPS 8
+#define TRICORE_OPERAND_COUNT 8
+#define NUM_TRICORE_OPS TRICORE_OPERAND_COUNT
 
 /// Instruction structure
 typedef struct cs_tricore {
 	uint8_t op_count; ///< number of operands of this instruction.
-	cs_tricore_op
-		operands[NUM_TRICORE_OPS]; ///< operands for this instruction.
+	cs_tricore_op operands
+		[TRICORE_OPERAND_COUNT]; ///< operands for this instruction.
 	/// TODO: Mark the modified flags register in td files and regenerate inc files
 	bool update_flags; ///< whether the flags register is updated.
 } cs_tricore;

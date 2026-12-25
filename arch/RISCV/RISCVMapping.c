@@ -320,7 +320,8 @@ void RISCV_compact_operands(MCInst *MI)
 	unsigned int write_pos = 0;
 
 	// Move valid elements to front
-	for (unsigned int read_pos = 0; read_pos < NUM_RISCV_OPS; read_pos++) {
+	for (unsigned int read_pos = 0; read_pos < RISCV_OPERAND_COUNT;
+	     read_pos++) {
 		if (ops[read_pos].type != (riscv_op_type)CS_OP_INVALID) {
 			if (write_pos != read_pos) {
 				ops[write_pos] = ops[read_pos];
@@ -330,7 +331,7 @@ void RISCV_compact_operands(MCInst *MI)
 	}
 	// fill the rest, if any, with invalid
 	memset((void *)(&ops[write_pos]), CS_OP_INVALID,
-	       (NUM_RISCV_OPS - write_pos) * sizeof(cs_riscv_op));
+	       (RISCV_OPERAND_COUNT - write_pos) * sizeof(cs_riscv_op));
 }
 
 // given internal insn id, return public instruction info

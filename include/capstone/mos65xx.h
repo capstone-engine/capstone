@@ -188,6 +188,8 @@ typedef struct cs_mos65xx_op {
 	};
 } cs_mos65xx_op;
 
+#define MOS65XX_OPERAND_COUNT 3
+
 /// The MOS65XX address mode and its operands
 typedef struct cs_mos65xx {
 	mos65xx_address_mode am;
@@ -196,7 +198,8 @@ typedef struct cs_mos65xx {
 	/// Number of operands of this instruction,
 	/// or 0 when instruction has no operand.
 	uint8_t op_count;
-	cs_mos65xx_op operands[3]; ///< operands for this instruction.
+	cs_mos65xx_op operands
+		[MOS65XX_OPERAND_COUNT]; ///< operands for this instruction.
 } cs_mos65xx;
 
 #ifdef __cplusplus

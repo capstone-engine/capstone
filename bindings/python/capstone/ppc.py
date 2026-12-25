@@ -56,7 +56,7 @@ class CsPpc(ctypes.Structure):
         ('update_cr0', ctypes.c_bool),
         ('format', ctypes.c_uint32),
         ('op_count', ctypes.c_uint8),
-        ('operands', PpcOp * 8),
+        ('operands', PpcOp * PPC_OPERAND_COUNT),
     )
 
 def get_arch_info(a):

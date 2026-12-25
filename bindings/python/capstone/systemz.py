@@ -47,7 +47,7 @@ class CsSystemZ(ctypes.Structure):
         ('cc', ctypes.c_uint),
         ('format', ctypes.c_int),
         ('op_count', ctypes.c_uint8),
-        ('operands', SystemZOp * 6),
+        ('operands', SystemZOp * SYSTEMZ_OPERAND_COUNT),
     )
 
 def get_arch_info(a):

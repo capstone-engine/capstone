@@ -39,6 +39,7 @@ __all__ = [
     "CS_ARCH_LOONGARCH",
     "CS_ARCH_XTENSA",
     "CS_ARCH_ARC",
+    "CS_ARCH_MAX",
     "CS_ARCH_ALL",
     "CS_MODE_LITTLE_ENDIAN",
     "CS_MODE_BIG_ENDIAN",
@@ -288,6 +289,7 @@ __all__ = [
     "CS_OP_RESERVED_14",
     "CS_OP_RESERVED_15",
     "CS_OP_SPECIAL",
+    "CS_OP_BOUND",
     "CS_OP_MEM",
     "CS_OP_MEM_REG",
     "CS_OP_MEM_IMM",
@@ -346,7 +348,7 @@ CS_ARCH_HPPA = 19
 CS_ARCH_LOONGARCH = 20
 CS_ARCH_XTENSA = 21
 CS_ARCH_ARC = 22
-CS_ARCH_MAX = 22
+CS_ARCH_MAX = CS_ARCH_ARC + 1
 CS_ARCH_ALL = 0xFFFF
 
 CS_MODE_AARCH64_ISA_BITS = 0x00FFFFF8
@@ -622,6 +624,7 @@ CS_OP_RESERVED_13 = 13
 CS_OP_RESERVED_14 = 14
 CS_OP_RESERVED_15 = 15
 CS_OP_SPECIAL = 0x10  # Special operands from archs
+CS_OP_BOUND = 0x40  # Operand is associated with the preceding operand.
 CS_OP_MEM = 0x80  # Memory operand. Can be ORed with another operand type.
 CS_OP_MEM_REG = CS_OP_MEM | CS_OP_REG  # Memory referencing register operand.
 CS_OP_MEM_IMM = CS_OP_MEM | CS_OP_IMM  # Memory referencing immediate operand.

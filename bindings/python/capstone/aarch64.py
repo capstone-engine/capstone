@@ -155,7 +155,7 @@ class CsAArch64(ctypes.Structure):
         ('post_index', ctypes.c_bool),
         ('is_doing_sme', ctypes.c_bool),
         ('op_count', ctypes.c_uint8),
-        ('operands', AArch64Op * 8),
+        ('operands', AArch64Op * AARCH64_OPERAND_COUNT),
     )
 
 def get_arch_info(a):

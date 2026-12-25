@@ -507,6 +507,8 @@ typedef struct cs_x86_encoding {
 	uint8_t imm_size;
 } cs_x86_encoding;
 
+#define X86_OPERAND_COUNT 8
+
 /// Instruction structure
 typedef struct cs_x86 {
 	/// Instruction prefix, which can be up to 4 bytes.
@@ -573,7 +575,7 @@ typedef struct cs_x86 {
 	/// or 0 when instruction has no operand.
 	uint8_t op_count;
 
-	cs_x86_op operands[8]; ///< operands for this instruction.
+	cs_x86_op operands[X86_OPERAND_COUNT]; ///< operands for this instruction.
 
 	cs_x86_encoding encoding; ///< encoding information
 } cs_x86;

@@ -36,7 +36,7 @@ class CsMOS65xx(ctypes.Structure):
         ('am', ctypes.c_uint),
         ('modifies_flags', ctypes.c_uint8),
         ('op_count', ctypes.c_uint8),
-        ('operands', MOS65xxOp * 3),
+        ('operands', MOS65xxOp * MOS65XX_OPERAND_COUNT),
     )
 
 def get_arch_info(a):
