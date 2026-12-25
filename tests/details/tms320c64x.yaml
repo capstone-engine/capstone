@@ -190,4 +190,101 @@ test_cases:
         asm_text: "mvk.S1 -1, a4 ||"
       -
         asm_text: "[ a1] cmpeq.L1X b16, a19:a18, a12"
+  -
+    input:
+      bytes: [ 0x65, 0x02, 0x7d, 0x07, 0x15, 0x82, 0x78, 0x0c, 0x64, 0xca, 0x73, 0x09, 0x74, 0xc0, 0x7c, 0x07 ]
+      name: "Base and offset registers A25-A31"
+      arch: "tms320c64x"
+      options: [ CS_OPT_DETAIL, CS_MODE_LITTLE_ENDIAN ]
+      address: 0x1000
+    expected:
+      insns:
+      -
+        asm_text: "ldw.D1T1 *+a31[8], a14 ||"
+        details:
+          tms320c64x:
+            operands:
+              -
+                type: TMS320C64X_OP_MEM
+                mem_base: a31
+                mem_disptype: TMS320C64X_MEM_DISP_CONSTANT
+                mem_disp_const: 0x8
+                mem_unit: 1
+                mem_direction: TMS320C64X_MEM_DIR_FW
+                mem_modify: TMS320C64X_MEM_MOD_NO
+                mem_scaled: 1
+              -
+                type: TMS320C64X_OP_REG
+                reg: a14
+            funit_unit: TMS320C64X_FUNIT_D
+            funit_side: 1
+            funit_side_set: true
+            parallel: 1
+            parallel_set: true
+      -
+        asm_text: "ldbu.D1T1 *+a30[4], a24 ||"
+        details:
+          tms320c64x:
+            operands:
+              -
+                type: TMS320C64X_OP_MEM
+                mem_base: a30
+                mem_disptype: TMS320C64X_MEM_DISP_CONSTANT
+                mem_disp_const: 0x4
+                mem_unit: 1
+                mem_direction: TMS320C64X_MEM_DIR_FW
+                mem_modify: TMS320C64X_MEM_MOD_NO
+                mem_scaled: 1
+              -
+                type: TMS320C64X_OP_REG
+                reg: a24
+            funit_unit: TMS320C64X_FUNIT_D
+            funit_side: 1
+            funit_side_set: true
+            parallel: 1
+            parallel_set: true
+      -
+        asm_text: "ldw.D1T1 *+a28[a30], a18"
+        details:
+          tms320c64x:
+            operands:
+              -
+                type: TMS320C64X_OP_MEM
+                mem_base: a28
+                mem_disptype: TMS320C64X_MEM_DISP_REGISTER
+                mem_disp_reg: a30
+                mem_unit: 1
+                mem_direction: TMS320C64X_MEM_DIR_FW
+                mem_modify: TMS320C64X_MEM_MOD_NO
+                mem_scaled: 1
+              -
+                type: TMS320C64X_OP_REG
+                reg: a18
+            funit_unit: TMS320C64X_FUNIT_D
+            funit_side: 1
+            funit_side_set: true
+            parallel: 0
+            parallel_set: true
+      -
+        asm_text: "stw.D1T1 a14, *-a31[6]"
+        details:
+          tms320c64x:
+            operands:
+              -
+                type: TMS320C64X_OP_REG
+                reg: a14
+              -
+                type: TMS320C64X_OP_MEM
+                mem_base: a31
+                mem_disptype: TMS320C64X_MEM_DISP_CONSTANT
+                mem_disp_const: 0x6
+                mem_unit: 1
+                mem_direction: TMS320C64X_MEM_DIR_BW
+                mem_modify: TMS320C64X_MEM_MOD_NO
+                mem_scaled: 1
+            funit_unit: TMS320C64X_FUNIT_D
+            funit_side: 1
+            funit_side_set: true
+            parallel: 0
+            parallel_set: true
 
