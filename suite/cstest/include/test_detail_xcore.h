@@ -19,6 +19,7 @@ typedef struct {
 	int32_t mem_direct;
 } TestDetailXCoreOp;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t test_detail_xcore_op_mapping_schema[] = {
 	CYAML_FIELD_STRING_PTR("type", CYAML_FLAG_POINTER | CYAML_FLAG_OPTIONAL,
 			       TestDetailXCoreOp, type, 0, CYAML_UNLIMITED),
@@ -42,12 +43,14 @@ static const cyaml_schema_value_t test_detail_xcore_op_schema = {
 	CYAML_VALUE_MAPPING(CYAML_FLAG_POINTER, TestDetailXCoreOp,
 			    test_detail_xcore_op_mapping_schema),
 };
+#endif
 
 typedef struct {
 	TestDetailXCoreOp **operands;
 	uint32_t operands_count;
 } TestDetailXCore;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t test_detail_xcore_mapping_schema[] = {
 	CYAML_FIELD_SEQUENCE(
 		"operands", CYAML_FLAG_POINTER | CYAML_FLAG_OPTIONAL,
@@ -55,6 +58,7 @@ static const cyaml_schema_field_t test_detail_xcore_mapping_schema[] = {
 		CYAML_UNLIMITED), // 0-MAX options
 	CYAML_FIELD_END
 };
+#endif
 
 TestDetailXCore *test_detail_xcore_new();
 TestDetailXCore *test_detail_xcore_clone(const TestDetailXCore *detail);

@@ -25,7 +25,6 @@
 #include "test_detail_hppa.h"
 #include "test_detail_xcore.h"
 #include "test_detail_mips.h"
-#include "test_detail_riscv.h"
 #include "test_detail_m680x.h"
 #include "test_detail_tms320c64x.h"
 #include "test_detail_wasm.h"
@@ -82,6 +81,7 @@ typedef struct {
 	tbool writeback;
 } TestDetail;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_value_t single_string_schema = {
 	CYAML_VALUE_STRING(CYAML_FLAG_POINTER, char, 0, CYAML_UNLIMITED),
 };
@@ -173,6 +173,7 @@ static const cyaml_schema_field_t test_detail_mapping_schema[] = {
 			writeback),
 	CYAML_FIELD_END
 };
+#endif
 
 TestDetail *test_detail_new();
 TestDetail *test_detail_clone(TestDetail *detail);

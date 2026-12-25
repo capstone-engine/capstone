@@ -27,6 +27,7 @@ typedef struct {
 	uint64_t address;
 } TestDetailM68KOpMem;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t test_detail_m68k_op_mem_mapping_schema[] = {
 	CYAML_FIELD_INT("disp", CYAML_FLAG_OPTIONAL, TestDetailM68KOpMem, disp),
 	CYAML_FIELD_STRING_PTR(
@@ -67,6 +68,7 @@ static const cyaml_schema_field_t test_detail_m68k_op_mem_mapping_schema[] = {
 			TestDetailM68KOpMem, disp_size),
 	CYAML_FIELD_END
 };
+#endif
 
 typedef struct {
 	uint64_t significand;
@@ -74,6 +76,7 @@ typedef struct {
 	uint16_t reserved;
 } TestDetailM68KOpFpExtended;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t
 	test_detail_m68k_op_fp_extended_mapping_schema[] = {
 		CYAML_FIELD_UINT("significand", CYAML_FLAG_OPTIONAL,
@@ -84,12 +87,14 @@ static const cyaml_schema_field_t
 				 TestDetailM68KOpFpExtended, reserved),
 		CYAML_FIELD_END
 	};
+#endif
 
 typedef struct {
 	uint32_t header;
 	uint64_t fraction;
 } TestDetailM68KOpFpPacked;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t
 	test_detail_m68k_op_fp_packed_mapping_schema[] = {
 		CYAML_FIELD_UINT("header", CYAML_FLAG_OPTIONAL,
@@ -98,6 +103,7 @@ static const cyaml_schema_field_t
 				 TestDetailM68KOpFpPacked, fraction),
 		CYAML_FIELD_END
 	};
+#endif
 
 typedef struct {
 	char *type;
@@ -123,6 +129,7 @@ typedef struct {
 	size_t flags_count;
 } TestDetailM68KOp;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_value_t test_detail_m68k_op_flag_schema = {
 	CYAML_VALUE_STRING(CYAML_FLAG_POINTER, char, 0, CYAML_UNLIMITED),
 };
@@ -169,6 +176,7 @@ static const cyaml_schema_value_t test_detail_m68k_op_schema = {
 	CYAML_VALUE_MAPPING(CYAML_FLAG_POINTER, TestDetailM68KOp,
 			    test_detail_m68k_op_mapping_schema),
 };
+#endif
 
 typedef struct {
 	char *op_size_type;
@@ -179,6 +187,7 @@ typedef struct {
 	uint32_t operands_count;
 } TestDetailM68K;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t test_detail_m68k_mapping_schema[] = {
 	CYAML_FIELD_STRING_PTR(
 		"op_size_type", CYAML_FLAG_POINTER | CYAML_FLAG_OPTIONAL,
@@ -195,6 +204,7 @@ static const cyaml_schema_field_t test_detail_m68k_mapping_schema[] = {
 		CYAML_UNLIMITED), // 0-MAX options
 	CYAML_FIELD_END
 };
+#endif
 
 TestDetailM68K *test_detail_m68k_new();
 TestDetailM68K *test_detail_m68k_clone(TestDetailM68K *detail);

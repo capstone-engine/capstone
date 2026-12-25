@@ -18,6 +18,7 @@ typedef struct {
 	int64_t mem_disp;
 } TestDetailTriCoreOp;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t test_detail_tricore_op_mapping_schema[] = {
 	CYAML_FIELD_STRING_PTR("type", CYAML_FLAG_POINTER | CYAML_FLAG_OPTIONAL,
 			       TestDetailTriCoreOp, type, 0, CYAML_UNLIMITED),
@@ -39,6 +40,7 @@ static const cyaml_schema_value_t test_detail_tricore_op_schema = {
 	CYAML_VALUE_MAPPING(CYAML_FLAG_POINTER, TestDetailTriCoreOp,
 			    test_detail_tricore_op_mapping_schema),
 };
+#endif
 
 typedef struct {
 	tbool update_flags;
@@ -46,6 +48,7 @@ typedef struct {
 	uint32_t operands_count;
 } TestDetailTriCore;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t test_detail_tricore_mapping_schema[] = {
 	CYAML_FIELD_INT("update_flags", CYAML_FLAG_OPTIONAL, TestDetailTriCore,
 			update_flags),
@@ -55,6 +58,7 @@ static const cyaml_schema_field_t test_detail_tricore_mapping_schema[] = {
 		CYAML_UNLIMITED), // 0-MAX options
 	CYAML_FIELD_END
 };
+#endif
 
 TestDetailTriCore *test_detail_tricore_new();
 TestDetailTriCore *test_detail_tricore_clone(const TestDetailTriCore *detail);

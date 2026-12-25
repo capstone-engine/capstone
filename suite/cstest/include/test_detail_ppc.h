@@ -19,6 +19,7 @@ typedef struct {
 	int32_t mem_disp;
 } TestDetailPPCOp;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t test_detail_ppc_op_mapping_schema[] = {
 	CYAML_FIELD_STRING_PTR("type", CYAML_FLAG_POINTER | CYAML_FLAG_OPTIONAL,
 			       TestDetailPPCOp, type, 0, CYAML_UNLIMITED),
@@ -43,6 +44,7 @@ static const cyaml_schema_value_t test_detail_ppc_op_schema = {
 	CYAML_VALUE_MAPPING(CYAML_FLAG_POINTER, TestDetailPPCOp,
 			    test_detail_ppc_op_mapping_schema),
 };
+#endif
 
 typedef struct {
 	uint8_t bo;
@@ -58,6 +60,7 @@ typedef struct {
 	char *bh;
 } TestDetailPPCBC;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t test_detail_ppc_bc_mapping_schema[] = {
 	CYAML_FIELD_INT("bi", CYAML_FLAG_OPTIONAL, TestDetailPPCBC, bi),
 	CYAML_FIELD_BOOL("bi_set", CYAML_FLAG_OPTIONAL, TestDetailPPCBC,
@@ -82,6 +85,7 @@ static const cyaml_schema_field_t test_detail_ppc_bc_mapping_schema[] = {
 			       TestDetailPPCBC, bh, 0, CYAML_UNLIMITED),
 	CYAML_FIELD_END
 };
+#endif
 
 typedef struct {
 	TestDetailPPCBC *bc;
@@ -91,6 +95,7 @@ typedef struct {
 	uint32_t operands_count;
 } TestDetailPPC;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t test_detail_ppc_mapping_schema[] = {
 	CYAML_FIELD_MAPPING_PTR("bc", CYAML_FLAG_OPTIONAL, TestDetailPPC, bc,
 				test_detail_ppc_bc_mapping_schema),
@@ -105,6 +110,7 @@ static const cyaml_schema_field_t test_detail_ppc_mapping_schema[] = {
 		CYAML_UNLIMITED), // 0-MAX options
 	CYAML_FIELD_END
 };
+#endif
 
 TestDetailPPC *test_detail_ppc_new();
 TestDetailPPC *test_detail_ppc_clone(const TestDetailPPC *detail);

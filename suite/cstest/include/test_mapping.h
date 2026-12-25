@@ -8,6 +8,7 @@
 #include "capstone/riscv.h"
 #include <capstone/capstone.h>
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 /// Maps a string to an option
 typedef struct {
 	const char *str;
@@ -314,6 +315,7 @@ static const TestOptionMapEntry test_option_map[] = {
 	  .opt = { .type = CS_OPT_SYNTAX,
 		   .val = CS_OPT_SYNTAX_AARCH64_EXPLICIT_WIDE_IMM } },
 };
+#endif
 
 static const cs_enum_id_map cs_enum_map[] = {
 	{ .str = "AAAAAAAAAAAAAAAAAAAAAAAAAA", .val = 0xffffff }, // For testing

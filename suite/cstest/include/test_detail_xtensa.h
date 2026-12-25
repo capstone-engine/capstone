@@ -19,6 +19,7 @@ typedef struct {
 	int32_t mem_disp;
 } TestDetailXtensaOp;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t test_detail_xtensa_op_mapping_schema[] = {
 	CYAML_FIELD_STRING_PTR("type", CYAML_FLAG_POINTER | CYAML_FLAG_OPTIONAL,
 			       TestDetailXtensaOp, type, 0, CYAML_UNLIMITED),
@@ -40,6 +41,7 @@ static const cyaml_schema_value_t test_detail_xtensa_op_schema = {
 	CYAML_VALUE_MAPPING(CYAML_FLAG_POINTER, TestDetailXtensaOp,
 			    test_detail_xtensa_op_mapping_schema),
 };
+#endif
 
 typedef struct {
 	TestDetailXtensaOp **operands;
@@ -47,6 +49,7 @@ typedef struct {
 	char *format;
 } TestDetailXtensa;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t test_detail_xtensa_mapping_schema[] = {
 	CYAML_FIELD_SEQUENCE(
 		"operands", CYAML_FLAG_POINTER | CYAML_FLAG_OPTIONAL,
@@ -57,6 +60,7 @@ static const cyaml_schema_field_t test_detail_xtensa_mapping_schema[] = {
 			       TestDetailXtensa, format, 0, CYAML_UNLIMITED),
 	CYAML_FIELD_END
 };
+#endif
 
 TestDetailXtensa *test_detail_xtensa_new();
 TestDetailXtensa *test_detail_xtensa_clone(const TestDetailXtensa *detail);

@@ -18,6 +18,7 @@ typedef struct {
 	int32_t mem_disp;
 } TestDetailSHOp;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t test_detail_sh_op_mapping_schema[] = {
 	CYAML_FIELD_STRING_PTR("type", CYAML_FLAG_POINTER | CYAML_FLAG_OPTIONAL,
 			       TestDetailSHOp, type, 0, CYAML_UNLIMITED),
@@ -39,12 +40,14 @@ static const cyaml_schema_value_t test_detail_sh_op_schema = {
 	CYAML_VALUE_MAPPING(CYAML_FLAG_POINTER, TestDetailSHOp,
 			    test_detail_sh_op_mapping_schema),
 };
+#endif
 
 typedef struct {
 	TestDetailSHOp **operands;
 	uint32_t operands_count;
 } TestDetailSH;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t test_detail_sh_mapping_schema[] = {
 	CYAML_FIELD_SEQUENCE(
 		"operands", CYAML_FLAG_POINTER | CYAML_FLAG_OPTIONAL,
@@ -52,6 +55,7 @@ static const cyaml_schema_field_t test_detail_sh_mapping_schema[] = {
 		CYAML_UNLIMITED), // 0-MAX options
 	CYAML_FIELD_END
 };
+#endif
 
 TestDetailSH *test_detail_sh_new();
 TestDetailSH *test_detail_sh_clone(const TestDetailSH *detail);
