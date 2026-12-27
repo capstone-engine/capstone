@@ -1003,8 +1003,12 @@ void AArch64_printer(MCInst *MI, SStream *O, void * /* MCRegisterInfo* */ info)
 	map_set_alias_id(MI, detail_os, insn_alias_mnem_map,
 			 ARR_SIZE(insn_alias_mnem_map) - 1);
 	if (split_real_alias) {
-		map_set_fill_detail_ops(MI, false);
-		AArch64_LLVM_printRealInstruction(MI, O, info);
+		if (MCInst_isAlias(MI)) {
+			map_set_fill_detail_ops(MI, false);
+			AArch64_LLVM_printRealInstruction(MI, O, info);
+		} else {
+			*O = alias_os;
+		}
 	}
 	if (syntax_opt & CS_OPT_SYNTAX_CS_REG_ALIAS)
 		patch_cs_reg_alias(O->buffer);

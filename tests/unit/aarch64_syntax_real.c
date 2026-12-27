@@ -45,9 +45,11 @@ static bool test_aarch64_syntax_real(void)
 		  AARCH64_INS_ALIAS_MOV,
 		  3,
 		  2 },
+		{ { 0x20, 0x04, 0x02, 0x8b }, "add", "add", 0, 3, 3 },
 	};
 
-	csh h_def, h_real_nodet, h_real_det, h_real_adet;
+	csh h_def = 0, h_real_nodet = 0, h_real_det = 0, h_real_adet = 0;
+	bool ok = false;
 	if (cs_open(CS_ARCH_AARCH64, CS_MODE_LITTLE_ENDIAN, &h_def) !=
 		    CS_ERR_OK ||
 	    cs_open(CS_ARCH_AARCH64, CS_MODE_LITTLE_ENDIAN, &h_real_nodet) !=
@@ -56,18 +58,26 @@ static bool test_aarch64_syntax_real(void)
 		    CS_ERR_OK ||
 	    cs_open(CS_ARCH_AARCH64, CS_MODE_LITTLE_ENDIAN, &h_real_adet) !=
 		    CS_ERR_OK) {
-		return false;
+		goto cleanup;
 	}
-	cs_option(h_def, CS_OPT_DETAIL, CS_OPT_ON | CS_OPT_DETAIL_REAL);
-	cs_option(h_real_nodet, CS_OPT_SYNTAX, CS_OPT_SYNTAX_REAL);
-	cs_option(h_real_det, CS_OPT_SYNTAX, CS_OPT_SYNTAX_REAL);
-	cs_option(h_real_det, CS_OPT_DETAIL, CS_OPT_ON | CS_OPT_DETAIL_REAL);
-	cs_option(h_real_adet, CS_OPT_SYNTAX, CS_OPT_SYNTAX_REAL);
-	cs_option(h_real_adet, CS_OPT_DETAIL, CS_OPT_ON);
+	if (cs_option(h_def, CS_OPT_DETAIL, CS_OPT_ON | CS_OPT_DETAIL_REAL) !=
+		    CS_ERR_OK ||
+	    cs_option(h_real_nodet, CS_OPT_SYNTAX, CS_OPT_SYNTAX_REAL) !=
+		    CS_ERR_OK ||
+	    cs_option(h_real_det, CS_OPT_SYNTAX, CS_OPT_SYNTAX_REAL) !=
+		    CS_ERR_OK ||
+	    cs_option(h_real_det, CS_OPT_DETAIL,
+		      CS_OPT_ON | CS_OPT_DETAIL_REAL) != CS_ERR_OK ||
+	    cs_option(h_real_adet, CS_OPT_SYNTAX, CS_OPT_SYNTAX_REAL) !=
+		    CS_ERR_OK ||
+	    cs_option(h_real_adet, CS_OPT_DETAIL, CS_OPT_ON) != CS_ERR_OK) {
+		goto cleanup;
+	}
 
-	bool ok = true;
+	ok = true;
 	for (size_t i = 0; i < sizeof(cases) / sizeof(cases[0]); i++) {
 		cs_insn *i_def = NULL, *i_rn = NULL, *i_rd = NULL, *i_ra = NULL;
+		bool expect_alias = cases[i].alias_id != 0;
 		if (cs_disasm(h_def, cases[i].bytes, 4, 0x1000, 1, &i_def) !=
 			    1 ||
 		    cs_disasm(h_real_nodet, cases[i].bytes, 4, 0x1000, 1,
@@ -87,7 +97,7 @@ static bool test_aarch64_syntax_real(void)
 		    i_rd->detail->aarch64.op_count != cases[i].real_ops ||
 		    i_rd->id != i_def->id ||
 		    strcmp(i_ra->mnemonic, cases[i].real_mnem) != 0 ||
-		    !i_ra->is_alias || !i_ra->usesAliasDetails ||
+		    i_ra->is_alias != expect_alias || !i_ra->usesAliasDetails ||
 		    i_ra->alias_id != cases[i].alias_id ||
 		    i_ra->detail->aarch64.op_count != cases[i].alias_ops) {
 			fprintf(stderr,
@@ -112,10 +122,44 @@ next:
 			cs_free(i_ra, 1);
 	}
 
-	cs_close(&h_def);
-	cs_close(&h_real_nodet);
-	cs_close(&h_real_det);
-	cs_close(&h_real_adet);
+	// Verify CS_OPT_SYNTAX_CS_REG_ALIAS applies to real output in both
+	// DETAIL_REAL and alias-detail modes (mov x29, sp -> add fp, sp, #0).
+	static const uint8_t mov_fp_sp[4] = { 0xfd, 0x03, 0x00, 0x91 };
+	if (cs_option(h_real_det, CS_OPT_SYNTAX, CS_OPT_SYNTAX_CS_REG_ALIAS) !=
+		    CS_ERR_OK ||
+	    cs_option(h_real_adet, CS_OPT_SYNTAX, CS_OPT_SYNTAX_CS_REG_ALIAS) !=
+		    CS_ERR_OK) {
+		ok = false;
+		goto cleanup;
+	}
+	cs_insn *i_rd_fp = NULL, *i_ra_fp = NULL;
+	if (cs_disasm(h_real_det, mov_fp_sp, 4, 0x1000, 1, &i_rd_fp) != 1 ||
+	    cs_disasm(h_real_adet, mov_fp_sp, 4, 0x1000, 1, &i_ra_fp) != 1 ||
+	    strcmp(i_rd_fp->mnemonic, "add") != 0 ||
+	    strstr(i_rd_fp->op_str, "fp") == NULL ||
+	    strcmp(i_ra_fp->mnemonic, "add") != 0 ||
+	    strstr(i_ra_fp->op_str, "fp") == NULL) {
+		fprintf(stderr, "reg alias mismatch: rd=%s %s | ra=%s %s\n",
+			i_rd_fp ? i_rd_fp->mnemonic : "<null>",
+			i_rd_fp ? i_rd_fp->op_str : "<null>",
+			i_ra_fp ? i_ra_fp->mnemonic : "<null>",
+			i_ra_fp ? i_ra_fp->op_str : "<null>");
+		ok = false;
+	}
+	if (i_rd_fp)
+		cs_free(i_rd_fp, 1);
+	if (i_ra_fp)
+		cs_free(i_ra_fp, 1);
+
+cleanup:
+	if (h_def)
+		cs_close(&h_def);
+	if (h_real_nodet)
+		cs_close(&h_real_nodet);
+	if (h_real_det)
+		cs_close(&h_real_det);
+	if (h_real_adet)
+		cs_close(&h_real_adet);
 	return ok;
 }
 
