@@ -19,5 +19,7 @@ DecodeStatus AArch64_LLVM_getInstruction(csh handle, const uint8_t *Bytes,
 const char *AArch64_LLVM_getRegisterName(unsigned RegNo, unsigned AltIdx);
 void AArch64_LLVM_printInstruction(MCInst *MI, SStream *O,
 				   void * /* MCRegisterInfo* */ info);
+void AArch64_LLVM_printRealInstruction(MCInst *MI, SStream *O,
+				       void * /* MCRegisterInfo* */ info);
 
 #endif // CS_AARCH64_LINKAGE_H

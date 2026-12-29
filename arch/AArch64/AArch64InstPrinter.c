@@ -98,7 +98,11 @@ const char *getRegName(unsigned Reg)
 void printInst(MCInst *MI, uint64_t Address, const char *Annot, SStream *O)
 {
 	bool isAlias = false;
+	bool useRealSyntax = (MI->csh->syntax & CS_OPT_SYNTAX_REAL) != 0;
 	bool useAliasDetails = map_use_alias_details(MI);
+	if (useRealSyntax && !useAliasDetails) {
+		goto add_real_detail;
+	}
 	map_set_fill_detail_ops(MI, useAliasDetails);
 
 	unsigned Opcode = MCInst_getOpcode(MI);
@@ -2612,4 +2616,10 @@ void AArch64_LLVM_printInstruction(MCInst *MI, SStream *O,
 				   void * /* MCRegisterInfo* */ info)
 {
 	printInst(MI, MI->address, "", O);
+}
+
+void AArch64_LLVM_printRealInstruction(MCInst *MI, SStream *O,
+				       void * /* MCRegisterInfo* */ info)
+{
+	printInstruction(MI, MI->address, O);
 }
