@@ -6803,6 +6803,40 @@ test_cases:
           regs_write: [ eax, rflags ]
   -
     input:
+      bytes: [ 0x0f, 0xc7, 0x0e, 0xf0, 0x48, 0x0f, 0xc7, 0x0e ]
+      arch: "x86"
+      options: [ CS_OPT_DETAIL, CS_MODE_64 ]
+      address: 0x1000
+    expected:
+      insns:
+      -
+        asm_text: "cmpxchg8b qword ptr [rsi]"
+        details:
+          x86:
+            operands:
+              -
+                type: X86_OP_MEM
+                mem_base: rsi
+                size: 8
+                access: CS_AC_READ_WRITE
+            eflags: [ X86_EFLAGS_MODIFY_ZF ]
+          regs_read: [ eax, ebx, ecx, edx, rsi ]
+          regs_write: [ eax, edx, rflags ]
+      -
+        asm_text: "lock cmpxchg16b xmmword ptr [rsi]"
+        details:
+          x86:
+            operands:
+              -
+                type: X86_OP_MEM
+                mem_base: rsi
+                size: 16
+                access: CS_AC_READ_WRITE
+            eflags: [ X86_EFLAGS_MODIFY_ZF ]
+          regs_read: [ rax, rbx, rcx, rdx, rsi ]
+          regs_write: [ rax, rdx, rflags ]
+  -
+    input:
       # The implicit CL of the memory-form shift/rotate group is recorded in
       # AT&T mode too, and rcl no longer gets an immediate 1 in its place.
       # The implicit 1 of the by-one forms takes the destination size.
