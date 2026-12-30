@@ -94,3 +94,19 @@ test_cases:
                 type: WASM_OP_VARUINT64
                 varuint64: 0xffffffffffffff80
                 size: 2
+
+  -
+    input:
+      bytes: [ 0xa7, 0xaa, 0xab, 0xac, 0xad, 0xb0, 0xb1 ]
+      arch: "wasm"
+      options: [ CS_OPT_DETAIL ]
+      address: 0x0
+    expected:
+      insns:
+      - asm_text: "i32.wrap/i64"
+      - asm_text: "i32.trunc_s/f64"
+      - asm_text: "i32.trunc_u/f64"
+      - asm_text: "i64.extend_s/i32"
+      - asm_text: "i64.extend_u/i32"
+      - asm_text: "i64.trunc_s/f64"
+      - asm_text: "i64.trunc_u/f64"

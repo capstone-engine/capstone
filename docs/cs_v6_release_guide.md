@@ -317,6 +317,13 @@ Nonetheless, we hope this additional information is useful to you.
 
 - Added new registers for `HCS12X`: `TMP1`, `TMP2H`, `TMP2L`, `TMP3H`, `TMP3L`, `CCRH`, `CCRW`, `XH`, `XL`, `YH`, `YL`, `SPH`, `SPL`. Add support for them in transfer/exchange instructions `TFR` and `EXG`.
 
+**WebAssembly**
+
+- Use `WASM_INS_I64_GT_S`, `WASM_INS_I32_TRUNC_S_F32` and `WASM_INS_I32_WRAP_I64` in new code.
+  The old C names `WASN_INS_I64_GT_S`, `WASP_INS_I32_TRUNC_S_F32` and `WASM_INS_I32_WARP_I64` still work.
+- If you compare instruction text, check the conversion mnemonics. For example, `0xa7` now prints
+  `i32.wrap/i64` and `0xb0` prints `i64.trunc_s/f64`. The instruction IDs are unchanged.
+
 **UX**
 
 - Instruction alias (see below).

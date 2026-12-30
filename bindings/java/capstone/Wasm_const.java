@@ -76,6 +76,7 @@ public class Wasm_const {
 	public static final int WASM_INS_I64_NE = 0x52;
 	public static final int WASM_INS_I64_LT_S = 0x53;
 	public static final int WASM_INS_I64_LT_U = 0x54;
+	public static final int WASM_INS_I64_GT_S = 0x55;
 	public static final int WASM_INS_I64_GT_U = 0x56;
 	public static final int WASM_INS_I64_LE_S = 0x57;
 	public static final int WASM_INS_I64_LE_U = 0x58;
@@ -157,7 +158,8 @@ public class Wasm_const {
 	public static final int WASM_INS_F64_MIN = 0xa4;
 	public static final int WASM_INS_F64_MAX = 0xa5;
 	public static final int WASM_INS_F64_COPYSIGN = 0xa6;
-	public static final int WASM_INS_I32_WARP_I64 = 0xa7;
+	public static final int WASM_INS_I32_WRAP_I64 = 0xa7;
+	public static final int WASM_INS_I32_TRUNC_S_F32 = 0xa8;
 	public static final int WASM_INS_I32_TRUNC_U_F32 = 0xa9;
 	public static final int WASM_INS_I32_TRUNC_S_F64 = 0xaa;
 	public static final int WASM_INS_I32_TRUNC_U_F64 = 0xab;
@@ -181,6 +183,7 @@ public class Wasm_const {
 	public static final int WASM_INS_I64_REINTERPRET_F64 = 0xbd;
 	public static final int WASM_INS_F32_REINTERPRET_I32 = 0xbe;
 	public static final int WASM_INS_F64_REINTERPRET_I64 = 0xbf;
+	public static final int WASM_INS_I32_WARP_I64 = WASM_INS_I32_WRAP_I64;
 	public static final int WASM_INS_INVALID = 512;
 	public static final int WASM_INS_ENDING = 513;
 
