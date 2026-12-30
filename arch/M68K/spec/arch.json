@@ -1,0 +1,211 @@
+{
+  "target": {
+    "prefix": "M68K",
+    "c_prefix": "m68k",
+    "detail_type": "cs_m68k",
+    "op_type": "cs_m68k_op",
+    "feature_type": "m68k_feature_mask",
+    "operands_field": "operands",
+    "operand_capacity": 6,
+    "init_fn": "m68k_init_insn",
+    "reject_invalid_fn": "m68k_reject_invalid"
+  },
+  "encoding": {
+    "unit_bits": 16,
+    "endian": "big",
+    "root_split_bits": 6
+  },
+  "header": "include/capstone/m68k.h",
+  "enums": {
+    "insn": "m68k_insn",
+    "reg": "m68k_reg",
+    "group": "m68k_group_type"
+  },
+  "features": {
+    "bits": {
+      "000": "CS_MODE_M68K_000",
+      "010": "CS_MODE_M68K_010",
+      "020": "CS_MODE_M68K_020",
+      "030": "CS_MODE_M68K_030",
+      "040": "CS_MODE_M68K_040",
+      "060": "CS_MODE_M68K_060",
+      "CPU32": "CS_MODE_M68K_CPU32",
+      "CF_ISA_A": "CS_MODE_M68K_CF_ISA_A",
+      "CF_ISA_A_PLUS": "CS_MODE_M68K_CF_ISA_A_PLUS",
+      "CF_ISA_B": "CS_MODE_M68K_CF_ISA_B",
+      "CF_ISA_C": "CS_MODE_M68K_CF_ISA_C",
+      "CF_USP": "CS_MODE_M68K_CF_USP",
+      "CF_DIV": "CS_MODE_M68K_CF_DIV",
+      "CF_MAC": "CS_MODE_M68K_CF_MAC",
+      "CF_EMAC": "CS_MODE_M68K_CF_EMAC",
+      "CF_EMAC_B": "CS_MODE_M68K_CF_EMAC_B",
+      "CF_FPU": "CS_MODE_M68K_CF_FPU"
+    },
+    "implies": {
+      "CPU32": [
+        "020"
+      ],
+      "CF_ISA_A_PLUS": [
+        "CF_ISA_A"
+      ],
+      "CF_ISA_B": [
+        "CF_ISA_A",
+        "CF_ISA_A_PLUS"
+      ],
+      "CF_ISA_C": [
+        "CF_ISA_A"
+      ],
+      "CF_EMAC": [
+        "CF_MAC"
+      ],
+      "CF_EMAC_B": [
+        "CF_EMAC",
+        "CF_MAC"
+      ]
+    },
+    "groups": {
+      "CLASSIC_ALL": [
+        "000",
+        "010",
+        "020",
+        "030",
+        "040",
+        "060",
+        "CPU32"
+      ],
+      "M68010_PLUS": [
+        "010",
+        "020",
+        "030",
+        "040",
+        "060"
+      ],
+      "M68020_PLUS": [
+        "020",
+        "030",
+        "040",
+        "060"
+      ],
+      "M68040_PLUS": [
+        "040",
+        "060"
+      ],
+      "CF_ALL": [
+        "CF_ISA_A",
+        "CF_ISA_A_PLUS",
+        "CF_ISA_B",
+        "CF_ISA_C",
+        "CF_USP",
+        "CF_DIV",
+        "CF_MAC",
+        "CF_EMAC",
+        "CF_EMAC_B",
+        "CF_FPU"
+      ]
+    },
+    "profiles": {
+      "m68k": [
+        "000"
+      ],
+      "m68k10": [
+        "010"
+      ],
+      "m68k20": [
+        "020"
+      ],
+      "m68k30": [
+        "030"
+      ],
+      "m68k40": [
+        "040"
+      ],
+      "m68k60": [
+        "060"
+      ],
+      "m68kcpu32": [
+        "CPU32"
+      ],
+      "m68kcfv1": [
+        "CF_ISA_C",
+        "CF_USP"
+      ],
+      "m68kcfv2": [
+        "CF_ISA_A",
+        "CF_DIV"
+      ],
+      "m68kcfv3": [
+        "CF_ISA_A",
+        "CF_DIV"
+      ],
+      "m68kcfv4": [
+        "CF_ISA_B",
+        "CF_DIV"
+      ],
+      "m68kcfv4e": [
+        "CF_ISA_B",
+        "CF_DIV",
+        "CF_USP",
+        "CF_EMAC",
+        "CF_FPU"
+      ],
+      "m68kcfv5": [
+        "CF_ISA_C",
+        "CF_USP",
+        "CF_DIV",
+        "CF_EMAC",
+        "CF_EMAC_B"
+      ],
+      "m68kcf": [
+        "CF_ALL"
+      ]
+    }
+  },
+  "groups": {
+    "RET": "M68K_GRP_RET",
+    "JUMP": "M68K_GRP_JUMP",
+    "IRET": "M68K_GRP_IRET",
+    "BRANCH_RELATIVE": "M68K_GRP_BRANCH_RELATIVE"
+  },
+  "enum_names": {
+    "reg": {
+      "c_name": "s_reg_names",
+      "strip_prefix": "M68K_REG_"
+    },
+    "insn": {
+      "c_name": "s_instruction_names",
+      "strip_prefix": "M68K_INS_"
+    },
+    "group": {
+      "c_name": "group_name_maps",
+      "kind": "name_map",
+      "strip_prefix": "M68K_GRP_",
+      "invalid": "M68K_GRP_INVALID"
+    }
+  },
+  "print": {
+    "operand_fn": "printAddressingMode",
+    "separator": ", ",
+    "tables": {
+      "s_cache_names": [
+        "nc",
+        "dc",
+        "ic",
+        "bc"
+      ]
+    },
+    "formatters": {
+      "cas2_pair": "printCas2Pair",
+      "cache": "printCacheName",
+      "kfactor": "printKFactor"
+    }
+  },
+  "includes": [
+    "operand_types.json",
+    "tables.json",
+    "isa_68000.json",
+    "isa_68010_060.json",
+    "isa_fpu.json",
+    "isa_pmmu.json",
+    "isa_coldfire.json"
+  ]
+}

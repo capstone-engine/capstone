@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: BSD-3
+
+import pytest
+
+from capstone import CS_ARCH_M68K, CS_MODE_BIG_ENDIAN, CS_MODE_M68K_040, Cs, cs_support
+
+
+@pytest.fixture(scope="module")
+def md():
+    if not cs_support(CS_ARCH_M68K):
+        pytest.skip("unsupported architecture")
+    handle = Cs(CS_ARCH_M68K, CS_MODE_BIG_ENDIAN | CS_MODE_M68K_040)
+    handle.detail = True
+    return handle
+
+
+@pytest.mark.parametrize(
+    "code, mnemonic, reads, writes",
+    [
+        ("b001", "cmp.b", ["d1", "d0"], []),
+        ("b1c0", "cmpa.l", ["d0", "a0"], []),
+        ("0c000000", "cmpi.b", ["d0"], []),
+        ("4a80", "tst.l", ["d0"], []),
+        ("f2000538", "fcmp", ["fp1", "fp2"], []),
+        ("f200003a", "ftst", ["fp0"], []),
+        ("d101", "addx.b", ["d1", "d0"], ["d0"]),
+        ("9001", "sub.b", ["d1", "d0"], ["d0"]),
+        ("9101", "subx.b", ["d1", "d0"], ["d0"]),
+        ("c001", "and.b", ["d1", "d0"], ["d0"]),
+        ("b101", "eor.b", ["d0", "d1"], ["d1"]),
+        ("e118", "rol.b", ["d0"], ["d0"]),
+        ("e018", "ror.b", ["d0"], ["d0"]),
+        ("c141", "exg.l", ["d0", "d1"], ["d0", "d1"]),
+        ("80c1", "divu.w", ["d1", "d0"], ["d0"]),
+        ("81c1", "divs.w", ["d1", "d0"], ["d0"]),
+        ("c0c1", "mulu.w", ["d1", "d0"], ["d0"]),
+        ("4c001800", "muls.l", ["d0", "d1"], ["d1"]),
+        ("1018", "move.b", ["a0"], ["a0", "d0"]),
+        ("2058", "movea.l", ["a0"], ["a0"]),
+        ("b109", "cmpm.b", ["a1", "a0"], ["a1", "a0"]),
+        ("f200001a", "fneg", ["fp0"], ["fp0"]),
+        ("f2000058", "fsabs", ["fp0"], ["fp0"]),
+        ("f200005c", "fdabs", ["fp0"], ["fp0"]),
+        ("f200005a", "fsneg", ["fp0"], ["fp0"]),
+        ("f200005e", "fdneg", ["fp0"], ["fp0"]),
+    ],
+)
+def test_reg_access(md, code, mnemonic, reads, writes):
+    (insn,) = md.disasm(bytes.fromhex(code), 0)
+    assert insn.mnemonic == mnemonic
+    read, write = insn.regs_access()
+    assert [insn.reg_name(reg) for reg in read] == reads
+    assert [insn.reg_name(reg) for reg in write] == writes

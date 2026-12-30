@@ -1,0 +1,247 @@
+{
+  "tables": {
+    "branch_cc": {
+      "kind": "array",
+      "c_name": "s_branch_lut",
+      "value_type": "insn",
+      "entries": [
+        "M68K_INS_INVALID",
+        "M68K_INS_INVALID",
+        "M68K_INS_BHI",
+        "M68K_INS_BLS",
+        "M68K_INS_BCC",
+        "M68K_INS_BCS",
+        "M68K_INS_BNE",
+        "M68K_INS_BEQ",
+        "M68K_INS_BVC",
+        "M68K_INS_BVS",
+        "M68K_INS_BPL",
+        "M68K_INS_BMI",
+        "M68K_INS_BGE",
+        "M68K_INS_BLT",
+        "M68K_INS_BGT",
+        "M68K_INS_BLE"
+      ]
+    },
+    "pbcc_cc": {
+      "kind": "array",
+      "c_name": "s_pbcc_lut",
+      "value_type": "insn",
+      "entries": [
+        "M68K_INS_PBBS",
+        "M68K_INS_PBBC",
+        "M68K_INS_PBLS",
+        "M68K_INS_PBLC",
+        "M68K_INS_PBSS",
+        "M68K_INS_PBSC",
+        "M68K_INS_PBAS",
+        "M68K_INS_PBAC",
+        "M68K_INS_PBWS",
+        "M68K_INS_PBWC",
+        "M68K_INS_PBIS",
+        "M68K_INS_PBIC",
+        "M68K_INS_PBGS",
+        "M68K_INS_PBGC",
+        "M68K_INS_PBCS",
+        "M68K_INS_PBCC"
+      ]
+    },
+    "dbcc_cc": {
+      "kind": "array",
+      "c_name": "s_dbcc_lut",
+      "value_type": "insn",
+      "entries": [
+        "M68K_INS_DBT",
+        "M68K_INS_DBF",
+        "M68K_INS_DBHI",
+        "M68K_INS_DBLS",
+        "M68K_INS_DBCC",
+        "M68K_INS_DBCS",
+        "M68K_INS_DBNE",
+        "M68K_INS_DBEQ",
+        "M68K_INS_DBVC",
+        "M68K_INS_DBVS",
+        "M68K_INS_DBPL",
+        "M68K_INS_DBMI",
+        "M68K_INS_DBGE",
+        "M68K_INS_DBLT",
+        "M68K_INS_DBGT",
+        "M68K_INS_DBLE"
+      ]
+    },
+    "scc_cc": {
+      "kind": "array",
+      "c_name": "s_scc_lut",
+      "value_type": "insn",
+      "entries": [
+        "M68K_INS_ST",
+        "M68K_INS_SF",
+        "M68K_INS_SHI",
+        "M68K_INS_SLS",
+        "M68K_INS_SCC",
+        "M68K_INS_SCS",
+        "M68K_INS_SNE",
+        "M68K_INS_SEQ",
+        "M68K_INS_SVC",
+        "M68K_INS_SVS",
+        "M68K_INS_SPL",
+        "M68K_INS_SMI",
+        "M68K_INS_SGE",
+        "M68K_INS_SLT",
+        "M68K_INS_SGT",
+        "M68K_INS_SLE"
+      ]
+    },
+    "trap_cc": {
+      "kind": "array",
+      "c_name": "s_trap_lut",
+      "value_type": "insn",
+      "entries": [
+        "M68K_INS_TRAPT",
+        "M68K_INS_TRAPF",
+        "M68K_INS_TRAPHI",
+        "M68K_INS_TRAPLS",
+        "M68K_INS_TRAPCC",
+        "M68K_INS_TRAPCS",
+        "M68K_INS_TRAPNE",
+        "M68K_INS_TRAPEQ",
+        "M68K_INS_TRAPVC",
+        "M68K_INS_TRAPVS",
+        "M68K_INS_TRAPPL",
+        "M68K_INS_TRAPMI",
+        "M68K_INS_TRAPGE",
+        "M68K_INS_TRAPLT",
+        "M68K_INS_TRAPGT",
+        "M68K_INS_TRAPLE"
+      ]
+    },
+    "pload_rw": {
+      "kind": "array",
+      "c_name": "s_pload_lut",
+      "value_type": "insn",
+      "entries": [
+        "M68K_INS_PLOADW",
+        "M68K_INS_PLOADR"
+      ]
+    },
+    "ptest_rw": {
+      "kind": "array",
+      "c_name": "s_ptest_lut",
+      "value_type": "insn",
+      "entries": [
+        "M68K_INS_PTESTW",
+        "M68K_INS_PTESTR"
+      ]
+    },
+    "pmove_fd": {
+      "kind": "array",
+      "c_name": "s_pmove_fd_lut",
+      "value_type": "insn",
+      "entries": [
+        "M68K_INS_PMOVE",
+        "M68K_INS_PMOVEFD"
+      ]
+    },
+    "chk2_cmp2": {
+      "kind": "array",
+      "c_name": "s_chk2_cmp2_lut",
+      "value_type": "insn",
+      "entries": [
+        "M68K_INS_CMP2",
+        "M68K_INS_CHK2"
+      ]
+    },
+    "mull_sgn": {
+      "kind": "array",
+      "c_name": "s_mull_sgn_lut",
+      "value_type": "insn",
+      "entries": [
+        "M68K_INS_MULU",
+        "M68K_INS_MULS"
+      ]
+    },
+    "div_sgn": {
+      "kind": "array",
+      "c_name": "s_div_sgn_lut",
+      "value_type": "insn",
+      "entries": [
+        "M68K_INS_DIVU",
+        "M68K_INS_DIVS"
+      ]
+    },
+    "divl_sgn": {
+      "kind": "array",
+      "c_name": "s_divl_sgn_lut",
+      "value_type": "insn",
+      "entries": [
+        "M68K_INS_DIVUL",
+        "M68K_INS_DIVSL"
+      ]
+    },
+    "rem_sgn": {
+      "kind": "array",
+      "c_name": "s_rem_sgn_lut",
+      "value_type": "insn",
+      "entries": [
+        "M68K_INS_REMU",
+        "M68K_INS_REMS"
+      ]
+    },
+    "cpu32_tbl_op": {
+      "kind": "array",
+      "c_name": "s_cpu32_tbl_lut",
+      "value_type": "insn",
+      "entries": [
+        "M68K_INS_TBLU",
+        "M68K_INS_TBLUN",
+        "M68K_INS_TBLS",
+        "M68K_INS_TBLSN"
+      ]
+    },
+    "cf_mac_op": {
+      "kind": "array",
+      "c_name": "s_cf_mac_lut",
+      "value_type": "insn",
+      "entries": [
+        "M68K_INS_MAC",
+        "M68K_INS_MSAC"
+      ]
+    },
+    "cf_emac_dual_op": {
+      "kind": "array",
+      "c_name": "s_cf_emac_dual_lut",
+      "value_type": "insn",
+      "entries": [
+        "M68K_INS_MAAAC",
+        "M68K_INS_MASAC",
+        "M68K_INS_MSAAC",
+        "M68K_INS_MSSAC"
+      ]
+    },
+    "control_regs": {
+      "kind": "map",
+      "c_name": "m68k_ctrl_reg_lookup",
+      "key_type": "uint16_t",
+      "value_type": "reg",
+      "default": "M68K_REG_INVALID",
+      "entries": {
+        "0x000": "M68K_REG_SFC",
+        "0x001": "M68K_REG_DFC",
+        "0x002": "M68K_REG_CACR",
+        "0x003": "M68K_REG_TC",
+        "0x004": "M68K_REG_ITT0",
+        "0x005": "M68K_REG_ITT1",
+        "0x006": "M68K_REG_DTT0",
+        "0x007": "M68K_REG_DTT1",
+        "0x800": "M68K_REG_USP",
+        "0x801": "M68K_REG_VBR",
+        "0x802": "M68K_REG_CAAR",
+        "0x803": "M68K_REG_MSP",
+        "0x804": "M68K_REG_ISP",
+        "0x805": "M68K_REG_MMUSR",
+        "0x806": "M68K_REG_URP",
+        "0x807": "M68K_REG_SRP"
+      }
+    }
+  }
+}

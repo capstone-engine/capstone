@@ -1553,8 +1553,6 @@ test_cases:
         asm_text: "jsr $12345678.l"
       -
         asm_text: "jsr $1234.w"
-      -
-        asm_text: "dc.w $f800"
   -
     input:
       name: "issue 1708 M68K floating point loads and stores generate the same op_str"

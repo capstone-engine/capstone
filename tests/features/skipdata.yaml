@@ -47,3 +47,21 @@ test_cases:
         asm_text: "strhs r0, [r0], #-0xf0"
       -
         asm_text: "stmdavc r0, {r1, r4, r5, r7, r8, r9, r10, r11, lr}"
+  -
+    input:
+      bytes: [ 0x4e, 0x71, 0xa9, 0xa0, 0x4a, 0xfc, 0xf5, 0x18, 0x4e, 0x75 ]
+      arch: "CS_ARCH_M68K"
+      options: [ CS_MODE_BIG_ENDIAN, CS_MODE_M68K_000, CS_OPT_SKIPDATA ]
+      address: 0x1000
+    expected:
+      insns:
+      -
+        asm_text: "nop"
+      -
+        asm_text: ".byte 0xa9, 0xa0"
+      -
+        asm_text: "illegal #$4afc"
+      -
+        asm_text: ".byte 0xf5, 0x18"
+      -
+        asm_text: "rts"
