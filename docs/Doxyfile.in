@@ -1,0 +1,44 @@
+PROJECT_NAME           = "Capstone"
+PROJECT_NUMBER         = "@CPACK_PACKAGE_VERSION@"
+PROJECT_BRIEF          = "Lightweight multi-platform, multi-architecture disassembly framework"
+PROJECT_LOGO           = "@CMAKE_CURRENT_SOURCE_DIR@/docs/capstone-logo.png"
+
+OUTPUT_DIRECTORY       = "@CMAKE_CURRENT_BINARY_DIR@/docs"
+
+INPUT                  = "@CMAKE_CURRENT_SOURCE_DIR@/include/capstone" \
+                         "@CMAKE_CURRENT_SOURCE_DIR@/docs/README.md"
+USE_MDFILE_AS_MAINPAGE = "@CMAKE_CURRENT_SOURCE_DIR@/docs/README.md"
+FILE_PATTERNS          = *.h
+EXCLUDE                = "@CMAKE_CURRENT_SOURCE_DIR@/include/capstone/arm64.h" \
+                         "@CMAKE_CURRENT_SOURCE_DIR@/include/capstone/systemz_compatibility.h"
+RECURSIVE              = NO
+
+STRIP_FROM_PATH        = "@CMAKE_CURRENT_SOURCE_DIR@"
+STRIP_FROM_INC_PATH    = "@CMAKE_CURRENT_SOURCE_DIR@/include"
+FULL_PATH_NAMES        = YES
+
+OPTIMIZE_OUTPUT_FOR_C  = YES
+JAVADOC_AUTOBRIEF      = YES
+EXTRACT_ALL            = YES
+TAB_SIZE               = 8
+
+MACRO_EXPANSION        = YES
+EXPAND_ONLY_PREDEF     = YES
+PREDEFINED             = CAPSTONE_EXPORT= \
+                         CAPSTONE_API= \
+                         CAPSTONE_DEPRECATED= \
+                         __attribute__(x)=
+
+QUIET                  = YES
+WARNINGS               = YES
+WARN_IF_UNDOCUMENTED   = NO
+WARN_IF_DOC_ERROR      = YES
+WARN_IF_INCOMPLETE_DOC = YES
+WARN_NO_PARAMDOC       = NO
+WARN_AS_ERROR          = @CAPSTONE_DOCS_WARN_AS_ERROR@
+
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+GENERATE_TREEVIEW      = YES
+HTML_COLORSTYLE        = AUTO_LIGHT
+HAVE_DOT               = NO

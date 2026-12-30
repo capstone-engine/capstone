@@ -47,8 +47,8 @@ extern "C" {
 /// NOTE: If we do not decrement the counter, it is not used for the condition.
 ///
 /// The bits "at" are both present if:
-/// 		- CTR is decremented, but CR is not checked.
-///     - CR is checked, but CTR is not decremented.
+/// - CTR is decremented, but CR is not checked.
+/// - CR is checked, but CTR is not decremented.
 typedef enum ppc_pred {
 	// Technically this could be read as a valid predicate
 	// But the ISA recommends to set the z bits to 0,
@@ -889,7 +889,7 @@ typedef struct {
 	uint8_t bi; ///< BI field of branch condition. UINT8_MAX if invalid.
 	ppc_cr_bit crX_bit; ///< CR field bit to test.
 	ppc_reg crX; ///< The CR field accessed.
-	ppc_br_hint hint; /** This is the hint encoded into the 'at' bits
+	ppc_br_hint hint; /**< This is the hint encoded into the 'at' bits
                            of the BO field. Not to be confused with
                            the BH field.
                       */
