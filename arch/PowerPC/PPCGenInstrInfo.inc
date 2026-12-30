@@ -3059,8 +3059,6 @@ typedef struct PPCInstrTable {
 #ifdef GET_INSTRINFO_MC_DESC
 #undef GET_INSTRINFO_MC_DESC
 
-static const unsigned PPCImpOpBase = sizeof(MCOperandInfo) / (sizeof(MCPhysReg));
-
 static const PPCInstrTable PPCDescs = {
   {
   { 4, &PPCDescs.OperandInfo[1397] },  // Inst #3026 = gBCat

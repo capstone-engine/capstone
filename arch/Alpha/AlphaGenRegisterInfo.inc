@@ -208,6 +208,9 @@ static const MCRegisterClass AlphaMCRegisterClasses[] = {
   { GPRC, GPRCBits, sizeof(GPRCBits) },
 };
 
+#ifdef GET_REGINFO_ENCODING
+#undef GET_REGINFO_ENCODING
+
 static const uint16_t AlphaRegEncodingTable[] = {
   0,
   0,
@@ -275,6 +278,7 @@ static const uint16_t AlphaRegEncodingTable[] = {
   0,
   0,
 };
+#endif // GET_REGINFO_ENCODING
 #endif // GET_REGINFO_MC_DESC
 
 

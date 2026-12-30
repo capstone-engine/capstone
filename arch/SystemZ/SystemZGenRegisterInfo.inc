@@ -750,6 +750,9 @@ static const MCRegisterClass SystemZMCRegisterClasses[] = {
   { ADDR128Bit, ADDR128BitBits, sizeof(ADDR128BitBits) },
 };
 
+#ifdef GET_REGINFO_ENCODING
+#undef GET_REGINFO_ENCODING
+
 static const uint16_t SystemZRegEncodingTable[] = {
   0,
   0,
@@ -947,6 +950,7 @@ static const uint16_t SystemZRegEncodingTable[] = {
   12,
   14,
 };
+#endif // GET_REGINFO_ENCODING
 #endif // GET_REGINFO_MC_DESC
 
 

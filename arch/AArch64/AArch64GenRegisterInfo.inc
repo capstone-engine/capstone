@@ -5458,6 +5458,9 @@ static const MCRegisterClass AArch64MCRegisterClasses[] = {
   { MPR8, MPR8Bits, sizeof(MPR8Bits) },
 };
 
+#ifdef GET_REGINFO_ENCODING
+#undef GET_REGINFO_ENCODING
+
 static const uint16_t AArch64RegEncodingTable[] = {
   0,
   0,
@@ -6163,6 +6166,7 @@ static const uint16_t AArch64RegEncodingTable[] = {
   2,
   3,
 };
+#endif // GET_REGINFO_ENCODING
 #endif // GET_REGINFO_MC_DESC
 
 

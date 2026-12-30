@@ -751,8 +751,6 @@ typedef struct ARCInstrTable {
 #ifdef GET_INSTRINFO_MC_DESC
 #undef GET_INSTRINFO_MC_DESC
 
-static const unsigned ARCImpOpBase = sizeof(MCOperandInfo) / (sizeof(MCPhysReg));
-
 static const ARCInstrTable ARCDescs = {
   {
   { 3, &ARCDescs.OperandInfo[169] },  // Inst #718 = XOR_rru6

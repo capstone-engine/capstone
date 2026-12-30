@@ -8296,8 +8296,6 @@ typedef struct AArch64InstrTable {
 #ifdef GET_INSTRINFO_MC_DESC
 #undef GET_INSTRINFO_MC_DESC
 
-static const unsigned AArch64ImpOpBase = sizeof(MCOperandInfo) / (sizeof(MCPhysReg));
-
 static const AArch64InstrTable AArch64Descs = {
   {
   { 2, &AArch64Descs.OperandInfo[1104] },  // Inst #8263 = ZIP_VG4_4Z4Z_S

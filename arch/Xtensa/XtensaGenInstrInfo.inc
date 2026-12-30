@@ -2023,8 +2023,6 @@ typedef struct XtensaInstrTable {
 #ifdef GET_INSTRINFO_MC_DESC
 #undef GET_INSTRINFO_MC_DESC
 
-static const unsigned XtensaImpOpBase = sizeof(MCOperandInfo) / (sizeof(MCPhysReg));
-
 static const XtensaInstrTable XtensaDescs = {
   {
   { 2, &XtensaDescs.OperandInfo[647] },  // Inst #1990 = mv_QR
