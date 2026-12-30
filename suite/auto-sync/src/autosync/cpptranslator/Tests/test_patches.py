@@ -60,6 +60,7 @@ from autosync.cpptranslator.patches.Override import Override
 from autosync.cpptranslator.patches.PredicateBlockFunctions import (
     PredicateBlockFunctions,
 )
+from autosync.cpptranslator.patches.PrintAliasInstr import PrintAliasInstr
 from autosync.cpptranslator.patches.PrintAnnotation import PrintAnnotation
 from autosync.cpptranslator.patches.PrintRegImmShift import PrintRegImmShift
 from autosync.cpptranslator.patches.QualifiedIdentifier import QualifiedIdentifier
@@ -380,6 +381,23 @@ public:
             b"#include <capstone/platform.h>\n\n"
             b"test_output",
             filename=Path("filename"),
+        )
+
+    def test_print_alias_instr(self):
+        self.check_patching_result(
+            PrintAliasInstr(0),
+            b"#define GET_INSTRUCTION_NAME\n"
+            b"#define PRINT_ALIAS_INSTR\n"
+            b'#include "AArch64GenAsmWriter.inc"\n',
+            b'#include "../../CSAliasPrinter.h"\n',
+        )
+
+    def test_print_alias_instr_without_writer(self):
+        # Includes removes AArch64's second assembly writer.
+        self.check_patching_result(
+            PrintAliasInstr(0),
+            b"#define PRINT_ALIAS_INSTR\nvoid f() {}\n",
+            b"",
         )
 
     def test_inlinetostaticinline(self):

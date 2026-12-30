@@ -33,6 +33,9 @@ jobs:
   Linux:
     runs-on: ${{ matrix.config.os }}
     name: ${{ matrix.config.name }}
+    env:
+      # The disassembly tests check mnemonics and register names that Diet omits.
+      run_ctest: ${{ matrix.config.build-system == 'cmake' && matrix.config.diet-build == 'OFF' }}
     strategy:
       fail-fast: false
       matrix:
@@ -123,22 +126,34 @@ jobs:
               cc: 'gcc',
               build_type: 'Debug'
             }
+          - {
+              name: 'ubuntu-24.04 x64 Clang DIET',
+              os: ubuntu-24.04,
+              arch: x64,
+              build-system: 'cmake',
+              diet-build: 'ON',
+              enable-asan: 'OFF',
+              enable-msan: 'OFF',
+              enable-cov: 'OFF',
+              cc: 'clang',
+              build_type: 'Release'
+            }
 
     steps:
     - uses: actions/checkout@v7
 
     - name: Set up Python
       uses: actions/setup-python@v7
-      with:
-        python-version: ${{ matrix.config.python-version }}
 
     - name: Prepare fuzzing
+      if: runner.os == 'Linux' && matrix.config.diet-build == 'OFF'
       run: |
         export LD_LIBRARY_PATH=`pwd`/tests/:$LD_LIBRARY_PATH
         wget https://github.com/groundx/capstonefuzz/raw/master/corpus/corpus-libFuzzer-capstone_fuzz_disasmnext-latest.zip
         unzip -q corpus-libFuzzer-capstone_fuzz_disasmnext-latest.zip -d suite/fuzz
 
     - name: Install test dependencies
+      if: runner.os == 'Linux' && matrix.config.diet-build == 'OFF'
       run: |
         sudo apt-get -y update
         sudo apt-get -y install valgrind
@@ -157,7 +172,8 @@ jobs:
         msan: ${{ matrix.config.enable-msan }}
         cov: ${{ matrix.config.enable-cov }}
         compiler: ${{ matrix.config.cc }}
-        build_option: ${{ matrix.config.build_option }}
+        diet_build: ${{ matrix.config.diet-build }}
+        build_options: ${{ matrix.config.build_options }}
         build_type: ${{ matrix.config.build_type }}
       run: |
         mkdir build && cd build
@@ -170,7 +186,7 @@ jobs:
           -DENABLE_COVERAGE=${cov} \
           -DENABLE_ASAN=${asan} \
           -DENABLE_MSAN=${msan} \
-          -DCAPSTONE_BUILD_DIET=${diet_build} ${build_option} ..
+          -DCAPSTONE_BUILD_DIET=${diet_build} ${build_options} ..
         cmake --build . --config ${build_type}
 
         # build shared library
@@ -179,12 +195,19 @@ jobs:
           -DCAPSTONE_INSTALL=1 \
           -DCAPSTONE_BUILD_SHARED_LIBS=1 \
           -DCMAKE_C_COMPILER=${compiler} \
-          -DCMAKE_INSTALL_PREFIX=/usr \
-          -DCAPSTONE_BUILD_CSTEST=ON \
+          -DCAPSTONE_BUILD_DIET=${diet_build} \
+          -DCAPSTONE_BUILD_CSTEST=${run_ctest} \
           -DENABLE_COVERAGE=${cov} \
           -DENABLE_ASAN=${asan} \
-          -DENABLE_MSAN=${msan} ${build_option} ..
+          -DENABLE_MSAN=${msan} ${build_options} ..
         sudo cmake --build . --config ${build_type} --target install
+
+    - name: Verify Diet mode
+      if: matrix.config.diet-build == 'ON'
+      run: |
+        cstool -v | grep -w 'diet=1'
+        cstool ppc32+percentage 0c100097
+        cstool ppc32+noregname 0c100097
 
     - name: Lower number of KASL randomized address bits
       run: |
@@ -192,12 +215,12 @@ jobs:
         sudo sysctl vm.mmap_rnd_bits=28
 
     - name: unit tests
-      if: startsWith(matrix.config.build-system, 'cmake')
+      if: env.run_ctest == 'true'
       run: |
         ctest --test-dir build --output-on-failure -R "^unit_*"
 
     - name: "Integration tests"
-      if: startsWith(matrix.config.build-system, 'cmake') && matrix.config.diet-build == 'OFF'
+      if: env.run_ctest == 'true'
       run: |
         ctest --test-dir build --output-on-failure -R "^integration_*"
 
@@ -206,7 +229,7 @@ jobs:
         sh suite/run_invalid_cstool.sh
 
     - name: cstest negatives
-      if: startsWith(matrix.config.build-system, 'cmake')
+      if: env.run_ctest == 'true'
       run: |
         ctest --test-dir build --output-on-failure -R NegativeTests1
         ctest --test-dir build --output-on-failure -R NegativeTests2
@@ -216,32 +239,34 @@ jobs:
         ctest --test-dir build --output-on-failure -R NegativeTests6
 
     - name: cstest MC
-      if: startsWith(matrix.config.build-system, 'cmake')
+      if: env.run_ctest == 'true'
       run: |
         ctest --test-dir build --output-on-failure -R "^MCTests"
 
     - name: cstest details
-      if: startsWith(matrix.config.build-system, 'cmake')
+      if: env.run_ctest == 'true'
       run: |
         ctest --test-dir build --output-on-failure -R "^DetailTests"
 
     - name: cstest issues
-      if: startsWith(matrix.config.build-system, 'cmake')
+      if: env.run_ctest == 'true'
       run: |
         ctest --test-dir build --output-on-failure -R "^IssueTests"
 
     - name: cstest features
-      if: startsWith(matrix.config.build-system, 'cmake')
+      if: env.run_ctest == 'true'
       run: |
         ctest --test-dir build --output-on-failure -R "^FeaturesTests"
 
     - name: Legacy integration tests
-      if: startsWith(matrix.config.build-system, 'cmake')
+      if: env.run_ctest == 'true'
       run: |
         ctest --test-dir build --output-on-failure -R legacy*
 
     - name: Valgrind cstest
-      if: startsWith(matrix.config.build-system, 'cmake') && startsWith(matrix.config.enable-asan, 'OFF') && startsWith(matrix.config.enable-msan, 'OFF')
+      if: >-
+        runner.os == 'Linux' && env.run_ctest == 'true' &&
+        matrix.config.enable-asan == 'OFF' && matrix.config.enable-msan == 'OFF'
       run: |
         ctest --test-dir build --output-on-failure -R valgrind_*
 
