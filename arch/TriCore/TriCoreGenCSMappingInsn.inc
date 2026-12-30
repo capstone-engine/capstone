@@ -3032,7 +3032,7 @@
   /* cmpswap.w [$s2]$off10, $s1 */
   TriCore_CMPSWAP_W_bo_bso /* 411 */, TRICORE_INS_CMPSWAP_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV161_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV161_UP, 0 }, 0, 0, { .tricore = { CS_AC_READ | CS_AC_WRITE, false }}
 
   #endif
 },
@@ -3040,7 +3040,7 @@
   /* cmpswap.w [${s2}+c]$off10, $s1 */
   TriCore_CMPSWAP_W_bo_c /* 412 */, TRICORE_INS_CMPSWAP_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV161_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV161_UP, 0 }, 0, 0, { .tricore = { CS_AC_READ | CS_AC_WRITE, true }}
 
   #endif
 },
@@ -3048,7 +3048,7 @@
   /* cmpswap.w [${s2}+]$off10, $s1 */
   TriCore_CMPSWAP_W_bo_pos /* 413 */, TRICORE_INS_CMPSWAP_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV161_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV161_UP, 0 }, 0, 0, { .tricore = { CS_AC_READ | CS_AC_WRITE, true }}
 
   #endif
 },
@@ -3056,7 +3056,7 @@
   /* cmpswap.w [+$s2]$off10, $s1 */
   TriCore_CMPSWAP_W_bo_pre /* 414 */, TRICORE_INS_CMPSWAP_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV161_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV161_UP, 0 }, 0, 0, { .tricore = { CS_AC_READ | CS_AC_WRITE, true }}
 
   #endif
 },
@@ -3064,7 +3064,7 @@
   /* cmpswap.w [${s2}+r], $s1 */
   TriCore_CMPSWAP_W_bo_r /* 415 */, TRICORE_INS_CMPSWAP_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV161_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV161_UP, 0 }, 0, 0, { .tricore = { CS_AC_READ | CS_AC_WRITE, false }}
 
   #endif
 },
@@ -4528,7 +4528,7 @@
   /* ldlcx $off18 */
   TriCore_LDLCX_abs /* 598 */, TRICORE_INS_LDLCX,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -4536,7 +4536,7 @@
   /* ldlcx [$s2]$off10 */
   TriCore_LDLCX_bo_bso /* 599 */, TRICORE_INS_LDLCX,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -4544,7 +4544,7 @@
   /* ldmst $off18, $s1 */
   TriCore_LDMST_abs /* 600 */, TRICORE_INS_LDMST,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ | CS_AC_WRITE, false }}
 
   #endif
 },
@@ -4552,7 +4552,7 @@
   /* ldmst [$s2]$off10, $s1 */
   TriCore_LDMST_bo_bso /* 601 */, TRICORE_INS_LDMST,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ | CS_AC_WRITE, false }}
 
   #endif
 },
@@ -4560,7 +4560,7 @@
   /* ldmst [${s2}+c]$off10, $s1 */
   TriCore_LDMST_bo_c /* 602 */, TRICORE_INS_LDMST,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ | CS_AC_WRITE, true }}
 
   #endif
 },
@@ -4568,7 +4568,7 @@
   /* ldmst [${s2}+]$off10, $s1 */
   TriCore_LDMST_bo_pos /* 603 */, TRICORE_INS_LDMST,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ | CS_AC_WRITE, true }}
 
   #endif
 },
@@ -4576,7 +4576,7 @@
   /* ldmst [+$s2]$off10, $s1 */
   TriCore_LDMST_bo_pre /* 604 */, TRICORE_INS_LDMST,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ | CS_AC_WRITE, true }}
 
   #endif
 },
@@ -4584,7 +4584,7 @@
   /* ldmst [${s2}+r], $s1 */
   TriCore_LDMST_bo_r /* 605 */, TRICORE_INS_LDMST,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ | CS_AC_WRITE, false }}
 
   #endif
 },
@@ -4592,7 +4592,7 @@
   /* lducx $off18 */
   TriCore_LDUCX_abs /* 606 */, TRICORE_INS_LDUCX,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -4600,7 +4600,7 @@
   /* lducx [$s2]$off10 */
   TriCore_LDUCX_bo_bso /* 607 */, TRICORE_INS_LDUCX,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -4608,7 +4608,7 @@
   /* ld.a $d, $off18 */
   TriCore_LD_A_abs /* 608 */, TRICORE_INS_LD_A,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -4616,7 +4616,7 @@
   /* ld.a $d, [$s2]$off10 */
   TriCore_LD_A_bo_bso /* 609 */, TRICORE_INS_LD_A,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -4624,7 +4624,7 @@
   /* ld.a $d, [${s2}+c]$off10 */
   TriCore_LD_A_bo_c /* 610 */, TRICORE_INS_LD_A,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, true }}
 
   #endif
 },
@@ -4632,7 +4632,7 @@
   /* ld.a $s1, [${s2}+]$off10 */
   TriCore_LD_A_bo_pos /* 611 */, TRICORE_INS_LD_A,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, true }}
 
   #endif
 },
@@ -4640,7 +4640,7 @@
   /* ld.a $s1, [+${s2}]$off10 */
   TriCore_LD_A_bo_pre /* 612 */, TRICORE_INS_LD_A,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, true }}
 
   #endif
 },
@@ -4648,7 +4648,7 @@
   /* ld.a $d, [${s2}+r] */
   TriCore_LD_A_bo_r /* 613 */, TRICORE_INS_LD_A,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -4656,7 +4656,7 @@
   /* ld.a $s1, [$s2]$off16 */
   TriCore_LD_A_bol /* 614 */, TRICORE_INS_LD_A,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -4664,7 +4664,7 @@
   /* ld.a $dst, [$r]$const8 */
   TriCore_LD_A_sc /* 615 */, TRICORE_INS_LD_A,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -4672,7 +4672,7 @@
   /* ld.a $d, [$s2] */
   TriCore_LD_A_slr /* 616 */, TRICORE_INS_LD_A,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -4680,7 +4680,7 @@
   /* ld.a $d, [${s2}+] */
   TriCore_LD_A_slr_post /* 617 */, TRICORE_INS_LD_A,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -4688,7 +4688,7 @@
   /* ld.a $d, [${s2}+] */
   TriCore_LD_A_slr_post_v110 /* 618 */, TRICORE_INS_LD_A,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -4696,7 +4696,7 @@
   /* ld.a $d, [$s2] */
   TriCore_LD_A_slr_v110 /* 619 */, TRICORE_INS_LD_A,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -4704,7 +4704,7 @@
   /* ld.a $d, [$r]$off4 */
   TriCore_LD_A_slro /* 620 */, TRICORE_INS_LD_A,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -4712,7 +4712,7 @@
   /* ld.a $d, [$r]$off4 */
   TriCore_LD_A_slro_v110 /* 621 */, TRICORE_INS_LD_A,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -4720,7 +4720,7 @@
   /* ld.a $dst, [$s2]$off4 */
   TriCore_LD_A_sro /* 622 */, TRICORE_INS_LD_A,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -4728,7 +4728,7 @@
   /* ld.a $dst, [$s2]$off4 */
   TriCore_LD_A_sro_v110 /* 623 */, TRICORE_INS_LD_A,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -4736,7 +4736,7 @@
   /* ld.bu $d, $off18 */
   TriCore_LD_BU_abs /* 624 */, TRICORE_INS_LD_BU,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -4744,7 +4744,7 @@
   /* ld.bu $d, [$s2]$off10 */
   TriCore_LD_BU_bo_bso /* 625 */, TRICORE_INS_LD_BU,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -4752,7 +4752,7 @@
   /* ld.bu $d, [${s2}+c]$off10 */
   TriCore_LD_BU_bo_c /* 626 */, TRICORE_INS_LD_BU,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, true }}
 
   #endif
 },
@@ -4760,7 +4760,7 @@
   /* ld.bu $s1, [${s2}+]$off10 */
   TriCore_LD_BU_bo_pos /* 627 */, TRICORE_INS_LD_BU,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, true }}
 
   #endif
 },
@@ -4768,7 +4768,7 @@
   /* ld.bu $s1, [+${s2}]$off10 */
   TriCore_LD_BU_bo_pre /* 628 */, TRICORE_INS_LD_BU,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, true }}
 
   #endif
 },
@@ -4776,7 +4776,7 @@
   /* ld.bu $d, [${s2}+r] */
   TriCore_LD_BU_bo_r /* 629 */, TRICORE_INS_LD_BU,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -4784,7 +4784,7 @@
   /* ld.bu $s1, [$s2]$off16 */
   TriCore_LD_BU_bol /* 630 */, TRICORE_INS_LD_BU,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV160_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV160_UP, 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -4792,7 +4792,7 @@
   /* ld.bu $d, [$s2] */
   TriCore_LD_BU_slr /* 631 */, TRICORE_INS_LD_BU,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -4800,7 +4800,7 @@
   /* ld.bu $d, [${s2}+] */
   TriCore_LD_BU_slr_post /* 632 */, TRICORE_INS_LD_BU,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -4808,7 +4808,7 @@
   /* ld.bu $d, [${s2}+] */
   TriCore_LD_BU_slr_post_v110 /* 633 */, TRICORE_INS_LD_BU,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -4816,7 +4816,7 @@
   /* ld.bu $d, [$s2] */
   TriCore_LD_BU_slr_v110 /* 634 */, TRICORE_INS_LD_BU,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -4824,7 +4824,7 @@
   /* ld.bu $d, [$r]$off4 */
   TriCore_LD_BU_slro /* 635 */, TRICORE_INS_LD_BU,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -4832,7 +4832,7 @@
   /* ld.bu $d, [$r]$off4 */
   TriCore_LD_BU_slro_v110 /* 636 */, TRICORE_INS_LD_BU,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -4840,7 +4840,7 @@
   /* ld.bu $dst, [$s2]$off4 */
   TriCore_LD_BU_sro /* 637 */, TRICORE_INS_LD_BU,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -4848,7 +4848,7 @@
   /* ld.bu $dst, [$s2]$off4 */
   TriCore_LD_BU_sro_v110 /* 638 */, TRICORE_INS_LD_BU,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -4856,7 +4856,7 @@
   /* ld.b $d, $off18 */
   TriCore_LD_B_abs /* 639 */, TRICORE_INS_LD_B,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -4864,7 +4864,7 @@
   /* ld.b $d, [$s2]$off10 */
   TriCore_LD_B_bo_bso /* 640 */, TRICORE_INS_LD_B,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -4872,7 +4872,7 @@
   /* ld.b $d, [${s2}+c]$off10 */
   TriCore_LD_B_bo_c /* 641 */, TRICORE_INS_LD_B,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, true }}
 
   #endif
 },
@@ -4880,7 +4880,7 @@
   /* ld.b $s1, [${s2}+]$off10 */
   TriCore_LD_B_bo_pos /* 642 */, TRICORE_INS_LD_B,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, true }}
 
   #endif
 },
@@ -4888,7 +4888,7 @@
   /* ld.b $s1, [+${s2}]$off10 */
   TriCore_LD_B_bo_pre /* 643 */, TRICORE_INS_LD_B,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, true }}
 
   #endif
 },
@@ -4896,7 +4896,7 @@
   /* ld.b $d, [${s2}+r] */
   TriCore_LD_B_bo_r /* 644 */, TRICORE_INS_LD_B,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -4904,7 +4904,7 @@
   /* ld.b $s1, [$s2]$off16 */
   TriCore_LD_B_bol /* 645 */, TRICORE_INS_LD_B,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV160_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV160_UP, 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -4912,7 +4912,7 @@
   /* ld.b $d, [${s2}+] */
   TriCore_LD_B_slr_post_v110 /* 646 */, TRICORE_INS_LD_B,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -4920,7 +4920,7 @@
   /* ld.b $d, [$s2] */
   TriCore_LD_B_slr_v110 /* 647 */, TRICORE_INS_LD_B,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -4928,7 +4928,7 @@
   /* ld.b $d, [$r]$off4 */
   TriCore_LD_B_slro_v110 /* 648 */, TRICORE_INS_LD_B,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -4936,7 +4936,7 @@
   /* ld.b $dst, [$s2]$off4 */
   TriCore_LD_B_sro_v110 /* 649 */, TRICORE_INS_LD_B,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -4944,7 +4944,7 @@
   /* ld.da $d, $off18 */
   TriCore_LD_DA_abs /* 650 */, TRICORE_INS_LD_DA,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -4952,7 +4952,7 @@
   /* ld.da $d, [$s2]$off10 */
   TriCore_LD_DA_bo_bso /* 651 */, TRICORE_INS_LD_DA,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -4960,7 +4960,7 @@
   /* ld.da $d, [${s2}+c]$off10 */
   TriCore_LD_DA_bo_c /* 652 */, TRICORE_INS_LD_DA,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, true }}
 
   #endif
 },
@@ -4968,7 +4968,7 @@
   /* ld.da $s1, [${s2}+]$off10 */
   TriCore_LD_DA_bo_pos /* 653 */, TRICORE_INS_LD_DA,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, true }}
 
   #endif
 },
@@ -4976,7 +4976,7 @@
   /* ld.da $s1, [+${s2}]$off10 */
   TriCore_LD_DA_bo_pre /* 654 */, TRICORE_INS_LD_DA,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, true }}
 
   #endif
 },
@@ -4984,7 +4984,7 @@
   /* ld.da $d, [${s2}+r] */
   TriCore_LD_DA_bo_r /* 655 */, TRICORE_INS_LD_DA,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -4992,7 +4992,7 @@
   /* ld.d $d, $off18 */
   TriCore_LD_D_abs /* 656 */, TRICORE_INS_LD_D,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -5000,7 +5000,7 @@
   /* ld.d $d, [$s2]$off10 */
   TriCore_LD_D_bo_bso /* 657 */, TRICORE_INS_LD_D,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -5008,7 +5008,7 @@
   /* ld.d $d, [${s2}+c]$off10 */
   TriCore_LD_D_bo_c /* 658 */, TRICORE_INS_LD_D,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, true }}
 
   #endif
 },
@@ -5016,7 +5016,7 @@
   /* ld.d $s1, [${s2}+]$off10 */
   TriCore_LD_D_bo_pos /* 659 */, TRICORE_INS_LD_D,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, true }}
 
   #endif
 },
@@ -5024,7 +5024,7 @@
   /* ld.d $s1, [+${s2}]$off10 */
   TriCore_LD_D_bo_pre /* 660 */, TRICORE_INS_LD_D,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, true }}
 
   #endif
 },
@@ -5032,7 +5032,7 @@
   /* ld.d $d, [${s2}+r] */
   TriCore_LD_D_bo_r /* 661 */, TRICORE_INS_LD_D,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -5040,7 +5040,7 @@
   /* ld.hu $d, $off18 */
   TriCore_LD_HU_abs /* 662 */, TRICORE_INS_LD_HU,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -5048,7 +5048,7 @@
   /* ld.hu $d, [$s2]$off10 */
   TriCore_LD_HU_bo_bso /* 663 */, TRICORE_INS_LD_HU,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -5056,7 +5056,7 @@
   /* ld.hu $d, [${s2}+c]$off10 */
   TriCore_LD_HU_bo_c /* 664 */, TRICORE_INS_LD_HU,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, true }}
 
   #endif
 },
@@ -5064,7 +5064,7 @@
   /* ld.hu $s1, [${s2}+]$off10 */
   TriCore_LD_HU_bo_pos /* 665 */, TRICORE_INS_LD_HU,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, true }}
 
   #endif
 },
@@ -5072,7 +5072,7 @@
   /* ld.hu $s1, [+${s2}]$off10 */
   TriCore_LD_HU_bo_pre /* 666 */, TRICORE_INS_LD_HU,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, true }}
 
   #endif
 },
@@ -5080,7 +5080,7 @@
   /* ld.hu $d, [${s2}+r] */
   TriCore_LD_HU_bo_r /* 667 */, TRICORE_INS_LD_HU,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -5088,7 +5088,7 @@
   /* ld.hu $s1, [$s2]$off16 */
   TriCore_LD_HU_bol /* 668 */, TRICORE_INS_LD_HU,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV160_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV160_UP, 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -5096,7 +5096,7 @@
   /* ld.h $d, $off18 */
   TriCore_LD_H_abs /* 669 */, TRICORE_INS_LD_H,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -5104,7 +5104,7 @@
   /* ld.h $d, [$s2]$off10 */
   TriCore_LD_H_bo_bso /* 670 */, TRICORE_INS_LD_H,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -5112,7 +5112,7 @@
   /* ld.h $d, [${s2}+c]$off10 */
   TriCore_LD_H_bo_c /* 671 */, TRICORE_INS_LD_H,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, true }}
 
   #endif
 },
@@ -5120,7 +5120,7 @@
   /* ld.h $s1, [${s2}+]$off10 */
   TriCore_LD_H_bo_pos /* 672 */, TRICORE_INS_LD_H,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, true }}
 
   #endif
 },
@@ -5128,7 +5128,7 @@
   /* ld.h $s1, [+${s2}]$off10 */
   TriCore_LD_H_bo_pre /* 673 */, TRICORE_INS_LD_H,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, true }}
 
   #endif
 },
@@ -5136,7 +5136,7 @@
   /* ld.h $d, [${s2}+r] */
   TriCore_LD_H_bo_r /* 674 */, TRICORE_INS_LD_H,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -5144,7 +5144,7 @@
   /* ld.h $s1, [$s2]$off16 */
   TriCore_LD_H_bol /* 675 */, TRICORE_INS_LD_H,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV160_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV160_UP, 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -5152,7 +5152,7 @@
   /* ld.h $d, [$s2] */
   TriCore_LD_H_slr /* 676 */, TRICORE_INS_LD_H,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -5160,7 +5160,7 @@
   /* ld.h $d, [${s2}+] */
   TriCore_LD_H_slr_post /* 677 */, TRICORE_INS_LD_H,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -5168,7 +5168,7 @@
   /* ld.h $d, [${s2}+] */
   TriCore_LD_H_slr_post_v110 /* 678 */, TRICORE_INS_LD_H,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -5176,7 +5176,7 @@
   /* ld.h $d, [$s2] */
   TriCore_LD_H_slr_v110 /* 679 */, TRICORE_INS_LD_H,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -5184,7 +5184,7 @@
   /* ld.h $d, [$r]$off4 */
   TriCore_LD_H_slro /* 680 */, TRICORE_INS_LD_H,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -5192,7 +5192,7 @@
   /* ld.h $d, [$r]$off4 */
   TriCore_LD_H_slro_v110 /* 681 */, TRICORE_INS_LD_H,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -5200,7 +5200,7 @@
   /* ld.h $dst, [$s2]$off4 */
   TriCore_LD_H_sro /* 682 */, TRICORE_INS_LD_H,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -5208,7 +5208,7 @@
   /* ld.h $dst, [$s2]$off4 */
   TriCore_LD_H_sro_v110 /* 683 */, TRICORE_INS_LD_H,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -5216,7 +5216,7 @@
   /* ld.q $d, $off18 */
   TriCore_LD_Q_abs /* 684 */, TRICORE_INS_LD_Q,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -5224,7 +5224,7 @@
   /* ld.q $d, [$s2]$off10 */
   TriCore_LD_Q_bo_bso /* 685 */, TRICORE_INS_LD_Q,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -5232,7 +5232,7 @@
   /* ld.q $d, [${s2}+c]$off10 */
   TriCore_LD_Q_bo_c /* 686 */, TRICORE_INS_LD_Q,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, true }}
 
   #endif
 },
@@ -5240,7 +5240,7 @@
   /* ld.q $s1, [${s2}+]$off10 */
   TriCore_LD_Q_bo_pos /* 687 */, TRICORE_INS_LD_Q,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, true }}
 
   #endif
 },
@@ -5248,7 +5248,7 @@
   /* ld.q $s1, [+${s2}]$off10 */
   TriCore_LD_Q_bo_pre /* 688 */, TRICORE_INS_LD_Q,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, true }}
 
   #endif
 },
@@ -5256,7 +5256,7 @@
   /* ld.q $d, [${s2}+r] */
   TriCore_LD_Q_bo_r /* 689 */, TRICORE_INS_LD_Q,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -5264,7 +5264,7 @@
   /* ld.w $d, $off18 */
   TriCore_LD_W_abs /* 690 */, TRICORE_INS_LD_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -5272,7 +5272,7 @@
   /* ld.w $d, [$s2]$off10 */
   TriCore_LD_W_bo_bso /* 691 */, TRICORE_INS_LD_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -5280,7 +5280,7 @@
   /* ld.w $d, [${s2}+c]$off10 */
   TriCore_LD_W_bo_c /* 692 */, TRICORE_INS_LD_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, true }}
 
   #endif
 },
@@ -5288,7 +5288,7 @@
   /* ld.w $s1, [${s2}+]$off10 */
   TriCore_LD_W_bo_pos /* 693 */, TRICORE_INS_LD_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, true }}
 
   #endif
 },
@@ -5296,7 +5296,7 @@
   /* ld.w $s1, [+${s2}]$off10 */
   TriCore_LD_W_bo_pre /* 694 */, TRICORE_INS_LD_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, true }}
 
   #endif
 },
@@ -5304,7 +5304,7 @@
   /* ld.w $d, [${s2}+r] */
   TriCore_LD_W_bo_r /* 695 */, TRICORE_INS_LD_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -5312,7 +5312,7 @@
   /* ld.w $s1, [$s2]$off16 */
   TriCore_LD_W_bol /* 696 */, TRICORE_INS_LD_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -5320,7 +5320,7 @@
   /* ld.w $dst, [$r]$const8 */
   TriCore_LD_W_sc /* 697 */, TRICORE_INS_LD_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -5328,7 +5328,7 @@
   /* ld.w $d, [$s2] */
   TriCore_LD_W_slr /* 698 */, TRICORE_INS_LD_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -5336,7 +5336,7 @@
   /* ld.w $d, [${s2}+] */
   TriCore_LD_W_slr_post /* 699 */, TRICORE_INS_LD_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -5344,7 +5344,7 @@
   /* ld.w $d, [${s2}+] */
   TriCore_LD_W_slr_post_v110 /* 700 */, TRICORE_INS_LD_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -5352,7 +5352,7 @@
   /* ld.w $d, [$s2] */
   TriCore_LD_W_slr_v110 /* 701 */, TRICORE_INS_LD_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -5360,7 +5360,7 @@
   /* ld.w $d, [$r]$off4 */
   TriCore_LD_W_slro /* 702 */, TRICORE_INS_LD_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -5368,7 +5368,7 @@
   /* ld.w $d, [$r]$off4 */
   TriCore_LD_W_slro_v110 /* 703 */, TRICORE_INS_LD_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -5376,7 +5376,7 @@
   /* ld.w $dst, [$s2]$off4 */
   TriCore_LD_W_sro /* 704 */, TRICORE_INS_LD_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -5384,7 +5384,7 @@
   /* ld.w $dst, [$s2]$off4 */
   TriCore_LD_W_sro_v110 /* 705 */, TRICORE_INS_LD_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, { .tricore = { CS_AC_READ, false }}
 
   #endif
 },
@@ -9080,7 +9080,7 @@
   /* stlcx $off18 */
   TriCore_STLCX_abs /* 1167 */, TRICORE_INS_STLCX,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9088,7 +9088,7 @@
   /* stlcx [$s2]$off10 */
   TriCore_STLCX_bo_bso /* 1168 */, TRICORE_INS_STLCX,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9096,7 +9096,7 @@
   /* stucx $off18 */
   TriCore_STUCX_abs /* 1169 */, TRICORE_INS_STUCX,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9104,7 +9104,7 @@
   /* stucx [$s2]$off10 */
   TriCore_STUCX_bo_bso /* 1170 */, TRICORE_INS_STUCX,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9112,7 +9112,7 @@
   /* st.a $off18, $s1 */
   TriCore_ST_A_abs /* 1171 */, TRICORE_INS_ST_A,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9120,7 +9120,7 @@
   /* st.a [$s1]$off10, $d */
   TriCore_ST_A_bo_bso /* 1172 */, TRICORE_INS_ST_A,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9128,7 +9128,7 @@
   /* st.a [${d}+c]$off10, $s1 */
   TriCore_ST_A_bo_c /* 1173 */, TRICORE_INS_ST_A,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, true }}
 
   #endif
 },
@@ -9136,7 +9136,7 @@
   /* st.a [${s2}+]$off10, $s1 */
   TriCore_ST_A_bo_pos /* 1174 */, TRICORE_INS_ST_A,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, true }}
 
   #endif
 },
@@ -9144,7 +9144,7 @@
   /* st.a [+${s2}]$off10, $s1 */
   TriCore_ST_A_bo_pre /* 1175 */, TRICORE_INS_ST_A,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, true }}
 
   #endif
 },
@@ -9152,7 +9152,7 @@
   /* st.a [${d}+r], $s1 */
   TriCore_ST_A_bo_r /* 1176 */, TRICORE_INS_ST_A,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9160,7 +9160,7 @@
   /* st.a [$s2]$off16, $s1 */
   TriCore_ST_A_bol /* 1177 */, TRICORE_INS_ST_A,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV160_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV160_UP, 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9168,7 +9168,7 @@
   /* st.a [$rd]$const8, $rr */
   TriCore_ST_A_sc /* 1178 */, TRICORE_INS_ST_A,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9176,7 +9176,7 @@
   /* st.a [$s2]$off4, $r */
   TriCore_ST_A_sro /* 1179 */, TRICORE_INS_ST_A,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9184,7 +9184,7 @@
   /* st.a [$s2]$off4, $r */
   TriCore_ST_A_sro_v110 /* 1180 */, TRICORE_INS_ST_A,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9192,7 +9192,7 @@
   /* st.a [$d], $s1 */
   TriCore_ST_A_ssr /* 1181 */, TRICORE_INS_ST_A,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9200,7 +9200,7 @@
   /* st.a [${d}+], $s1 */
   TriCore_ST_A_ssr_pos /* 1182 */, TRICORE_INS_ST_A,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9208,7 +9208,7 @@
   /* st.a [${d}+], $s1 */
   TriCore_ST_A_ssr_pos_v110 /* 1183 */, TRICORE_INS_ST_A,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9216,7 +9216,7 @@
   /* st.a [$d], $s1 */
   TriCore_ST_A_ssr_v110 /* 1184 */, TRICORE_INS_ST_A,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9224,7 +9224,7 @@
   /* st.a [$r]$off4, $s1 */
   TriCore_ST_A_ssro /* 1185 */, TRICORE_INS_ST_A,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9232,7 +9232,7 @@
   /* st.a [$dst]$off4, $s1 */
   TriCore_ST_A_ssro_v110 /* 1186 */, TRICORE_INS_ST_A,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9240,7 +9240,7 @@
   /* st.b $off18, $s1 */
   TriCore_ST_B_abs /* 1187 */, TRICORE_INS_ST_B,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9248,7 +9248,7 @@
   /* st.b [$s1]$off10, $d */
   TriCore_ST_B_bo_bso /* 1188 */, TRICORE_INS_ST_B,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9256,7 +9256,7 @@
   /* st.b [${d}+c]$off10, $s1 */
   TriCore_ST_B_bo_c /* 1189 */, TRICORE_INS_ST_B,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, true }}
 
   #endif
 },
@@ -9264,7 +9264,7 @@
   /* st.b [${s2}+]$off10, $s1 */
   TriCore_ST_B_bo_pos /* 1190 */, TRICORE_INS_ST_B,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, true }}
 
   #endif
 },
@@ -9272,7 +9272,7 @@
   /* st.b [+${s2}]$off10, $s1 */
   TriCore_ST_B_bo_pre /* 1191 */, TRICORE_INS_ST_B,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, true }}
 
   #endif
 },
@@ -9280,7 +9280,7 @@
   /* st.b [${d}+r], $s1 */
   TriCore_ST_B_bo_r /* 1192 */, TRICORE_INS_ST_B,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9288,7 +9288,7 @@
   /* st.b [$s2]$off16, $s1 */
   TriCore_ST_B_bol /* 1193 */, TRICORE_INS_ST_B,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV160_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV160_UP, 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9296,7 +9296,7 @@
   /* st.b [$s2]$off4, $r */
   TriCore_ST_B_sro /* 1194 */, TRICORE_INS_ST_B,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9304,7 +9304,7 @@
   /* st.b [$s2]$off4, $r */
   TriCore_ST_B_sro_v110 /* 1195 */, TRICORE_INS_ST_B,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9312,7 +9312,7 @@
   /* st.b [$d], $s1 */
   TriCore_ST_B_ssr /* 1196 */, TRICORE_INS_ST_B,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9320,7 +9320,7 @@
   /* st.b [${d}+], $s1 */
   TriCore_ST_B_ssr_pos /* 1197 */, TRICORE_INS_ST_B,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9328,7 +9328,7 @@
   /* st.b [${d}+], $s1 */
   TriCore_ST_B_ssr_pos_v110 /* 1198 */, TRICORE_INS_ST_B,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9336,7 +9336,7 @@
   /* st.b [$d], $s1 */
   TriCore_ST_B_ssr_v110 /* 1199 */, TRICORE_INS_ST_B,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9344,7 +9344,7 @@
   /* st.b [$r]$off4, $s1 */
   TriCore_ST_B_ssro /* 1200 */, TRICORE_INS_ST_B,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9352,7 +9352,7 @@
   /* st.b [$dst]$off4, $s1 */
   TriCore_ST_B_ssro_v110 /* 1201 */, TRICORE_INS_ST_B,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9360,7 +9360,7 @@
   /* st.da $off18, $s1 */
   TriCore_ST_DA_abs /* 1202 */, TRICORE_INS_ST_DA,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9368,7 +9368,7 @@
   /* st.da [$s1]$off10, $d */
   TriCore_ST_DA_bo_bso /* 1203 */, TRICORE_INS_ST_DA,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9376,7 +9376,7 @@
   /* st.da [${d}+c]$off10, $s1 */
   TriCore_ST_DA_bo_c /* 1204 */, TRICORE_INS_ST_DA,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, true }}
 
   #endif
 },
@@ -9384,7 +9384,7 @@
   /* st.da [${s2}+]$off10, $s1 */
   TriCore_ST_DA_bo_pos /* 1205 */, TRICORE_INS_ST_DA,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, true }}
 
   #endif
 },
@@ -9392,7 +9392,7 @@
   /* st.da [+${s2}]$off10, $s1 */
   TriCore_ST_DA_bo_pre /* 1206 */, TRICORE_INS_ST_DA,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, true }}
 
   #endif
 },
@@ -9400,7 +9400,7 @@
   /* st.da [${d}+r], $s1 */
   TriCore_ST_DA_bo_r /* 1207 */, TRICORE_INS_ST_DA,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9408,7 +9408,7 @@
   /* st.d $off18, $s1 */
   TriCore_ST_D_abs /* 1208 */, TRICORE_INS_ST_D,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9416,7 +9416,7 @@
   /* st.d [$s1]$off10, $d */
   TriCore_ST_D_bo_bso /* 1209 */, TRICORE_INS_ST_D,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9424,7 +9424,7 @@
   /* st.d [${d}+c]$off10, $s1 */
   TriCore_ST_D_bo_c /* 1210 */, TRICORE_INS_ST_D,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, true }}
 
   #endif
 },
@@ -9432,7 +9432,7 @@
   /* st.d [${s2}+]$off10, $s1 */
   TriCore_ST_D_bo_pos /* 1211 */, TRICORE_INS_ST_D,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, true }}
 
   #endif
 },
@@ -9440,7 +9440,7 @@
   /* st.d [+${s2}]$off10, $s1 */
   TriCore_ST_D_bo_pre /* 1212 */, TRICORE_INS_ST_D,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, true }}
 
   #endif
 },
@@ -9448,7 +9448,7 @@
   /* st.d [${d}+r], $s1 */
   TriCore_ST_D_bo_r /* 1213 */, TRICORE_INS_ST_D,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9456,7 +9456,7 @@
   /* st.h $off18, $s1 */
   TriCore_ST_H_abs /* 1214 */, TRICORE_INS_ST_H,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9464,7 +9464,7 @@
   /* st.h [$s1]$off10, $d */
   TriCore_ST_H_bo_bso /* 1215 */, TRICORE_INS_ST_H,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9472,7 +9472,7 @@
   /* st.h [${d}+c]$off10, $s1 */
   TriCore_ST_H_bo_c /* 1216 */, TRICORE_INS_ST_H,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, true }}
 
   #endif
 },
@@ -9480,7 +9480,7 @@
   /* st.h [${s2}+]$off10, $s1 */
   TriCore_ST_H_bo_pos /* 1217 */, TRICORE_INS_ST_H,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, true }}
 
   #endif
 },
@@ -9488,7 +9488,7 @@
   /* st.h [+${s2}]$off10, $s1 */
   TriCore_ST_H_bo_pre /* 1218 */, TRICORE_INS_ST_H,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, true }}
 
   #endif
 },
@@ -9496,7 +9496,7 @@
   /* st.h [${d}+r], $s1 */
   TriCore_ST_H_bo_r /* 1219 */, TRICORE_INS_ST_H,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9504,7 +9504,7 @@
   /* st.h [$s2]$off16, $s1 */
   TriCore_ST_H_bol /* 1220 */, TRICORE_INS_ST_H,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV160_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV160_UP, 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9512,7 +9512,7 @@
   /* st.h [$s2]$off4, $r */
   TriCore_ST_H_sro /* 1221 */, TRICORE_INS_ST_H,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9520,7 +9520,7 @@
   /* st.h [$s2]$off4, $r */
   TriCore_ST_H_sro_v110 /* 1222 */, TRICORE_INS_ST_H,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9528,7 +9528,7 @@
   /* st.h [$d], $s1 */
   TriCore_ST_H_ssr /* 1223 */, TRICORE_INS_ST_H,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9536,7 +9536,7 @@
   /* st.h [${d}+], $s1 */
   TriCore_ST_H_ssr_pos /* 1224 */, TRICORE_INS_ST_H,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9544,7 +9544,7 @@
   /* st.h [${d}+], $s1 */
   TriCore_ST_H_ssr_pos_v110 /* 1225 */, TRICORE_INS_ST_H,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9552,7 +9552,7 @@
   /* st.h [$d], $s1 */
   TriCore_ST_H_ssr_v110 /* 1226 */, TRICORE_INS_ST_H,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9560,7 +9560,7 @@
   /* st.h [$r]$off4, $s1 */
   TriCore_ST_H_ssro /* 1227 */, TRICORE_INS_ST_H,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9568,7 +9568,7 @@
   /* st.h [$dst]$off4, $s1 */
   TriCore_ST_H_ssro_v110 /* 1228 */, TRICORE_INS_ST_H,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9576,7 +9576,7 @@
   /* st.q $off18, $s1 */
   TriCore_ST_Q_abs /* 1229 */, TRICORE_INS_ST_Q,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9584,7 +9584,7 @@
   /* st.q [$s1]$off10, $d */
   TriCore_ST_Q_bo_bso /* 1230 */, TRICORE_INS_ST_Q,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9592,7 +9592,7 @@
   /* st.q [${d}+c]$off10, $s1 */
   TriCore_ST_Q_bo_c /* 1231 */, TRICORE_INS_ST_Q,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, true }}
 
   #endif
 },
@@ -9600,7 +9600,7 @@
   /* st.q [${s2}+]$off10, $s1 */
   TriCore_ST_Q_bo_pos /* 1232 */, TRICORE_INS_ST_Q,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, true }}
 
   #endif
 },
@@ -9608,7 +9608,7 @@
   /* st.q [+${s2}]$off10, $s1 */
   TriCore_ST_Q_bo_pre /* 1233 */, TRICORE_INS_ST_Q,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, true }}
 
   #endif
 },
@@ -9616,7 +9616,7 @@
   /* st.q [${d}+r], $s1 */
   TriCore_ST_Q_bo_r /* 1234 */, TRICORE_INS_ST_Q,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9624,7 +9624,7 @@
   /* st.t $off18, $bpos3, $b */
   TriCore_ST_T /* 1235 */, TRICORE_INS_ST_T,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9632,7 +9632,7 @@
   /* st.w $off18, $s1 */
   TriCore_ST_W_abs /* 1236 */, TRICORE_INS_ST_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9640,7 +9640,7 @@
   /* st.w [$s1]$off10, $d */
   TriCore_ST_W_bo_bso /* 1237 */, TRICORE_INS_ST_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9648,7 +9648,7 @@
   /* st.w [${d}+c]$off10, $s1 */
   TriCore_ST_W_bo_c /* 1238 */, TRICORE_INS_ST_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, true }}
 
   #endif
 },
@@ -9656,7 +9656,7 @@
   /* st.w [${s2}+]$off10, $s1 */
   TriCore_ST_W_bo_pos /* 1239 */, TRICORE_INS_ST_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, true }}
 
   #endif
 },
@@ -9664,7 +9664,7 @@
   /* st.w [+${s2}]$off10, $s1 */
   TriCore_ST_W_bo_pre /* 1240 */, TRICORE_INS_ST_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, true }}
 
   #endif
 },
@@ -9672,7 +9672,7 @@
   /* st.w [${d}+r], $s1 */
   TriCore_ST_W_bo_r /* 1241 */, TRICORE_INS_ST_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9680,7 +9680,7 @@
   /* st.w [$s2]$off16, $s1 */
   TriCore_ST_W_bol /* 1242 */, TRICORE_INS_ST_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9688,7 +9688,7 @@
   /* st.w [$rd]$const8, $rr */
   TriCore_ST_W_sc /* 1243 */, TRICORE_INS_ST_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9696,7 +9696,7 @@
   /* st.w [$s2]$off4, $r */
   TriCore_ST_W_sro /* 1244 */, TRICORE_INS_ST_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9704,7 +9704,7 @@
   /* st.w [$s2]$off4, $r */
   TriCore_ST_W_sro_v110 /* 1245 */, TRICORE_INS_ST_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9712,7 +9712,7 @@
   /* st.w [$d], $s1 */
   TriCore_ST_W_ssr /* 1246 */, TRICORE_INS_ST_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9720,7 +9720,7 @@
   /* st.w [${d}+], $s1 */
   TriCore_ST_W_ssr_pos /* 1247 */, TRICORE_INS_ST_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9728,7 +9728,7 @@
   /* st.w [${d}+], $s1 */
   TriCore_ST_W_ssr_pos_v110 /* 1248 */, TRICORE_INS_ST_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9736,7 +9736,7 @@
   /* st.w [$d], $s1 */
   TriCore_ST_W_ssr_v110 /* 1249 */, TRICORE_INS_ST_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9744,7 +9744,7 @@
   /* st.w [$r]$off4, $s1 */
   TriCore_ST_W_ssro /* 1250 */, TRICORE_INS_ST_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV120_UP, 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9752,7 +9752,7 @@
   /* st.w [$dst]$off4, $s1 */
   TriCore_ST_W_ssro_v110 /* 1251 */, TRICORE_INS_ST_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, { .tricore = { CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9936,7 +9936,7 @@
   /* swapmsk.w [$s1]$off10, $d */
   TriCore_SWAPMSK_W_bo_bso /* 1274 */, TRICORE_INS_SWAPMSK_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV161_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV161_UP, 0 }, 0, 0, { .tricore = { CS_AC_READ | CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9944,7 +9944,7 @@
   /* swapmsk.w [${d}+c]$off10, $s1 */
   TriCore_SWAPMSK_W_bo_c /* 1275 */, TRICORE_INS_SWAPMSK_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV161_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV161_UP, 0 }, 0, 0, { .tricore = { CS_AC_READ | CS_AC_WRITE, true }}
 
   #endif
 },
@@ -9952,7 +9952,7 @@
   /* swapmsk.w [${s1}+i], $d */
   TriCore_SWAPMSK_W_bo_i /* 1276 */, TRICORE_INS_SWAPMSK_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV161_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV161_UP, 0 }, 0, 0, { .tricore = { CS_AC_READ | CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9960,7 +9960,7 @@
   /* swapmsk.w [${s2}+]$off10, $s1 */
   TriCore_SWAPMSK_W_bo_pos /* 1277 */, TRICORE_INS_SWAPMSK_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV161_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV161_UP, 0 }, 0, 0, { .tricore = { CS_AC_READ | CS_AC_WRITE, true }}
 
   #endif
 },
@@ -9968,7 +9968,7 @@
   /* swapmsk.w [+${s2}]$off10, $s1 */
   TriCore_SWAPMSK_W_bo_pre /* 1278 */, TRICORE_INS_SWAPMSK_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV161_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV161_UP, 0 }, 0, 0, { .tricore = { CS_AC_READ | CS_AC_WRITE, true }}
 
   #endif
 },
@@ -9976,7 +9976,7 @@
   /* swapmsk.w [${d}+r], $s1 */
   TriCore_SWAPMSK_W_bo_r /* 1279 */, TRICORE_INS_SWAPMSK_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV161_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV161_UP, 0 }, 0, 0, { .tricore = { CS_AC_READ | CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9984,7 +9984,7 @@
   /* swap.a $off18, $s1 */
   TriCore_SWAP_A_abs /* 1280 */, TRICORE_INS_SWAP_A,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, { .tricore = { CS_AC_READ | CS_AC_WRITE, false }}
 
   #endif
 },
@@ -9992,7 +9992,7 @@
   /* swap.a [$s1]$off10, $d */
   TriCore_SWAP_A_bo_bso /* 1281 */, TRICORE_INS_SWAP_A,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, { .tricore = { CS_AC_READ | CS_AC_WRITE, false }}
 
   #endif
 },
@@ -10000,7 +10000,7 @@
   /* swap.a [${d}+c]$off10, $s1 */
   TriCore_SWAP_A_bo_c /* 1282 */, TRICORE_INS_SWAP_A,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, { .tricore = { CS_AC_READ | CS_AC_WRITE, true }}
 
   #endif
 },
@@ -10008,7 +10008,7 @@
   /* swap.a [${s2}+]$off10, $s1 */
   TriCore_SWAP_A_bo_pos /* 1283 */, TRICORE_INS_SWAP_A,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, { .tricore = { CS_AC_READ | CS_AC_WRITE, true }}
 
   #endif
 },
@@ -10016,7 +10016,7 @@
   /* swap.a [+${s2}]$off10, $s1 */
   TriCore_SWAP_A_bo_pre /* 1284 */, TRICORE_INS_SWAP_A,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, { .tricore = { CS_AC_READ | CS_AC_WRITE, true }}
 
   #endif
 },
@@ -10024,7 +10024,7 @@
   /* swap.a [${d}+r], $s1 */
   TriCore_SWAP_A_bo_r /* 1285 */, TRICORE_INS_SWAP_A,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV110, 0 }, 0, 0, { .tricore = { CS_AC_READ | CS_AC_WRITE, false }}
 
   #endif
 },
@@ -10032,7 +10032,7 @@
   /* swap.w $off18, $s1 */
   TriCore_SWAP_W_abs /* 1286 */, TRICORE_INS_SWAP_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ | CS_AC_WRITE, false }}
 
   #endif
 },
@@ -10040,7 +10040,7 @@
   /* swap.w [$s1]$off10, $d */
   TriCore_SWAP_W_bo_bso /* 1287 */, TRICORE_INS_SWAP_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ | CS_AC_WRITE, false }}
 
   #endif
 },
@@ -10048,7 +10048,7 @@
   /* swap.w [${d}+c]$off10, $s1 */
   TriCore_SWAP_W_bo_c /* 1288 */, TRICORE_INS_SWAP_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ | CS_AC_WRITE, true }}
 
   #endif
 },
@@ -10056,7 +10056,7 @@
   /* swap.w [${s1}+i], $d */
   TriCore_SWAP_W_bo_i /* 1289 */, TRICORE_INS_SWAP_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { TRICORE_FEATURE_HASV160_UP, 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { TRICORE_FEATURE_HASV160_UP, 0 }, 0, 0, { .tricore = { CS_AC_READ | CS_AC_WRITE, false }}
 
   #endif
 },
@@ -10064,7 +10064,7 @@
   /* swap.w [${s2}+]$off10, $s1 */
   TriCore_SWAP_W_bo_pos /* 1290 */, TRICORE_INS_SWAP_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ | CS_AC_WRITE, true }}
 
   #endif
 },
@@ -10072,7 +10072,7 @@
   /* swap.w [+${s2}]$off10, $s1 */
   TriCore_SWAP_W_bo_pre /* 1291 */, TRICORE_INS_SWAP_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ | CS_AC_WRITE, true }}
 
   #endif
 },
@@ -10080,7 +10080,7 @@
   /* swap.w [${d}+r], $s1 */
   TriCore_SWAP_W_bo_r /* 1292 */, TRICORE_INS_SWAP_W,
   #ifndef CAPSTONE_DIET
-    { 0 }, { 0 }, { 0 }, 0, 0, {{ 0 }}
+    { 0 }, { 0 }, { 0 }, 0, 0, { .tricore = { CS_AC_READ | CS_AC_WRITE, false }}
 
   #endif
 },

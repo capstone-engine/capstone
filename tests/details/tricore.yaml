@@ -15,6 +15,7 @@ test_cases:
               -
                 type: TRICORE_OP_REG
                 reg: a15
+                access: CS_AC_WRITE
               -
                 type: TRICORE_OP_MEM
                 mem_base: a12
@@ -27,6 +28,7 @@ test_cases:
               -
                 type: TRICORE_OP_REG
                 reg: d4
+                access: CS_AC_WRITE
               -
                 type: TRICORE_OP_MEM
                 mem_base: a15
@@ -34,12 +36,14 @@ test_cases:
       -
         asm_text: "st.h [+a15]#0x1cf, d11"
         details:
+          regs_write: [ a15 ]
           tricore:
             operands:
               -
                 type: TRICORE_OP_MEM
                 mem_base: a15
                 mem_disp: 0x1cf
+                access: CS_AC_WRITE
               -
                 type: TRICORE_OP_REG
                 reg: d11
@@ -52,12 +56,14 @@ test_cases:
                 type: TRICORE_OP_MEM
                 mem_base: a15
                 mem_disp: 0x8
+                access: CS_AC_WRITE
               -
                 type: TRICORE_OP_REG
                 reg: e14
       -
         asm_text: "ld.w d0, [p0+c]#0x99"
         details:
+          regs_write: [ d0, p0 ]
           tricore:
             operands:
               -
@@ -222,11 +228,13 @@ test_cases:
       insns:
         - asm_text: "jnz d15, #0"
           details:
+            regs_read: [ d15 ]
+            regs_write: [ ]
             tricore:
               operands:
                 - type: TRICORE_OP_REG
                   reg: d15
-                  access: CS_AC_WRITE # fixme: should be read
+                  access: CS_AC_READ
                 - type: TRICORE_OP_IMM
                   imm: 0
                   access: CS_AC_READ
@@ -242,7 +250,7 @@ test_cases:
               operands:
                 - type: TRICORE_OP_REG
                   reg: d15
-                  access: CS_AC_WRITE # fixme: should be read
+                  access: CS_AC_READ
                 - type: TRICORE_OP_IMM
                   imm: 0
                   access: CS_AC_READ
@@ -429,7 +437,7 @@ test_cases:
                 - type: TRICORE_OP_MEM
                   mem_base: sp
                   mem_disp: 0
-                  access: CS_AC_READ # fixme: should be write
+                  access: CS_AC_WRITE
                 - type: TRICORE_OP_REG
                   reg: a15
                   access: CS_AC_READ
@@ -446,7 +454,7 @@ test_cases:
                 - type: TRICORE_OP_MEM
                   mem_base: a0
                   mem_disp: 0
-                  access: CS_AC_READ # fixme: should be write
+                  access: CS_AC_WRITE
                 - type: TRICORE_OP_REG
                   reg: a15
                   access: CS_AC_READ
@@ -463,7 +471,7 @@ test_cases:
                 - type: TRICORE_OP_MEM
                   mem_base: a15
                   mem_disp: 0
-                  access: CS_AC_READ # fixme: should be write
+                  access: CS_AC_WRITE
                 - type: TRICORE_OP_REG
                   reg: a0
                   access: CS_AC_READ
@@ -480,7 +488,7 @@ test_cases:
                 - type: TRICORE_OP_MEM
                   mem_base: a0
                   mem_disp: 0
-                  access: CS_AC_READ # fixme: should be write
+                  access: CS_AC_WRITE
                 - type: TRICORE_OP_REG
                   reg: d15
                   access: CS_AC_READ
@@ -497,7 +505,7 @@ test_cases:
                 - type: TRICORE_OP_MEM
                   mem_base: a15
                   mem_disp: 0
-                  access: CS_AC_READ # fixme: should be write
+                  access: CS_AC_WRITE
                 - type: TRICORE_OP_REG
                   reg: d0
                   access: CS_AC_READ
@@ -514,7 +522,7 @@ test_cases:
                 - type: TRICORE_OP_MEM
                   mem_base: a0
                   mem_disp: 0
-                  access: CS_AC_READ # fixme: should be write
+                  access: CS_AC_WRITE
                 - type: TRICORE_OP_REG
                   reg: d15
                   access: CS_AC_READ
@@ -531,7 +539,7 @@ test_cases:
                 - type: TRICORE_OP_MEM
                   mem_base: a15
                   mem_disp: 0
-                  access: CS_AC_READ # fixme: should be write
+                  access: CS_AC_WRITE
                 - type: TRICORE_OP_REG
                   reg: d0
                   access: CS_AC_READ
@@ -548,7 +556,7 @@ test_cases:
                 - type: TRICORE_OP_MEM
                   mem_base: sp
                   mem_disp: 0
-                  access: CS_AC_READ # fixme: should be write
+                  access: CS_AC_WRITE
                 - type: TRICORE_OP_REG
                   reg: d15
                   access: CS_AC_READ
@@ -565,7 +573,7 @@ test_cases:
                 - type: TRICORE_OP_MEM
                   mem_base: a0
                   mem_disp: 0
-                  access: CS_AC_READ # fixme: should be write
+                  access: CS_AC_WRITE
                 - type: TRICORE_OP_REG
                   reg: d15
                   access: CS_AC_READ
@@ -582,10 +590,35 @@ test_cases:
                 - type: TRICORE_OP_MEM
                   mem_base: a15
                   mem_disp: 0
-                  access: CS_AC_READ # fixme: should be write
+                  access: CS_AC_WRITE
                 - type: TRICORE_OP_REG
                   reg: d0
                   access: CS_AC_READ
+  - input:
+      bytes: [ 0x89, 0x22, 0x80, 0x09, 0x49, 0x20, 0x40, 0x08, 0xae, 0x00 ]
+      arch: CS_ARCH_TRICORE
+      options: [ CS_MODE_TRICORE_162, CS_OPT_DETAIL ]
+    expected:
+      insns:
+        - asm_text: "st.a [a2]#0, a2"
+          details:
+            regs_read: [ a2 ]
+            regs_write: [ ]
+        - asm_text: "ldmst [a2]#0, e0"
+          details:
+            tricore:
+              operands:
+                - type: TRICORE_OP_MEM
+                  mem_base: a2
+                  mem_disp: 0
+                  access: CS_AC_READ_WRITE
+                - type: TRICORE_OP_REG
+                  reg: e0
+                  access: CS_AC_READ
+        - asm_text: "jnz.t d15, #0, #8"
+          details:
+            regs_read: [ d15 ]
+            regs_write: [ ]
   - input:
       bytes: [ 0x52, 0x0 ]
       arch: CS_ARCH_TRICORE
