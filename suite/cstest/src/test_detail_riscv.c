@@ -111,10 +111,12 @@ bool test_expected_riscv(csh *handle, const cs_riscv *actual,
 					false);
 			compare_int64_ret(op->mem.disp, eop->mem_disp, false);
 			break;
+#ifdef CAPSTONE_HAS_RISCV
 		case RISCV_OP_CSR:
 			compare_string_from_int_ret(op->csr, eop->csr,
 						    getSysRegName, false);
 			break;
+#endif
 		}
 	}
 
