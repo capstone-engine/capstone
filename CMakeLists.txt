@@ -934,8 +934,12 @@ if(CAPSTONE_BUILD_SHARED_LIBS)
         $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/include>
     )
     target_compile_definitions(capstone PUBLIC CAPSTONE_SHARED)
-    # Build pdb file for dll on Windows
     if(MSVC)
+        if(CAPSTONE_BUILD_STATIC_LIBS)
+            # The static library already uses capstone.lib.
+            set_target_properties(capstone_shared PROPERTIES ARCHIVE_OUTPUT_NAME "capstone_dll")
+        endif()
+
         message("Enabling PDB for Windows")
         set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} /Zi")
         set(CMAKE_SHARED_LINKER_FLAGS_RELEASE "${CMAKE_SHARED_LINKER_FLAGS_RELEASE} /DEBUG")
