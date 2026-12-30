@@ -26,10 +26,7 @@ typedef struct {
 	tbool avx_zero_opmask;
 } TestDetailX86Op;
 
-static const cyaml_schema_value_t test_detail_x86_op_sys_psr_schema = {
-	CYAML_VALUE_STRING(CYAML_FLAG_POINTER, char, 0, CYAML_UNLIMITED),
-};
-
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t test_detail_x86_op_mapping_schema[] = {
 	CYAML_FIELD_STRING_PTR("type", CYAML_FLAG_POINTER | CYAML_FLAG_OPTIONAL,
 			       TestDetailX86Op, type, 0, CYAML_UNLIMITED),
@@ -73,6 +70,7 @@ static const cyaml_schema_value_t test_detail_x86_opcode_schema = {
 static const cyaml_schema_value_t test_detail_x86_string_schema = {
 	CYAML_VALUE_STRING(CYAML_FLAG_POINTER, char, 0, CYAML_UNLIMITED),
 };
+#endif
 
 typedef struct {
 	char *sib_index;
@@ -108,6 +106,7 @@ typedef struct {
 	uint32_t operands_count;
 } TestDetailX86;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t test_detail_x86_mapping_schema[] = {
 	CYAML_FIELD_STRING_PTR("sib_index",
 			       CYAML_FLAG_POINTER | CYAML_FLAG_OPTIONAL,
@@ -164,6 +163,7 @@ static const cyaml_schema_field_t test_detail_x86_mapping_schema[] = {
 		CYAML_UNLIMITED), // 0-MAX options
 	CYAML_FIELD_END
 };
+#endif
 
 TestDetailX86 *test_detail_x86_new();
 TestDetailX86 *test_detail_x86_clone(TestDetailX86 *detail);

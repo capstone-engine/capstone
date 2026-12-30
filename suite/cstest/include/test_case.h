@@ -30,6 +30,7 @@ cs_mode test_input_get_cs_mode(const TestInput *test_input);
 void test_input_get_cs_option(const TestInput *test_input, cs_opt_type *otype,
 			      cs_opt_value *oval);
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 /// A single byte
 static const cyaml_schema_value_t byte_schema = {
 	CYAML_VALUE_UINT(CYAML_FLAG_DEFAULT, uint8_t),
@@ -55,6 +56,7 @@ static const cyaml_schema_field_t test_input_mapping_schema[] = {
 			     CYAML_UNLIMITED), // 0-MAX options
 	CYAML_FIELD_END
 };
+#endif
 
 /// Data compared to the produced cs_insn.
 typedef struct {
@@ -74,6 +76,7 @@ TestInsnData *test_insn_data_new();
 void test_insn_data_free(TestInsnData *test_insn_data);
 TestInsnData *test_insn_data_clone(TestInsnData *test_insn_data);
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t test_insn_data_mapping_schema[] = {
 	CYAML_FIELD_STRING_PTR("id", CYAML_FLAG_POINTER | CYAML_FLAG_OPTIONAL,
 			       TestInsnData, id, 0, CYAML_UNLIMITED),
@@ -99,6 +102,7 @@ static const cyaml_schema_field_t test_insn_data_mapping_schema[] = {
 		TestInsnData, details, test_detail_mapping_schema),
 	CYAML_FIELD_END
 };
+#endif
 
 /// The expected data for a test. This can hold multiple instructions
 /// if enough bytes were given.
@@ -113,6 +117,7 @@ TestExpected *test_expected_clone(TestExpected *test_expected);
 void test_expected_compare(csh *handle, TestExpected *expected, cs_insn *insns,
 			   size_t insns_count, size_t arch_bits);
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_value_t insn_schema = {
 	CYAML_VALUE_MAPPING(CYAML_FLAG_POINTER, TestInsnData,
 			    test_insn_data_mapping_schema),
@@ -123,6 +128,7 @@ static const cyaml_schema_field_t test_expected_mapping_schema[] = {
 			     &insn_schema, 0, CYAML_UNLIMITED), // 0-MAX options
 	CYAML_FIELD_END
 };
+#endif
 
 /// A single test case.
 typedef struct {
@@ -136,6 +142,7 @@ TestCase *test_case_new();
 void test_case_free(TestCase *test_case);
 TestCase *test_case_clone(TestCase *test_case);
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t test_case_mapping_schema[] = {
 	CYAML_FIELD_MAPPING_PTR("input", CYAML_FLAG_POINTER, TestCase, input,
 				test_input_mapping_schema),
@@ -153,6 +160,7 @@ static const cyaml_schema_value_t test_case_schema = {
 	CYAML_VALUE_MAPPING(CYAML_FLAG_POINTER, TestCase,
 			    test_case_mapping_schema),
 };
+#endif
 
 typedef struct {
 	char *filename; ///< Filename. NOT filled by cyaml.
@@ -164,6 +172,7 @@ TestFile *test_file_new();
 void test_file_free(TestFile *test_file);
 TestFile *test_file_clone(TestFile *test_file);
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t test_file_mapping_schema[] = {
 	CYAML_FIELD_STRING_PTR(
 		"filename", CYAML_FLAG_OPTIONAL | CYAML_FLAG_POINTER_NULL_STR,
@@ -178,5 +187,6 @@ static const cyaml_schema_value_t test_file_schema = {
 	CYAML_VALUE_MAPPING(CYAML_FLAG_POINTER, TestFile,
 			    test_file_mapping_schema),
 };
+#endif
 
 #endif // TESTCASE_H

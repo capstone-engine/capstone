@@ -20,6 +20,7 @@ typedef struct {
 	tbool is_vertical;
 } TestDetailAArch64SME;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t test_detail_aarch64_sme_mapping_schema[] = {
 	CYAML_FIELD_STRING_PTR("type", CYAML_FLAG_POINTER | CYAML_FLAG_OPTIONAL,
 			       TestDetailAArch64SME, type, 0, CYAML_UNLIMITED),
@@ -42,6 +43,7 @@ static const cyaml_schema_field_t test_detail_aarch64_sme_mapping_schema[] = {
 			TestDetailAArch64SME, is_vertical),
 	CYAML_FIELD_END
 };
+#endif
 
 typedef struct {
 	char *type;
@@ -79,6 +81,7 @@ typedef struct {
 	tbool is_list_member;
 } TestDetailAArch64Op;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t test_detail_aarch64_op_mapping_schema[] = {
 	CYAML_FIELD_STRING_PTR("type", CYAML_FLAG_POINTER | CYAML_FLAG_OPTIONAL,
 			       TestDetailAArch64Op, type, 0, CYAML_UNLIMITED),
@@ -144,6 +147,7 @@ static const cyaml_schema_value_t test_detail_aarch64_op_schema = {
 	CYAML_VALUE_MAPPING(CYAML_FLAG_POINTER, TestDetailAArch64Op,
 			    test_detail_aarch64_op_mapping_schema),
 };
+#endif
 
 typedef struct {
 	char *cc;
@@ -153,6 +157,7 @@ typedef struct {
 	uint32_t operands_count;
 } TestDetailAArch64;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t test_detail_aarch64_mapping_schema[] = {
 	CYAML_FIELD_STRING_PTR("cc", CYAML_FLAG_POINTER | CYAML_FLAG_OPTIONAL,
 			       TestDetailAArch64, cc, 0, CYAML_UNLIMITED),
@@ -166,6 +171,7 @@ static const cyaml_schema_field_t test_detail_aarch64_mapping_schema[] = {
 		CYAML_UNLIMITED), // 0-MAX options
 	CYAML_FIELD_END
 };
+#endif
 
 TestDetailAArch64 *test_detail_aarch64_new();
 TestDetailAArch64 *test_detail_aarch64_clone(TestDetailAArch64 *detail);

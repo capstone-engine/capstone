@@ -13,12 +13,14 @@ typedef struct {
 	unsigned int fee;
 } TestDetailEVM;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t test_detail_evm_mapping_schema[] = {
 	CYAML_FIELD_UINT("pop", CYAML_FLAG_OPTIONAL, TestDetailEVM, pop),
 	CYAML_FIELD_UINT("push", CYAML_FLAG_OPTIONAL, TestDetailEVM, push),
 	CYAML_FIELD_UINT("fee", CYAML_FLAG_OPTIONAL, TestDetailEVM, fee),
 	CYAML_FIELD_END
 };
+#endif
 
 TestDetailEVM *test_detail_evm_new();
 TestDetailEVM *test_detail_evm_clone(const TestDetailEVM *detail);

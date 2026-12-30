@@ -16,6 +16,7 @@ typedef struct {
 	int64_t imm;
 } TestDetailARCOp;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t test_detail_arc_op_mapping_schema[] = {
 	CYAML_FIELD_STRING_PTR("type", CYAML_FLAG_POINTER | CYAML_FLAG_OPTIONAL,
 			       TestDetailARCOp, type, 0, CYAML_UNLIMITED),
@@ -32,12 +33,14 @@ static const cyaml_schema_value_t test_detail_arc_op_schema = {
 	CYAML_VALUE_MAPPING(CYAML_FLAG_POINTER, TestDetailARCOp,
 			    test_detail_arc_op_mapping_schema),
 };
+#endif
 
 typedef struct {
 	TestDetailARCOp **operands;
 	uint32_t operands_count;
 } TestDetailARC;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t test_detail_arc_mapping_schema[] = {
 	CYAML_FIELD_SEQUENCE(
 		"operands", CYAML_FLAG_POINTER | CYAML_FLAG_OPTIONAL,
@@ -45,6 +48,7 @@ static const cyaml_schema_field_t test_detail_arc_mapping_schema[] = {
 		CYAML_UNLIMITED), // 0-MAX options
 	CYAML_FIELD_END
 };
+#endif
 
 TestDetailARC *test_detail_arc_new();
 TestDetailARC *test_detail_arc_clone(const TestDetailARC *detail);

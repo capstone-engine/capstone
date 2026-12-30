@@ -19,6 +19,7 @@ typedef struct {
 	uint32_t flags_count;
 } TestDetailM680xIdx;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_value_t flag_schema = {
 	CYAML_VALUE_STRING(CYAML_FLAG_POINTER, char, 0, CYAML_UNLIMITED),
 };
@@ -43,6 +44,7 @@ static const cyaml_schema_field_t test_detail_m680x_idx_mapping_schema[] = {
 			     CYAML_UNLIMITED), // 0-MAX flags
 	CYAML_FIELD_END
 };
+#endif
 
 typedef struct {
 	char *type;
@@ -61,6 +63,7 @@ typedef struct {
 	uint8_t size;
 } TestDetailM680xOp;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t test_detail_m680x_op_mapping_schema[] = {
 	CYAML_FIELD_STRING_PTR("type", CYAML_FLAG_POINTER | CYAML_FLAG_OPTIONAL,
 			       TestDetailM680xOp, type, 0, CYAML_UNLIMITED),
@@ -95,6 +98,7 @@ static const cyaml_schema_value_t test_detail_m680x_op_schema = {
 	CYAML_VALUE_MAPPING(CYAML_FLAG_POINTER, TestDetailM680xOp,
 			    test_detail_m680x_op_mapping_schema),
 };
+#endif
 
 typedef struct {
 	char **flags;
@@ -103,6 +107,7 @@ typedef struct {
 	uint32_t operands_count;
 } TestDetailM680x;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t test_detail_m680x_mapping_schema[] = {
 	CYAML_FIELD_SEQUENCE("flags", CYAML_FLAG_POINTER | CYAML_FLAG_OPTIONAL,
 			     TestDetailM680x, flags, &flag_schema, 0,
@@ -113,6 +118,7 @@ static const cyaml_schema_field_t test_detail_m680x_mapping_schema[] = {
 		CYAML_UNLIMITED), // 0-MAX options
 	CYAML_FIELD_END
 };
+#endif
 
 TestDetailM680x *test_detail_m680x_new();
 TestDetailM680x *test_detail_m680x_clone(const TestDetailM680x *detail);

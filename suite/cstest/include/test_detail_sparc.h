@@ -21,6 +21,7 @@ typedef struct {
 	char *membar_tag;
 } TestDetailSparcOp;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t test_detail_sparc_op_mapping_schema[] = {
 	CYAML_FIELD_STRING_PTR("type", CYAML_FLAG_POINTER | CYAML_FLAG_OPTIONAL,
 			       TestDetailSparcOp, type, 0, CYAML_UNLIMITED),
@@ -50,6 +51,7 @@ static const cyaml_schema_value_t test_detail_sparc_op_schema = {
 	CYAML_VALUE_MAPPING(CYAML_FLAG_POINTER, TestDetailSparcOp,
 			    test_detail_sparc_op_mapping_schema),
 };
+#endif
 
 typedef struct {
 	char *cc;
@@ -59,6 +61,7 @@ typedef struct {
 	uint32_t operands_count;
 } TestDetailSparc;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t test_detail_sparc_mapping_schema[] = {
 	CYAML_FIELD_STRING_PTR("cc", CYAML_FLAG_POINTER | CYAML_FLAG_OPTIONAL,
 			       TestDetailSparc, cc, 0, CYAML_UNLIMITED),
@@ -73,6 +76,7 @@ static const cyaml_schema_field_t test_detail_sparc_mapping_schema[] = {
 		CYAML_UNLIMITED), // 0-MAX options
 	CYAML_FIELD_END
 };
+#endif
 
 TestDetailSparc *test_detail_sparc_new();
 TestDetailSparc *test_detail_sparc_clone(const TestDetailSparc *detail);

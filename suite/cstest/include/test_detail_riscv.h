@@ -20,6 +20,7 @@ typedef struct {
 	char *csr;
 } TestDetailRISCVOp;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t test_detail_riscv_op_mapping_schema[] = {
 	CYAML_FIELD_STRING_PTR("type", CYAML_FLAG_POINTER | CYAML_FLAG_OPTIONAL,
 			       TestDetailRISCVOp, type, 0, CYAML_UNLIMITED),
@@ -44,6 +45,7 @@ static const cyaml_schema_value_t test_detail_riscv_op_schema = {
 	CYAML_VALUE_MAPPING(CYAML_FLAG_POINTER, TestDetailRISCVOp,
 			    test_detail_riscv_op_mapping_schema),
 };
+#endif
 
 typedef struct {
 	TestDetailRISCVOp **operands;
@@ -51,6 +53,7 @@ typedef struct {
 	char *rounding_mode;
 } TestDetailRISCV;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t test_detail_riscv_mapping_schema[] = {
 	CYAML_FIELD_SEQUENCE(
 		"operands", CYAML_FLAG_POINTER | CYAML_FLAG_OPTIONAL,
@@ -61,6 +64,7 @@ static const cyaml_schema_field_t test_detail_riscv_mapping_schema[] = {
 		TestDetailRISCV, rounding_mode, 0, CYAML_UNLIMITED),
 	CYAML_FIELD_END
 };
+#endif
 
 TestDetailRISCV *test_detail_riscv_new();
 TestDetailRISCV *test_detail_riscv_clone(const TestDetailRISCV *detail);

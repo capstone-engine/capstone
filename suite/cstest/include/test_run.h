@@ -29,13 +29,6 @@ typedef struct {
 	TestCase *cases;
 } TestRun;
 
-/* CYAML configuration. */
-static const cyaml_config_t cyaml_config = {
-	.log_fn = cyaml_log, /* Use the default logging function. */
-	.mem_fn = cyaml_mem, /* Use the default memory allocator. */
-	.log_level = CYAML_LOG_WARNING, /* Logging errors and warnings only. */
-};
-
 typedef struct {
 	size_t arch_bits; ///< Bits of the architecture.
 	TestCase *tcase; ///< The test case to check.

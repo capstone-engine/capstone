@@ -1,9 +1,13 @@
 // Copyright © 2024 Rot127 <unisono@quyllur.org>
 // SPDX-License-Identifier: BSD-3
 
+// Only the runner needs the YAML schemas and option tables.
+#define CSTEST_DEFINE_RUNNER_DATA
 #include "test_run.h"
-#include "test_case.h"
 #include "test_mapping.h"
+#undef CSTEST_DEFINE_RUNNER_DATA
+
+#include "test_compare.h"
 #include "../../../utils.h"
 #include <stdarg.h>
 #include <stddef.h>
@@ -12,6 +16,19 @@
 #include <capstone/capstone.h>
 #include <stdbool.h>
 #include <stdio.h>
+
+/* CYAML configuration. */
+static const cyaml_config_t cyaml_config = {
+	.log_fn = cyaml_log, /* Use the default logging function. */
+	.mem_fn = cyaml_mem, /* Use the default memory allocator. */
+	.log_level = CYAML_LOG_WARNING, /* Logging errors and warnings only. */
+};
+
+uint64_t test_enum_lookup(const char *id, bool *found)
+{
+	return enum_map_bin_search(cs_enum_map, ARR_SIZE(cs_enum_map), id,
+				   found);
+}
 
 static TestRunResult get_test_run_result(TestRunStats *stats)
 {

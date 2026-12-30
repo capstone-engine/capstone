@@ -16,6 +16,7 @@ typedef struct {
 	uint32_t mem;
 } TestDetailMos65xxOp;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t test_detail_mos65xx_op_mapping_schema[] = {
 	CYAML_FIELD_STRING_PTR("type", CYAML_FLAG_POINTER | CYAML_FLAG_OPTIONAL,
 			       TestDetailMos65xxOp, type, 0, CYAML_UNLIMITED),
@@ -30,6 +31,7 @@ static const cyaml_schema_value_t test_detail_mos65xx_op_schema = {
 	CYAML_VALUE_MAPPING(CYAML_FLAG_POINTER, TestDetailMos65xxOp,
 			    test_detail_mos65xx_op_mapping_schema),
 };
+#endif
 
 typedef struct {
 	char *am;
@@ -39,6 +41,7 @@ typedef struct {
 	uint32_t operands_count;
 } TestDetailMos65xx;
 
+#ifdef CSTEST_DEFINE_RUNNER_DATA
 static const cyaml_schema_field_t test_detail_mos65xx_mapping_schema[] = {
 	CYAML_FIELD_STRING_PTR("am", CYAML_FLAG_POINTER | CYAML_FLAG_OPTIONAL,
 			       TestDetailMos65xx, am, 0, CYAML_UNLIMITED),
@@ -50,6 +53,7 @@ static const cyaml_schema_field_t test_detail_mos65xx_mapping_schema[] = {
 		CYAML_UNLIMITED), // 0-MAX options
 	CYAML_FIELD_END
 };
+#endif
 
 TestDetailMos65xx *test_detail_mos65xx_new();
 TestDetailMos65xx *test_detail_mos65xx_clone(const TestDetailMos65xx *detail);
