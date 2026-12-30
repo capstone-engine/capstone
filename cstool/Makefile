@@ -1,17 +1,22 @@
 # Makefile for Cstool of Capstone Disassembly Engine
 
+include ../config.mk
 include ../functions.mk
 
 .PHONY: clean all
 
 LIBNAME = capstone
 
+CSTOOL_ARCHS := $(sort $(CAPSTONE_ARCHS))
+ARCH_DEFS := $(shell echo $(CSTOOL_ARCHS) | tr '[:lower:]' '[:upper:]')
+
 CFLAGS += -I../include -I.
+CFLAGS += $(addprefix -DCAPSTONE_HAS_,$(ARCH_DEFS))
 CFLAGS += -std=gnu99
 LDFLAGS += -O3 -Wall -L.. -l$(LIBNAME)
 
 TARGET = cstool
-SOURCES := $(wildcard *.c)
+SOURCES := cstool.c getopt.c $(CSTOOL_ARCHS:%=cstool_%.c)
 OBJECTS := $(SOURCES:.c=.o)
 
 LIBCAPSTONE = libcapstone.a

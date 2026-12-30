@@ -369,7 +369,7 @@ DEP_ARC =
 DEP_ARC += $(wildcard arch/ARC/ARC*.inc)
 
 LIBOBJ_ARC =
-ifneq (,$(findstring arc,$(CAPSTONE_ARCHS)))
+ifneq (,$(filter arc,$(CAPSTONE_ARCHS)))
 	CFLAGS += -DCAPSTONE_HAS_ARC
 	LIBSRC_ARC += $(wildcard arch/ARC/ARC*.c)
 	LIBOBJ_ARC += $(LIBSRC_ARC:%.c=$(OBJDIR)/%.o)

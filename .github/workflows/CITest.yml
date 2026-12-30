@@ -149,6 +149,7 @@ jobs:
       run: |
         ./make.sh
         sudo make install
+        cstool -d x64 4883c005 | grep -F 'operands[0].type: REG = rax'
 
     - name: cmake
       if: startsWith(matrix.config.build-system, 'cmake')
