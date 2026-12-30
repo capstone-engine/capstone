@@ -1991,6 +1991,11 @@ static void dcf_strldsr(m68k_info *info)
 
 	LIMIT_FEATURE(info, CS_MODE_M68K_CF_ISA_A_PLUS | CS_MODE_M68K_CF_ISA_C);
 
+	if (!imm_bytes_available(info, 2) || peek_imm_16(info) != 0x46fc) {
+		d68000_invalid(info);
+		return;
+	}
+
 	(void)read_imm_16(info);
 	ext = build_init_op(info, M68K_INS_STRLDSR, 1, 2);
 	op = &ext->operands[0];
@@ -3542,9 +3547,16 @@ static void d68020_cptrapcc_32(m68k_info *info)
 
 static void d68040_cpush(m68k_info *info)
 {
+	if (M68K_IR_CACHE_SEL(info) == 0 && M68K_IR_CACHE_SCOPE(info) == 1 &&
+	    m68k_has_feature(info,
+			     CS_MODE_M68K_CF_ISA_B | CS_MODE_M68K_CF_ISA_C)) {
+		dcf_intouch(info);
+		return;
+	}
+
 	LIMIT_FEATURE(info, M68040_PLUS | CS_MODE_M68K_CF_ISA_A);
 	if (m68k_has_feature(info, CS_MODE_M68K_COLDFIRE) &&
-	    M68K_IR_CACHE_SCOPE(info) != 1) {
+	    (M68K_IR_CACHE_SCOPE(info) != 1 || M68K_IR_CACHE_SEL(info) == 0)) {
 		d68000_invalid(info);
 		return;
 	}
@@ -3902,7 +3914,14 @@ static void d68000_move_fr_sr(m68k_info *info)
 {
 	cs_m68k_op *op0;
 	cs_m68k_op *op1;
-	cs_m68k *ext = build_init_op(info, M68K_INS_MOVE, 2, 2);
+	cs_m68k *ext;
+
+	if (info->ir == 0x40e7 &&
+	    m68k_has_feature(info, CS_MODE_M68K_CF_ISA_A_PLUS |
+					   CS_MODE_M68K_CF_ISA_C)) {
+		dcf_strldsr(info);
+		return;
+	}
 
 	if (m68k_has_feature(info, CS_MODE_M68K_COLDFIRE) &&
 	    (!m68k_has_feature(info, CS_MODE_M68K_CF_ISA_A) ||
@@ -3910,6 +3929,8 @@ static void d68000_move_fr_sr(m68k_info *info)
 		d68000_invalid(info);
 		return;
 	}
+
+	ext = build_init_op(info, M68K_INS_MOVE, 2, 2);
 
 	op0 = &ext->operands[0];
 	op1 = &ext->operands[1];
