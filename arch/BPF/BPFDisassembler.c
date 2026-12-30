@@ -15,6 +15,10 @@
 #include "../../cs_priv.h"
 #include "../../utils.h"
 
+#ifdef CAPSTONE_BPF_USE_CS_PREFIX
+typedef cs_bpf_insn bpf_insn;
+#endif
+
 ///< Malloc bpf_internal, also checks if code_len is large enough.
 static bpf_internal *alloc_bpf_internal(const size_t code_len)
 {

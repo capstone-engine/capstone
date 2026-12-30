@@ -95,8 +95,13 @@ typedef struct cs_bpf {
 	cs_bpf_op operands[4];
 } cs_bpf;
 
-/// BPF instruction
+/// BPF instruction ID. Define CAPSTONE_BPF_USE_CS_PREFIX before including
+/// Capstone to use cs_bpf_insn when Linux or libpcap declares struct bpf_insn.
+#ifdef CAPSTONE_BPF_USE_CS_PREFIX
+typedef enum cs_bpf_insn {
+#else
 typedef enum bpf_insn {
+#endif
 	BPF_INS_INVALID = 0,
 
 	///< ALU
@@ -245,7 +250,11 @@ typedef enum bpf_insn {
 	BPF_INS_LDX = BPF_INS_LDXW, ///< cBPF only
 	BPF_INS_ST = BPF_INS_STW, ///< cBPF only
 	BPF_INS_STX = BPF_INS_STXW, ///< cBPF only
+#ifdef CAPSTONE_BPF_USE_CS_PREFIX
+} cs_bpf_insn;
+#else
 } bpf_insn;
+#endif
 
 /// Group of BPF instructions
 typedef enum bpf_insn_group {

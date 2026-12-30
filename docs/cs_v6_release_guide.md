@@ -297,6 +297,22 @@ Nonetheless, we hope this additional information is useful to you.
 
 **BPF**
 
+Capstone's `bpf_insn` enum conflicts with `struct bpf_insn` in Linux
+and libpcap. Define `CAPSTONE_BPF_USE_CS_PREFIX` before including
+Capstone to use `cs_bpf_insn` for the enum tag and typedef. The
+`BPF_INS_*` constants stay the same.
+
+```c
+#define CAPSTONE_BPF_USE_CS_PREFIX
+#include <capstone/capstone.h>
+#include <linux/bpf.h>
+
+cs_bpf_insn id = BPF_INS_ADD;
+```
+
+In C++, use the same setting everywhere you declare or define a function
+that takes this enum.
+
 - Added support for eBPF `ATOMIC` class instructions (using Linux mnemonics, not GNU ones. E.g. `acmpxchg64` instead of `axchg`)
 - Added support for eBPF signed `ALU` class instructions (`sdiv`, `smod`, `movs` variants. E.g. `smod r9, 0xc9d1d20b`)
 - Added support for eBPF `JMP32` class instructions (E.g. `jslt32 r7, -0xa46e0bd, -0x33f1`)
