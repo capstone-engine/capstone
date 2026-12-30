@@ -193,7 +193,6 @@ static opcode_struct g_opcode_info[] = {
 	{ "d68000_ext_32", 0xfff8, 0x48c0, 0x000 },
 	{ "dcf_ff1", 0xfff8, 0x04c0, 0x000 },
 	{ "d68000_illegal", 0xffff, 0x4afc, 0x000 },
-	{ "dcf_intouch", 0xfff8, 0xf428, 0x000 },
 	{ "d68000_jmp", 0xffc0, 0x4ec0, 0x27b },
 	{ "d68000_jsr", 0xffc0, 0x4e80, 0x27b },
 	{ "d68000_lea", 0xf1c0, 0x41c0, 0x27b },
@@ -338,7 +337,6 @@ static opcode_struct g_opcode_info[] = {
 	{ "d68000_sbcd_mm", 0xf1f8, 0x8108, 0x000 },
 	{ "d68000_scc", 0xf0c0, 0x50c0, 0xbf8 },
 	{ "d68000_stop", 0xffff, 0x4e72, 0x000 },
-	{ "dcf_strldsr", 0xffff, 0x40e7, 0x000, 0xffff, 0x46fc },
 	{ "d68060_lpstop", 0xffff, 0xf800, 0x000 },
 	{ "d68cpu32_tbl", 0xffc0, 0xf800, 0x000 },
 	{ "d68040_pflush", 0xffe0, 0xf500, 0x000 },
@@ -484,31 +482,31 @@ static int valid_ea(unsigned int opcode, unsigned int mask)
 	return 0;
 }
 
-#ifndef DECL_SPEC
-#ifdef _MSC_VER
-#define DECL_SPEC __cdecl
-#else
-#define DECL_SPEC
-#endif // _MSC_VER
-#endif // DECL_SPEC
-
-/* Used by qsort */
-static int DECL_SPEC compare_nof_true_bits(const void *aptr, const void *bptr)
+static unsigned int count_true_bits(unsigned int value)
 {
-	unsigned int a = ((const opcode_struct *)aptr)->mask;
-	unsigned int b = ((const opcode_struct *)bptr)->mask;
+	value = ((value & 0xAAAA) >> 1) + (value & 0x5555);
+	value = ((value & 0xCCCC) >> 2) + (value & 0x3333);
+	value = ((value & 0xF0F0) >> 4) + (value & 0x0F0F);
+	value = ((value & 0xFF00) >> 8) + (value & 0x00FF);
+	return value;
+}
 
-	a = ((a & 0xAAAA) >> 1) + (a & 0x5555);
-	a = ((a & 0xCCCC) >> 2) + (a & 0x3333);
-	a = ((a & 0xF0F0) >> 4) + (a & 0x0F0F);
-	a = ((a & 0xFF00) >> 8) + (a & 0x00FF);
+static void sort_opcode_info(opcode_struct *entries, unsigned int count)
+{
+	unsigned int i;
 
-	b = ((b & 0xAAAA) >> 1) + (b & 0x5555);
-	b = ((b & 0xCCCC) >> 2) + (b & 0x3333);
-	b = ((b & 0xF0F0) >> 4) + (b & 0x0F0F);
-	b = ((b & 0xFF00) >> 8) + (b & 0x00FF);
+	for (i = 1; i < count; i++) {
+		opcode_struct key = entries[i];
+		unsigned int key_bits = count_true_bits(key.mask);
+		unsigned int j = i;
 
-	return b - a; /* reversed to get greatest to least sorting */
+		while (j > 0 &&
+		       count_true_bits(entries[j - 1].mask) < key_bits) {
+			entries[j] = entries[j - 1];
+			j--;
+		}
+		entries[j] = key;
+	}
 }
 
 /* build the opcode handler jump table */
@@ -523,8 +521,7 @@ static void build_opcode_table(void)
 	for (ostruct = g_opcode_info; ostruct->name != 0; ostruct++)
 		opcode_info_length++;
 
-	qsort((void *)g_opcode_info, opcode_info_length,
-	      sizeof(g_opcode_info[0]), compare_nof_true_bits);
+	sort_opcode_info(g_opcode_info, opcode_info_length);
 
 	printf("/* This table is auto-generated. DO NOT MANUALLY EDIT! Look in M68KInstructionTblGen.c for more info */\n");
 	printf("static const instruction_struct g_instruction_table[] = {\n");

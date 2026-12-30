@@ -10045,3 +10045,117 @@ test_cases:
       insns:
         - asm_text: "movem.l ([d0.w]), a0-a1"
         - asm_text: "movem.l ([], d0.w), a0-a1"
+
+  # Issue #3256: classic M68K opcodes shadowed by ColdFire strldsr/intouch.
+  - input:
+      bytes: [0x40, 0xe7, 0x46, 0xfc, 0x27, 0x00]
+      arch: "m68k"
+      options: [CS_OPT_DETAIL, CS_MODE_BIG_ENDIAN, CS_MODE_M68K_000]
+      address: 0x1000
+    expected:
+      insns:
+        - asm_text: "move.w sr, -(a7)"
+          size: 2
+          details:
+            m68k:
+              op_size_type: M68K_SIZE_TYPE_CPU
+              op_size_cpu: M68K_CPU_SIZE_WORD
+              operands:
+                - type: M68K_OP_REG
+                  reg: sr
+                - type: M68K_OP_MEM
+                  address_mode: M68K_AM_REGI_ADDR_PRE_DEC
+                  mem:
+                    base_reg: a7
+            regs_read: [sr]
+            regs_write: [a7]
+        - asm_text: "move.w #$2700, sr"
+          size: 4
+          details:
+            m68k:
+              operands:
+                - type: M68K_OP_IMM
+                  imm: 0x2700
+                - type: M68K_OP_REG
+                  reg: sr
+            regs_write: [sr]
+  - input:
+      bytes: [0x40, 0xe7, 0x4e, 0x71]
+      arch: "m68k"
+      options: [CS_OPT_DETAIL, CS_MODE_BIG_ENDIAN, CS_MODE_M68K_000]
+      address: 0x1000
+    expected:
+      insns:
+        - asm_text: "move.w sr, -(a7)"
+          size: 2
+        - asm_text: "nop"
+          size: 2
+  - input:
+      bytes: [0x40, 0xe7, 0x4e, 0x71]
+      arch: "m68k"
+      options: [CS_OPT_DETAIL, CS_MODE_BIG_ENDIAN, CS_MODE_M68K_CF_ISA_A_PLUS]
+      address: 0x0
+    expected:
+      insns:
+        - asm_text: "dc.w $40e7"
+          size: 2
+        - asm_text: "nop"
+          size: 2
+  - input:
+      bytes: [0x40, 0xe7, 0x46, 0xfc]
+      arch: "m68k"
+      options: [CS_OPT_DETAIL, CS_MODE_BIG_ENDIAN, CS_MODE_M68K_CF_ISA_A_PLUS]
+      address: 0x0
+    expected:
+      insns: []
+  - input:
+      bytes: [0xf4, 0x28]
+      arch: "m68k"
+      options: [CS_OPT_DETAIL, CS_MODE_BIG_ENDIAN, CS_MODE_M68K_040]
+      address: 0x0
+    expected:
+      insns:
+        - asm_text: "cpushl nc, (a0)"
+          size: 2
+          details:
+            m68k:
+              op_size_type: M68K_SIZE_TYPE_CPU
+              operands:
+                - type: M68K_OP_IMM
+                  address_mode: M68K_AM_IMMEDIATE
+                  imm: 0x0
+                - type: M68K_OP_MEM
+                  address_mode: M68K_AM_REGI_ADDR
+                  mem:
+                    base_reg: a0
+            regs_read: [a0]
+  - input:
+      bytes: [0xf4, 0x2f]
+      arch: "m68k"
+      options: [CS_OPT_DETAIL, CS_MODE_BIG_ENDIAN, CS_MODE_M68K_060]
+      address: 0x0
+    expected:
+      insns:
+        - asm_text: "cpushl nc, (a7)"
+          size: 2
+          details:
+            m68k:
+              op_size_type: M68K_SIZE_TYPE_CPU
+              operands:
+                - type: M68K_OP_IMM
+                  address_mode: M68K_AM_IMMEDIATE
+                  imm: 0x0
+                - type: M68K_OP_MEM
+                  address_mode: M68K_AM_REGI_ADDR
+                  mem:
+                    base_reg: a7
+            regs_read: [a7]
+  - input:
+      bytes: [0xf4, 0x28]
+      arch: "m68k"
+      options: [CS_OPT_DETAIL, CS_MODE_BIG_ENDIAN, CS_MODE_M68K_CF_ISA_A]
+      address: 0x0
+    expected:
+      insns:
+        - asm_text: "dc.w $f428"
+          size: 2
