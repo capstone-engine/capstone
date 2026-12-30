@@ -31,6 +31,12 @@ def test_xtensa_litbase_and_op_layout():
     assert reset_ops == default_ops
 
 
+def test_xtensa_group_ids():
+    assert xt.XTENSA_GRP_JUMP == cs.CS_GRP_JUMP
+    assert xt.XTENSA_GRP_CALL == cs.CS_GRP_CALL
+    assert xt.XTENSA_GRP_RET == cs.CS_GRP_RET
+
+
 def test_aarch64_op_pred():
     # ld1w {za0h.s[w12, 0]}, p2/z, [x6]
     md = cs.Cs(cs.CS_ARCH_AARCH64, cs.CS_MODE_LITTLE_ENDIAN)

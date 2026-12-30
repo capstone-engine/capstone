@@ -281,6 +281,9 @@ Nonetheless, we hope this additional information is useful to you.
 
 - Architecture support was added (based on LLVM-18).
 - Support for `LITBASE`. Set the `LITBASE` with `cs_option(handle, CS_OPT_LITBASE, litbase_value)`.
+- `XTENSA_GRP_JUMP` (1) and `XTENSA_GRP_CALL` (2) now match `CS_GRP_JUMP` and `CS_GRP_CALL`.
+  Earlier v6 builds used 1 for calls and 2 for jumps. If you saved numeric Xtensa group IDs, swap 1 and 2 when reading those records.
+  Rebuild C clients and use Python bindings that match the library.
 
 **x86-64**
 
