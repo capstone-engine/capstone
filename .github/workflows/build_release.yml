@@ -73,11 +73,17 @@ jobs:
         -DCMAKE_INSTALL_PREFIX=/usr
         cmake --build build
 
-    - name: Package DEB and RPM package
+    - name: Build DEB and RPM packages
       run: |
         cd build
+        umask 022
         cpack -G DEB
+        # Ubuntu defaults to a Debian multiarch directory. RPM systems
+        # look for the x86-64 library and capstone.pc under /usr/lib64.
+        cmake -DCMAKE_INSTALL_LIBDIR=lib64 .
+        cmake --build .
         cpack -G RPM
+        rpm -qlp ./*.rpm | grep -Fx /usr/lib64/libcapstone.so
 
     - uses: actions/upload-artifact@v7
       with:
