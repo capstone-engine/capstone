@@ -12,6 +12,9 @@
 
 #include "SparcMapping.h"
 
+#define GET_REGINFO_MC_DESC
+#include "SparcGenRegisterInfo.inc"
+
 void Sparc_init_cs_detail(MCInst *MI)
 {
 	if (!detail_is_set(MI)) {

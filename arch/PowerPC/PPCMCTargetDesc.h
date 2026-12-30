@@ -116,7 +116,6 @@ static inline bool isRunOfOnes64(uint64_t Val, unsigned *MB, unsigned *ME)
 #define GET_INSTRINFO_ENUM
 #define GET_INSTRINFO_SCHED_ENUM
 #define GET_INSTRINFO_MC_HELPER_DECLS
-#define GET_INSTRINFO_MC_DESC
 #include "PPCGenInstrInfo.inc"
 
 #define GET_SUBTARGETINFO_ENUM
@@ -170,6 +169,7 @@ static inline bool isRunOfOnes64(uint64_t Val, unsigned *MB, unsigned *ME)
 	static const MCPhysReg RRegs[32] = PPC_REGS0_31(PPC_R); \
 	static const MCPhysReg XRegs[32] = PPC_REGS0_31(PPC_X); \
 	static const MCPhysReg FRegs[32] = PPC_REGS0_31(PPC_F); \
+	static const MCPhysReg QFRegs[32] = PPC_REGS0_31(PPC_QF); \
 	static const MCPhysReg FpRegs[16] = PPC_REGS_EVEN0_30(PPC_Fpair); \
 	static const MCPhysReg VSRpRegs[32] = PPC_REGS0_31(PPC_VSRp); \
 	static const MCPhysReg SPERegs[32] = PPC_REGS0_31(PPC_S); \
@@ -199,13 +199,5 @@ static inline bool isRunOfOnes64(uint64_t Val, unsigned *MB, unsigned *ME)
 	static const MCPhysReg DMRROWRegs[64] = PPC_REGS0_63(PPC_DMRROW); \
 	static const MCPhysReg DMRRegs[8] = PPC_REGS0_7(PPC_DMR); \
 	static const MCPhysReg DMRpRegs[4] = PPC_REGS0_3(PPC_DMRp);
-
-static const MCPhysReg QFRegs[] = {
-	PPC_QF0,  PPC_QF1,  PPC_QF2,  PPC_QF3,	PPC_QF4,  PPC_QF5,  PPC_QF6,
-	PPC_QF7,  PPC_QF8,  PPC_QF9,  PPC_QF10, PPC_QF11, PPC_QF12, PPC_QF13,
-	PPC_QF14, PPC_QF15, PPC_QF16, PPC_QF17, PPC_QF18, PPC_QF19, PPC_QF20,
-	PPC_QF21, PPC_QF22, PPC_QF23, PPC_QF24, PPC_QF25, PPC_QF26, PPC_QF27,
-	PPC_QF28, PPC_QF29, PPC_QF30, PPC_QF31
-};
 
 #endif // CS_PPC_MCTARGETDESC_H

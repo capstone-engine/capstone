@@ -96,15 +96,6 @@ static AArch64Layout_VectorLayout sme_reg_to_vas(aarch64_reg reg)
 	}
 }
 
-void AArch64_init_mri(MCRegisterInfo *MRI)
-{
-	MCRegisterInfo_InitMCRegisterInfo(
-		MRI, AArch64RegDesc, AARCH64_REG_ENDING, 0, 0,
-		AArch64MCRegisterClasses, ARR_SIZE(AArch64MCRegisterClasses), 0,
-		0, AArch64RegDiffLists, 0, AArch64SubRegIdxLists,
-		ARR_SIZE(AArch64SubRegIdxLists), 0);
-}
-
 /// Sets up a new SME matrix operand at the currently active detail operand.
 static void setup_sme_operand(MCInst *MI)
 {

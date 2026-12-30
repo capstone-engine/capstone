@@ -124,6 +124,8 @@ def get_PPC_includes(filename: str) -> bytes:
                 + b'#include "PPCMapping.h"\n'
                 + b'#include "PPCPredicates.h"\n\n'
                 + b'#include "PPCRegisterInfo.h"\n\n'
+                + b"#define GET_INSTRINFO_MC_DESC\n"
+                + b'#include "PPCGenInstrInfo.inc"\n\n'
             )
         case "PPCInstPrinter.h":
             return (
@@ -220,6 +222,8 @@ def get_AArch64_includes(filename: str) -> bytes:
                 + b'#include "AArch64DisassemblerExtension.h"\n'
                 + b'#include "AArch64Linkage.h"\n'
                 + b'#include "AArch64Mapping.h"\n\n'
+                + b"#define GET_REGINFO_MC_DESC\n"
+                + b'#include "AArch64GenRegisterInfo.inc"\n\n'
                 + b"#define GET_INSTRINFO_MC_DESC\n"
                 + b'#include "AArch64GenInstrInfo.inc"\n\n'
                 + b"#define GET_INSTRINFO_ENUM\n"
@@ -384,13 +388,6 @@ def get_SystemZ_includes(filename: str) -> bytes:
                 + b'#include "../../MCRegisterInfo.h"\n\n'
                 + b'#include "SystemZMCTargetDesc.h"\n'
                 + b'#include "SystemZInstPrinter.h"\n\n'
-                + b"#define GET_INSTRINFO_MC_DESC\n"
-                + b"#define ENABLE_INSTR_PREDICATE_VERIFIER\n"
-                + b'#include "SystemZGenInstrInfo.inc"\n\n'
-                + b"#define GET_SUBTARGETINFO_MC_DESC\n"
-                + b'#include "SystemZGenSubtargetInfo.inc"\n\n'
-                + b"#define GET_REGINFO_MC_DESC\n"
-                + b'#include "SystemZGenRegisterInfo.inc"\n\n'
             )
     log.fatal(f"No includes given for SystemZ source file: {filename}")
     exit(1)
