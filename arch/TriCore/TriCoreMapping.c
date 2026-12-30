@@ -122,8 +122,7 @@ void TriCore_set_access(MCInst *MI)
 		cs_ac_type ac = map_get_op_access(MI, i);
 		cs_tricore_op *op = &tc->operands[i];
 		op->access = ac;
-		cs_op_type op_type = map_get_op_type(MI, i);
-		if (op_type != CS_OP_REG) {
+		if (op->type != TRICORE_OP_REG) {
 			continue;
 		}
 		if (ac & CS_AC_READ) {
