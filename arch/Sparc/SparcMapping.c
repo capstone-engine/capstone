@@ -487,8 +487,9 @@ void Sparc_add_cs_detail_0(MCInst *MI, sparc_op_group op_group, unsigned OpNo)
 			Sparc_get_detail_op(MI, 0)->mem.index =
 				MCOperand_getReg(Op2);
 		} else if (MCOperand_isImm(Op2) && MCOperand_getImm(Op2) != 0) {
+			// The decoder keeps the simm13 offset as an unsigned field.
 			Sparc_get_detail_op(MI, 0)->mem.disp =
-				MCOperand_getImm(Op2);
+				SignExtend64(MCOperand_getImm(Op2), 13);
 		}
 		Sparc_inc_op_count(MI);
 		break;
