@@ -497,7 +497,7 @@ static const m68k_insn_desc g_m68k_descs[] = {
 	{ 8u, 0u, 4u, 0, 0, 0x0002u, M68K_INS_CP1NOP, 4u, 1u, 0u, 1u, 0u, 0, 0u, M68K_DESC_TAIL_SOFT }, /*  20: cf_cp1nop_8 */
 	{ 9u, 0u, 5u, 0, 0, 0x0000u, M68K_INS_FNOP, 5u, 1u, 0u, 0u, 0u, 0, 0u, M68K_DESC_TAIL_SOFT }, /*  21: fpu_fnop */
 	{ 0u, 0u, 6u, 0, 0, 0x0009u, M68K_INS_MOVE, 6u, 0u, 0u, 2u, 4u, 0, 0u, 0 }, /*  22: cf_move_imm_acc */
-	{ 0u, 0u, 7u, 0, 0, 0x0009u, M68K_INS_DBRA, 0u, 0u, 0u, 2u, 0u, M68K_GRP_BIT_JUMP | M68K_GRP_BIT_BRANCH_RELATIVE, 0u, 0 }, /*  23: dbra */
+	{ 0u, 0u, 7u, 0, 0, 0x000bu, M68K_INS_DBRA, 0u, 0u, 0u, 2u, 0u, M68K_GRP_BIT_JUMP | M68K_GRP_BIT_BRANCH_RELATIVE, 0u, 0 }, /*  23: dbra */
 	{ 0u, 0u, 8u, 0, 0, 0x0002u, 0, 0u, 0u, 0u, 1u, 2u, M68K_GRP_BIT_JUMP | M68K_GRP_BIT_BRANCH_RELATIVE, 0u, 0 }, /*  24: bcc_16 */
 	{ 0u, 0u, 9u, 0, 0, 0x0002u, 0, 1u, 0u, 0u, 1u, 4u, M68K_GRP_BIT_JUMP | M68K_GRP_BIT_BRANCH_RELATIVE, 0u, 0 }, /*  25: bcc_32 */
 	{ 0u, 0u, 0u, 0, 0, 0x0000u, 0, 2u, 0u, 0u, 0u, 0u, 0, 0u, 0 }, /*  26: cf_bcc_32_reserved */
@@ -628,7 +628,7 @@ static const m68k_insn_desc g_m68k_descs[] = {
 	{ 33u, 0u, 70u, 0, 0, 0x0009u, M68K_INS_BFFFO, 7u, 1u, 0u, 2u, 0u, 0, 0u, M68K_DESC_TAIL_HARD }, /* 151: bfffo */
 	{ 33u, 0u, 71u, 0, 0, 0x0009u, M68K_INS_BFINS, 7u, 1u, 0u, 2u, 0u, 0, 0u, M68K_DESC_TAIL_HARD }, /* 152: bfins */
 	{ 32u, 0u, 69u, 0, 0, 0x0002u, M68K_INS_BFSET, 7u, 1u, 0u, 1u, 0u, 0, 0u, M68K_DESC_TAIL_HARD }, /* 153: bfset */
-	{ 32u, 0u, 69u, 0, 0, 0x0002u, M68K_INS_BFTST, 7u, 1u, 0u, 1u, 0u, 0, 0u, M68K_DESC_TAIL_HARD }, /* 154: bftst */
+	{ 32u, 0u, 69u, 0, 0, 0x0001u, M68K_INS_BFTST, 7u, 1u, 0u, 1u, 0u, 0, 0u, M68K_DESC_TAIL_HARD }, /* 154: bftst */
 	{ 34u, 0u, 72u, 0, 0, 0x0009u, M68K_INS_CALLM, 25u, 1u, 0u, 2u, 0u, 0, 0u, M68K_DESC_TAIL_HARD }, /* 155: callm */
 	{ 35u, 0u, 73u, 0, 0, 0x0037u, M68K_INS_CAS, 7u, 1u, 0u, 3u, 2u, 0, 0u, M68K_DESC_TAIL_HARD }, /* 156: cas_16 */
 	{ 35u, 0u, 73u, 0, 0, 0x0037u, M68K_INS_CAS, 7u, 1u, 0u, 3u, 4u, 0, 0u, M68K_DESC_TAIL_HARD }, /* 157: cas_32 */

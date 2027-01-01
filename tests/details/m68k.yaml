@@ -32,9 +32,9 @@ test_cases:
       insns:
         - {asm_text: "nop", id: M68K_INS_NOP, size: 2, details: {m68k: {op_size_type: M68K_SIZE_TYPE_CPU}}}
         - {asm_text: "bra.b $1003", id: M68K_INS_BRA, size: 2, details: {m68k: {op_size_type: M68K_SIZE_TYPE_CPU, op_size_cpu: M68K_CPU_SIZE_BYTE, operands: [{type: M68K_OP_BR_DISP, address_mode: M68K_AM_BRANCH_DISPLACEMENT, br_disp: -1, br_disp_size: 1}]}, groups: [jump, branch_relative]}}
-        - {asm_text: "bsr.b $1005", id: M68K_INS_BSR, size: 2, details: {m68k: {op_size_type: M68K_SIZE_TYPE_CPU, op_size_cpu: M68K_CPU_SIZE_BYTE, operands: [{type: M68K_OP_BR_DISP, address_mode: M68K_AM_BRANCH_DISPLACEMENT, br_disp: -1, br_disp_size: 1}]}, groups: [jump, branch_relative]}}
+        - {asm_text: "bsr.b $1005", id: M68K_INS_BSR, size: 2, details: {m68k: {op_size_type: M68K_SIZE_TYPE_CPU, op_size_cpu: M68K_CPU_SIZE_BYTE, operands: [{type: M68K_OP_BR_DISP, address_mode: M68K_AM_BRANCH_DISPLACEMENT, br_disp: -1, br_disp_size: 1}]}, regs_read: [a7], regs_write: [a7], regs_impl_read: [a7], regs_impl_write: [a7], groups: [jump, branch_relative]}}
         - {asm_text: "bne.b $1007", id: M68K_INS_BNE, size: 2, details: {m68k: {op_size_type: M68K_SIZE_TYPE_CPU, op_size_cpu: M68K_CPU_SIZE_BYTE, operands: [{type: M68K_OP_BR_DISP, address_mode: M68K_AM_BRANCH_DISPLACEMENT, br_disp: -1, br_disp_size: 1}]}, groups: [jump, branch_relative]}}
-        - {asm_text: "rts", id: M68K_INS_RTS, size: 2, details: {m68k: {op_size_type: M68K_SIZE_TYPE_CPU}, groups: [ret]}}
+        - {asm_text: "rts", id: M68K_INS_RTS, size: 2, details: {m68k: {op_size_type: M68K_SIZE_TYPE_CPU}, regs_read: [a7], regs_write: [a7], regs_impl_read: [a7], regs_impl_write: [a7], groups: [ret]}}
   - input:
       bytes: [0x66, 0xff]
       arch: "m68k"
@@ -380,7 +380,7 @@ test_cases:
       address: 0x0
     expected:
       insns:
-        - {asm_text: "bftst $9c.w{d0:32}", id: M68K_INS_BFTST, size: 6, details: {m68k: {op_size_type: M68K_SIZE_TYPE_CPU, operands: [{type: M68K_OP_MEM, address_mode: M68K_AM_ABSOLUTE_DATA_SHORT, mem: {bitfield: 1, width: 0x20, offset: 0x80, address: 0x9c}}]}}}
+        - {asm_text: "bftst $9c.w{d0:32}", id: M68K_INS_BFTST, size: 6, details: {m68k: {op_size_type: M68K_SIZE_TYPE_CPU, operands: [{type: M68K_OP_MEM, address_mode: M68K_AM_ABSOLUTE_DATA_SHORT, mem: {bitfield: 1, width: 0x20, offset: 0x80, address: 0x9c}}]}, regs_read: [d0], regs_impl_read: [d0]}}
 
   # Bug 15d: Bitfield with static offset and width
   - input:
@@ -400,7 +400,7 @@ test_cases:
       address: 0x0
     expected:
       insns:
-        - {asm_text: "bftst $9c.w{d1:d0}", id: M68K_INS_BFTST, size: 6, details: {m68k: {op_size_type: M68K_SIZE_TYPE_CPU, operands: [{type: M68K_OP_MEM, address_mode: M68K_AM_ABSOLUTE_DATA_SHORT, mem: {bitfield: 1, width: 0x80, offset: 0x81, address: 0x9c}}]}}}
+        - {asm_text: "bftst $9c.w{d1:d0}", id: M68K_INS_BFTST, size: 6, details: {m68k: {op_size_type: M68K_SIZE_TYPE_CPU, operands: [{type: M68K_OP_MEM, address_mode: M68K_AM_ABSOLUTE_DATA_SHORT, mem: {bitfield: 1, width: 0x80, offset: 0x81, address: 0x9c}}]}, regs_read: [d1, d0], regs_impl_read: [d1, d0]}}
 
   # P2-7: roxr.b with register count — d1 as shift count register, d3 as dest
   # Encoding 0xe233: roxr.b d1,d3

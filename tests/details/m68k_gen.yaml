@@ -574,7 +574,7 @@ test_cases:
       address: 0x1000
       options: ["CS_OPT_DETAIL", "CS_MODE_BIG_ENDIAN", "CS_MODE_M68K_000"]
     expected:
-      insns: [{"asm_text": "pea.l (a0, d0.w)", "id": "M68K_INS_PEA", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "op_size_cpu": "M68K_CPU_SIZE_LONG", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_AREGI_INDEX_BASE_DISP", "mem": {"base_reg": "a0", "index_reg": "d0"}}]}, "regs_read": ["d0", "a0"], "regs_impl_read": ["d0", "a0"]}}]
+      insns: [{"asm_text": "pea.l (a0, d0.w)", "id": "M68K_INS_PEA", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "op_size_cpu": "M68K_CPU_SIZE_LONG", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_AREGI_INDEX_BASE_DISP", "mem": {"base_reg": "a0", "index_reg": "d0"}}]}, "regs_read": ["d0", "a0", "a7"], "regs_write": ["a7"], "regs_impl_read": ["d0", "a0", "a7"], "regs_impl_write": ["a7"]}}]
   - input:
       name: "m68k:pea:487b:72"
       arch: "m68k"
@@ -582,7 +582,7 @@ test_cases:
       address: 0x1000
       options: ["CS_OPT_DETAIL", "CS_MODE_BIG_ENDIAN", "CS_MODE_M68K_000"]
     expected:
-      insns: [{"asm_text": "pea.l $1002(pc, d0.w)", "id": "M68K_INS_PEA", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "op_size_cpu": "M68K_CPU_SIZE_LONG", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_PCI_INDEX_8_BIT_DISP", "mem": {"base_reg": "pc", "index_reg": "d0", "pc_offset": 2}}]}, "regs_read": ["d0", "pc"], "regs_impl_read": ["d0", "pc"]}}]
+      insns: [{"asm_text": "pea.l $1002(pc, d0.w)", "id": "M68K_INS_PEA", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "op_size_cpu": "M68K_CPU_SIZE_LONG", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_PCI_INDEX_8_BIT_DISP", "mem": {"base_reg": "pc", "index_reg": "d0", "pc_offset": 2}}]}, "regs_read": ["d0", "pc", "a7"], "regs_write": ["a7"], "regs_impl_read": ["d0", "pc", "a7"], "regs_impl_write": ["a7"]}}]
   - input:
       name: "m68k:movem_pd_16:48a0:73"
       arch: "m68k"
@@ -670,7 +670,7 @@ test_cases:
       address: 0x1000
       options: ["CS_OPT_DETAIL", "CS_MODE_BIG_ENDIAN", "CS_MODE_M68K_000"]
     expected:
-      insns: [{"asm_text": "jsr ([a0], d0.w)", "id": "M68K_INS_JSR", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_MEMI_POST_INDEX", "mem": {"base_reg": "a0", "index_reg": "d0"}}]}, "groups": ["jump"], "regs_read": ["d0", "a0"], "regs_impl_read": ["d0", "a0"]}}]
+      insns: [{"asm_text": "jsr ([a0], d0.w)", "id": "M68K_INS_JSR", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_MEMI_POST_INDEX", "mem": {"base_reg": "a0", "index_reg": "d0"}}]}, "groups": ["jump"], "regs_read": ["d0", "a0", "a7"], "regs_write": ["a7"], "regs_impl_read": ["d0", "a0", "a7"], "regs_impl_write": ["a7"]}}]
   - input:
       name: "m68k:jsr:4ebb:84"
       arch: "m68k"
@@ -678,7 +678,7 @@ test_cases:
       address: 0x1000
       options: ["CS_OPT_DETAIL", "CS_MODE_BIG_ENDIAN", "CS_MODE_M68K_000"]
     expected:
-      insns: [{"asm_text": "jsr ([$1002, pc, d0.w])", "id": "M68K_INS_JSR", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_PC_MEMI_PRE_INDEX", "mem": {"base_reg": "pc", "index_reg": "d0", "pc_offset": 2}}]}, "groups": ["jump"], "regs_read": ["d0", "pc"], "regs_impl_read": ["d0", "pc"]}}]
+      insns: [{"asm_text": "jsr ([$1002, pc, d0.w])", "id": "M68K_INS_JSR", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_PC_MEMI_PRE_INDEX", "mem": {"base_reg": "pc", "index_reg": "d0", "pc_offset": 2}}]}, "groups": ["jump"], "regs_read": ["d0", "pc", "a7"], "regs_write": ["a7"], "regs_impl_read": ["d0", "pc", "a7"], "regs_impl_write": ["a7"]}}]
   - input:
       name: "m68k:jmp:4ef0:85"
       arch: "m68k"
@@ -1950,7 +1950,7 @@ test_cases:
       address: 0x1000
       options: ["CS_OPT_DETAIL", "CS_MODE_BIG_ENDIAN", "CS_MODE_M68K_010"]
     expected:
-      insns: [{"asm_text": "pea.l ([a0, d0.w])", "id": "M68K_INS_PEA", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "op_size_cpu": "M68K_CPU_SIZE_LONG", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_MEMI_PRE_INDEX", "mem": {"base_reg": "a0", "index_reg": "d0"}}]}, "regs_read": ["d0", "a0"], "regs_impl_read": ["d0", "a0"]}}]
+      insns: [{"asm_text": "pea.l ([a0, d0.w])", "id": "M68K_INS_PEA", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "op_size_cpu": "M68K_CPU_SIZE_LONG", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_MEMI_PRE_INDEX", "mem": {"base_reg": "a0", "index_reg": "d0"}}]}, "regs_read": ["d0", "a0", "a7"], "regs_write": ["a7"], "regs_impl_read": ["d0", "a0", "a7"], "regs_impl_write": ["a7"]}}]
   - input:
       name: "m68k10:pea:487b:70"
       arch: "m68k"
@@ -1958,7 +1958,7 @@ test_cases:
       address: 0x1000
       options: ["CS_OPT_DETAIL", "CS_MODE_BIG_ENDIAN", "CS_MODE_M68K_010"]
     expected:
-      insns: [{"asm_text": "pea.l $1002(pc, d0.w)", "id": "M68K_INS_PEA", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "op_size_cpu": "M68K_CPU_SIZE_LONG", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_PCI_INDEX_BASE_DISP", "mem": {"base_reg": "pc", "index_reg": "d0", "pc_offset": 2}}]}, "regs_read": ["d0", "pc"], "regs_impl_read": ["d0", "pc"]}}]
+      insns: [{"asm_text": "pea.l $1002(pc, d0.w)", "id": "M68K_INS_PEA", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "op_size_cpu": "M68K_CPU_SIZE_LONG", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_PCI_INDEX_BASE_DISP", "mem": {"base_reg": "pc", "index_reg": "d0", "pc_offset": 2}}]}, "regs_read": ["d0", "pc", "a7"], "regs_write": ["a7"], "regs_impl_read": ["d0", "pc", "a7"], "regs_impl_write": ["a7"]}}]
   - input:
       name: "m68k10:movem_re_16:48a8:71"
       arch: "m68k"
@@ -2054,7 +2054,7 @@ test_cases:
       address: 0x1000
       options: ["CS_OPT_DETAIL", "CS_MODE_BIG_ENDIAN", "CS_MODE_M68K_010"]
     expected:
-      insns: [{"asm_text": "jsr (a0)", "id": "M68K_INS_JSR", "size": 2, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_REGI_ADDR", "mem": {"base_reg": "a0"}}]}, "groups": ["jump"], "regs_read": ["a0"], "regs_impl_read": ["a0"]}}]
+      insns: [{"asm_text": "jsr (a0)", "id": "M68K_INS_JSR", "size": 2, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_REGI_ADDR", "mem": {"base_reg": "a0"}}]}, "groups": ["jump"], "regs_read": ["a0", "a7"], "regs_write": ["a7"], "regs_impl_read": ["a0", "a7"], "regs_impl_write": ["a7"]}}]
   - input:
       name: "m68k10:jsr:4eb8:83"
       arch: "m68k"
@@ -2062,7 +2062,7 @@ test_cases:
       address: 0x1000
       options: ["CS_OPT_DETAIL", "CS_MODE_BIG_ENDIAN", "CS_MODE_M68K_010"]
     expected:
-      insns: [{"asm_text": "jsr $0.w", "id": "M68K_INS_JSR", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_ABSOLUTE_DATA_SHORT"}]}, "groups": ["jump"]}}]
+      insns: [{"asm_text": "jsr $0.w", "id": "M68K_INS_JSR", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_ABSOLUTE_DATA_SHORT"}]}, "groups": ["jump"], "regs_read": ["a7"], "regs_write": ["a7"], "regs_impl_read": ["a7"], "regs_impl_write": ["a7"]}}]
   - input:
       name: "m68k10:jsr:4ebb:84"
       arch: "m68k"
@@ -2070,7 +2070,7 @@ test_cases:
       address: 0x1000
       options: ["CS_OPT_DETAIL", "CS_MODE_BIG_ENDIAN", "CS_MODE_M68K_010"]
     expected:
-      insns: [{"asm_text": "jsr ([$1002, pc], d0.w)", "id": "M68K_INS_JSR", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_PC_MEMI_POST_INDEX", "mem": {"base_reg": "pc", "index_reg": "d0", "pc_offset": 2}}]}, "groups": ["jump"], "regs_read": ["d0", "pc"], "regs_impl_read": ["d0", "pc"]}}]
+      insns: [{"asm_text": "jsr ([$1002, pc], d0.w)", "id": "M68K_INS_JSR", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_PC_MEMI_POST_INDEX", "mem": {"base_reg": "pc", "index_reg": "d0", "pc_offset": 2}}]}, "groups": ["jump"], "regs_read": ["d0", "pc", "a7"], "regs_write": ["a7"], "regs_impl_read": ["d0", "pc", "a7"], "regs_impl_write": ["a7"]}}]
   - input:
       name: "m68k10:jmp:4ef0:85"
       arch: "m68k"
@@ -10166,7 +10166,7 @@ test_cases:
       address: 0x1000
       options: ["CS_OPT_DETAIL", "CS_MODE_BIG_ENDIAN", "CS_MODE_M68K_060"]
     expected:
-      insns: [{"asm_text": "bftst d0{0:32}", "id": "M68K_INS_BFTST", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "operands": [{"type": "M68K_OP_REG", "address_mode": "M68K_AM_REG_DIRECT_DATA", "reg": "d0"}]}, "regs_write": ["d0"], "regs_impl_write": ["d0"]}}]
+      insns: [{"asm_text": "bftst d0{0:32}", "id": "M68K_INS_BFTST", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "operands": [{"type": "M68K_OP_REG", "address_mode": "M68K_AM_REG_DIRECT_DATA", "reg": "d0"}]}, "regs_read": ["d0"], "regs_impl_read": ["d0"]}}]
   - input:
       name: "m68k60:bftst:e8e8:8"
       arch: "m68k"
@@ -15246,7 +15246,7 @@ test_cases:
       address: 0x1000
       options: ["CS_OPT_DETAIL", "CS_MODE_BIG_ENDIAN", "CS_MODE_M68K_CF_ISA_C", "CS_MODE_M68K_CF_USP"]
     expected:
-      insns: [{"asm_text": "pea.l ([a0], d0.w)", "id": "M68K_INS_PEA", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "op_size_cpu": "M68K_CPU_SIZE_LONG", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_MEMI_POST_INDEX", "mem": {"base_reg": "a0", "index_reg": "d0"}}]}, "regs_read": ["d0", "a0"], "regs_impl_read": ["d0", "a0"]}}]
+      insns: [{"asm_text": "pea.l ([a0], d0.w)", "id": "M68K_INS_PEA", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "op_size_cpu": "M68K_CPU_SIZE_LONG", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_MEMI_POST_INDEX", "mem": {"base_reg": "a0", "index_reg": "d0"}}]}, "regs_read": ["d0", "a0", "a7"], "regs_write": ["a7"], "regs_impl_read": ["d0", "a0", "a7"], "regs_impl_write": ["a7"]}}]
   - input:
       name: "m68kcfv1:pea:487b:35"
       arch: "m68k"
@@ -15254,7 +15254,7 @@ test_cases:
       address: 0x1000
       options: ["CS_OPT_DETAIL", "CS_MODE_BIG_ENDIAN", "CS_MODE_M68K_CF_ISA_C", "CS_MODE_M68K_CF_USP"]
     expected:
-      insns: [{"asm_text": "pea.l ([$1002, pc, d0.w])", "id": "M68K_INS_PEA", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "op_size_cpu": "M68K_CPU_SIZE_LONG", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_PC_MEMI_PRE_INDEX", "mem": {"base_reg": "pc", "index_reg": "d0", "pc_offset": 2}}]}, "regs_read": ["d0", "pc"], "regs_impl_read": ["d0", "pc"]}}]
+      insns: [{"asm_text": "pea.l ([$1002, pc, d0.w])", "id": "M68K_INS_PEA", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "op_size_cpu": "M68K_CPU_SIZE_LONG", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_PC_MEMI_PRE_INDEX", "mem": {"base_reg": "pc", "index_reg": "d0", "pc_offset": 2}}]}, "regs_read": ["d0", "pc", "a7"], "regs_write": ["a7"], "regs_impl_read": ["d0", "pc", "a7"], "regs_impl_write": ["a7"]}}]
   - input:
       name: "m68kcfv1:movem_re_16:48b0:36"
       arch: "m68k"
@@ -15350,7 +15350,7 @@ test_cases:
       address: 0x1000
       options: ["CS_OPT_DETAIL", "CS_MODE_BIG_ENDIAN", "CS_MODE_M68K_CF_ISA_C", "CS_MODE_M68K_CF_USP"]
     expected:
-      insns: [{"asm_text": "jsr $0(a0)", "id": "M68K_INS_JSR", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_REGI_ADDR_DISP", "mem": {"base_reg": "a0", "disp_size": 1}}]}, "groups": ["jump"], "regs_read": ["a0"], "regs_impl_read": ["a0"]}}]
+      insns: [{"asm_text": "jsr $0(a0)", "id": "M68K_INS_JSR", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_REGI_ADDR_DISP", "mem": {"base_reg": "a0", "disp_size": 1}}]}, "groups": ["jump"], "regs_read": ["a0", "a7"], "regs_write": ["a7"], "regs_impl_read": ["a0", "a7"], "regs_impl_write": ["a7"]}}]
   - input:
       name: "m68kcfv1:jsr:4eb9:48"
       arch: "m68k"
@@ -15358,7 +15358,7 @@ test_cases:
       address: 0x1000
       options: ["CS_OPT_DETAIL", "CS_MODE_BIG_ENDIAN", "CS_MODE_M68K_CF_ISA_C", "CS_MODE_M68K_CF_USP"]
     expected:
-      insns: [{"asm_text": "jsr $0.l", "id": "M68K_INS_JSR", "size": 6, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_ABSOLUTE_DATA_LONG"}]}, "groups": ["jump"]}}]
+      insns: [{"asm_text": "jsr $0.l", "id": "M68K_INS_JSR", "size": 6, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_ABSOLUTE_DATA_LONG"}]}, "groups": ["jump"], "regs_read": ["a7"], "regs_write": ["a7"], "regs_impl_read": ["a7"], "regs_impl_write": ["a7"]}}]
   - input:
       name: "m68kcfv1:jmp:4ed0:49"
       arch: "m68k"
@@ -16614,7 +16614,7 @@ test_cases:
       address: 0x1000
       options: ["CS_OPT_DETAIL", "CS_MODE_BIG_ENDIAN", "CS_MODE_M68K_CF_ISA_A", "CS_MODE_M68K_CF_DIV"]
     expected:
-      insns: [{"asm_text": "pea.l (a0)", "id": "M68K_INS_PEA", "size": 2, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "op_size_cpu": "M68K_CPU_SIZE_LONG", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_REGI_ADDR", "mem": {"base_reg": "a0"}}]}, "regs_read": ["a0"], "regs_impl_read": ["a0"]}}]
+      insns: [{"asm_text": "pea.l (a0)", "id": "M68K_INS_PEA", "size": 2, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "op_size_cpu": "M68K_CPU_SIZE_LONG", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_REGI_ADDR", "mem": {"base_reg": "a0"}}]}, "regs_read": ["a0", "a7"], "regs_write": ["a7"], "regs_impl_read": ["a0", "a7"], "regs_impl_write": ["a7"]}}]
   - input:
       name: "m68kcfv2:pea:4878:32"
       arch: "m68k"
@@ -16622,7 +16622,7 @@ test_cases:
       address: 0x1000
       options: ["CS_OPT_DETAIL", "CS_MODE_BIG_ENDIAN", "CS_MODE_M68K_CF_ISA_A", "CS_MODE_M68K_CF_DIV"]
     expected:
-      insns: [{"asm_text": "pea.l $0.w", "id": "M68K_INS_PEA", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "op_size_cpu": "M68K_CPU_SIZE_LONG", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_ABSOLUTE_DATA_SHORT"}]}}}]
+      insns: [{"asm_text": "pea.l $0.w", "id": "M68K_INS_PEA", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "op_size_cpu": "M68K_CPU_SIZE_LONG", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_ABSOLUTE_DATA_SHORT"}]}, "regs_read": ["a7"], "regs_write": ["a7"], "regs_impl_read": ["a7"], "regs_impl_write": ["a7"]}}]
   - input:
       name: "m68kcfv2:pea:487b:33"
       arch: "m68k"
@@ -16630,7 +16630,7 @@ test_cases:
       address: 0x1000
       options: ["CS_OPT_DETAIL", "CS_MODE_BIG_ENDIAN", "CS_MODE_M68K_CF_ISA_A", "CS_MODE_M68K_CF_DIV"]
     expected:
-      insns: [{"asm_text": "pea.l ([$1002, pc], d0.w)", "id": "M68K_INS_PEA", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "op_size_cpu": "M68K_CPU_SIZE_LONG", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_PC_MEMI_POST_INDEX", "mem": {"base_reg": "pc", "index_reg": "d0", "pc_offset": 2}}]}, "regs_read": ["d0", "pc"], "regs_impl_read": ["d0", "pc"]}}]
+      insns: [{"asm_text": "pea.l ([$1002, pc], d0.w)", "id": "M68K_INS_PEA", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "op_size_cpu": "M68K_CPU_SIZE_LONG", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_PC_MEMI_POST_INDEX", "mem": {"base_reg": "pc", "index_reg": "d0", "pc_offset": 2}}]}, "regs_read": ["d0", "pc", "a7"], "regs_write": ["a7"], "regs_impl_read": ["d0", "pc", "a7"], "regs_impl_write": ["a7"]}}]
   - input:
       name: "m68kcfv2:movem_re_16:48b0:34"
       arch: "m68k"
@@ -16854,7 +16854,7 @@ test_cases:
       address: 0x1000
       options: ["CS_OPT_DETAIL", "CS_MODE_BIG_ENDIAN", "CS_MODE_M68K_CF_ISA_A", "CS_MODE_M68K_CF_DIV"]
     expected:
-      insns: [{"asm_text": "jsr $0(a0, d0.w)", "id": "M68K_INS_JSR", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_AREGI_INDEX_8_BIT_DISP", "mem": {"base_reg": "a0", "index_reg": "d0"}}]}, "groups": ["jump"], "regs_read": ["d0", "a0"], "regs_impl_read": ["d0", "a0"]}}]
+      insns: [{"asm_text": "jsr $0(a0, d0.w)", "id": "M68K_INS_JSR", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_AREGI_INDEX_8_BIT_DISP", "mem": {"base_reg": "a0", "index_reg": "d0"}}]}, "groups": ["jump"], "regs_read": ["d0", "a0", "a7"], "regs_write": ["a7"], "regs_impl_read": ["d0", "a0", "a7"], "regs_impl_write": ["a7"]}}]
   - input:
       name: "m68kcfv2:jsr:4eba:62"
       arch: "m68k"
@@ -16862,7 +16862,7 @@ test_cases:
       address: 0x1000
       options: ["CS_OPT_DETAIL", "CS_MODE_BIG_ENDIAN", "CS_MODE_M68K_CF_ISA_A", "CS_MODE_M68K_CF_DIV"]
     expected:
-      insns: [{"asm_text": "jsr $1002(pc)", "id": "M68K_INS_JSR", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_PCI_DISP", "mem": {"disp_size": 1, "pc_offset": 2}}]}, "groups": ["jump"], "regs_read": ["pc"], "regs_impl_read": ["pc"]}}]
+      insns: [{"asm_text": "jsr $1002(pc)", "id": "M68K_INS_JSR", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_PCI_DISP", "mem": {"disp_size": 1, "pc_offset": 2}}]}, "groups": ["jump"], "regs_read": ["pc", "a7"], "regs_write": ["a7"], "regs_impl_read": ["pc", "a7"], "regs_impl_write": ["a7"]}}]
   - input:
       name: "m68kcfv2:jmp:4ee8:63"
       arch: "m68k"
@@ -18022,7 +18022,7 @@ test_cases:
       address: 0x1000
       options: ["CS_OPT_DETAIL", "CS_MODE_BIG_ENDIAN", "CS_MODE_M68K_CF_ISA_B", "CS_MODE_M68K_CF_DIV"]
     expected:
-      insns: [{"asm_text": "pea.l $0(a0)", "id": "M68K_INS_PEA", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "op_size_cpu": "M68K_CPU_SIZE_LONG", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_REGI_ADDR_DISP", "mem": {"base_reg": "a0", "disp_size": 1}}]}, "regs_read": ["a0"], "regs_impl_read": ["a0"]}}]
+      insns: [{"asm_text": "pea.l $0(a0)", "id": "M68K_INS_PEA", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "op_size_cpu": "M68K_CPU_SIZE_LONG", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_REGI_ADDR_DISP", "mem": {"base_reg": "a0", "disp_size": 1}}]}, "regs_read": ["a0", "a7"], "regs_write": ["a7"], "regs_impl_read": ["a0", "a7"], "regs_impl_write": ["a7"]}}]
   - input:
       name: "m68kcfv4:pea:4879:34"
       arch: "m68k"
@@ -18030,7 +18030,7 @@ test_cases:
       address: 0x1000
       options: ["CS_OPT_DETAIL", "CS_MODE_BIG_ENDIAN", "CS_MODE_M68K_CF_ISA_B", "CS_MODE_M68K_CF_DIV"]
     expected:
-      insns: [{"asm_text": "pea.l $0.l", "id": "M68K_INS_PEA", "size": 6, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "op_size_cpu": "M68K_CPU_SIZE_LONG", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_ABSOLUTE_DATA_LONG"}]}}}]
+      insns: [{"asm_text": "pea.l $0.l", "id": "M68K_INS_PEA", "size": 6, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "op_size_cpu": "M68K_CPU_SIZE_LONG", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_ABSOLUTE_DATA_LONG"}]}, "regs_read": ["a7"], "regs_write": ["a7"], "regs_impl_read": ["a7"], "regs_impl_write": ["a7"]}}]
   - input:
       name: "m68kcfv4:ext_16:4880:35"
       arch: "m68k"
@@ -18238,7 +18238,7 @@ test_cases:
       address: 0x1000
       options: ["CS_OPT_DETAIL", "CS_MODE_BIG_ENDIAN", "CS_MODE_M68K_CF_ISA_B", "CS_MODE_M68K_CF_DIV"]
     expected:
-      insns: [{"asm_text": "rts", "id": "M68K_INS_RTS", "size": 2, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU"}, "groups": ["ret"]}}]
+      insns: [{"asm_text": "rts", "id": "M68K_INS_RTS", "size": 2, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU"}, "groups": ["ret"], "regs_read": ["a7"], "regs_write": ["a7"], "regs_impl_read": ["a7"], "regs_impl_write": ["a7"]}}]
   - input:
       name: "m68kcfv4:jsr:4eb0:61"
       arch: "m68k"
@@ -18246,7 +18246,7 @@ test_cases:
       address: 0x1000
       options: ["CS_OPT_DETAIL", "CS_MODE_BIG_ENDIAN", "CS_MODE_M68K_CF_ISA_B", "CS_MODE_M68K_CF_DIV"]
     expected:
-      insns: [{"asm_text": "jsr (a0, d0.w)", "id": "M68K_INS_JSR", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_AREGI_INDEX_BASE_DISP", "mem": {"base_reg": "a0", "index_reg": "d0"}}]}, "groups": ["jump"], "regs_read": ["d0", "a0"], "regs_impl_read": ["d0", "a0"]}}]
+      insns: [{"asm_text": "jsr (a0, d0.w)", "id": "M68K_INS_JSR", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_AREGI_INDEX_BASE_DISP", "mem": {"base_reg": "a0", "index_reg": "d0"}}]}, "groups": ["jump"], "regs_read": ["d0", "a0", "a7"], "regs_write": ["a7"], "regs_impl_read": ["d0", "a0", "a7"], "regs_impl_write": ["a7"]}}]
   - input:
       name: "m68kcfv4:jsr:4ebb:62"
       arch: "m68k"
@@ -18254,7 +18254,7 @@ test_cases:
       address: 0x1000
       options: ["CS_OPT_DETAIL", "CS_MODE_BIG_ENDIAN", "CS_MODE_M68K_CF_ISA_B", "CS_MODE_M68K_CF_DIV"]
     expected:
-      insns: [{"asm_text": "jsr $1002(pc, d0.w)", "id": "M68K_INS_JSR", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_PCI_INDEX_8_BIT_DISP", "mem": {"base_reg": "pc", "index_reg": "d0", "pc_offset": 2}}]}, "groups": ["jump"], "regs_read": ["d0", "pc"], "regs_impl_read": ["d0", "pc"]}}]
+      insns: [{"asm_text": "jsr $1002(pc, d0.w)", "id": "M68K_INS_JSR", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_PCI_INDEX_8_BIT_DISP", "mem": {"base_reg": "pc", "index_reg": "d0", "pc_offset": 2}}]}, "groups": ["jump"], "regs_read": ["d0", "pc", "a7"], "regs_write": ["a7"], "regs_impl_read": ["d0", "pc", "a7"], "regs_impl_write": ["a7"]}}]
   - input:
       name: "m68kcfv4:jmp:4ef0:63"
       arch: "m68k"
@@ -18326,7 +18326,7 @@ test_cases:
       address: 0x1000
       options: ["CS_OPT_DETAIL", "CS_MODE_BIG_ENDIAN", "CS_MODE_M68K_CF_ISA_B", "CS_MODE_M68K_CF_DIV"]
     expected:
-      insns: [{"asm_text": "dbra d0, $1002", "id": "M68K_INS_DBRA", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "operands": [{"type": "M68K_OP_REG", "address_mode": "M68K_AM_REG_DIRECT_DATA", "reg": "d0"}, {"type": "M68K_OP_BR_DISP", "address_mode": "M68K_AM_BRANCH_DISPLACEMENT", "br_disp": 0, "br_disp_size": 4}]}, "groups": ["jump", "branch_relative"], "regs_read": ["d0"], "regs_impl_read": ["d0"]}}]
+      insns: [{"asm_text": "dbra d0, $1002", "id": "M68K_INS_DBRA", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "operands": [{"type": "M68K_OP_REG", "address_mode": "M68K_AM_REG_DIRECT_DATA", "reg": "d0"}, {"type": "M68K_OP_BR_DISP", "address_mode": "M68K_AM_BRANCH_DISPLACEMENT", "br_disp": 0, "br_disp_size": 4}]}, "groups": ["jump", "branch_relative"], "regs_read": ["d0"], "regs_write": ["d0"], "regs_impl_read": ["d0"], "regs_impl_write": ["d0"]}}]
   - input:
       name: "m68kcfv4:scc:51f0:72"
       arch: "m68k"
@@ -21838,7 +21838,7 @@ test_cases:
       address: 0x1000
       options: ["CS_OPT_DETAIL", "CS_MODE_BIG_ENDIAN", "CS_MODE_M68K_CF_ISA_C", "CS_MODE_M68K_CF_USP", "CS_MODE_M68K_CF_DIV", "CS_MODE_M68K_CF_EMAC", "CS_MODE_M68K_CF_EMAC_B"]
     expected:
-      insns: [{"asm_text": "pea.l $0(a0, d0.w)", "id": "M68K_INS_PEA", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "op_size_cpu": "M68K_CPU_SIZE_LONG", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_AREGI_INDEX_8_BIT_DISP", "mem": {"base_reg": "a0", "index_reg": "d0"}}]}, "regs_read": ["d0", "a0"], "regs_impl_read": ["d0", "a0"]}}]
+      insns: [{"asm_text": "pea.l $0(a0, d0.w)", "id": "M68K_INS_PEA", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "op_size_cpu": "M68K_CPU_SIZE_LONG", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_AREGI_INDEX_8_BIT_DISP", "mem": {"base_reg": "a0", "index_reg": "d0"}}]}, "regs_read": ["d0", "a0", "a7"], "regs_write": ["a7"], "regs_impl_read": ["d0", "a0", "a7"], "regs_impl_write": ["a7"]}}]
   - input:
       name: "m68kcfv5:pea:487a:33"
       arch: "m68k"
@@ -21846,7 +21846,7 @@ test_cases:
       address: 0x1000
       options: ["CS_OPT_DETAIL", "CS_MODE_BIG_ENDIAN", "CS_MODE_M68K_CF_ISA_C", "CS_MODE_M68K_CF_USP", "CS_MODE_M68K_CF_DIV", "CS_MODE_M68K_CF_EMAC", "CS_MODE_M68K_CF_EMAC_B"]
     expected:
-      insns: [{"asm_text": "pea.l $1002(pc)", "id": "M68K_INS_PEA", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "op_size_cpu": "M68K_CPU_SIZE_LONG", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_PCI_DISP", "mem": {"disp_size": 1, "pc_offset": 2}}]}, "regs_read": ["pc"], "regs_impl_read": ["pc"]}}]
+      insns: [{"asm_text": "pea.l $1002(pc)", "id": "M68K_INS_PEA", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "op_size_cpu": "M68K_CPU_SIZE_LONG", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_PCI_DISP", "mem": {"disp_size": 1, "pc_offset": 2}}]}, "regs_read": ["pc", "a7"], "regs_write": ["a7"], "regs_impl_read": ["pc", "a7"], "regs_impl_write": ["a7"]}}]
   - input:
       name: "m68kcfv5:movem_re_16:4890:34"
       arch: "m68k"
@@ -21950,7 +21950,7 @@ test_cases:
       address: 0x1000
       options: ["CS_OPT_DETAIL", "CS_MODE_BIG_ENDIAN", "CS_MODE_M68K_CF_ISA_C", "CS_MODE_M68K_CF_USP", "CS_MODE_M68K_CF_DIV", "CS_MODE_M68K_CF_EMAC", "CS_MODE_M68K_CF_EMAC_B"]
     expected:
-      insns: [{"asm_text": "jsr ([a0, d0.w])", "id": "M68K_INS_JSR", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_MEMI_PRE_INDEX", "mem": {"base_reg": "a0", "index_reg": "d0"}}]}, "groups": ["jump"], "regs_read": ["d0", "a0"], "regs_impl_read": ["d0", "a0"]}}]
+      insns: [{"asm_text": "jsr ([a0, d0.w])", "id": "M68K_INS_JSR", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_MEMI_PRE_INDEX", "mem": {"base_reg": "a0", "index_reg": "d0"}}]}, "groups": ["jump"], "regs_read": ["d0", "a0", "a7"], "regs_write": ["a7"], "regs_impl_read": ["d0", "a0", "a7"], "regs_impl_write": ["a7"]}}]
   - input:
       name: "m68kcfv5:jsr:4ebb:47"
       arch: "m68k"
@@ -21958,7 +21958,7 @@ test_cases:
       address: 0x1000
       options: ["CS_OPT_DETAIL", "CS_MODE_BIG_ENDIAN", "CS_MODE_M68K_CF_ISA_C", "CS_MODE_M68K_CF_USP", "CS_MODE_M68K_CF_DIV", "CS_MODE_M68K_CF_EMAC", "CS_MODE_M68K_CF_EMAC_B"]
     expected:
-      insns: [{"asm_text": "jsr $1002(pc, d0.w)", "id": "M68K_INS_JSR", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_PCI_INDEX_BASE_DISP", "mem": {"base_reg": "pc", "index_reg": "d0", "pc_offset": 2}}]}, "groups": ["jump"], "regs_read": ["d0", "pc"], "regs_impl_read": ["d0", "pc"]}}]
+      insns: [{"asm_text": "jsr $1002(pc, d0.w)", "id": "M68K_INS_JSR", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "operands": [{"type": "M68K_OP_MEM", "address_mode": "M68K_AM_PCI_INDEX_BASE_DISP", "mem": {"base_reg": "pc", "index_reg": "d0", "pc_offset": 2}}]}, "groups": ["jump"], "regs_read": ["d0", "pc", "a7"], "regs_write": ["a7"], "regs_impl_read": ["d0", "pc", "a7"], "regs_impl_write": ["a7"]}}]
   - input:
       name: "m68kcfv5:jmp:4ef0:48"
       arch: "m68k"
@@ -23414,7 +23414,7 @@ test_cases:
       address: 0x1000
       options: ["CS_OPT_DETAIL", "CS_MODE_BIG_ENDIAN", "CS_MODE_M68K_CPU32"]
     expected:
-      insns: [{"asm_text": "bsr.w $1002", "id": "M68K_INS_BSR", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "op_size_cpu": "M68K_CPU_SIZE_WORD", "operands": [{"type": "M68K_OP_BR_DISP", "address_mode": "M68K_AM_BRANCH_DISPLACEMENT", "br_disp": 0, "br_disp_size": 2}]}, "groups": ["jump", "branch_relative"]}}]
+      insns: [{"asm_text": "bsr.w $1002", "id": "M68K_INS_BSR", "size": 4, "details": {"m68k": {"op_size_type": "M68K_SIZE_TYPE_CPU", "op_size_cpu": "M68K_CPU_SIZE_WORD", "operands": [{"type": "M68K_OP_BR_DISP", "address_mode": "M68K_AM_BRANCH_DISPLACEMENT", "br_disp": 0, "br_disp_size": 2}]}, "groups": ["jump", "branch_relative"], "regs_read": ["a7"], "regs_write": ["a7"], "regs_impl_read": ["a7"], "regs_impl_write": ["a7"]}}]
   - input:
       name: "m68kcpu32:bcc_16:6800:56"
       arch: "m68k"

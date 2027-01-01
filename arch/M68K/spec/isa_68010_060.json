@@ -49,7 +49,7 @@
       "features": { "any": ["M68020_PLUS"], "exclude": ["CPU32"] },
       "size": 0,
       "rules": [
-        { "id": "bftst", "match": { "units": ["1110100011 ea:6", "0000 do_reg:1 offset:5 dw_reg:1 width:5"], "constrain": { "ea": "ea.bf_read" } }, "insn": "M68K_INS_BFTST", "operands": ["W:ea_bf(ea, do_reg, offset, dw_reg, width)"] },
+        { "id": "bftst", "match": { "units": ["1110100011 ea:6", "0000 do_reg:1 offset:5 dw_reg:1 width:5"], "constrain": { "ea": "ea.bf_read" } }, "insn": "M68K_INS_BFTST", "operands": ["R:ea_bf(ea, do_reg, offset, dw_reg, width)"] },
         { "id": "bfextu", "match": { "units": ["1110100111 ea:6", "0 er_hi:3 do_reg:1 offset:5 dw_reg:1 width:5"], "constrain": { "ea": "ea.bf_read" } }, "insn": "M68K_INS_BFEXTU", "operands": ["R:ea_bf(ea, do_reg, offset, dw_reg, width)", "W:dreg(er_hi)"] },
         { "id": "bfchg", "match": { "units": ["1110101011 ea:6", "0000 do_reg:1 offset:5 dw_reg:1 width:5"], "constrain": { "ea": "ea.bf_alterable" } }, "insn": "M68K_INS_BFCHG", "operands": ["W:ea_bf(ea, do_reg, offset, dw_reg, width)"] },
         { "id": "bfexts", "match": { "units": ["1110101111 ea:6", "0 er_hi:3 do_reg:1 offset:5 dw_reg:1 width:5"], "constrain": { "ea": "ea.bf_read" } }, "insn": "M68K_INS_BFEXTS", "operands": ["R:ea_bf(ea, do_reg, offset, dw_reg, width)", "W:dreg(er_hi)"] },

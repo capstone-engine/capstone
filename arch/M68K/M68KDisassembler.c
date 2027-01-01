@@ -825,6 +825,13 @@ static void add_reg_to_rw_list(cs_detail *detail, m68k_reg reg,
 		detail->regs_write[detail->regs_write_count++] = (uint16_t)reg;
 }
 
+static inline void add_bitfield_reg(cs_detail *detail, uint8_t field)
+{
+	if (M68K_BF_IS_REG(field))
+		add_reg_to_rw_list(detail, M68K_REG_D0 + M68K_BF_REG_NUM(field),
+				   M68K_ACC_R);
+}
+
 static void update_am_reg_list(cs_detail *detail, const cs_m68k_op *op,
 			       unsigned int access)
 {
@@ -923,6 +930,8 @@ static inline bool single_reg_access(const cs_m68k_op *op, unsigned int access,
 				     m68k_reg *read, m68k_reg *write)
 {
 	bool direct = op->type == M68K_OP_REG;
+	if (op->mem.bitfield)
+		return false;
 	if (!direct && (op->address_mode < M68K_AM_REGI_ADDR ||
 			op->address_mode > M68K_AM_REGI_ADDR_DISP))
 		return false;
@@ -996,6 +1005,20 @@ static void build_regs_read_write_counts(cs_detail *detail,
 			update_reg_pair(detail, op, access, ctx->inst->Opcode);
 			break;
 		}
+
+		if (op->mem.bitfield) {
+			add_bitfield_reg(detail, op->mem.offset);
+			add_bitfield_reg(detail, op->mem.width);
+		}
+	}
+
+	switch (ctx->inst->Opcode) {
+	case M68K_INS_BSR:
+	case M68K_INS_JSR:
+	case M68K_INS_PEA:
+	case M68K_INS_RTS:
+		add_reg_to_rw_list(detail, M68K_REG_A7, M68K_ACC_RW);
+		break;
 	}
 }
 #endif
