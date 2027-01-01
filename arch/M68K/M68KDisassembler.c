@@ -67,15 +67,9 @@ static inline int make_int_16(uint32_t value)
 static uint8_t reverse_bits_8(uint8_t v)
 {
 	uint32_t x = v;
-	uint32_t r = x;
-	uint32_t s = 7;
-
-	for (x >>= 1; x; x >>= 1) {
-		r <<= 1;
-		r |= x & 1u;
-		s--;
-	}
-	return (uint8_t)(r << s);
+	x = ((x >> 1) & 0x55u) | ((x & 0x55u) << 1);
+	x = ((x >> 2) & 0x33u) | ((x & 0x33u) << 2);
+	return (uint8_t)((x >> 4) | ((x & 0x0fu) << 4));
 }
 
 static uint16_t reverse_bits(uint32_t v)
@@ -90,7 +84,7 @@ static cs_m68k *m68k_init_insn(m68k_disasm_ctx *ctx, int opcode, int count,
 {
 	cs_m68k *ext = ctx->detail;
 
-	MCInst_setOpcode(ctx->inst, opcode);
+	ctx->inst->Opcode = (unsigned)opcode;
 	ext->op_count = (uint8_t)count;
 	ext->op_size.type = M68K_SIZE_TYPE_CPU;
 	ext->op_size.cpu_size = size;
@@ -862,25 +856,35 @@ static void update_am_reg_list(cs_detail *detail, const cs_m68k_op *op,
 	}
 }
 
-static void update_bits_range(cs_detail *detail, m68k_reg reg_start,
-			      uint8_t bits, unsigned int access)
+static void append_reg_bits(uint16_t *regs, uint8_t *count,
+			    unsigned int capacity, uint32_t bits)
 {
-	int i;
+	unsigned int n = *count;
 
-	for (i = 0; i < 8; ++i) {
-		if (bits & (1u << i))
-			add_reg_to_rw_list(detail, reg_start + i, access);
+	/* The addressing mode may already have contributed a register. */
+	for (unsigned int i = 0; i < n; ++i) {
+		unsigned int bit = regs[i] - M68K_REG_D0;
+		if (bit <= M68K_REG_FP7 - M68K_REG_D0)
+			bits &= ~(1u << bit);
 	}
+	while (bits && n < capacity) {
+		regs[n++] =
+			(uint16_t)(M68K_REG_D0 + CountTrailingZeros_32(bits));
+		bits &= bits - 1u;
+	}
+	*count = (uint8_t)n;
 }
 
 static void update_reg_list_regbits(cs_detail *detail, const cs_m68k_op *op,
 				    unsigned int access)
 {
-	uint32_t bits = op->register_bits;
-
-	update_bits_range(detail, M68K_REG_D0, (uint8_t)bits, access);
-	update_bits_range(detail, M68K_REG_A0, (uint8_t)(bits >> 8), access);
-	update_bits_range(detail, M68K_REG_FP0, (uint8_t)(bits >> 16), access);
+	if (access & M68K_ACC_R)
+		append_reg_bits(detail->regs_read, &detail->regs_read_count,
+				ARR_SIZE(detail->regs_read), op->register_bits);
+	if (access & M68K_ACC_W)
+		append_reg_bits(detail->regs_write, &detail->regs_write_count,
+				ARR_SIZE(detail->regs_write),
+				op->register_bits);
 }
 
 static void update_reg_pair(cs_detail *detail, const cs_m68k_op *op,
@@ -907,20 +911,70 @@ static void update_reg_pair(cs_detail *detail, const cs_m68k_op *op,
 	add_reg_to_rw_list(detail, op->reg_pair.reg_1, second);
 }
 
+static inline bool updates_base(m68k_address_mode mode)
+{
+	return mode == M68K_AM_REGI_ADDR_POST_INC ||
+	       mode == M68K_AM_REGI_ADDR_PRE_DEC;
+}
+
+/* Register operands and unindexed An modes contribute at most one register
+ * to each list. Auto-update reads and writes the base for either type. */
+static inline bool single_reg_access(const cs_m68k_op *op, unsigned int access,
+				     m68k_reg *read, m68k_reg *write)
+{
+	bool direct = op->type == M68K_OP_REG;
+	if (!direct && (op->address_mode < M68K_AM_REGI_ADDR ||
+			op->address_mode > M68K_AM_REGI_ADDR_DISP))
+		return false;
+
+	m68k_reg reg = direct ? op->reg : op->mem.base_reg;
+	if (updates_base(op->address_mode))
+		access = M68K_ACC_RW;
+	else if (!direct)
+		access = M68K_ACC_R;
+	*read = access & M68K_ACC_R ? reg : M68K_REG_INVALID;
+	*write = access & M68K_ACC_W ? reg : M68K_REG_INVALID;
+	return true;
+}
+
+static inline uint8_t store_reg_pair(uint16_t *regs, m68k_reg first,
+				     m68k_reg second)
+{
+	/* If the first operand is absent from this list, the second takes
+	 * slot zero. Leave duplicate and unused slots clear. */
+	unsigned int count = first != M68K_REG_INVALID;
+	regs[0] = (uint16_t)first;
+	regs[count] = first != second ? (uint16_t)second : M68K_REG_INVALID;
+	return (uint8_t)(count +
+			 (second != M68K_REG_INVALID && second != first));
+}
+
 static void build_regs_read_write_counts(cs_detail *detail,
 					 const m68k_disasm_ctx *ctx)
 {
-	int i;
+	const cs_m68k_op *ops = ctx->detail->operands;
+	unsigned int accesses = ctx->op_access;
+	unsigned int first = accesses & 3u;
+	unsigned int second = (accesses >> 2) & 3u;
+	m68k_reg r0, w0, r1, w1;
+	if (ctx->detail->op_count == 2 && first && second &&
+	    single_reg_access(&ops[0], first, &r0, &w0) &&
+	    single_reg_access(&ops[1], second, &r1, &w1)) {
+		detail->regs_read_count =
+			store_reg_pair(detail->regs_read, r0, r1);
+		detail->regs_write_count =
+			store_reg_pair(detail->regs_write, w0, w1);
+		return;
+	}
 
-	for (i = 0; i < ctx->detail->op_count; ++i) {
-		const cs_m68k_op *op = &ctx->detail->operands[i];
-		unsigned int access = (ctx->op_access >> (i * 2)) & 3u;
+	for (int i = 0; i < ctx->detail->op_count; ++i) {
+		const cs_m68k_op *op = &ops[i];
+		unsigned int access = (accesses >> (i * 2)) & 3u;
 
 		if (!access)
 			continue;
 
-		if (op->address_mode == M68K_AM_REGI_ADDR_POST_INC ||
-		    op->address_mode == M68K_AM_REGI_ADDR_PRE_DEC) {
+		if (updates_base(op->address_mode)) {
 			m68k_reg base = op->type == M68K_OP_REG ?
 						op->reg :
 						op->mem.base_reg;
@@ -950,15 +1004,23 @@ static void build_regs_read_write_counts(cs_detail *detail,
 /* ================================= API ================================== */
 /* ======================================================================== */
 
+/* Operand-sized clears let the compiler inline stores even for the full
+ * cs_detail prefix. The final partial block includes any trailing padding. */
+static inline void clear_detail(void *dst, size_t len)
+{
+	uint8_t *p = dst;
+	while (len >= sizeof(cs_m68k_op)) {
+		memset(p, 0, sizeof(cs_m68k_op));
+		p += sizeof(cs_m68k_op);
+		len -= sizeof(cs_m68k_op);
+	}
+	memset(p, 0, len);
+}
+
 bool M68K_getInstruction(csh ud, const uint8_t *code, size_t code_len,
 			 MCInst *instr, uint16_t *size, uint64_t address,
 			 void *inst_info)
 {
-	m68k_disasm_ctx ctx;
-	m68k_feature_mask features;
-	cs_struct *handle = instr->csh;
-	cs_detail *detail = instr->flat_insn ? instr->flat_insn->detail : NULL;
-	cs_m68k *ext = detail ? &detail->m68k : (cs_m68k *)handle->printer_info;
 	(void)ud;
 	(void)inst_info;
 
@@ -967,25 +1029,26 @@ bool M68K_getInstruction(csh ud, const uint8_t *code, size_t code_len,
 		return false;
 	}
 
+	cs_struct *handle = instr->csh;
+	cs_detail *detail = instr->flat_insn ? instr->flat_insn->detail : NULL;
+	cs_m68k *ext = detail ? &detail->m68k : (cs_m68k *)handle->printer_info;
+	m68k_disasm_ctx ctx = {
+		.stream = { .code = code,
+			    .code_len = code_len,
+			    .big_endian = M68K_STREAM_BIG_ENDIAN != 0 },
+		.inst = instr,
+		.detail = ext,
+		.features = handle->mode & CS_MODE_M68K_FEATURE_MASK,
+	};
+
 	if (detail)
-		memset(detail, 0, offsetof(cs_detail, m68k) + sizeof(cs_m68k));
+		clear_detail(detail, offsetof(cs_detail, m68k) + sizeof(*ext));
 	else
-		memset(ext, 0, sizeof(*ext));
+		clear_detail(ext, sizeof(*ext));
 	ext->op_size.type = M68K_SIZE_TYPE_CPU;
 
-	features =
-		(m68k_feature_mask)(handle->mode & CS_MODE_M68K_FEATURE_MASK);
-	if (!features)
-		features = CS_MODE_M68K_000;
-
-	memset(&ctx, 0, sizeof(ctx));
-	ctx.stream.code = code;
-	ctx.stream.code_len = code_len;
-	ctx.stream.pos = 0;
-	ctx.stream.big_endian = M68K_STREAM_BIG_ENDIAN != 0;
-	ctx.inst = instr;
-	ctx.detail = ext;
-	ctx.features = features;
+	if (!ctx.features)
+		ctx.features = CS_MODE_M68K_000;
 
 	instr->address = address;
 	instr->flags = 0;

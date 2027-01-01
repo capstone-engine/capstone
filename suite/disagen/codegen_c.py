@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections import Counter
 from dataclasses import dataclass
 
 from .pattern import (
@@ -13,6 +14,7 @@ from .pattern import (
     field_extract_key,
 )
 from .spec import ArchSpec, RuleSpec
+from .tree import CHAIN_BIT, INDEX_MASK, NODE_BIT
 from .verify import VerifiedSpec, is_foldable_single_val
 
 
@@ -341,13 +343,68 @@ def _render_arg_c(arg_key: tuple, size_expr: str) -> str:
     raise ValueError(f"Unknown arg key: {arg_key}")
 
 
+def _init_insn_c(target: dict, opcode: str) -> str:
+    return (
+        f"\t\t{target['detail_type']} *ext = {target['init_fn']}(ctx, {opcode}, "
+        "desc->op_count, desc->op_size);"
+    )
+
+
+def _operand_call_c(target: dict, index: int, call: tuple) -> str:
+    decoder, args = call
+    params = ["ctx", _op_ptr_expr(target, index)]
+    params.extend(_render_arg_c(arg, "desc->op_size") for arg in args)
+    return f"{decoder}({', '.join(params)})"
+
+
+def _emit_shared_operands(
+    lines: list[str],
+    target: dict,
+    root_refs: list[int],
+    descs: list[dict],
+    shape_samples: list[tuple[tuple, RuleSpec]],
+) -> set[int]:
+    # Use first-word coverage as a static frequency estimate. Keep rare
+    # shapes in the switch rather than adding tests to every instruction.
+    hits = Counter(descs[r]["shape_id"] for r in root_refs if 0 < r <= INDEX_MASK)
+    groups: dict[tuple, list[tuple[int, tuple]]] = {}
+    for sid, count in hits.most_common():
+        if count * len(shape_samples) < len(root_refs):
+            break
+        if not sid:
+            continue
+        key, _ = shape_samples[sid - 1]
+        if key[0] == "fallback":
+            continue
+        _, tail, ext, insn, (_, ops), post = key
+        if tail or ext or insn != ("fixed",) or post or len(ops) != 2:
+            continue
+        groups.setdefault(ops[0], []).append((sid, ops[1]))
+
+    emitted: set[int] = set()
+    for first, choices in groups.items():
+        if len(choices) < 2:
+            continue
+        ids = sorted(sid for sid, _ in choices)
+        emitted.update(ids)
+        condition = " || ".join(f"desc->shape_id == {sid}u" for sid in ids)
+        lines.append(f"\tif ({condition}) {{")
+        lines.append(_init_insn_c(target, "desc->insn_id"))
+        lines.append(f"\t\tif (!{_operand_call_c(target, 0, first)})")
+        lines.append("\t\t\treturn false;")
+        for sid, second in choices[:-1]:
+            lines.append(f"\t\tif (desc->shape_id == {sid}u)")
+            lines.append(f"\t\t\treturn {_operand_call_c(target, 1, second)};")
+        lines.append(f"\t\treturn {_operand_call_c(target, 1, choices[-1][1])};")
+        lines.append("\t}")
+    return emitted
+
+
 def _emit_shape_case(
     shape_id: int, shape_key: tuple, sample_rule: RuleSpec, spec: ArchSpec
 ) -> list[str]:
     t = spec.target
-    init_fn = t["init_fn"]
     rej_fn = t["reject_invalid_fn"]
-    detail_type = t["detail_type"]
 
     lines: list[str] = [f"\tcase {shape_id}u: {{ /* e.g. {sample_rule.rule_id} */"]
     if shape_key[0] == "fallback":
@@ -393,14 +450,8 @@ def _emit_shape_case(
         idx_expr = _render_arg_c(("field", insn_k[1]), size_var)
         opcode_expr = f"(uint16_t)(desc->insn_id + {idx_expr})"
 
-    lines.append(
-        f"\t\t{detail_type} *ext = {init_fn}(ctx, {opcode_expr}, desc->op_count, {size_var});"
-    )
-    op_ks = body_k[1]
-    op_exprs = [
-        f"{dname}({', '.join(['ctx', _op_ptr_expr(t, idx)] + [_render_arg_c(ak, size_var) for ak in oc_args_k])})"
-        for idx, (dname, oc_args_k) in enumerate(op_ks)
-    ]
+    lines.append(_init_insn_c(t, opcode_expr))
+    op_exprs = [_operand_call_c(t, idx, op) for idx, op in enumerate(body_k[1])]
     if not op_exprs:
         if post_k is None:
             lines.append("\t\t(void)ext;")
@@ -698,9 +749,12 @@ def emit_disassembler_inc(spec: ArchSpec, verified: VerifiedSpec) -> tuple[str, 
         lines.append("};")
         lines.append("")
 
-    lines.append(f"#define {prefix}_REF_NODE_BIT 0x4000u")
-    lines.append(f"#define {prefix}_REF_CHAIN_BIT 0x8000u")
-    lines.append(f"#define {prefix}_REF_INDEX_MASK 0x3fffu")
+    lines.append(f"#define {prefix}_REF_NODE_BIT 0x{NODE_BIT:x}u")
+    lines.append(f"#define {prefix}_REF_CHAIN_BIT 0x{CHAIN_BIT:x}u")
+    lines.append(f"#define {prefix}_REF_INDEX_MASK 0x{INDEX_MASK:x}u")
+    tag_roots = unit_bits <= 16 and has_feat_gates and not has_inv_fallback
+    if tag_roots:
+        lines.append(f"#define {prefix}_REF_CHECK 0x{NODE_BIT | CHAIN_BIT:x}u")
     lines.append("")
 
     if has_feat_gates:
@@ -856,6 +910,15 @@ def emit_disassembler_inc(spec: ArchSpec, verified: VerifiedSpec) -> tuple[str, 
         lines.append("};")
         lines.append("")
 
+    # Only root tables use the fourth tag. A single descriptor has already
+    # matched its first unit and may need just a feature or tail check.
+    def root_entry(ref: int) -> int:
+        if tag_roots and 0 < ref <= INDEX_MASK:
+            d = descs[ref]
+            if d["tail_count"] or d["feat_id"]:
+                return ref | NODE_BIT | CHAIN_BIT
+        return ref
+
     root_split_bits = int(enc.get("root_split_bits", 0))
     use_paged = unit_bits == 16 and root_split_bits > 0
     if unit_bits == 32:
@@ -883,7 +946,9 @@ def emit_disassembler_inc(spec: ArchSpec, verified: VerifiedSpec) -> tuple[str, 
             lines.append(f"\t{{ /* page {pid} */")
             for i in range(0, len(page), 16):
                 lines.append(
-                    "\t\t" + ", ".join(f"0x{x:04x}" for x in page[i : i + 16]) + ","
+                    "\t\t"
+                    + ", ".join(f"0x{root_entry(x):04x}" for x in page[i : i + 16])
+                    + ","
                 )
             lines.append("\t},")
         lines.append("};")
@@ -894,7 +959,9 @@ def emit_disassembler_inc(spec: ArchSpec, verified: VerifiedSpec) -> tuple[str, 
         for i in range(0, len(verified.root_refs), 12):
             lines.append(
                 "\t"
-                + ", ".join(f"0x{x:04x}" for x in verified.root_refs[i : i + 12])
+                + ", ".join(
+                    f"0x{root_entry(x):04x}" for x in verified.root_refs[i : i + 12]
+                )
                 + ","
             )
         lines.append("};")
@@ -908,9 +975,11 @@ def emit_disassembler_inc(spec: ArchSpec, verified: VerifiedSpec) -> tuple[str, 
     )
     lines.append("{")
     lines.append("\t(void)u0;")
+    shared = _emit_shared_operands(lines, t, verified.root_refs, descs, shape_samples)
     lines.append("\tswitch (desc->shape_id) {")
     for idx, (skey, sample_rule) in enumerate(shape_samples, start=1):
-        lines.extend(_emit_shape_case(idx, skey, sample_rule, spec))
+        if idx not in shared:
+            lines.extend(_emit_shape_case(idx, skey, sample_rule, spec))
     lines.append("\tdefault:")
     lines.append("\t\treturn false;")
     lines.append("\t}")
@@ -1150,7 +1219,16 @@ def emit_disassembler_inc(spec: ArchSpec, verified: VerifiedSpec) -> tuple[str, 
     root_args = ""
     if has_inv_fallback:
         root_args = ", &emit_fallback, " + ("false" if unit_bits == 32 else "true")
-    lines.append(f"\tid = {cp}_dispatch_ref(ctx, {ref}{root_args});")
+    if not tag_roots:
+        lines.append(f"\tid = {cp}_dispatch_ref(ctx, {ref}{root_args});")
+    else:
+        lines.append(f"\tuint16_t ref = {ref};")
+        lines.append("\tid = ref;")
+        lines.append(f"\tif (ref > {prefix}_REF_INDEX_MASK) {{")
+        lines.append(f"\t\tif (ref >= {prefix}_REF_CHECK)")
+        lines.append(f"\t\t\tref &= {prefix}_REF_INDEX_MASK;")
+        lines.append(f"\t\tid = {cp}_dispatch_ref(ctx, ref{root_args});")
+        lines.append("\t}")
     lines.append("\tif (id > 0) {")
     lines.append(f"\t\tconst {cp}_insn_desc *desc = &g_{cp}_descs[id];")
     if has_groups:
@@ -1213,17 +1291,32 @@ def _emit_operand_type_impl(ot: OperandTypeSpec, spec: ArchSpec) -> list[str]:
         return f"return {case.call_fn}({', '.join(cargs)});"
 
     if ot.bits <= 6:
-        lines.append("\tswitch (val) {")
+        # Peel contiguous ranges starting at zero. This avoids an indirect
+        # branch for each register bank while keeping sparse values in a switch.
+        start = 0
+        in_switch = False
         for case in ot.cases:
             vals = sorted(case.values)
+            if not in_switch:
+                end = start + len(vals)
+                if len(vals) > 1 and vals[0] == start and vals[-1] == end - 1:
+                    lines.append(f"\tif (val < 0x{end:x}u) /* {case.name} */")
+                    lines.append(f"\t\t{render_case_return(case)}")
+                    start = end
+                    continue
+                lines.append("\tswitch (val) {")
+                in_switch = True
             for i in range(0, len(vals), 4):
                 chunk = " ".join(f"case 0x{v:02x}u:" for v in vals[i : i + 4])
                 suffix = f" /* {case.name} */" if i == 0 else ""
                 lines.append(f"\t{chunk}{suffix}")
             lines.append(f"\t\t{render_case_return(case)}")
-        lines.append("\tdefault:")
-        lines.append("\t\treturn false;")
-        lines.append("\t}")
+        if in_switch:
+            lines.append("\tdefault:")
+            lines.append("\t\treturn false;")
+            lines.append("\t}")
+        else:
+            lines.append("\treturn false;")
     else:
         for case in ot.cases:
             if case.unit.mask == 0:

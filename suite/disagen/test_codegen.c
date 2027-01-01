@@ -37,7 +37,26 @@ int main(void)
 	CHECK(detail.m68k.operands[1].imm == 0x10000);
 	CHECK(DECODE("\x70\x01", M68K_INS_NOP, 2));
 	CHECK(detail.m68k.operands[0].imm == 1);
+	CHECK(DECODE("\xff\xfe", M68K_INS_INVALID, 0));
 	CHECK(DECODE("\xff\xff", M68K_INS_INVALID, 0));
+
+	CHECK(DECODE("\xf5\x07", M68K_INS_NOP, 2));
+	CHECK(detail.m68k.operands[0].reg == M68K_REG_D7);
+	CHECK(DECODE("\xf5\x08", M68K_INS_NOP, 2));
+	CHECK(detail.m68k.operands[0].reg == M68K_REG_A0);
+	CHECK(DECODE("\xf5\x3c", M68K_INS_INVALID, 0));
+	CHECK(DECODE("\xf5\x3c\x12\x34", M68K_INS_NOP, 4));
+	CHECK(detail.m68k.operands[0].imm == 0x1234);
+
+	CHECK(DECODE("\x10\x3c\x12\x34", M68K_INS_ADD, 4));
+	CHECK(detail.m68k.operands[0].imm == 0x1234 &&
+	      detail.m68k.operands[1].reg == M68K_REG_D2);
+	CHECK(DECODE("\x8e\x3c\x12\x34\x56\x78", M68K_INS_MOVE, 6));
+	CHECK(detail.m68k.operands[0].imm == 0x1234 &&
+	      detail.m68k.operands[1].mem.address == 0x5678);
+	CHECK(DECODE("\x8e\x3c\x12\x34", M68K_INS_INVALID, 0));
+	CHECK(DECODE("\x8e\x30\x01\x00\x56\x78", M68K_INS_INVALID, 0));
+	CHECK(detail.m68k.operands[1].type == M68K_OP_INVALID);
 
 	CHECK(DECODE("\xf2\x00\x20\x00\x00\x01", M68K_INS_NOP, 6));
 	CHECK(DECODE("\xf2\x00\x20\x00\x00\x02", M68K_INS_BRA, 6));

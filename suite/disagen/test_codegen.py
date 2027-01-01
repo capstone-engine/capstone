@@ -178,6 +178,19 @@ class CodegenTests(unittest.TestCase):
             rule("named_size", "01110000 size:8", operands=[immediate("size")]),
             rule("ea_ref", "1111010100 ea:6", operands=["R:ea.any(ea, 2)"]),
             rule(
+                "ea_reg",
+                "00 r:3 ..... ea:6",
+                insn="M68K_INS_ADD",
+                operands=["R:ea.any(ea, 2)", "W:dreg(r)"],
+            ),
+            rule(
+                "ea_ea",
+                "10 .. dst:6 ea:6",
+                insn="M68K_INS_MOVE",
+                operands=["R:ea.any(ea, 2)", "W:ea.alterable(dst, 2)"],
+            ),
+            rule("gated", "1111111111111110", features={"any": ["040"]}),
+            rule(
                 "hard",
                 "1111010000000000",
                 "0010010000000000",
