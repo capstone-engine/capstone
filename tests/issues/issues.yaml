@@ -9133,3 +9133,20 @@ test_cases:
             disp: 0x100
             enc_disp_offset: 7
             enc_disp_size: 4
+  -
+    input:
+      name: "issue 3260: AArch64 AUTIASPPCi label offset"
+      bytes: [ 0x5f, 0x00, 0x80, 0xf3, 0x7f, 0x00, 0xa0, 0xf3, 0x9f, 0x00, 0x00, 0x55, 0xbf, 0x00, 0x20, 0x55 ]
+      arch: "CS_ARCH_AARCH64"
+      options: [ CS_MODE_ARM ]
+      address: 0x1000
+    expected:
+      insns:
+      -
+        asm_text: "autiasppc 0xff8"
+      -
+        asm_text: "autibsppc 0xff8"
+      -
+        asm_text: "retaasppc 0xff8"
+      -
+        asm_text: "retabsppc 0xff8"
