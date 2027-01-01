@@ -60,10 +60,19 @@ int main(void)
 
 	CHECK(DECODE("\xf2\x00\x20\x00\x00\x01", M68K_INS_NOP, 6));
 	CHECK(DECODE("\xf2\x00\x20\x00\x00\x02", M68K_INS_BRA, 6));
+#ifdef CAPSTONE_DIET
+	CHECK(detail.groups_count == 0);
+#else
 	CHECK(detail.groups_count == 2 && detail.groups[0] == M68K_GRP_JUMP &&
 	      detail.groups[1] == M68K_GRP_BRANCH_RELATIVE);
+#endif
 	CHECK(DECODE("\xf2\x00\x20\x00\x4e\x71", M68K_INS_RTS, 4));
+#ifdef CAPSTONE_DIET
+	CHECK(detail.groups_count == 0);
+	CHECK(detail.regs_read_count == 0 && detail.regs_write_count == 0);
+#else
 	CHECK(detail.groups_count == 1 && detail.groups[0] == M68K_GRP_JUMP);
+#endif
 	CHECK(DECODE("\xf2\x00\x20\x00", M68K_INS_RTS, 4));
 	CHECK(DECODE("\xf4\x00\x24\x00\x4e\x71", M68K_INS_INVALID, 0));
 	CHECK(DECODE("\xf4\x01\x01\x01", M68K_INS_INVALID, 0));

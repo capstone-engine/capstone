@@ -1052,6 +1052,7 @@ def emit_disassembler_inc(spec: ArchSpec, verified: VerifiedSpec) -> tuple[str, 
     lines.extend(_emit_pred_fn(pred_pool, spec))
 
     if has_groups:
+        lines.append("#ifndef CAPSTONE_DIET")
         lines.append(
             f"static inline void {cp}_apply_groups(cs_detail *detail, uint8_t group_bits)"
         )
@@ -1063,6 +1064,7 @@ def emit_disassembler_inc(spec: ArchSpec, verified: VerifiedSpec) -> tuple[str, 
                 f"\t\tdetail->groups[detail->groups_count++] = (uint8_t){genum};"
             )
         lines.append("}")
+        lines.append("#endif")
         lines.append("")
 
     # Unified descriptor evaluator:
@@ -1231,8 +1233,6 @@ def emit_disassembler_inc(spec: ArchSpec, verified: VerifiedSpec) -> tuple[str, 
         lines.append("\t}")
     lines.append("\tif (id > 0) {")
     lines.append(f"\t\tconst {cp}_insn_desc *desc = &g_{cp}_descs[id];")
-    if has_groups:
-        lines.append("\t\tuint8_t groups = desc->groups;")
     lines.append(f"\t\tu0 = bs_read_u{unit_bits}(&ctx->stream);")
     lines.append("\t\tctx->op_access = desc->op_access;")
     if has_print_fmts:
@@ -1241,11 +1241,14 @@ def emit_disassembler_inc(spec: ArchSpec, verified: VerifiedSpec) -> tuple[str, 
     lines.append("\t\t    ctx->stream.pos > ctx->stream.code_len)")
     lines.append(f"\t\t\t{rej_fn}(ctx);")
     if has_groups:
+        lines.append("#ifndef CAPSTONE_DIET")
+        lines.append("\t\tuint8_t groups = desc->groups;")
         lines.append(
             "\t\tif (groups && ctx->inst->Opcode != 0 && ctx->inst->flat_insn &&"
         )
         lines.append("\t\t    ctx->inst->flat_insn->detail)")
         lines.append(f"\t\t\t{cp}_apply_groups(ctx->inst->flat_insn->detail, groups);")
+        lines.append("#endif")
     if has_inv_fallback and fb_fn:
         lines.append("\t} else if (id == -2 || (id == 0 && emit_fallback)) {")
         lines.append(f"\t\tu0 = bs_read_u{unit_bits}(&ctx->stream);")

@@ -3398,6 +3398,7 @@ static inline bool m68k_fcheck_range_matches(const m68k_disasm_ctx *ctx, uint16_
 	return true;
 }
 
+#ifndef CAPSTONE_DIET
 static inline void m68k_apply_groups(cs_detail *detail, uint8_t group_bits)
 {
 	if (group_bits & M68K_GRP_BIT_RET)
@@ -3409,6 +3410,7 @@ static inline void m68k_apply_groups(cs_detail *detail, uint8_t group_bits)
 	if (group_bits & M68K_GRP_BIT_BRANCH_RELATIVE)
 		detail->groups[detail->groups_count++] = (uint8_t)M68K_GRP_BRANCH_RELATIVE;
 }
+#endif
 
 static inline int m68k_eval_desc(const m68k_disasm_ctx *ctx, const m68k_insn_desc *desc)
 {
@@ -3485,16 +3487,18 @@ static void m68k_gen_disassemble(m68k_disasm_ctx *ctx)
 	}
 	if (id > 0) {
 		const m68k_insn_desc *desc = &g_m68k_descs[id];
-		uint8_t groups = desc->groups;
 		u0 = bs_read_u16(&ctx->stream);
 		ctx->op_access = desc->op_access;
 		ctx->inst->flags = desc->print_fmt;
 		if (!m68k_exec_shape(ctx, desc, u0) ||
 		    ctx->stream.pos > ctx->stream.code_len)
 			m68k_reject_invalid(ctx);
+#ifndef CAPSTONE_DIET
+		uint8_t groups = desc->groups;
 		if (groups && ctx->inst->Opcode != 0 && ctx->inst->flat_insn &&
 		    ctx->inst->flat_insn->detail)
 			m68k_apply_groups(ctx->inst->flat_insn->detail, groups);
+#endif
 	}
 }
 

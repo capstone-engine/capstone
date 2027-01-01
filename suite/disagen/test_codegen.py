@@ -258,24 +258,23 @@ class CodegenTests(unittest.TestCase):
                 "-I",
                 module,
             ]
-            subprocess.run(
-                [*compiler, "-fsyntax-only", "M68KInstPrinter.c"], cwd=work, check=True
-            )
             exe = work / "decode.exe"
-            subprocess.run(
-                [
-                    *compiler,
-                    "M68KDisassembler.c",
-                    ROOT / "MCInst.c",
-                    ROOT / "MCInstrDesc.c",
-                    Path(__file__).with_suffix(".c").resolve(),
-                    "-o",
-                    exe,
-                ],
-                cwd=work,
-                check=True,
-            )
-            subprocess.run([exe], cwd=work, check=True)
+            sources = [
+                "M68KDisassembler.c",
+                ROOT / "MCInst.c",
+                ROOT / "MCInstrDesc.c",
+                Path(__file__).with_suffix(".c").resolve(),
+            ]
+            for diet in (False, True):
+                with self.subTest(diet=diet):
+                    flags = [*compiler, "-DCAPSTONE_DIET"] if diet else compiler
+                    subprocess.run(
+                        [*flags, "-fsyntax-only", "M68KInstPrinter.c"],
+                        cwd=work,
+                        check=True,
+                    )
+                    subprocess.run([*flags, *sources, "-o", exe], cwd=work, check=True)
+                    subprocess.run([exe], cwd=work, check=True)
 
     def test_emit_print_tables_enum_names_and_print_ops(self):
         spec = load_spec(
