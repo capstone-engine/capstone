@@ -1,0 +1,181 @@
+{
+  "instructions": [
+    { "id": "bcc_32", "match": "0110 cc:4 11111111", "features": { "any": ["M68020_PLUS", "CF_ISA_B", "CF_ISA_C"] }, "insn": { "table": "branch_cc", "index": "cc" }, "size": 4, "groups": ["JUMP", "BRANCH_RELATIVE"], "operands": ["W:br32"] },
+    { "id": "bra_32", "match": "0110000011111111", "features": { "any": ["M68020_PLUS", "CF_ISA_B", "CF_ISA_C"] }, "insn": "M68K_INS_BRA", "size": 4, "groups": ["JUMP", "BRANCH_RELATIVE"], "operands": ["W:br32"] },
+    { "id": "bsr_32", "match": "0110000111111111", "features": { "any": ["M68020_PLUS", "CF_ISA_B", "CF_ISA_C"] }, "insn": "M68K_INS_BSR", "size": 4, "groups": ["JUMP", "BRANCH_RELATIVE"], "operands": ["W:br32"] },
+    { "id": "bkpt", "match": "0100100001001 u3:3", "features": { "any": ["M68010_PLUS"] }, "insn": "M68K_INS_BKPT", "size": 0, "groups": ["JUMP"], "operands": ["W:imm(u3)"] },
+    { "id": "callm", "match": { "units": ["0000011011 ea:6", "00000000 argc:8"], "tail_mode": "HARD" }, "features": { "any": ["020"] }, "insn": "M68K_INS_CALLM", "size": 0, "operands": ["R:imm(argc)", "R:ea.control(ea, size)"] },
+    { "id": "chk_32", "match": "0100 r_hi:3 100 ea:6", "features": { "any": ["M68020_PLUS"], "exclude": ["CPU32"] }, "insn": "M68K_INS_CHK", "size": 4, "operands": ["R:ea.data(ea, size)", "R:dreg(r_hi)"] },
+    { "id": "extb_32", "match": "0100100111000 r_lo:3", "features": { "any": ["M68020_PLUS", "CF_ISA_A"] }, "insn": "M68K_INS_EXTB", "size": 4, "operands": ["RW:dreg(r_lo)"] },
+    { "id": "link_32", "match": "0100100000001 r_lo:3", "features": { "any": ["M68020_PLUS"] }, "insn": "M68K_INS_LINK", "size": 4, "operands": ["RW:areg_raw(r_lo)", "R:simm32"] },
+    { "id": "move_fr_ccr", "match": "0100001011 ea:6", "features": { "any": ["M68010_PLUS"] }, "insn": "M68K_INS_MOVE", "size": 2, "operands": ["R:reg(M68K_REG_CCR)", "W:ea.data_alterable(ea, 1)"] },
+    { "id": "move_fr_ccr_cf", "match": "0100001011000 r_lo:3", "features": { "any": ["CF_ISA_A"] }, "insn": "M68K_INS_MOVE", "size": 2, "operands": ["R:reg(M68K_REG_CCR)", "W:dreg(r_lo)"] },
+    { "id": "movec_cr_r", "match": "0100111001111010", "ext": ["da_hi:4 creg:12"], "features": { "any": ["M68010_PLUS", "CF_ISA_A"] }, "insn": "M68K_INS_MOVEC", "size": 0, "operands": ["R:ctrl_reg(creg)", "W:da_reg(da_hi)"] },
+    { "id": "movec_r_cr", "match": "0100111001111011", "ext": ["da_hi:4 creg:12"], "features": { "any": ["M68010_PLUS", "CF_ISA_A"] }, "insn": "M68K_INS_MOVEC", "size": 0, "operands": ["R:da_reg(da_hi)", "W:ctrl_reg(creg)"] },
+    { "id": "move16_pi_pi", "match": { "units": ["1111011000100 r_lo:3", "1 er_hi:3 000000000000"], "tail_mode": "HARD" }, "features": { "any": ["M68040_PLUS"] }, "insn": "M68K_INS_MOVE16", "size": 0, "operands": ["R:mem_areg_pi(r_lo)", "W:mem_areg_pi(er_hi)"] },
+    { "id": "move16_pi_al", "match": "1111011000000 r_lo:3", "features": { "any": ["M68040_PLUS"] }, "insn": "M68K_INS_MOVE16", "size": 0, "operands": ["R:mem_areg_pi(r_lo)", "W:mem_abs_l"] },
+    { "id": "move16_al_pi", "match": "1111011000001 r_lo:3", "features": { "any": ["M68040_PLUS"] }, "insn": "M68K_INS_MOVE16", "size": 0, "operands": ["R:mem_abs_l", "W:mem_areg_pi(r_lo)"] },
+    { "id": "move16_ai_al", "match": "1111011000010 r_lo:3", "features": { "any": ["M68040_PLUS"] }, "insn": "M68K_INS_MOVE16", "size": 0, "operands": ["R:mem_areg_ind(r_lo)", "W:mem_abs_l"] },
+    { "id": "move16_al_ai", "match": "1111011000011 r_lo:3", "features": { "any": ["M68040_PLUS"] }, "insn": "M68K_INS_MOVE16", "size": 0, "operands": ["R:mem_abs_l", "W:mem_areg_ind(r_lo)"] },
+    { "id": "mull_32", "match": { "units": ["0100110000 ea:6", "0 dl:3 sgn:1 0 0000000 ..."], "tail_mode": "SOFT" }, "features": { "any": ["M68020_PLUS", "CF_ISA_A", "CF_ISA_B", "CF_ISA_C"] }, "insn": { "table": "mull_sgn", "index": "sgn" }, "size": 4, "operands": ["R:ea.data(ea, size)", "RW:dreg_raw(dl)"] },
+    { "id": "mull_64", "match": { "units": ["0100110000 ea:6", "0 dl:3 sgn:1 1 0000000 dh:3"], "tail_mode": "SOFT" }, "features": { "any": ["M68020_PLUS", "CF_ISA_A", "CF_ISA_B", "CF_ISA_C"] }, "insn": { "table": "mull_sgn", "index": "sgn" }, "size": 4, "operands": ["R:ea.data(ea, size)", "RW:dreg_pair(dh, dl)"] },
+    { "id": "divl_64_pair", "match": { "units": ["0100110001 ea:6", "0 dq:3 sgn:1 1 0000000 dr:3"], "tail_mode": "SOFT" }, "features": { "any": ["M68020_PLUS", "CF_DIV"] }, "insn": { "table": "div_sgn", "index": "sgn" }, "size": 4, "operands": ["R:ea.data(ea, size)", "RW:dreg_pair(dr, dq)"] },
+    { "id": "divsl_pair", "match": { "units": ["0100110001 ea:6", "0 dq:3 sgn:1 0 0000000 dr:3"], "tail_mode": "SOFT" }, "features": { "any": ["M68020_PLUS"], "exclude": ["CF_DIV"] }, "insn": { "table": "divl_sgn", "index": "sgn" }, "size": 4, "operands": ["R:ea.data(ea, size)", "RW:dreg_pair(dr, dq)"] },
+    { "id": "rems_pair", "match": { "units": ["0100110001 ea:6", "0 dq:3 sgn:1 0 0000000 dr:3"], "tail_mode": "SOFT" }, "features": { "any": ["CF_DIV"] }, "insn": { "table": "rem_sgn", "index": "sgn" }, "size": 4, "operands": ["R:ea.data(ea, size)", "RW:dreg_pair(dr, dq)"] },
+    { "id": "halt", "match": "0100101011001000", "features": { "any": ["060", "CF_ISA_A"] }, "insn": "M68K_INS_HALT", "size": 0, "operands": [] },
+    { "id": "pulse", "match": "0100101011001100", "features": { "any": ["060", "CF_ISA_A"] }, "insn": "M68K_INS_PULSE", "size": 0, "operands": [] },
+    { "id": "bgnd", "match": "0100101011111010", "features": { "any": ["CPU32"] }, "insn": "M68K_INS_BGND", "size": 0, "operands": [] },
+    { "id": "rtd", "match": "0100111001110100", "features": { "any": ["M68010_PLUS"] }, "insn": "M68K_INS_RTD", "size": 0, "groups": ["RET", "JUMP"], "operands": ["W:imm16"] },
+    { "id": "rtm", "match": "000001101100 da:4", "features": { "any": ["020"] }, "insn": "M68K_INS_RTM", "size": 0, "groups": ["RET", "JUMP"], "operands": ["W:da_reg(da)"] },
+    { "id": "pflushn", "match": "1111010100000 r_lo:3", "features": { "any": ["M68040_PLUS"] }, "insn": "M68K_INS_PFLUSHN", "size": 0, "operands": ["W:mem_areg_ind(r_lo)"] },
+    { "id": "pflush", "match": "1111010100001 r_lo:3", "features": { "any": ["M68040_PLUS"] }, "insn": "M68K_INS_PFLUSH", "size": 0, "operands": ["W:mem_areg_ind(r_lo)"] },
+    { "id": "pflushan", "match": "1111010100010 ...", "features": { "any": ["M68040_PLUS"] }, "insn": "M68K_INS_PFLUSHAN", "size": 0, "operands": [] },
+    { "id": "pflusha", "match": "1111010100011 ...", "features": { "any": ["M68040_PLUS"] }, "insn": "M68K_INS_PFLUSHA", "size": 0, "operands": [] },
+    { "id": "ptestw", "match": "1111010101001 r_lo:3", "features": { "any": ["040"] }, "insn": "M68K_INS_PTESTW", "size": 0, "operands": ["W:mem_areg_ind(r_lo)"] },
+    { "id": "ptestr", "match": "1111010101101 r_lo:3", "features": { "any": ["040"] }, "insn": "M68K_INS_PTESTR", "size": 0, "operands": ["W:mem_areg_ind(r_lo)"] },
+    { "id": "plpaw", "match": "1111010110001 r_lo:3", "features": { "any": ["060"] }, "insn": "M68K_INS_PLPAW", "size": 0, "operands": ["W:mem_areg_ind(r_lo)"] },
+    { "id": "plpar", "match": "1111010111001 r_lo:3", "features": { "any": ["060"] }, "insn": "M68K_INS_PLPAR", "size": 0, "operands": ["W:mem_areg_ind(r_lo)"] },
+    { "id": "trapcc_0", "match": "0101 cc:4 11111100", "features": { "any": ["M68020_PLUS"] }, "insn": { "table": "trap_cc", "index": "cc" }, "size": 0, "groups": ["JUMP"], "operands": [] },
+    { "id": "trapcc_16", "match": "0101 cc:4 11111010", "features": { "any": ["M68020_PLUS"] }, "insn": { "table": "trap_cc", "index": "cc" }, "size": 2, "groups": ["JUMP"], "operands": ["W:imm16"] },
+    { "id": "trapcc_32", "match": "0101 cc:4 11111011", "features": { "any": ["M68020_PLUS"] }, "insn": { "table": "trap_cc", "index": "cc" }, "size": 4, "groups": ["JUMP"], "operands": ["W:simm32"] },
+    { "id": "tst_020_8", "match": "0100101000 ea:6", "features": { "any": ["M68020_PLUS"] }, "insn": "M68K_INS_TST", "size": 1, "operands": ["R:ea.tst_020_b(ea, size)"] },
+    { "id": "tst_020_16", "match": "0100101001 ea:6", "features": { "any": ["M68020_PLUS"] }, "insn": "M68K_INS_TST", "size": 2, "operands": ["R:ea.tst_020_wl(ea, size)"] },
+    { "id": "tst_020_32", "match": "0100101010 ea:6", "features": { "any": ["M68020_PLUS"] }, "insn": "M68K_INS_TST", "size": 4, "operands": ["R:ea.tst_020_wl(ea, size)"] },
+    { "id": "lpstop", "match": { "units": ["1111100000000000", "0000000111000000"], "tail_mode": "SOFT" }, "features": { "any": ["060", "CPU32"] }, "insn": "M68K_INS_LPSTOP", "size": 0, "groups": ["JUMP"], "operands": ["W:imm16"] }
+  ],
+  "rule_groups": [
+    {
+      "tail_mode": "HARD",
+      "features": { "any": ["M68020_PLUS"], "exclude": ["CPU32"] },
+      "size": 0,
+      "rules": [
+        { "id": "bftst", "match": { "units": ["1110100011 ea:6", "0000 do_reg:1 offset:5 dw_reg:1 width:5"], "constrain": { "ea": "ea.bf_read" } }, "insn": "M68K_INS_BFTST", "operands": ["R:ea_bf(ea, do_reg, offset, dw_reg, width)"] },
+        { "id": "bfextu", "match": { "units": ["1110100111 ea:6", "0 er_hi:3 do_reg:1 offset:5 dw_reg:1 width:5"], "constrain": { "ea": "ea.bf_read" } }, "insn": "M68K_INS_BFEXTU", "operands": ["R:ea_bf(ea, do_reg, offset, dw_reg, width)", "W:dreg(er_hi)"] },
+        { "id": "bfchg", "match": { "units": ["1110101011 ea:6", "0000 do_reg:1 offset:5 dw_reg:1 width:5"], "constrain": { "ea": "ea.bf_alterable" } }, "insn": "M68K_INS_BFCHG", "operands": ["RW:ea_bf(ea, do_reg, offset, dw_reg, width)"] },
+        { "id": "bfexts", "match": { "units": ["1110101111 ea:6", "0 er_hi:3 do_reg:1 offset:5 dw_reg:1 width:5"], "constrain": { "ea": "ea.bf_read" } }, "insn": "M68K_INS_BFEXTS", "operands": ["R:ea_bf(ea, do_reg, offset, dw_reg, width)", "W:dreg(er_hi)"] },
+        { "id": "bfclr", "match": { "units": ["1110110011 ea:6", "0000 do_reg:1 offset:5 dw_reg:1 width:5"], "constrain": { "ea": "ea.bf_alterable" } }, "insn": "M68K_INS_BFCLR", "operands": ["RW:ea_bf(ea, do_reg, offset, dw_reg, width)"] },
+        { "id": "bfffo", "match": { "units": ["1110110111 ea:6", "0 er_hi:3 do_reg:1 offset:5 dw_reg:1 width:5"], "constrain": { "ea": "ea.bf_read" } }, "insn": "M68K_INS_BFFFO", "operands": ["R:ea_bf(ea, do_reg, offset, dw_reg, width)", "W:dreg(er_hi)"] },
+        { "id": "bfset", "match": { "units": ["1110111011 ea:6", "0000 do_reg:1 offset:5 dw_reg:1 width:5"], "constrain": { "ea": "ea.bf_alterable" } }, "insn": "M68K_INS_BFSET", "operands": ["RW:ea_bf(ea, do_reg, offset, dw_reg, width)"] },
+        { "id": "bfins", "match": { "units": ["1110111111 ea:6", "0 er_hi:3 do_reg:1 offset:5 dw_reg:1 width:5"], "constrain": { "ea": "ea.bf_alterable" } }, "insn": "M68K_INS_BFINS", "operands": ["R:dreg(er_hi)", "RW:ea_bf(ea, do_reg, offset, dw_reg, width)"] }
+      ]
+    },
+    {
+      "tail_mode": "HARD",
+      "features": { "any": ["M68020_PLUS"], "exclude": ["CPU32"] },
+      "variants": [
+        { "name": "8", "sz": "01", "size": 1 },
+        { "name": "16", "sz": "10", "size": 2 },
+        { "name": "32", "sz": "11", "size": 4 }
+      ],
+      "rules": [
+        { "id": "cas_{name}", "match": { "units": ["00001{sz}011 ea:6", "0000000 er_mid:3 000 er_lo:3"] }, "insn": "M68K_INS_CAS", "operands": ["RW:dreg(er_lo)", "R:dreg(er_mid)", "RW:ea.mem_alterable(ea, size)"] }
+      ]
+    },
+    {
+      "tail_mode": "HARD",
+      "features": { "any": ["M68020_PLUS"], "exclude": ["CPU32"] },
+      "print": "$0,$1,$2:cas2_pair",
+      "variants": [
+        { "name": "16", "sz": "10", "size": 2 },
+        { "name": "32", "sz": "11", "size": 4 }
+      ],
+      "rules": [
+        { "id": "cas2_{name}", "match": { "units": ["00001{sz}011111100", "rn0:4 000 du0:3 000 dc0:3", "rn1:4 000 du1:3 000 dc1:3"] }, "insn": "M68K_INS_CAS2", "operands": ["RW:dreg_pair(dc0, dc1)", "R:dreg_pair(du0, du1)", "R:da_reg_pair(rn0, rn1)"] }
+      ]
+    },
+    {
+      "tail_mode": "HARD",
+      "features": { "any": ["M68020_PLUS"] },
+      "variants": [
+        { "name": "8", "sz": "00", "size": 1 },
+        { "name": "16", "sz": "01", "size": 2 },
+        { "name": "32", "sz": "10", "size": 4 }
+      ],
+      "rules": [
+        { "id": "chk2_cmp2_{name}", "match": { "units": ["00000{sz}011 ea:6", "da_hi:4 chk:1 00000000000"] }, "insn": { "table": "chk2_cmp2", "index": "chk" }, "operands": ["R:ea.control(ea, size)", "R:da_reg(da_hi)"] }
+      ]
+    },
+    {
+      "features": { "any": ["M68040_PLUS"] },
+      "size": 0,
+      "rules": [
+        { "id": "cinvl", "match": "11110100 cache:2 001 r_lo:3", "insn": "M68K_INS_CINVL", "print": "$0:cache, $1", "operands": ["R:imm(cache)", "W:mem_areg_ind(r_lo)"] },
+        { "id": "cinvp", "match": "11110100 cache:2 010 r_lo:3", "insn": "M68K_INS_CINVP", "print": "$0:cache, $1", "operands": ["R:imm(cache)", "W:mem_areg_ind(r_lo)"] },
+        { "id": "cinva", "match": "11110100 cache:2 011 ...", "insn": "M68K_INS_CINVA", "print": "$0:cache", "operands": ["W:imm(cache)"] },
+        { "id": "cpushl_68040", "match": "11110100 cache:2 101 r_lo:3", "insn": "M68K_INS_CPUSHL", "print": "$0:cache, $1", "operands": ["R:imm(cache)", "W:mem_areg_ind(r_lo)"] },
+        { "id": "cpushp_68040", "match": "11110100 cache:2 110 r_lo:3", "insn": "M68K_INS_CPUSHP", "print": "$0:cache, $1", "operands": ["R:imm(cache)", "W:mem_areg_ind(r_lo)"] },
+        { "id": "cpusha_68040", "match": "11110100 cache:2 111 ...", "insn": "M68K_INS_CPUSHA", "print": "$0:cache", "operands": ["W:imm(cache)"] }
+      ]
+    },
+    {
+      "features": { "any": ["M68010_PLUS"] },
+      "variants": [
+        { "name": "8", "sz": "00", "imm": "imm8", "size": 1 },
+        { "name": "16", "sz": "01", "imm": "imm16", "size": 2 },
+        { "name": "32", "sz": "10", "imm": "imm32", "size": 4 }
+      ],
+      "rules": [
+        { "id": "cmpi_pc_{name}", "match": "00001100{sz} ea:6", "insn": "M68K_INS_CMPI", "operands": ["R:{imm}", "R:ea.pc_rel(ea, size)"] }
+      ]
+    },
+    {
+      "tail_mode": "SOFT",
+      "features": { "any": ["M68010_PLUS"] },
+      "variants": [
+        { "name": "8", "sz": "00", "size": 1 },
+        { "name": "16", "sz": "01", "size": 2 },
+        { "name": "32", "sz": "10", "size": 4 }
+      ],
+      "rules": [
+        { "id": "moves_to_reg_{name}", "match": { "units": ["00001110{sz} ea:6", "da:4 0 00000000000"] }, "insn": "M68K_INS_MOVES", "operands": ["R:ea.mem_alterable(ea, size)", "W:da_reg(da)"] },
+        { "id": "moves_from_reg_{name}", "match": { "units": ["00001110{sz} ea:6", "da:4 1 00000000000"] }, "insn": "M68K_INS_MOVES", "operands": ["R:da_reg(da)", "W:ea.mem_alterable(ea, size)"] }
+      ]
+    },
+    {
+      "features": { "any": ["M68020_PLUS"], "exclude": ["CPU32"] },
+      "size": 0,
+      "variants": [
+        { "name": "pack_rr", "op_bits": "101000", "insn": "M68K_INS_PACK", "op": "dreg" },
+        { "name": "pack_mm", "op_bits": "101001", "insn": "M68K_INS_PACK", "op": "areg_pd" },
+        { "name": "unpk_rr", "op_bits": "110000", "insn": "M68K_INS_UNPK", "op": "dreg" },
+        { "name": "unpk_mm", "op_bits": "110001", "insn": "M68K_INS_UNPK", "op": "areg_pd" }
+      ],
+      "rules": [
+        { "id": "{name}_zero", "match": { "units": ["1000 r_hi:3 {op_bits} r_lo:3", "0000000000000000"], "tail_mode": "SOFT" }, "insn": "{insn}", "operands": ["R:{op}(r_lo)", "W:{op}(r_hi)"] },
+        { "id": "{name}_adj", "match": "1000 r_hi:3 {op_bits} r_lo:3", "ext": ["adj:16"], "insn": "{insn}", "operands": ["R:{op}(r_lo)", "W:{op}(r_hi)", "W:imm(adj)"] }
+      ]
+    },
+    {
+      "tail_mode": "SOFT",
+      "features": { "any": ["M68020_PLUS", "CF_DIV"] },
+      "size": 4,
+      "variants": [
+        { "name": "d0", "r": "000", "reg": "M68K_REG_D0" },
+        { "name": "d1", "r": "001", "reg": "M68K_REG_D1" },
+        { "name": "d2", "r": "010", "reg": "M68K_REG_D2" },
+        { "name": "d3", "r": "011", "reg": "M68K_REG_D3" },
+        { "name": "d4", "r": "100", "reg": "M68K_REG_D4" },
+        { "name": "d5", "r": "101", "reg": "M68K_REG_D5" },
+        { "name": "d6", "r": "110", "reg": "M68K_REG_D6" },
+        { "name": "d7", "r": "111", "reg": "M68K_REG_D7" }
+      ],
+      "rules": [
+        { "id": "divl_32_same_{name}", "match": { "units": ["0100110001 ea:6", "0 {r} sgn:1 0 0000000 {r}"] }, "insn": { "table": "div_sgn", "index": "sgn" }, "operands": ["R:ea.data(ea, size)", "RW:reg({reg})"] },
+        { "id": "divl_64_same_{name}", "match": { "units": ["0100110001 ea:6", "0 {r} sgn:1 1 0000000 {r}"] }, "insn": { "table": "div_sgn", "index": "sgn" }, "operands": ["R:ea.data(ea, size)", "RW:reg({reg})"] }
+      ]
+    },
+    {
+      "tail_mode": "SOFT",
+      "features": { "any": ["CPU32"] },
+      "variants": [
+        { "name": "8", "sz": "00", "size": 1 },
+        { "name": "16", "sz": "01", "size": 2 },
+        { "name": "32", "sz": "10", "size": 4 }
+      ],
+      "rules": [
+        { "id": "cpu32_tbl_reg_{name}", "match": { "units": ["1111100000000 r_lo:3", "0 er_hi:3 op:2 00{sz} ... er_lo:3"] }, "insn": { "table": "cpu32_tbl_op", "index": "op" }, "operands": ["R:dreg_pair(r_lo, er_lo)", "RW:dreg(er_hi)"] },
+        { "id": "cpu32_tbl_mem_{name}", "match": { "units": ["1111100000 ea:6", "0 er_hi:3 op:2 01{sz} ......"], "constrain": { "ea": "ea_mode_2_7" } }, "insn": { "table": "cpu32_tbl_op", "index": "op" }, "operands": ["R:ea.any(ea, size)", "RW:dreg(er_hi)"] }
+      ]
+    }
+  ]
+}

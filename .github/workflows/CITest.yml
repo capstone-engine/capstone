@@ -51,6 +51,8 @@ jobs:
           - {
               name: 'ubuntu-22.04 x64 cmake',
               os: ubuntu-22.04,
+              python-version: '3.11',
+              disagen: true,
               arch: x64,
               build-system: 'cmake',
               diet-build: 'OFF',
@@ -185,6 +187,18 @@ jobs:
           -DENABLE_ASAN=${asan} \
           -DENABLE_MSAN=${msan} ${build_option} ..
         sudo cmake --build . --config ${build_type} --target install
+
+    - name: Test disagen and check generated M68K files
+      if: matrix.config.disagen
+      env:
+        DISAGEN_BASELINE: build/libcapstone.so
+      run: |
+        python -m unittest discover -s suite/disagen -t .
+        python -m suite.disagen --spec arch/M68K/spec/arch.json \
+          --output arch/M68K/M68KGenDisassembler.inc \
+          --print-output arch/M68K/M68KGenPrintTables.inc --check
+        python -m suite.disagen.gen_tests --spec arch/M68K/spec/arch.json \
+          --id-map suite/cstest/include/M68KGenInsnIds.inc --check
 
     - name: Lower number of KASL randomized address bits
       run: |

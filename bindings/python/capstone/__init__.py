@@ -743,7 +743,7 @@ _found = False
 
 
 def _load_lib(path):
-    lib_file = join(path, _lib)
+    lib_file = path if os.path.isfile(path) else join(path, _lib)
     if os.path.exists(lib_file):
         return ctypes.CDLL(lib_file, mode=mode)
     else:

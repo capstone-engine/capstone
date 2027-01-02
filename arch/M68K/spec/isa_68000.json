@@ -1,0 +1,229 @@
+{
+  "instructions": [
+    { "id": "bcc_8", "match": "0110 cc:4 disp:8", "insn": { "table": "branch_cc", "index": "cc" }, "size": 1, "groups": ["JUMP", "BRANCH_RELATIVE"], "operands": ["W:br8(disp)"] },
+    { "id": "bcc_16", "match": "0110 cc:4 00000000", "insn": { "table": "branch_cc", "index": "cc" }, "size": 2, "groups": ["JUMP", "BRANCH_RELATIVE"], "operands": ["W:br16"] },
+    { "id": "bra_8", "match": "01100000 disp:8", "insn": "M68K_INS_BRA", "size": 1, "groups": ["JUMP", "BRANCH_RELATIVE"], "operands": ["W:br8(disp)"] },
+    { "id": "bra_16", "match": "0110000000000000", "insn": "M68K_INS_BRA", "size": 2, "groups": ["JUMP", "BRANCH_RELATIVE"], "operands": ["W:br16"] },
+    { "id": "bsr_8", "match": "01100001 disp:8", "insn": "M68K_INS_BSR", "size": 1, "groups": ["JUMP", "BRANCH_RELATIVE"], "operands": ["W:br8(disp)"] },
+    { "id": "bsr_16", "match": "0110000100000000", "insn": "M68K_INS_BSR", "size": 2, "groups": ["JUMP", "BRANCH_RELATIVE"], "operands": ["W:br16"] },
+    { "id": "btst_r_dn", "match": "0000 r_hi:3 100 000 r_lo:3", "insn": "M68K_INS_BTST", "size": 4, "operands": ["R:dreg(r_hi)", "R:dreg(r_lo)"] },
+    { "id": "btst_r_mem", "match": "0000 r_hi:3 100 ea:6", "insn": "M68K_INS_BTST", "size": 1, "operands": ["R:dreg(r_hi)", "R:ea.mem_data(ea, 2)"] },
+    { "id": "btst_s_dn", "match": "0000100000 000 r_lo:3", "insn": "M68K_INS_BTST", "size": 4, "operands": ["R:imm8", "R:dreg(r_lo)"] },
+    { "id": "btst_s_mem", "match": "0000100000 ea:6", "insn": "M68K_INS_BTST", "size": 1, "operands": ["R:imm8", "R:ea.mem_data_non_imm(ea, size)"] },
+    { "id": "chk_16", "match": "0100 r_hi:3 110 ea:6", "insn": "M68K_INS_CHK", "size": 2, "operands": ["R:ea.data(ea, size)", "R:dreg(r_hi)"] },
+    { "id": "cmp_8", "match": "1011 r_hi:3 000 ea:6", "insn": "M68K_INS_CMP", "size": 1, "operands": ["R:ea.data(ea, size)", "R:dreg(r_hi)"] },
+    { "id": "cmp_16", "match": "1011 r_hi:3 001 ea:6", "insn": "M68K_INS_CMP", "size": 2, "operands": ["R:ea(ea, size)", "R:dreg(r_hi)"] },
+    { "id": "cmp_32", "match": "1011 r_hi:3 010 ea:6", "insn": "M68K_INS_CMP", "size": 4, "operands": ["R:ea(ea, size)", "R:dreg(r_hi)"] },
+    { "id": "cmpa_16", "match": "1011 r_hi:3 011 ea:6", "insn": "M68K_INS_CMPA", "size": 2, "operands": ["R:ea(ea, size)", "R:areg(r_hi)"] },
+    { "id": "cmpa_32", "match": "1011 r_hi:3 111 ea:6", "insn": "M68K_INS_CMPA", "size": 4, "operands": ["R:ea(ea, size)", "R:areg(r_hi)"] },
+    { "id": "dbcc", "match": "0101 cc:4 11001 r_lo:3", "insn": { "table": "dbcc_cc", "index": "cc" }, "size": 0, "groups": ["JUMP", "BRANCH_RELATIVE"], "operands": ["RW:dreg(r_lo)", "W:br16"] },
+    { "id": "dbra", "match": "0101000111001 r_lo:3", "insn": "M68K_INS_DBRA", "size": 0, "groups": ["JUMP", "BRANCH_RELATIVE"], "operands": ["RW:dreg(r_lo)", "W:br16"] },
+    { "id": "exg_dd", "match": "1100 r_hi:3 101000 r_lo:3", "insn": "M68K_INS_EXG", "size": 4, "operands": ["RW:dreg(r_hi)", "RW:dreg(r_lo)"] },
+    { "id": "exg_aa", "match": "1100 r_hi:3 101001 r_lo:3", "insn": "M68K_INS_EXG", "size": 4, "operands": ["RW:areg_raw(r_hi)", "RW:areg_raw(r_lo)"] },
+    { "id": "exg_da", "match": "1100 r_hi:3 110001 r_lo:3", "insn": "M68K_INS_EXG", "size": 4, "operands": ["RW:dreg_raw(r_hi)", "RW:areg_raw(r_lo)"] },
+    { "id": "ext_16", "match": "0100100010000 r_lo:3", "insn": "M68K_INS_EXT", "size": 2, "operands": ["RW:dreg(r_lo)"] },
+    { "id": "ext_32", "match": "0100100011000 r_lo:3", "insn": "M68K_INS_EXT", "size": 4, "operands": ["RW:dreg(r_lo)"] },
+    { "id": "illegal", "match": "0100101011111100", "insn": "M68K_INS_ILLEGAL", "size": 0, "operands": ["W:imm(0x4afc)"] },
+    { "id": "jmp", "match": "0100111011 ea:6", "insn": "M68K_INS_JMP", "size": 0, "groups": ["JUMP"], "operands": ["W:ea.control(ea, 4)"] },
+    { "id": "jsr", "match": "0100111010 ea:6", "insn": "M68K_INS_JSR", "size": 0, "groups": ["JUMP"], "operands": ["W:ea.control(ea, 4)"] },
+    { "id": "lea", "match": "0100 r_hi:3 111 ea:6", "insn": "M68K_INS_LEA", "size": 4, "operands": ["R:ea.control(ea, size)", "W:areg(r_hi)"] },
+    { "id": "link_16", "match": "0100111001010 r_lo:3", "insn": "M68K_INS_LINK", "size": 2, "operands": ["RW:areg_raw(r_lo)", "R:imm16"] },
+    { "id": "move_8", "match": "0001 dst_ea[2:0] dst_ea[5:3] ea:6", "insn": "M68K_INS_MOVE", "size": 1, "operands": ["R:ea.data(ea, size)", "W:ea.data_alterable(dst_ea, size)"] },
+    { "id": "move_16", "match": "0011 dst_ea[2:0] dst_ea[5:3] ea:6", "insn": "M68K_INS_MOVE", "size": 2, "operands": ["R:ea(ea, size)", "W:ea.data_alterable(dst_ea, size)"] },
+    { "id": "move_32", "match": "0010 dst_ea[2:0] dst_ea[5:3] ea:6", "insn": "M68K_INS_MOVE", "size": 4, "operands": ["R:ea(ea, size)", "W:ea.data_alterable(dst_ea, size)"] },
+    { "id": "movea_16", "match": "0011 r_hi:3 001 ea:6", "insn": "M68K_INS_MOVEA", "size": 2, "operands": ["R:ea(ea, size)", "W:areg(r_hi)"] },
+    { "id": "movea_32", "match": "0010 r_hi:3 001 ea:6", "insn": "M68K_INS_MOVEA", "size": 4, "operands": ["R:ea(ea, size)", "W:areg(r_hi)"] },
+    { "id": "move_to_ccr", "match": "0100010011 ea:6", "features": { "any": ["CLASSIC_ALL"] }, "insn": "M68K_INS_MOVE", "size": 2, "operands": ["R:ea.data(ea, 1)", "W:reg(M68K_REG_CCR)"] },
+    { "id": "move_to_ccr_cf", "match": "0100010011 ea:6", "features": { "any": ["CF_ISA_A"] }, "insn": "M68K_INS_MOVE", "size": 2, "operands": ["R:ea.data_reg_imm(ea, 1)", "W:reg(M68K_REG_CCR)"] },
+    { "id": "move_to_sr", "match": "0100011011 ea:6", "features": { "any": ["CLASSIC_ALL"] }, "insn": "M68K_INS_MOVE", "size": 2, "operands": ["R:ea.data(ea, size)", "W:reg(M68K_REG_SR)"] },
+    { "id": "move_to_sr_cf", "match": "0100011011 ea:6", "features": { "any": ["CF_ISA_A"] }, "insn": "M68K_INS_MOVE", "size": 2, "operands": ["R:ea.data_reg_imm(ea, size)", "W:reg(M68K_REG_SR)"] },
+    { "id": "move_to_usp", "match": "0100111001100 r_lo:3", "features": { "any": ["CLASSIC_ALL", "CF_USP"] }, "insn": "M68K_INS_MOVE", "size": 0, "operands": ["R:areg_raw(r_lo)", "W:reg(M68K_REG_USP)"] },
+    { "id": "move_fr_usp", "match": "0100111001101 r_lo:3", "features": { "any": ["CLASSIC_ALL", "CF_USP"] }, "insn": "M68K_INS_MOVE", "size": 0, "operands": ["R:reg(M68K_REG_USP)", "W:areg_raw(r_lo)"] },
+    { "id": "move_fr_sr_classic", "match": "0100000011 ea:6", "features": { "any": ["CLASSIC_ALL"] }, "insn": "M68K_INS_MOVE", "size": 2, "operands": ["R:reg(M68K_REG_SR)", "W:ea.data_alterable(ea, size)"] },
+    { "id": "moveq", "match": "0111 r_hi:3 0 u8:8", "insn": "M68K_INS_MOVEQ", "size": 0, "operands": ["R:imm(u8)", "W:dreg(r_hi)"] },
+    { "id": "nbcd", "match": "0100100000 ea:6", "insn": "M68K_INS_NBCD", "size": 1, "operands": ["RW:ea.data_alterable(ea, size)"] },
+    { "id": "nop", "match": "0100111001110001", "insn": "M68K_INS_NOP", "size": 0, "operands": [] },
+    { "id": "pea", "match": "0100100001 ea:6", "insn": "M68K_INS_PEA", "size": 4, "operands": ["W:ea.control(ea, size)"] },
+    { "id": "reset", "match": "0100111001110000", "insn": "M68K_INS_RESET", "size": 0, "operands": [] },
+    { "id": "rte", "match": "0100111001110011", "insn": "M68K_INS_RTE", "size": 0, "groups": ["IRET"], "operands": [] },
+    { "id": "rtr", "match": "0100111001110111", "insn": "M68K_INS_RTR", "size": 0, "groups": ["RET"], "operands": [] },
+    { "id": "rts", "match": "0100111001110101", "insn": "M68K_INS_RTS", "size": 0, "groups": ["RET"], "operands": [] },
+    { "id": "scc", "match": "0101 cc:4 11 ea:6", "insn": { "table": "scc_cc", "index": "cc" }, "size": 1, "operands": ["W:ea.data_alterable(ea, size)"] },
+    { "id": "stop", "match": "0100111001110010", "insn": "M68K_INS_STOP", "size": 0, "groups": ["JUMP"], "operands": ["W:imm16"] },
+    { "id": "swap", "match": "0100100001000 r_lo:3", "insn": "M68K_INS_SWAP", "size": 0, "operands": ["RW:dreg(r_lo)"] },
+    { "id": "tas", "match": "0100101011 ea:6", "insn": "M68K_INS_TAS", "size": 1, "operands": ["RW:ea.data_alterable(ea, size)"] },
+    { "id": "trap", "match": "010011100100 u4:4", "insn": "M68K_INS_TRAP", "size": 0, "groups": ["JUMP"], "operands": ["W:imm(u4)"] },
+    { "id": "trapv", "match": "0100111001110110", "insn": "M68K_INS_TRAPV", "size": 0, "operands": [] },
+    { "id": "unlk", "match": "0100111001011 r_lo:3", "insn": "M68K_INS_UNLK", "size": 0, "operands": ["RW:areg(r_lo)"] }
+  ],
+  "rule_groups": [
+    {
+      "variants": [
+        { "name": "abcd", "hi": "1100", "insn": "M68K_INS_ABCD" },
+        { "name": "sbcd", "hi": "1000", "insn": "M68K_INS_SBCD" }
+      ],
+      "size": 1,
+      "rules": [
+        { "id": "{name}_rr", "match": "{hi} r_hi:3 100000 r_lo:3", "insn": "{insn}", "operands": ["R:dreg(r_lo)", "RW:dreg(r_hi)"] },
+        { "id": "{name}_mm", "match": "{hi} r_hi:3 100001 r_lo:3", "insn": "{insn}", "operands": ["R:areg_pd(r_lo)", "RW:areg_pd(r_hi)"] }
+      ]
+    },
+    {
+      "variants": [
+        { "name": "add", "hi": "1101", "insn": "M68K_INS_ADD", "insna": "M68K_INS_ADDA", "insnx": "M68K_INS_ADDX" },
+        { "name": "sub", "hi": "1001", "insn": "M68K_INS_SUB", "insna": "M68K_INS_SUBA", "insnx": "M68K_INS_SUBX" }
+      ],
+      "rules": [
+        { "id": "{name}_er_8", "match": "{hi} r_hi:3 000 ea:6", "insn": "{insn}", "size": 1, "operands": ["R:ea.data(ea, size)", "RW:dreg(r_hi)"] },
+        { "id": "{name}_er_16", "match": "{hi} r_hi:3 001 ea:6", "insn": "{insn}", "size": 2, "operands": ["R:ea(ea, size)", "RW:dreg(r_hi)"] },
+        { "id": "{name}_er_32", "match": "{hi} r_hi:3 010 ea:6", "insn": "{insn}", "size": 4, "operands": ["R:ea(ea, size)", "RW:dreg(r_hi)"] },
+        { "id": "{name}_re_8", "match": "{hi} r_hi:3 100 ea:6", "insn": "{insn}", "size": 1, "operands": ["R:dreg(r_hi)", "RW:ea.mem_alterable(ea, size)"] },
+        { "id": "{name}_re_16", "match": "{hi} r_hi:3 101 ea:6", "insn": "{insn}", "size": 2, "operands": ["R:dreg(r_hi)", "RW:ea.mem_alterable(ea, size)"] },
+        { "id": "{name}_re_32", "match": "{hi} r_hi:3 110 ea:6", "insn": "{insn}", "size": 4, "operands": ["R:dreg(r_hi)", "RW:ea.mem_alterable(ea, size)"] },
+        { "id": "{name}a_16", "match": "{hi} r_hi:3 011 ea:6", "insn": "{insna}", "size": 2, "operands": ["R:ea(ea, size)", "RW:areg(r_hi)"] },
+        { "id": "{name}a_32", "match": "{hi} r_hi:3 111 ea:6", "insn": "{insna}", "size": 4, "operands": ["R:ea(ea, size)", "RW:areg(r_hi)"] },
+        { "id": "{name}x_rr_8", "match": "{hi} r_hi:3 100000 r_lo:3", "insn": "{insnx}", "size": 1, "operands": ["R:dreg(r_lo)", "RW:dreg(r_hi)"] },
+        { "id": "{name}x_rr_16", "match": "{hi} r_hi:3 101000 r_lo:3", "insn": "{insnx}", "size": 2, "operands": ["R:dreg(r_lo)", "RW:dreg(r_hi)"] },
+        { "id": "{name}x_rr_32", "match": "{hi} r_hi:3 110000 r_lo:3", "insn": "{insnx}", "size": 4, "operands": ["R:dreg(r_lo)", "RW:dreg(r_hi)"] },
+        { "id": "{name}x_mm_8", "match": "{hi} r_hi:3 100001 r_lo:3", "insn": "{insnx}", "size": 1, "operands": ["R:areg_pd(r_lo)", "RW:areg_pd(r_hi)"] },
+        { "id": "{name}x_mm_16", "match": "{hi} r_hi:3 101001 r_lo:3", "insn": "{insnx}", "size": 2, "operands": ["R:areg_pd(r_lo)", "RW:areg_pd(r_hi)"] },
+        { "id": "{name}x_mm_32", "match": "{hi} r_hi:3 110001 r_lo:3", "insn": "{insnx}", "size": 4, "operands": ["R:areg_pd(r_lo)", "RW:areg_pd(r_hi)"] }
+      ]
+    },
+    {
+      "variants": [
+        { "name": "addq", "bit": "0", "insn": "M68K_INS_ADDQ" },
+        { "name": "subq", "bit": "1", "insn": "M68K_INS_SUBQ" }
+      ],
+      "rules": [
+        { "id": "{name}_8", "match": "0101 q:3 {bit}00 ea:6", "insn": "{insn}", "size": 1, "operands": ["R:qdata3(q)", "RW:ea.data_alterable(ea, size)"] },
+        { "id": "{name}_16", "match": "0101 q:3 {bit}01 ea:6", "insn": "{insn}", "size": 2, "operands": ["R:qdata3(q)", "RW:ea.alterable(ea, size)"] },
+        { "id": "{name}_32", "match": "0101 q:3 {bit}10 ea:6", "insn": "{insn}", "size": 4, "operands": ["R:qdata3(q)", "RW:ea.alterable(ea, size)"] }
+      ]
+    },
+    {
+      "variants": [
+        { "name": "and", "hi": "1100", "insn": "M68K_INS_AND" },
+        { "name": "or", "hi": "1000", "insn": "M68K_INS_OR" }
+      ],
+      "rules": [
+        { "id": "{name}_er_8", "match": "{hi} r_hi:3 000 ea:6", "insn": "{insn}", "size": 1, "operands": ["R:ea.data(ea, size)", "RW:dreg(r_hi)"] },
+        { "id": "{name}_er_16", "match": "{hi} r_hi:3 001 ea:6", "insn": "{insn}", "size": 2, "operands": ["R:ea.data(ea, size)", "RW:dreg(r_hi)"] },
+        { "id": "{name}_er_32", "match": "{hi} r_hi:3 010 ea:6", "insn": "{insn}", "size": 4, "operands": ["R:ea.data(ea, size)", "RW:dreg(r_hi)"] },
+        { "id": "{name}_re_8", "match": "{hi} r_hi:3 100 ea:6", "insn": "{insn}", "size": 1, "operands": ["R:dreg(r_hi)", "RW:ea.mem_alterable(ea, size)"] },
+        { "id": "{name}_re_16", "match": "{hi} r_hi:3 101 ea:6", "insn": "{insn}", "size": 2, "operands": ["R:dreg(r_hi)", "RW:ea.mem_alterable(ea, size)"] },
+        { "id": "{name}_re_32", "match": "{hi} r_hi:3 110 ea:6", "insn": "{insn}", "size": 4, "operands": ["R:dreg(r_hi)", "RW:ea.mem_alterable(ea, size)"] }
+      ]
+    },
+    {
+      "variants": [
+        { "name": "ori", "hi": "00000000", "insn": "M68K_INS_ORI", "dst_acc": "RW" },
+        { "name": "andi", "hi": "00000010", "insn": "M68K_INS_ANDI", "dst_acc": "RW" },
+        { "name": "subi", "hi": "00000100", "insn": "M68K_INS_SUBI", "dst_acc": "RW" },
+        { "name": "addi", "hi": "00000110", "insn": "M68K_INS_ADDI", "dst_acc": "RW" },
+        { "name": "eori", "hi": "00001010", "insn": "M68K_INS_EORI", "dst_acc": "RW" },
+        { "name": "cmpi", "hi": "00001100", "insn": "M68K_INS_CMPI", "dst_acc": "R" }
+      ],
+      "rules": [
+        { "id": "{name}_8", "match": "{hi}00 ea:6", "insn": "{insn}", "size": 1, "operands": ["R:imm8", "{dst_acc}:ea.data_alterable(ea, size)"] },
+        { "id": "{name}_16", "match": "{hi}01 ea:6", "insn": "{insn}", "size": 2, "operands": ["R:imm16", "{dst_acc}:ea.data_alterable(ea, size)"] },
+        { "id": "{name}_32", "match": "{hi}10 ea:6", "insn": "{insn}", "size": 4, "operands": ["R:imm32", "{dst_acc}:ea.data_alterable(ea, size)"] }
+      ]
+    },
+    {
+      "variants": [
+        { "name": "ori", "hi": "00000000", "insn": "M68K_INS_ORI" },
+        { "name": "andi", "hi": "00000010", "insn": "M68K_INS_ANDI" },
+        { "name": "eori", "hi": "00001010", "insn": "M68K_INS_EORI" }
+      ],
+      "rules": [
+        { "id": "{name}_to_ccr", "match": "{hi}00111100", "insn": "{insn}", "size": 1, "operands": ["R:imm8", "RW:reg(M68K_REG_CCR)"] },
+        { "id": "{name}_to_sr", "match": "{hi}01111100", "insn": "{insn}", "size": 2, "operands": ["R:imm16", "RW:reg(M68K_REG_SR)"] }
+      ]
+    },
+    {
+      "variants": [
+        { "name": "asr", "dir": "0", "op": "00", "insn": "M68K_INS_ASR" },
+        { "name": "asl", "dir": "1", "op": "00", "insn": "M68K_INS_ASL" },
+        { "name": "lsr", "dir": "0", "op": "01", "insn": "M68K_INS_LSR" },
+        { "name": "lsl", "dir": "1", "op": "01", "insn": "M68K_INS_LSL" },
+        { "name": "roxr", "dir": "0", "op": "10", "insn": "M68K_INS_ROXR" },
+        { "name": "roxl", "dir": "1", "op": "10", "insn": "M68K_INS_ROXL" },
+        { "name": "ror", "dir": "0", "op": "11", "insn": "M68K_INS_ROR" },
+        { "name": "rol", "dir": "1", "op": "11", "insn": "M68K_INS_ROL" }
+      ],
+      "rules": [
+        { "id": "{name}_s_8", "match": "1110 q:3 {dir}000{op} r_lo:3", "insn": "{insn}", "size": 1, "operands": ["R:qdata3(q)", "RW:dreg(r_lo)"] },
+        { "id": "{name}_s_16", "match": "1110 q:3 {dir}010{op} r_lo:3", "insn": "{insn}", "size": 2, "operands": ["R:qdata3(q)", "RW:dreg(r_lo)"] },
+        { "id": "{name}_s_32", "match": "1110 q:3 {dir}100{op} r_lo:3", "insn": "{insn}", "size": 4, "operands": ["R:qdata3(q)", "RW:dreg(r_lo)"] },
+        { "id": "{name}_r_8", "match": "1110 r_hi:3 {dir}001{op} r_lo:3", "insn": "{insn}", "size": 1, "operands": ["R:dreg(r_hi)", "RW:dreg(r_lo)"] },
+        { "id": "{name}_r_16", "match": "1110 r_hi:3 {dir}011{op} r_lo:3", "insn": "{insn}", "size": 2, "operands": ["R:dreg(r_hi)", "RW:dreg(r_lo)"] },
+        { "id": "{name}_r_32", "match": "1110 r_hi:3 {dir}101{op} r_lo:3", "insn": "{insn}", "size": 4, "operands": ["R:dreg(r_hi)", "RW:dreg(r_lo)"] },
+        { "id": "{name}_ea", "match": "11100{op}{dir}11 ea:6", "insn": "{insn}", "size": 2, "operands": ["RW:ea.mem_alterable(ea, size)"] }
+      ]
+    },
+    {
+      "variants": [
+        { "name": "bchg", "op": "01", "insn": "M68K_INS_BCHG" },
+        { "name": "bclr", "op": "10", "insn": "M68K_INS_BCLR" },
+        { "name": "bset", "op": "11", "insn": "M68K_INS_BSET" }
+      ],
+      "rules": [
+        { "id": "{name}_r_dn", "match": "0000 r_hi:3 1{op} 000 r_lo:3", "insn": "{insn}", "size": 4, "operands": ["R:dreg(r_hi)", "RW:dreg(r_lo)"] },
+        { "id": "{name}_r_mem", "match": "0000 r_hi:3 1{op} ea:6", "insn": "{insn}", "size": 1, "operands": ["R:dreg(r_hi)", "RW:ea.mem_alterable(ea, size)"] },
+        { "id": "{name}_s_dn", "match": "00001000{op} 000 r_lo:3", "insn": "{insn}", "size": 4, "operands": ["R:imm8", "RW:dreg(r_lo)"] },
+        { "id": "{name}_s_mem", "match": "00001000{op} ea:6", "insn": "{insn}", "size": 1, "operands": ["R:imm8", "RW:ea.mem_alterable(ea, size)"] }
+      ]
+    },
+    {
+      "variants": [
+        { "name": "negx", "hi": "01000000", "insn": "M68K_INS_NEGX", "acc": "RW" },
+        { "name": "clr", "hi": "01000010", "insn": "M68K_INS_CLR", "acc": "W" },
+        { "name": "neg", "hi": "01000100", "insn": "M68K_INS_NEG", "acc": "RW" },
+        { "name": "not", "hi": "01000110", "insn": "M68K_INS_NOT", "acc": "RW" },
+        { "name": "tst", "hi": "01001010", "insn": "M68K_INS_TST", "acc": "R" }
+      ],
+      "rules": [
+        { "id": "{name}_8", "match": "{hi}00 ea:6", "insn": "{insn}", "size": 1, "operands": ["{acc}:ea.data_alterable(ea, size)"] },
+        { "id": "{name}_16", "match": "{hi}01 ea:6", "insn": "{insn}", "size": 2, "operands": ["{acc}:ea.data_alterable(ea, size)"] },
+        { "id": "{name}_32", "match": "{hi}10 ea:6", "insn": "{insn}", "size": 4, "operands": ["{acc}:ea.data_alterable(ea, size)"] }
+      ]
+    },
+    {
+      "variants": [
+        { "name": "8", "sz": "00", "size": 1 },
+        { "name": "16", "sz": "01", "size": 2 },
+        { "name": "32", "sz": "10", "size": 4 }
+      ],
+      "rules": [
+        { "id": "cmpm_{name}", "match": "1011 r_hi:3 1{sz}001 r_lo:3", "insn": "M68K_INS_CMPM", "operands": ["R:areg_pi(r_lo)", "R:areg_pi(r_hi)"] },
+        { "id": "eor_{name}", "match": "1011 r_hi:3 1{sz} ea:6", "insn": "M68K_INS_EOR", "operands": ["R:dreg(r_hi)", "RW:ea.data_alterable(ea, size)"] }
+      ]
+    },
+    {
+      "variants": [
+        { "name": "divu", "hi": "1000", "mid": "011", "insn": "M68K_INS_DIVU" },
+        { "name": "divs", "hi": "1000", "mid": "111", "insn": "M68K_INS_DIVS" },
+        { "name": "mulu", "hi": "1100", "mid": "011", "insn": "M68K_INS_MULU" },
+        { "name": "muls", "hi": "1100", "mid": "111", "insn": "M68K_INS_MULS" }
+      ],
+      "size": 2,
+      "rules": [
+        { "id": "{name}", "match": "{hi} r_hi:3 {mid} ea:6", "insn": "{insn}", "operands": ["R:ea.data(ea, size)", "RW:dreg(r_hi)"] }
+      ]
+    },
+    {
+      "variants": [
+        { "name": "16", "sz": "0", "size": 2 },
+        { "name": "32", "sz": "1", "size": 4 }
+      ],
+      "rules": [
+        { "id": "movem_pd_{name}", "match": "010010001{sz}100 r_lo:3", "ext": ["mask:16"], "insn": "M68K_INS_MOVEM", "operands": ["R:reg_bits_rev(mask)", "W:ea_predec(r_lo)"] },
+        { "id": "movem_re_{name}", "match": "010010001{sz} ea:6", "ext": ["mask:16"], "insn": "M68K_INS_MOVEM", "operands": ["R:reg_bits(mask)", "W:ea.alt_ctrl(ea, size)"] },
+        { "id": "movem_er_{name}", "match": "010011001{sz} ea:6", "ext": ["mask:16"], "insn": "M68K_INS_MOVEM", "operands": ["R:ea.control_postinc(ea, size)", "W:reg_bits(mask)"] },
+        { "id": "movep_er_{name}", "match": "0000 r_hi:3 10{sz}001 r_lo:3", "insn": "M68K_INS_MOVEP", "operands": ["R:mem_areg_d16(r_lo)", "W:dreg_raw(r_hi)"] },
+        { "id": "movep_re_{name}", "match": "0000 r_hi:3 11{sz}001 r_lo:3", "insn": "M68K_INS_MOVEP", "operands": ["R:dreg_raw(r_hi)", "W:mem_areg_d16(r_lo)"] }
+      ]
+    }
+  ]
+}

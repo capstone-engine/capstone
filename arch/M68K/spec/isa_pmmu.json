@@ -1,0 +1,82 @@
+{
+  "instructions": [
+    {
+      "id": "pbcc_16",
+      "match": "111100001000 cc:4",
+      "features": { "any": ["020"], "exclude": ["CPU32"] },
+      "insn": { "table": "pbcc_cc", "index": "cc" },
+      "size": 2,
+      "groups": ["JUMP", "BRANCH_RELATIVE"],
+      "operands": ["W:br16"]
+    },
+    {
+      "id": "pbcc_32",
+      "match": "111100001100 cc:4",
+      "features": { "any": ["020"], "exclude": ["CPU32"] },
+      "insn": { "table": "pbcc_cc", "index": "cc" },
+      "size": 4,
+      "groups": ["JUMP", "BRANCH_RELATIVE"],
+      "operands": ["W:br32"]
+    }
+  ],
+  "rule_groups": [
+    {
+      "prefix_units": ["1111 0000 00 ea:6"],
+      "tail_mode": "SOFT",
+      "features": { "any": ["030"] },
+      "variants": [
+        { "name": "tt0", "bits": "10", "reg": "M68K_REG_TT0" },
+        { "name": "tt1", "bits": "11", "reg": "M68K_REG_TT1" }
+      ],
+      "rules": [
+        { "id": "pmove_{name}_to_reg", "match": "0000 {bits} 0 . 0000 0000", "insn": "M68K_INS_PMOVE", "size": 0, "operands": ["R:ea.any(ea, 4)", "W:reg({reg})"] },
+        { "id": "pmove_{name}_from_reg", "match": "0000 {bits} 1 . 0000 0000", "insn": "M68K_INS_PMOVE", "size": 0, "operands": ["R:reg({reg})", "W:ea.any(ea, 4)"] }
+      ]
+    },
+    {
+      "prefix_units": ["1111 0000 00 ea:6"],
+      "tail_mode": "SOFT",
+      "features": { "any": ["030"] },
+      "variants": [
+        { "name": "tc", "bits": "00", "reg": "M68K_REG_TC" },
+        { "name": "srp", "bits": "10", "reg": "M68K_REG_SRP" },
+        { "name": "crp", "bits": "11", "reg": "M68K_REG_CRP" }
+      ],
+      "rules": [
+        { "id": "pmove_{name}_to_reg", "match": "0100 {bits} 0 fd:1 0000 0000", "insn": { "table": "pmove_fd", "index": "fd" }, "size": 0, "operands": ["R:ea.any(ea, 4)", "W:reg({reg})"] },
+        { "id": "pmove_{name}_from_reg", "match": "0100 {bits} 1 fd:1 0000 0000", "insn": { "table": "pmove_fd", "index": "fd" }, "size": 0, "operands": ["R:reg({reg})", "W:ea.any(ea, 4)"] }
+      ]
+    },
+    {
+      "prefix_units": ["1111 0000 00 ea:6"],
+      "tail_mode": "SOFT",
+      "features": { "any": ["030"] },
+      "rules": [
+        { "id": "pmmu_pflush", "match": "0011 1000 mask:3 fc:5", "insn": "M68K_INS_PFLUSH", "size": 0, "operands": ["R:pmmu_fc(fc)", "R:imm(mask)", "R:ea.alt_ctrl(ea, 1)"] },
+        { "id": "pload", "match": "0010 00 rw:1 0 000 fc:5", "insn": { "table": "pload_rw", "index": "rw" }, "size": 0, "operands": ["R:pmmu_fc(fc)", "W:ea.any(ea, 1)"] },
+        { "id": "pmove_mmusr_to_reg", "match": "0110 00 0 0 0000 0000", "insn": "M68K_INS_PMOVE", "size": 0, "operands": ["R:ea.any(ea, 2)", "W:reg(M68K_REG_MMUSR)"] },
+        { "id": "pmove_mmusr_from_reg", "match": "0110 00 1 0 0000 0000", "insn": "M68K_INS_PMOVE", "size": 0, "operands": ["R:reg(M68K_REG_MMUSR)", "W:ea.any(ea, 2)"] },
+        { "id": "ptest", "match": "100 lvl:3 rw:1 0 000 fc:5", "insn": { "table": "ptest_rw", "index": "rw" }, "size": 0, "operands": ["R:pmmu_fc(fc)", "W:ea.not_dn(ea, 1)", "W:imm(lvl)"] }
+      ]
+    },
+    {
+      "features": { "any": ["030"] },
+      "rules": [
+        {
+          "id": "pmmu_pflush_fc",
+          "match": { "units": ["1111 0000 00 000000", "0011 0000 mask:3 fc:5"], "tail_mode": "SOFT" },
+          "insn": "M68K_INS_PFLUSH",
+          "size": 0,
+          "operands": ["R:pmmu_fc(fc)", "R:imm(mask)"]
+        },
+        {
+          "id": "pmmu_pflusha",
+          "match": { "units": ["1111 0000 00 000000", "0010 0100 0000 0000"], "tail_mode": "SOFT" },
+          "insn": "M68K_INS_PFLUSHA",
+          "size": 0,
+          "operands": []
+        }
+      ]
+    }
+  ]
+}

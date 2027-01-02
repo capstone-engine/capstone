@@ -123,8 +123,8 @@ jobs:
               enable-asan: 'ON',
               build_type: 'Debug',
               build_options: '-DCAPSTONE_ARCHITECTURE_DEFAULT=0 -DCAPSTONE_M68K_SUPPORT=1',
-              insn_bytes: 'f010f000',
-              cs_arch: 'm68k'
+              insn_bytes: 'f210f0a0',
+              cs_arch: 'm68k20'
             }
           - {
               name: 'CAPSTONE_TMS320C64X_SUPPORT only',

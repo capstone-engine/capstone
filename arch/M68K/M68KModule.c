@@ -11,9 +11,9 @@
 
 cs_err M68K_global_init(cs_struct *ud)
 {
-	m68k_info *info;
+	cs_m68k *info;
 
-	info = cs_mem_calloc(sizeof(m68k_info), 1);
+	info = cs_mem_calloc(1, sizeof(cs_m68k));
 	if (!info) {
 		return CS_ERR_MEM;
 	}
@@ -38,6 +38,9 @@ cs_err M68K_global_init(cs_struct *ud)
 
 cs_err M68K_option(cs_struct *handle, cs_opt_type type, size_t value)
 {
+	(void)handle;
+	(void)type;
+	(void)value;
 	return CS_ERR_OK;
 }
 

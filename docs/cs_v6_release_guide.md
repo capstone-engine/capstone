@@ -311,6 +311,8 @@ Nonetheless, we hope this additional information is useful to you.
 - Added `M68K_FPU_SIZE_PACKED` for `.p` operands. Packed register-to-memory moves expose their static immediate or dynamic data-register k-factor as a third detail operand.
 - MC68851 `PBcc`: Each of the 16 PMMU branch conditions has its own instruction ID and mnemonic. `insn.id` identifies the condition shown in the disassembly.
 - PC-relative memory operands (`M68K_AM_PCI_*`, `M68K_AM_PC_MEMI_*`) report the encoded `disp` or `in_disp`, as in v5. The PC they add is `insn.address + mem.pc_offset`, the first extension word of the effective address. `mem.pc_offset` is 0 when the PC is suppressed (`ZPC`), and the PC then contributes zero. The assembly text shows the computed target address and prints a suppressed PC as `zpc`.
+- M68K: Enum rename M68K_INS_FSBEQ → M68K_INS_FSEQ
+- M68K: support CS_OPT_SKIPDATA
 - Expanded integration tests and refactored invalid assembly edge cases.
 
 **M680X**

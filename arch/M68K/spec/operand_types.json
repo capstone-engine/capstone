@@ -1,0 +1,146 @@
+{
+  "bit_sets": {
+    "fpu_fmt": {
+      "bits": 3,
+      "values": {
+        "long": "000",
+        "single": "001",
+        "extended": "010",
+        "packed": "011",
+        "word": "100",
+        "double": "101",
+        "byte": "110"
+      },
+      "subsets": {
+        "valid": ["long", "single", "extended", "packed", "word", "double", "byte"],
+        "scalar": ["long", "single", "word", "byte"],
+        "mem_only": ["extended", "double"],
+        "cf_mem_only": ["double"]
+      }
+    },
+    "nz2": {
+      "bits": 2,
+      "values": {
+        "1": "01",
+        "2": "10",
+        "3": "11"
+      }
+    },
+    "ea_mode_2_7": {
+      "bits": 6,
+      "values": {
+        "m23": "01....",
+        "m47": "1....."
+      }
+    }
+  },
+  "operand_types": {
+    "ea": {
+      "bits": 6,
+      "params": [
+        { "name": "size", "c_type": "uint32_t" }
+      ],
+      "cases": {
+        "dn": { "pattern": "000 r:3", "call": "decode_dreg(r)" },
+        "an": { "pattern": "001 r:3", "call": "decode_areg(r)" },
+        "ind": { "pattern": "010 r:3", "call": "decode_mem_areg_ind(r)" },
+        "postinc": { "pattern": "011 r:3", "call": "decode_mem_areg_pi(r)" },
+        "predec": { "pattern": "100 r:3", "call": "decode_ea_predec(r)" },
+        "disp16": { "pattern": "101 r:3", "call": "decode_ea_disp16(r)" },
+        "index": { "pattern": "110 r:3", "call": "decode_ea_index(r, 0)" },
+        "abs_w": { "pattern": "111 000", "call": "decode_ea_abs16()" },
+        "abs_l": { "pattern": "111 001", "call": "decode_mem_abs_long()" },
+        "pc_disp16": { "pattern": "111 010", "call": "decode_ea_pc_disp16()" },
+        "pc_index": { "pattern": "111 011", "call": "decode_ea_index(0, 1)" },
+        "imm": { "pattern": "111 100", "call": "decode_ea_imm(size)" }
+      },
+      "subsets": {
+        "any": { "from": "*" },
+        "alterable": { "exclude": ["pc_disp16", "pc_index", "imm"] },
+        "data": { "exclude": ["an"] },
+        "data_alterable": { "from": "data", "exclude": ["pc_disp16", "pc_index", "imm"] },
+        "data_reg_imm": ["dn", "imm"],
+        "mem_alterable": { "from": "data_alterable", "exclude": ["dn"] },
+        "mem_data": { "from": "data", "exclude": ["dn"] },
+        "mem_data_non_imm": { "from": "mem_data", "exclude": ["imm"] },
+        "control": ["ind", "disp16", "index", "abs_w", "abs_l", "pc_disp16", "pc_index"],
+        "control_predec": { "from": "control", "include": ["predec"], "exclude": ["pc_disp16", "pc_index"] },
+        "control_postinc": { "from": "control", "include": ["postinc"] },
+        "control_postinc_imm": { "from": "control", "include": ["postinc", "imm"] },
+        "bf_alterable": { "from": "control", "include": ["dn"], "exclude": ["pc_disp16", "pc_index"] },
+        "bf_read": { "from": "control", "include": ["dn"] },
+        "cf_mac_mem": ["ind", "postinc", "predec", "disp16"],
+        "cf_coproc": ["dn", "an", "ind", "postinc", "predec", "disp16"],
+        "predec": ["predec"],
+        "alt_ctrl": { "from": "control", "exclude": ["pc_disp16", "pc_index"] },
+        "not_dn": { "from": "*", "exclude": ["dn"] },
+        "pc_rel": ["pc_disp16", "pc_index"],
+        "tst_020_b": ["pc_disp16", "pc_index", "imm"],
+        "tst_020_wl": ["an", "pc_disp16", "pc_index", "imm"],
+        "ind_disp16": ["ind", "disp16"]
+      }
+    },
+    "pmmu_fc": {
+      "bits": 5,
+      "cases": {
+        "sfc": { "pattern": "00000", "call": "decode_fixed_reg(M68K_REG_SFC)" },
+        "dfc": { "pattern": "00001", "call": "decode_fixed_reg(M68K_REG_DFC)" },
+        "dreg": { "pattern": "01 r:3", "call": "decode_dreg(r)" },
+        "imm": { "pattern": "1 v:4", "call": "decode_imm_val(v)" }
+      }
+    },
+    "dreg": { "call": "decode_dreg(r)" },
+    "dreg_raw": { "call": "decode_dreg_am_none(r)" },
+    "areg": { "call": "decode_areg(r)" },
+    "areg_raw": { "call": "decode_areg_am_none(r)" },
+    "areg_pd": { "call": "decode_areg_pd(r)" },
+    "areg_pi": { "call": "decode_areg_pi(r)" },
+    "da_reg": { "call": "decode_da_reg(r)" },
+    "reg": { "call": "decode_fixed_reg(reg)" },
+    "dreg_pair": { "call": "decode_dreg_pair(r0, r1)" },
+    "da_reg_pair": { "call": "decode_da_reg_pair(r0, r1)" },
+    "ea_predec": { "call": "decode_ea_predec(r)" },
+    "mem_areg_ind": { "call": "decode_mem_areg_ind(r)" },
+    "mem_areg_pi": { "call": "decode_mem_areg_pi(r)" },
+    "mem_areg_d16": { "call": "decode_ea_disp16(r)" },
+    "mem_abs_l": { "call": "decode_mem_abs_long()" },
+    "imm8": { "call": "decode_imm_8()" },
+    "imm16": { "call": "decode_imm_16()" },
+    "imm32": { "call": "decode_imm_32()" },
+    "simm32": { "call": "decode_simm_32()" },
+    "imm": { "call": "decode_imm_val(val)" },
+    "qdata3": { "call": "decode_imm_qdata3(q)" },
+    "mov3q": { "call": "decode_imm_mov3q(q)" },
+    "cp_id": { "call": "decode_imm_cp_id(id)" },
+    "br8": { "call": "decode_br_disp8(disp)" },
+    "br16": { "call": "decode_br_disp16()" },
+    "br32": { "call": "decode_br_disp32()" },
+    "br_cp16": { "call": "decode_br_cp_disp16()" },
+    "reg_bits": { "call": "decode_reg_bits(bits)" },
+    "reg_bits_rev": { "call": "decode_reg_bits_rev(bits)" },
+    "ctrl_reg": { "call": "decode_ctrl_reg(code)" },
+    "ea_bf": { "call": "decode_ea_bf(ea, do_reg, offset, dw_reg, width)" },
+    "fpreg": { "call": "decode_fpreg(r)" },
+    "fpcr": {
+      "bits": 3,
+      "cases": {
+        "fpiar": { "pattern": "001", "call": "decode_fixed_reg(M68K_REG_FPIAR)" },
+        "fpsr": { "pattern": "010", "call": "decode_fixed_reg(M68K_REG_FPSR)" },
+        "fpcr": { "pattern": "100", "call": "decode_fixed_reg(M68K_REG_FPCR)" }
+      }
+    },
+    "fmovem_list": { "call": "decode_fmovem_list(list, reverse)" },
+    "cf_da_reg": { "call": "decode_cf_da_reg(nib)" },
+    "cf_acc": { "call": "decode_cf_acc(acc)" },
+    "cf_acc_mem": { "call": "decode_cf_acc_mem(acc_lo, acc_hi)" },
+    "cf_primary_acc": { "call": "decode_cf_primary_acc()" },
+    "cf_accext": { "call": "decode_cf_accext(sel)" },
+    "cf_mac_half_reg": { "call": "decode_cf_mac_half_reg(r, upper)" },
+    "cf_shift": { "call": "decode_cf_shift(sf)" },
+    "cf_mac_ea": { "call": "decode_cf_mac_ea(ea, size, mask)" },
+    "fpu_ea": { "call": "decode_fpu_ea(ea, fmt)" },
+    "fpu_ea_packed": { "call": "decode_fpu_ea(ea, 3)" },
+    "imm_s7": { "call": "decode_imm_s7(k)" },
+    "fpreg_pair": { "call": "decode_fpreg_pair(r0, r1)" }
+  }
+}

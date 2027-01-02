@@ -330,7 +330,7 @@ public class M68k_const {
 	public static final int M68K_INS_FSSQRT = 201;
 	public static final int M68K_INS_FDSQRT = 202;
 	public static final int M68K_INS_FSF = 203;
-	public static final int M68K_INS_FSBEQ = 204;
+	public static final int M68K_INS_FSEQ = 204;
 	public static final int M68K_INS_FSOGT = 205;
 	public static final int M68K_INS_FSOGE = 206;
 	public static final int M68K_INS_FSOLT = 207;
