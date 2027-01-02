@@ -4,7 +4,11 @@
 #ifndef CS_BSTREAM_H
 #define CS_BSTREAM_H
 
+#if defined(CAPSTONE_HAS_OSXKERNEL)
+#include <libkern/libkern.h>
+#else
 #include <stddef.h>
+#endif
 
 #include "include/capstone/platform.h"
 

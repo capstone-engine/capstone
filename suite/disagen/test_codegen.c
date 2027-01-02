@@ -10,6 +10,7 @@ static bool decode(const uint8_t *code, size_t len, m68k_insn opcode,
 		   uint16_t expected_size)
 {
 	cs_struct handle = { .mode = CS_MODE_M68K_CF_ISA_B,
+			     .detail_opt = CS_OPT_ON,
 			     .printer_info = &scratch_ext };
 	cs_insn flat = { .detail = &detail };
 	MCInst inst = { .csh = &handle, .flat_insn = &flat };
@@ -109,6 +110,16 @@ int main(void)
 					  0x1000, NULL));
 		CHECK(size == 2 && inst.address == 0x1000 &&
 		      scratch_ext.operands[0].imm == 9);
+
+		/* A reused slot may still have storage after detail is disabled. */
+		const uint8_t branch[] = { 0xf2, 0x00, 0x20, 0x00, 0x00, 0x02 };
+		flat.detail = &detail;
+		detail.groups_count = 0;
+		detail.m68k.op_count = 1;
+		CHECK(M68K_getInstruction(0, branch, sizeof(branch), &inst,
+					  &size, 0x1002, NULL));
+		CHECK(inst.Opcode == M68K_INS_BRA && scratch_ext.op_count == 0);
+		CHECK(detail.groups_count == 0 && detail.m68k.op_count == 1);
 	}
 	return 0;
 }

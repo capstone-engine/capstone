@@ -4,7 +4,7 @@
     { "id": "bra_32", "match": "0110000011111111", "features": { "any": ["M68020_PLUS", "CF_ISA_B", "CF_ISA_C"] }, "insn": "M68K_INS_BRA", "size": 4, "groups": ["JUMP", "BRANCH_RELATIVE"], "operands": ["W:br32"] },
     { "id": "bsr_32", "match": "0110000111111111", "features": { "any": ["M68020_PLUS", "CF_ISA_B", "CF_ISA_C"] }, "insn": "M68K_INS_BSR", "size": 4, "groups": ["JUMP", "BRANCH_RELATIVE"], "operands": ["W:br32"] },
     { "id": "bkpt", "match": "0100100001001 u3:3", "features": { "any": ["M68010_PLUS"] }, "insn": "M68K_INS_BKPT", "size": 0, "groups": ["JUMP"], "operands": ["W:imm(u3)"] },
-    { "id": "callm", "match": { "units": ["0000011011 ea:6", "00000000 argc:8"], "tail_mode": "HARD" }, "features": { "any": ["020"] }, "insn": "M68K_INS_CALLM", "size": 0, "operands": ["R:imm(argc)", "W:ea.control(ea, size)"] },
+    { "id": "callm", "match": { "units": ["0000011011 ea:6", "00000000 argc:8"], "tail_mode": "HARD" }, "features": { "any": ["020"] }, "insn": "M68K_INS_CALLM", "size": 0, "operands": ["R:imm(argc)", "R:ea.control(ea, size)"] },
     { "id": "chk_32", "match": "0100 r_hi:3 100 ea:6", "features": { "any": ["M68020_PLUS"], "exclude": ["CPU32"] }, "insn": "M68K_INS_CHK", "size": 4, "operands": ["R:ea.data(ea, size)", "R:dreg(r_hi)"] },
     { "id": "extb_32", "match": "0100100111000 r_lo:3", "features": { "any": ["M68020_PLUS", "CF_ISA_A"] }, "insn": "M68K_INS_EXTB", "size": 4, "operands": ["RW:dreg(r_lo)"] },
     { "id": "link_32", "match": "0100100000001 r_lo:3", "features": { "any": ["M68020_PLUS"] }, "insn": "M68K_INS_LINK", "size": 4, "operands": ["RW:areg_raw(r_lo)", "R:simm32"] },
@@ -51,12 +51,12 @@
       "rules": [
         { "id": "bftst", "match": { "units": ["1110100011 ea:6", "0000 do_reg:1 offset:5 dw_reg:1 width:5"], "constrain": { "ea": "ea.bf_read" } }, "insn": "M68K_INS_BFTST", "operands": ["R:ea_bf(ea, do_reg, offset, dw_reg, width)"] },
         { "id": "bfextu", "match": { "units": ["1110100111 ea:6", "0 er_hi:3 do_reg:1 offset:5 dw_reg:1 width:5"], "constrain": { "ea": "ea.bf_read" } }, "insn": "M68K_INS_BFEXTU", "operands": ["R:ea_bf(ea, do_reg, offset, dw_reg, width)", "W:dreg(er_hi)"] },
-        { "id": "bfchg", "match": { "units": ["1110101011 ea:6", "0000 do_reg:1 offset:5 dw_reg:1 width:5"], "constrain": { "ea": "ea.bf_alterable" } }, "insn": "M68K_INS_BFCHG", "operands": ["W:ea_bf(ea, do_reg, offset, dw_reg, width)"] },
+        { "id": "bfchg", "match": { "units": ["1110101011 ea:6", "0000 do_reg:1 offset:5 dw_reg:1 width:5"], "constrain": { "ea": "ea.bf_alterable" } }, "insn": "M68K_INS_BFCHG", "operands": ["RW:ea_bf(ea, do_reg, offset, dw_reg, width)"] },
         { "id": "bfexts", "match": { "units": ["1110101111 ea:6", "0 er_hi:3 do_reg:1 offset:5 dw_reg:1 width:5"], "constrain": { "ea": "ea.bf_read" } }, "insn": "M68K_INS_BFEXTS", "operands": ["R:ea_bf(ea, do_reg, offset, dw_reg, width)", "W:dreg(er_hi)"] },
-        { "id": "bfclr", "match": { "units": ["1110110011 ea:6", "0000 do_reg:1 offset:5 dw_reg:1 width:5"], "constrain": { "ea": "ea.bf_alterable" } }, "insn": "M68K_INS_BFCLR", "operands": ["W:ea_bf(ea, do_reg, offset, dw_reg, width)"] },
+        { "id": "bfclr", "match": { "units": ["1110110011 ea:6", "0000 do_reg:1 offset:5 dw_reg:1 width:5"], "constrain": { "ea": "ea.bf_alterable" } }, "insn": "M68K_INS_BFCLR", "operands": ["RW:ea_bf(ea, do_reg, offset, dw_reg, width)"] },
         { "id": "bfffo", "match": { "units": ["1110110111 ea:6", "0 er_hi:3 do_reg:1 offset:5 dw_reg:1 width:5"], "constrain": { "ea": "ea.bf_read" } }, "insn": "M68K_INS_BFFFO", "operands": ["R:ea_bf(ea, do_reg, offset, dw_reg, width)", "W:dreg(er_hi)"] },
-        { "id": "bfset", "match": { "units": ["1110111011 ea:6", "0000 do_reg:1 offset:5 dw_reg:1 width:5"], "constrain": { "ea": "ea.bf_alterable" } }, "insn": "M68K_INS_BFSET", "operands": ["W:ea_bf(ea, do_reg, offset, dw_reg, width)"] },
-        { "id": "bfins", "match": { "units": ["1110111111 ea:6", "0 er_hi:3 do_reg:1 offset:5 dw_reg:1 width:5"], "constrain": { "ea": "ea.bf_alterable" } }, "insn": "M68K_INS_BFINS", "operands": ["R:dreg(er_hi)", "W:ea_bf(ea, do_reg, offset, dw_reg, width)"] }
+        { "id": "bfset", "match": { "units": ["1110111011 ea:6", "0000 do_reg:1 offset:5 dw_reg:1 width:5"], "constrain": { "ea": "ea.bf_alterable" } }, "insn": "M68K_INS_BFSET", "operands": ["RW:ea_bf(ea, do_reg, offset, dw_reg, width)"] },
+        { "id": "bfins", "match": { "units": ["1110111111 ea:6", "0 er_hi:3 do_reg:1 offset:5 dw_reg:1 width:5"], "constrain": { "ea": "ea.bf_alterable" } }, "insn": "M68K_INS_BFINS", "operands": ["R:dreg(er_hi)", "RW:ea_bf(ea, do_reg, offset, dw_reg, width)"] }
       ]
     },
     {
@@ -173,8 +173,8 @@
         { "name": "32", "sz": "10", "size": 4 }
       ],
       "rules": [
-        { "id": "cpu32_tbl_reg_{name}", "match": { "units": ["1111100000000 r_lo:3", "0 er_hi:3 op:2 00{sz} ... er_lo:3"] }, "insn": { "table": "cpu32_tbl_op", "index": "op" }, "operands": ["R:dreg_pair(r_lo, er_lo)", "W:dreg(er_hi)"] },
-        { "id": "cpu32_tbl_mem_{name}", "match": { "units": ["1111100000 ea:6", "0 er_hi:3 op:2 01{sz} ......"], "constrain": { "ea": "ea_mode_2_7" } }, "insn": { "table": "cpu32_tbl_op", "index": "op" }, "operands": ["R:ea.any(ea, size)", "W:dreg(er_hi)"] }
+        { "id": "cpu32_tbl_reg_{name}", "match": { "units": ["1111100000000 r_lo:3", "0 er_hi:3 op:2 00{sz} ... er_lo:3"] }, "insn": { "table": "cpu32_tbl_op", "index": "op" }, "operands": ["R:dreg_pair(r_lo, er_lo)", "RW:dreg(er_hi)"] },
+        { "id": "cpu32_tbl_mem_{name}", "match": { "units": ["1111100000 ea:6", "0 er_hi:3 op:2 01{sz} ......"], "constrain": { "ea": "ea_mode_2_7" } }, "insn": { "table": "cpu32_tbl_op", "index": "op" }, "operands": ["R:ea.any(ea, size)", "RW:dreg(er_hi)"] }
       ]
     }
   ]

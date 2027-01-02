@@ -258,7 +258,6 @@ class CodegenTests(unittest.TestCase):
                 "-I",
                 module,
             ]
-            exe = work / "decode.exe"
             sources = [
                 "M68KDisassembler.c",
                 ROOT / "MCInst.c",
@@ -267,6 +266,7 @@ class CodegenTests(unittest.TestCase):
             ]
             for diet in (False, True):
                 with self.subTest(diet=diet):
+                    exe = work / ("decode_diet.exe" if diet else "decode.exe")
                     flags = [*compiler, "-DCAPSTONE_DIET"] if diet else compiler
                     subprocess.run(
                         [*flags, "-fsyntax-only", "M68KInstPrinter.c"],
@@ -659,14 +659,9 @@ typedef struct cs_detail {
 \tuint8_t groups_count;
 } cs_detail;
 
-typedef struct cs_insn {
-\tcs_detail *detail;
-} cs_insn;
-
 typedef struct MCInst {
 \tunsigned Opcode;
 \tunsigned flags;
-\tcs_insn *flat_insn;
 } MCInst;
 
 #define MINI_GEN_PRELUDE
@@ -732,12 +727,10 @@ void put_le32(uint8_t *dst, uint32_t v)
 static size_t run_one(const uint8_t *buf, size_t len, mini_feat_mask feats,
 \t\t      MCInst *mi, mini_detail *det, cs_detail *cdet)
 {
-\tcs_insn flat = { .detail = cdet };
 \tmini_disasm_ctx ctx;
 \tmemset(mi, 0, sizeof(*mi));
 \tmemset(det, 0, sizeof(*det));
 \tmemset(cdet, 0, sizeof(*cdet));
-\tmi->flat_insn = &flat;
 \tmemset(&ctx, 0, sizeof(ctx));
 \tctx.stream.code = buf;
 \tctx.stream.code_len = len;
@@ -745,6 +738,7 @@ static size_t run_one(const uint8_t *buf, size_t len, mini_feat_mask feats,
 \tctx.stream.big_endian = MINI_STREAM_BIG_ENDIAN != 0;
 \tctx.inst = mi;
 \tctx.detail = det;
+\tctx.insn_detail = cdet;
 \tctx.features = feats;
 \tmini_gen_disassemble(&ctx);
 \treturn ctx.stream.pos;

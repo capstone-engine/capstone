@@ -102,7 +102,7 @@
     "ea_predec": { "call": "decode_ea_predec(r)" },
     "mem_areg_ind": { "call": "decode_mem_areg_ind(r)" },
     "mem_areg_pi": { "call": "decode_mem_areg_pi(r)" },
-    "mem_areg_d16": { "call": "decode_mem_areg_disp16(r)" },
+    "mem_areg_d16": { "call": "decode_ea_disp16(r)" },
     "mem_abs_l": { "call": "decode_mem_abs_long()" },
     "imm8": { "call": "decode_imm_8()" },
     "imm16": { "call": "decode_imm_16()" },
@@ -114,7 +114,6 @@
     "cp_id": { "call": "decode_imm_cp_id(id)" },
     "br8": { "call": "decode_br_disp8(disp)" },
     "br16": { "call": "decode_br_disp16()" },
-    "br16_long": { "call": "decode_br_disp16_long()" },
     "br32": { "call": "decode_br_disp32()" },
     "br_cp16": { "call": "decode_br_cp_disp16()" },
     "reg_bits": { "call": "decode_reg_bits(bits)" },
@@ -122,7 +121,14 @@
     "ctrl_reg": { "call": "decode_ctrl_reg(code)" },
     "ea_bf": { "call": "decode_ea_bf(ea, do_reg, offset, dw_reg, width)" },
     "fpreg": { "call": "decode_fpreg(r)" },
-    "fpcr": { "call": "decode_fpcr(regsel)" },
+    "fpcr": {
+      "bits": 3,
+      "cases": {
+        "fpiar": { "pattern": "001", "call": "decode_fixed_reg(M68K_REG_FPIAR)" },
+        "fpsr": { "pattern": "010", "call": "decode_fixed_reg(M68K_REG_FPSR)" },
+        "fpcr": { "pattern": "100", "call": "decode_fixed_reg(M68K_REG_FPCR)" }
+      }
+    },
     "fmovem_list": { "call": "decode_fmovem_list(list, reverse)" },
     "cf_da_reg": { "call": "decode_cf_da_reg(nib)" },
     "cf_acc": { "call": "decode_cf_acc(acc)" },

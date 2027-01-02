@@ -421,7 +421,8 @@ def build_and_verify(spec: ArchSpec) -> VerifiedSpec:
                 or b.rule_id in refines_map[e.rule_id]
             )
         else:
-            blockers = tuple(e for e in earlier if len(e.units) == 1)
+            # Any earlier match blocks a hard miss, regardless of refinement.
+            blockers = tuple(earlier)
         yield from matching_profiles(*modes, blockers=blockers, reachable=reachable)
 
     conflicts: list[str] = []

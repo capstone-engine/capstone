@@ -53,12 +53,12 @@ class SpecValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, r"unknown enum 'M68K_REG_D0'"):
             load_spec(lookup, tables={"lookup": {**table, "value_type": "insn"}})
 
-    def test_instruction_offsets_and_names_use_proven_c_values(self):
+    def test_instruction_expressions_and_names_use_proven_c_values(self):
         arch = {
             "target": {"prefix": "TINY", "c_prefix": "tiny", "operand_capacity": 0},
             "encoding": {"unit_bits": 16, "endian": "big"},
             "header": "tiny.h",
-            "enums": {"insn": "tiny_insn"},
+            "enums": {"insn": "tiny_insn", "reg": "tiny_reg"},
             "features": {"bits": {}},
             "includes": ["rules.json"],
         }
@@ -68,24 +68,46 @@ class SpecValidationTests(unittest.TestCase):
                 "#define OPAQUE(x, y) ((x) + (y))\n"
                 "typedef enum tiny_insn {\n"
                 "    TINY_ZERO, TINY_A = 4, TINY_B = 9, TINY_C,\n"
-                "    TINY_WIDE = 0x10000u, TINY_OPAQUE = OPAQUE(20, 22), TINY_NEXT,\n"
-                "    TINY_RESET = 020, TINY_NEG = -1, TINY_ENDING,\n"
-                "} tiny_insn;\n",
+                "    TINY_UPPER = 0xfffeu, TINY_MAX, TINY_WIDE = 0x10000u,\n"
+                "    TINY_OPAQUE = OPAQUE(20, 22), TINY_NEXT,\n"
+                "    TINY_RESET = 020, TINY_NEG = -1, TINY_WRAP, TINY_ENDING,\n"
+                "} tiny_insn;\n"
+                "typedef enum tiny_reg {\n"
+                "    TINY_REG_WIDE = 0x10000u, TINY_REG_OPAQUE = OPAQUE(20, 22),\n"
+                "} tiny_reg;\n",
                 encoding="utf-8",
             )
             path = root / "arch.json"
 
-            def load(instruction, kind=None):
+            def load(instruction, kind=None, *, entries=None):
                 enum_names = {"insn": {"c_name": "names", "kind": kind}} if kind else {}
                 path.write_text(
                     json.dumps({**arch, "enum_names": enum_names}), encoding="utf-8"
                 )
+                definitions = {
+                    "instructions": [instruction],
+                    "operand_types": {
+                        "sparse": pattern_type(2, "00", "10"),
+                        "one": pattern_type(1, "1"),
+                    },
+                }
+                if entries is not None:
+                    definitions["tables"] = {
+                        "lookup": {
+                            "kind": "array",
+                            "c_name": "lookup",
+                            "value_type": "insn",
+                            "entries": entries,
+                        }
+                    }
                 (root / "rules.json").write_text(
-                    json.dumps({"instructions": [instruction]}), encoding="utf-8"
+                    json.dumps(definitions), encoding="utf-8"
                 )
                 return load_arch_spec(path, root)
 
-            fixed = rule("fixed", insn="TINY_B")
+            fixed = rule(
+                "fixed", insn="TINY_B", post="mark(TINY_REG_WIDE, TINY_REG_OPAQUE)"
+            )
             spec = load(fixed, "name_map")
             self.assertEqual(spec.enum_names["insn"].kind, "name_map")
             self.assertEqual(spec.enum_values["TINY_A"], 4)
@@ -102,13 +124,17 @@ class SpecValidationTests(unittest.TestCase):
                 load(fixed, "array")
             for base, error in (
                 ("TINY_B", None),
+                ("TINY_UPPER", None),
                 ("TINY_A", r"out of bounds for 1 contiguous values"),
                 ("TINY_OPAQUE", r"cannot prove numeric value"),
+                ("TINY_MAX", r"65536.*out of range for uint16_t"),
+                ("TINY_NEG", r"-1.*out of range for uint16_t"),
             ):
                 with self.subTest(base=base):
                     lookup = rule(
                         "offset",
                         "000000000000000 i:1",
+                        match={"constrain": {"i": "one"}} if base == "TINY_NEG" else {},
                         insn={"enum_offset": base, "index": "i"},
                     )
                     if error is None:
@@ -118,6 +144,33 @@ class SpecValidationTests(unittest.TestCase):
                     else:
                         with self.assertRaisesRegex(ValueError, error):
                             load(lookup)
+
+            lookup = rule(
+                "table",
+                "00000000000000 i:2",
+                match={"constrain": {"i": "sparse"}},
+                insn={"table": "lookup", "index": "i"},
+            )
+            for symbol in ("TINY_ZERO", "TINY_MAX"):
+                self.assertEqual(
+                    load(rule("fixed", insn=symbol)).rules[0].insn_expr.value, symbol
+                )
+            spec = load(
+                lookup, entries=["TINY_ZERO", "TINY_OPAQUE", "TINY_MAX", "TINY_WIDE"]
+            )
+            self.assertEqual(spec.rules[0].insn_expr.kind, "table")
+
+            for symbol, error in (
+                ("TINY_WIDE", r"65536.*out of range for uint16_t"),
+                ("TINY_NEG", r"-1.*out of range for uint16_t"),
+                ("TINY_NEXT", r"cannot prove numeric value"),
+            ):
+                with self.subTest(symbol=symbol, kind="fixed"):
+                    with self.assertRaisesRegex(ValueError, error):
+                        load(rule("fixed", insn=symbol))
+                with self.subTest(symbol=symbol, kind="table"):
+                    with self.assertRaisesRegex(ValueError, error):
+                        load(lookup, entries=["TINY_ZERO", "TINY_MAX", symbol])
 
     def test_register_map_normalizes_and_validates_integer_keys(self):
         table = {

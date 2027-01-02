@@ -25,7 +25,7 @@
           "insn": { "enum_offset": "M68K_INS_FDBF", "index": "fcond" },
           "size": 0,
           "groups": ["JUMP", "BRANCH_RELATIVE"],
-          "operands": ["R:dreg_raw(r_lo)", "W:br_cp16"]
+          "operands": ["RW:dreg_raw(r_lo)", "W:br_cp16"]
         },
         {
           "id": "fpu_ftrapcc_16",
@@ -85,6 +85,8 @@
       "rules": [
         { "id": "fpu_fpcr_from_ea", "match": "100 regsel:3 .... .... ..", "insn": "M68K_INS_FMOVE", "size": 4, "operands": ["R:ea.any(ea, 4)", "W:fpcr(regsel)"] },
         { "id": "fpu_fpcr_to_ea", "match": "101 regsel:3 .... .... ..", "insn": "M68K_INS_FMOVE", "size": 4, "operands": ["R:fpcr(regsel)", "W:ea.any(ea, 4)"] },
+        { "id": "fpu_fmovem_ctrl_from_ea", "match": "100 111 .... .... ..", "insn": "M68K_INS_FMOVEM", "size": 4, "print": "$0, $1/$2/$3", "operands": ["R:ea.control_postinc(ea, size)", "W:reg(M68K_REG_FPCR)", "W:reg(M68K_REG_FPSR)", "W:reg(M68K_REG_FPIAR)"] },
+        { "id": "fpu_fmovem_ctrl_to_ea", "match": "101 111 .... .... ..", "insn": "M68K_INS_FMOVEM", "size": 4, "print": "$0/$1/$2, $3", "operands": ["R:reg(M68K_REG_FPCR)", "R:reg(M68K_REG_FPSR)", "R:reg(M68K_REG_FPIAR)", "W:ea.control_predec(ea, size)"] },
         { "id": "fpu_fmovem_static_pd", "match": "111 00 000 list:8", "insn": "M68K_INS_FMOVEM", "size": 0, "operands": ["R:fmovem_list(list, 0)", "W:ea.predec(ea, 0)"] },
         { "id": "fpu_fmovem_dyn_pd", "match": "111 01 000 0 r:3 0000", "insn": "M68K_INS_FMOVEM", "size": 0, "operands": ["R:dreg_raw(r)", "W:ea.predec(ea, 0)"] },
         { "id": "fpu_fmovem_static_pi_from", "match": "110 10 000 list:8", "insn": "M68K_INS_FMOVEM", "size": 0, "operands": ["R:ea.control_postinc(ea, 0)", "W:fmovem_list(list, 1)"] },
@@ -132,6 +134,20 @@
           "size": 0,
           "operands": ["R:fpu_ea(ea, fmt)", "R:fpreg(dst)"]
         }
+      ]
+    },
+    {
+      "prefix_units": ["1111 0010 00 ea:6"],
+      "features": { "any": ["M68020_PLUS", "CF_FPU"], "exclude": ["CPU32"] },
+      "size": 4,
+      "variants": [
+        { "name": "fpsr_fpiar", "mask": "011", "first": "M68K_REG_FPSR", "second": "M68K_REG_FPIAR" },
+        { "name": "fpcr_fpiar", "mask": "101", "first": "M68K_REG_FPCR", "second": "M68K_REG_FPIAR" },
+        { "name": "fpcr_fpsr", "mask": "110", "first": "M68K_REG_FPCR", "second": "M68K_REG_FPSR" }
+      ],
+      "rules": [
+        { "id": "fpu_fmovem_{name}_from_ea", "match": "100 {mask} .... .... ..", "insn": "M68K_INS_FMOVEM", "print": "$0, $1/$2", "operands": ["R:ea.control_postinc(ea, size)", "W:reg({first})", "W:reg({second})"] },
+        { "id": "fpu_fmovem_{name}_to_ea", "match": "101 {mask} .... .... ..", "insn": "M68K_INS_FMOVEM", "print": "$0/$1, $2", "operands": ["R:reg({first})", "R:reg({second})", "W:ea.control_predec(ea, size)"] }
       ]
     },
     {
@@ -260,24 +276,13 @@
         { "name": "fadd", "insn": "M68K_INS_FADD", "opmode": "0100010" },
         { "name": "fmul", "insn": "M68K_INS_FMUL", "opmode": "0100011" },
         { "name": "fsgldiv", "insn": "M68K_INS_FSGLDIV", "opmode": "0100100" },
+        { "name": "frem", "insn": "M68K_INS_FREM", "opmode": "0100101" },
+        { "name": "fscale", "insn": "M68K_INS_FSCALE", "opmode": "0100110" },
+        { "name": "fsglmul", "insn": "M68K_INS_FSGLMUL", "opmode": "0100111" },
         { "name": "fsub", "insn": "M68K_INS_FSUB", "opmode": "0101000" }
       ],
       "rules": [
         { "id": "fpu_{name}_reg", "match": "000 src:3 dst:3 {opmode}", "insn": "{insn}", "size": 0, "operands": ["R:fpreg(src)", "RW:fpreg(dst)"] },
-        { "id": "fpu_{name}_ea", "match": { "units": ["010 fmt:3 dst:3 {opmode}"], "constrain": { "fmt": "fpu_fmt.valid" } }, "insn": "{insn}", "size": 0, "operands": ["R:fpu_ea(ea, fmt)", "RW:fpreg(dst)"] }
-      ]
-    },
-    {
-      "prefix_units": ["1111 0010 00 ea:6"],
-      "tail_mode": "SOFT",
-      "features": { "any": ["M68020_PLUS", "CF_FPU"], "exclude": ["CPU32"] },
-      "variants": [
-        { "name": "frem", "insn": "M68K_INS_FREM", "opmode": "0100101" },
-        { "name": "fscale", "insn": "M68K_INS_FSCALE", "opmode": "0100110" },
-        { "name": "fsglmul", "insn": "M68K_INS_FSGLMUL", "opmode": "0100111" }
-      ],
-      "rules": [
-        { "id": "fpu_{name}_reg", "match": "000 src:3 dst:3 {opmode}", "insn": "{insn}", "size": 0, "post": "post_fpu_unary_collapse(src, dst)", "operands": ["R:fpreg(src)", "RW:fpreg(dst)"] },
         { "id": "fpu_{name}_ea", "match": { "units": ["010 fmt:3 dst:3 {opmode}"], "constrain": { "fmt": "fpu_fmt.valid" } }, "insn": "{insn}", "size": 0, "operands": ["R:fpu_ea(ea, fmt)", "RW:fpreg(dst)"] }
       ]
     },

@@ -1,9 +1,9 @@
 {
   "instructions": [
-    { "id": "cf_bitrev", "match": "0000000011000 r_lo:3", "features": { "any": ["CF_ISA_A_PLUS", "CF_ISA_C"] }, "insn": "M68K_INS_BITREV", "size": 0, "operands": ["W:dreg(r_lo)"] },
-    { "id": "cf_byterev", "match": "0000001011000 r_lo:3", "features": { "any": ["CF_ISA_A_PLUS", "CF_ISA_C"] }, "insn": "M68K_INS_BYTEREV", "size": 0, "operands": ["W:dreg(r_lo)"] },
-    { "id": "cf_ff1", "match": "0000010011000 r_lo:3", "features": { "any": ["CF_ISA_A_PLUS", "CF_ISA_C"] }, "insn": "M68K_INS_FF1", "size": 0, "operands": ["W:dreg(r_lo)"] },
-    { "id": "cf_movclr_accn_reg", "match": "10100 acc_hi:2 11100 da_lo:4", "features": { "any": ["CF_EMAC"] }, "insn": "M68K_INS_MOVCLR", "size": 4, "operands": ["R:cf_acc(acc_hi)", "W:cf_da_reg(da_lo)"] },
+    { "id": "cf_bitrev", "match": "0000000011000 r_lo:3", "features": { "any": ["CF_ISA_A_PLUS", "CF_ISA_C"] }, "insn": "M68K_INS_BITREV", "size": 0, "operands": ["RW:dreg(r_lo)"] },
+    { "id": "cf_byterev", "match": "0000001011000 r_lo:3", "features": { "any": ["CF_ISA_A_PLUS", "CF_ISA_C"] }, "insn": "M68K_INS_BYTEREV", "size": 0, "operands": ["RW:dreg(r_lo)"] },
+    { "id": "cf_ff1", "match": "0000010011000 r_lo:3", "features": { "any": ["CF_ISA_A_PLUS", "CF_ISA_C"] }, "insn": "M68K_INS_FF1", "size": 0, "operands": ["RW:dreg(r_lo)"] },
+    { "id": "cf_movclr_accn_reg", "match": "10100 acc_hi:2 11100 da_lo:4", "features": { "any": ["CF_EMAC"] }, "insn": "M68K_INS_MOVCLR", "size": 4, "operands": ["RW:cf_acc(acc_hi)", "W:cf_da_reg(da_lo)"] },
     { "id": "cf_move_acc_reg", "match": "101000011000 da_lo:4", "features": { "any": ["CF_MAC"] }, "insn": "M68K_INS_MOVE", "size": 4, "operands": ["R:cf_primary_acc", "W:cf_da_reg(da_lo)"] },
     { "id": "cf_move_accn_reg", "match": "10100 acc_hi:2 11000 da_lo:4", "features": { "any": ["CF_EMAC"] }, "insn": "M68K_INS_MOVE", "size": 4, "operands": ["R:cf_acc(acc_hi)", "W:cf_da_reg(da_lo)"] },
     { "id": "cf_move_acc_acc", "match": "10100 acc_hi:2 1000100 acc_lo:2", "features": { "any": ["CF_EMAC"] }, "insn": "M68K_INS_MOVE", "size": 4, "operands": ["R:cf_acc(acc_lo)", "W:cf_acc(acc_hi)"] },
@@ -26,10 +26,10 @@
     { "id": "cf_mvs_16", "match": "0111 r_hi:3 101 ea:6", "features": { "any": ["CF_ISA_B", "CF_ISA_C"] }, "insn": "M68K_INS_MVS", "size": 2, "operands": ["R:ea(ea, size)", "W:dreg(r_hi)"] },
     { "id": "cf_mvz_8", "match": "0111 r_hi:3 110 ea:6", "features": { "any": ["CF_ISA_B", "CF_ISA_C"] }, "insn": "M68K_INS_MVZ", "size": 1, "operands": ["R:ea.data(ea, size)", "W:dreg(r_hi)"] },
     { "id": "cf_mvz_16", "match": "0111 r_hi:3 111 ea:6", "features": { "any": ["CF_ISA_B", "CF_ISA_C"] }, "insn": "M68K_INS_MVZ", "size": 2, "operands": ["R:ea(ea, size)", "W:dreg(r_hi)"] },
-    { "id": "cf_sats", "match": "0100110010000 r_lo:3", "features": { "any": ["CF_ISA_B", "CF_ISA_C"] }, "insn": "M68K_INS_SATS", "size": 4, "operands": ["W:dreg(r_lo)"] },
+    { "id": "cf_sats", "match": "0100110010000 r_lo:3", "features": { "any": ["CF_ISA_B", "CF_ISA_C"] }, "insn": "M68K_INS_SATS", "size": 4, "operands": ["RW:dreg(r_lo)"] },
     { "id": "cf_wdebug", "match": { "units": ["1111101111 ea:6", "0000000000000011"], "tail_mode": "HARD" }, "features": { "any": ["CF_ISA_A"] }, "insn": "M68K_INS_WDEBUG", "size": 4, "operands": ["W:ea.ind_disp16(ea, size)"] },
     { "id": "move_fr_sr_cf", "match": "0100000011000 r_lo:3", "features": { "any": ["CF_ISA_A"] }, "insn": "M68K_INS_MOVE", "size": 2, "operands": ["R:reg(M68K_REG_SR)", "W:dreg(r_lo)"] },
-    { "id": "cf_strldsr", "match": { "units": ["0100000011100111", "0100011011111100"], "tail_mode": "SOFT" }, "features": { "any": ["CF_ISA_A_PLUS", "CF_ISA_C"] }, "insn": "M68K_INS_STRLDSR", "size": 2, "operands": ["W:imm16"] },
+    { "id": "cf_strldsr", "match": { "units": ["0100000011100111", "0100011011111100"], "tail_mode": "SOFT" }, "features": { "any": ["CF_ISA_A_PLUS", "CF_ISA_C"] }, "insn": "M68K_INS_STRLDSR", "size": 2, "operands": ["R:imm16"] },
     { "id": "cf_intouch", "match": "1111010000101 r_lo:3", "features": { "any": ["CF_ISA_B", "CF_ISA_C"] }, "insn": "M68K_INS_INTOUCH", "size": 0, "operands": ["W:mem_areg_ind(r_lo)"] },
     { "id": "cf_cpushl", "match": { "units": ["11110100 cache:2 101 r_lo:3"], "constrain": { "cache": "nz2" } }, "features": { "any": ["CF_ISA_A"] }, "insn": "M68K_INS_CPUSHL", "size": 0, "print": "$0:cache, $1", "operands": ["R:imm(cache)", "W:mem_areg_ind(r_lo)"] },
     { "id": "cf_bra_32_reserved", "match": "0110000011111111", "features": { "exclude": ["CLASSIC_ALL", "CF_ISA_B", "CF_ISA_C"] }, "action": "UNDECODED" },
@@ -75,10 +75,10 @@
       "tail_mode": "SOFT",
       "features": { "any": ["CF_EMAC_B"] },
       "variants": [
-        { "name": "w_nosf", "sz": "0", "sf_pat": "00", "ul": "ul_y:1 ul_x:1", "size": 2, "operands": ["R:cf_mac_half_reg(rx, ul_x)", "W:cf_mac_half_reg(ry, ul_y)", "W:cf_acc(acc)", "W:cf_acc(acc2)"] },
-        { "name": "w_sf", "sz": "0", "sf_pat": "sf:2", "ul": "ul_y:1 ul_x:1", "size": 2, "constrain": { "sf": "nz2" }, "operands": ["R:cf_mac_half_reg(rx, ul_x)", "W:cf_mac_half_reg(ry, ul_y)", "NONE:cf_shift(sf)", "W:cf_acc(acc)", "W:cf_acc(acc2)"] },
-        { "name": "l_nosf", "sz": "1", "sf_pat": "00", "ul": "..", "size": 4, "operands": ["R:cf_da_reg(rx)", "W:cf_da_reg(ry)", "W:cf_acc(acc)", "W:cf_acc(acc2)"] },
-        { "name": "l_sf", "sz": "1", "sf_pat": "sf:2", "ul": "..", "size": 4, "constrain": { "sf": "nz2" }, "operands": ["R:cf_da_reg(rx)", "W:cf_da_reg(ry)", "NONE:cf_shift(sf)", "W:cf_acc(acc)", "W:cf_acc(acc2)"] }
+        { "name": "w_nosf", "sz": "0", "sf_pat": "00", "ul": "ul_y:1 ul_x:1", "size": 2, "operands": ["R:cf_mac_half_reg(rx, ul_x)", "R:cf_mac_half_reg(ry, ul_y)", "RW:cf_acc(acc)", "RW:cf_acc(acc2)"] },
+        { "name": "w_sf", "sz": "0", "sf_pat": "sf:2", "ul": "ul_y:1 ul_x:1", "size": 2, "constrain": { "sf": "nz2" }, "operands": ["R:cf_mac_half_reg(rx, ul_x)", "R:cf_mac_half_reg(ry, ul_y)", "NONE:cf_shift(sf)", "RW:cf_acc(acc)", "RW:cf_acc(acc2)"] },
+        { "name": "l_nosf", "sz": "1", "sf_pat": "00", "ul": "..", "size": 4, "operands": ["R:cf_da_reg(rx)", "R:cf_da_reg(ry)", "RW:cf_acc(acc)", "RW:cf_acc(acc2)"] },
+        { "name": "l_sf", "sz": "1", "sf_pat": "sf:2", "ul": "..", "size": 4, "constrain": { "sf": "nz2" }, "operands": ["R:cf_da_reg(rx)", "R:cf_da_reg(ry)", "NONE:cf_shift(sf)", "RW:cf_acc(acc)", "RW:cf_acc(acc2)"] }
       ],
       "rules": [
         { "id": "cf_mac_reg_dual_{name}", "match": "0000 {sz} {sf_pat} dop[1] {ul} . acc[1] acc2:2 dop[0] 1", "insn": { "table": "cf_emac_dual_op", "index": "dop" } }
@@ -89,10 +89,10 @@
       "tail_mode": "SOFT",
       "features": { "any": ["CF_EMAC"] },
       "variants": [
-        { "name": "w_nosf", "sz": "0", "sf_pat": "00", "ul": "ul_y:1 ul_x:1", "size": 2, "operands": ["R:cf_mac_half_reg(rx, ul_x)", "W:cf_mac_half_reg(ry, ul_y)", "W:cf_acc(acc)"] },
-        { "name": "w_sf", "sz": "0", "sf_pat": "sf:2", "ul": "ul_y:1 ul_x:1", "size": 2, "constrain": { "sf": "nz2" }, "operands": ["R:cf_mac_half_reg(rx, ul_x)", "W:cf_mac_half_reg(ry, ul_y)", "NONE:cf_shift(sf)", "W:cf_acc(acc)"] },
-        { "name": "l_nosf", "sz": "1", "sf_pat": "00", "ul": "..", "size": 4, "operands": ["R:cf_da_reg(rx)", "W:cf_da_reg(ry)", "W:cf_acc(acc)"] },
-        { "name": "l_sf", "sz": "1", "sf_pat": "sf:2", "ul": "..", "size": 4, "constrain": { "sf": "nz2" }, "operands": ["R:cf_da_reg(rx)", "W:cf_da_reg(ry)", "NONE:cf_shift(sf)", "W:cf_acc(acc)"] }
+        { "name": "w_nosf", "sz": "0", "sf_pat": "00", "ul": "ul_y:1 ul_x:1", "size": 2, "operands": ["R:cf_mac_half_reg(rx, ul_x)", "R:cf_mac_half_reg(ry, ul_y)", "RW:cf_acc(acc)"] },
+        { "name": "w_sf", "sz": "0", "sf_pat": "sf:2", "ul": "ul_y:1 ul_x:1", "size": 2, "constrain": { "sf": "nz2" }, "operands": ["R:cf_mac_half_reg(rx, ul_x)", "R:cf_mac_half_reg(ry, ul_y)", "NONE:cf_shift(sf)", "RW:cf_acc(acc)"] },
+        { "name": "l_nosf", "sz": "1", "sf_pat": "00", "ul": "..", "size": 4, "operands": ["R:cf_da_reg(rx)", "R:cf_da_reg(ry)", "RW:cf_acc(acc)"] },
+        { "name": "l_sf", "sz": "1", "sf_pat": "sf:2", "ul": "..", "size": 4, "constrain": { "sf": "nz2" }, "operands": ["R:cf_da_reg(rx)", "R:cf_da_reg(ry)", "NONE:cf_shift(sf)", "RW:cf_acc(acc)"] }
       ],
       "rules": [
         { "id": "cf_mac_reg_emac_{name}", "match": "0000 {sz} {sf_pat} msac:1 {ul} . acc[1] .. . .", "insn": { "table": "cf_mac_op", "index": "msac" } }
@@ -103,10 +103,10 @@
       "tail_mode": "SOFT",
       "features": { "any": ["CF_MAC"], "exclude": ["CF_EMAC"] },
       "variants": [
-        { "name": "w_nosf", "sz": "0", "sf_pat": "00", "ul": "ul_y:1 ul_x:1", "size": 2, "operands": ["R:cf_mac_half_reg(rx, ul_x)", "W:cf_mac_half_reg(ry, ul_y)"] },
-        { "name": "w_sf", "sz": "0", "sf_pat": "sf:2", "ul": "ul_y:1 ul_x:1", "size": 2, "constrain": { "sf": "nz2" }, "operands": ["R:cf_mac_half_reg(rx, ul_x)", "W:cf_mac_half_reg(ry, ul_y)", "NONE:cf_shift(sf)"] },
-        { "name": "l_nosf", "sz": "1", "sf_pat": "00", "ul": "..", "size": 4, "operands": ["R:cf_da_reg(rx)", "W:cf_da_reg(ry)"] },
-        { "name": "l_sf", "sz": "1", "sf_pat": "sf:2", "ul": "..", "size": 4, "constrain": { "sf": "nz2" }, "operands": ["R:cf_da_reg(rx)", "W:cf_da_reg(ry)", "NONE:cf_shift(sf)"] }
+        { "name": "w_nosf", "sz": "0", "sf_pat": "00", "ul": "ul_y:1 ul_x:1", "size": 2, "operands": ["R:cf_mac_half_reg(rx, ul_x)", "R:cf_mac_half_reg(ry, ul_y)"] },
+        { "name": "w_sf", "sz": "0", "sf_pat": "sf:2", "ul": "ul_y:1 ul_x:1", "size": 2, "constrain": { "sf": "nz2" }, "operands": ["R:cf_mac_half_reg(rx, ul_x)", "R:cf_mac_half_reg(ry, ul_y)", "NONE:cf_shift(sf)"] },
+        { "name": "l_nosf", "sz": "1", "sf_pat": "00", "ul": "..", "size": 4, "operands": ["R:cf_da_reg(rx)", "R:cf_da_reg(ry)"] },
+        { "name": "l_sf", "sz": "1", "sf_pat": "sf:2", "ul": "..", "size": 4, "constrain": { "sf": "nz2" }, "operands": ["R:cf_da_reg(rx)", "R:cf_da_reg(ry)", "NONE:cf_shift(sf)"] }
       ],
       "rules": [
         { "id": "cf_mac_reg_plain_{name}", "match": "0000 {sz} {sf_pat} msac:1 {ul} . . .. . .", "insn": { "table": "cf_mac_op", "index": "msac" } }
@@ -118,10 +118,10 @@
       "tail_mode": "SOFT",
       "features": { "any": ["CF_EMAC"] },
       "variants": [
-        { "name": "w_nosf", "sz": "0", "sf_pat": "00", "ul": "ul_y:1 ul_x:1", "size": 2, "operands": ["R:cf_mac_half_reg(rx, ul_x)", "W:cf_mac_half_reg(ry, ul_y)", "W:cf_mac_ea(ea, size, mask)", "W:cf_da_reg(rw)", "W:cf_acc_mem(acc_lo, acc_hi)"] },
-        { "name": "w_sf", "sz": "0", "sf_pat": "sf:2", "ul": "ul_y:1 ul_x:1", "size": 2, "constrain": { "sf": "nz2" }, "operands": ["R:cf_mac_half_reg(rx, ul_x)", "W:cf_mac_half_reg(ry, ul_y)", "NONE:cf_shift(sf)", "W:cf_mac_ea(ea, size, mask)", "W:cf_da_reg(rw)", "W:cf_acc_mem(acc_lo, acc_hi)"] },
-        { "name": "l_nosf", "sz": "1", "sf_pat": "00", "ul": "..", "size": 4, "operands": ["R:cf_da_reg(rx)", "W:cf_da_reg(ry)", "W:cf_mac_ea(ea, size, mask)", "W:cf_da_reg(rw)", "W:cf_acc_mem(acc_lo, acc_hi)"] },
-        { "name": "l_sf", "sz": "1", "sf_pat": "sf:2", "ul": "..", "size": 4, "constrain": { "sf": "nz2" }, "operands": ["R:cf_da_reg(rx)", "W:cf_da_reg(ry)", "NONE:cf_shift(sf)", "W:cf_mac_ea(ea, size, mask)", "W:cf_da_reg(rw)", "W:cf_acc_mem(acc_lo, acc_hi)"] }
+        { "name": "w_nosf", "sz": "0", "sf_pat": "00", "ul": "ul_y:1 ul_x:1", "size": 2, "operands": ["R:cf_mac_half_reg(rx, ul_x)", "R:cf_mac_half_reg(ry, ul_y)", "R:cf_mac_ea(ea, size, mask)", "W:cf_da_reg(rw)", "RW:cf_acc_mem(acc_lo, acc_hi)"] },
+        { "name": "w_sf", "sz": "0", "sf_pat": "sf:2", "ul": "ul_y:1 ul_x:1", "size": 2, "constrain": { "sf": "nz2" }, "operands": ["R:cf_mac_half_reg(rx, ul_x)", "R:cf_mac_half_reg(ry, ul_y)", "NONE:cf_shift(sf)", "R:cf_mac_ea(ea, size, mask)", "W:cf_da_reg(rw)", "RW:cf_acc_mem(acc_lo, acc_hi)"] },
+        { "name": "l_nosf", "sz": "1", "sf_pat": "00", "ul": "..", "size": 4, "operands": ["R:cf_da_reg(rx)", "R:cf_da_reg(ry)", "R:cf_mac_ea(ea, size, mask)", "W:cf_da_reg(rw)", "RW:cf_acc_mem(acc_lo, acc_hi)"] },
+        { "name": "l_sf", "sz": "1", "sf_pat": "sf:2", "ul": "..", "size": 4, "constrain": { "sf": "nz2" }, "operands": ["R:cf_da_reg(rx)", "R:cf_da_reg(ry)", "NONE:cf_shift(sf)", "R:cf_mac_ea(ea, size, mask)", "W:cf_da_reg(rw)", "RW:cf_acc_mem(acc_lo, acc_hi)"] }
       ],
       "rules": [
         { "id": "cf_mac_mem_emac_{name}", "match": "ry:4 {sz} {sf_pat} msac:1 {ul} mask:1 acc_hi:1 rx:4", "insn": { "table": "cf_mac_op", "index": "msac" } }
@@ -133,10 +133,10 @@
       "tail_mode": "SOFT",
       "features": { "any": ["CF_MAC"], "exclude": ["CF_EMAC"] },
       "variants": [
-        { "name": "w_nosf", "sz": "0", "sf_pat": "00", "ul": "ul_y:1 ul_x:1", "size": 2, "operands": ["R:cf_mac_half_reg(rx, ul_x)", "W:cf_mac_half_reg(ry, ul_y)", "W:cf_mac_ea(ea, size, mask)", "W:cf_da_reg(rw)"] },
-        { "name": "w_sf", "sz": "0", "sf_pat": "sf:2", "ul": "ul_y:1 ul_x:1", "size": 2, "constrain": { "sf": "nz2" }, "operands": ["R:cf_mac_half_reg(rx, ul_x)", "W:cf_mac_half_reg(ry, ul_y)", "NONE:cf_shift(sf)", "W:cf_mac_ea(ea, size, mask)", "W:cf_da_reg(rw)"] },
-        { "name": "l_nosf", "sz": "1", "sf_pat": "00", "ul": "..", "size": 4, "operands": ["R:cf_da_reg(rx)", "W:cf_da_reg(ry)", "W:cf_mac_ea(ea, size, mask)", "W:cf_da_reg(rw)"] },
-        { "name": "l_sf", "sz": "1", "sf_pat": "sf:2", "ul": "..", "size": 4, "constrain": { "sf": "nz2" }, "operands": ["R:cf_da_reg(rx)", "W:cf_da_reg(ry)", "NONE:cf_shift(sf)", "W:cf_mac_ea(ea, size, mask)", "W:cf_da_reg(rw)"] }
+        { "name": "w_nosf", "sz": "0", "sf_pat": "00", "ul": "ul_y:1 ul_x:1", "size": 2, "operands": ["R:cf_mac_half_reg(rx, ul_x)", "R:cf_mac_half_reg(ry, ul_y)", "R:cf_mac_ea(ea, size, mask)", "W:cf_da_reg(rw)"] },
+        { "name": "w_sf", "sz": "0", "sf_pat": "sf:2", "ul": "ul_y:1 ul_x:1", "size": 2, "constrain": { "sf": "nz2" }, "operands": ["R:cf_mac_half_reg(rx, ul_x)", "R:cf_mac_half_reg(ry, ul_y)", "NONE:cf_shift(sf)", "R:cf_mac_ea(ea, size, mask)", "W:cf_da_reg(rw)"] },
+        { "name": "l_nosf", "sz": "1", "sf_pat": "00", "ul": "..", "size": 4, "operands": ["R:cf_da_reg(rx)", "R:cf_da_reg(ry)", "R:cf_mac_ea(ea, size, mask)", "W:cf_da_reg(rw)"] },
+        { "name": "l_sf", "sz": "1", "sf_pat": "sf:2", "ul": "..", "size": 4, "constrain": { "sf": "nz2" }, "operands": ["R:cf_da_reg(rx)", "R:cf_da_reg(ry)", "NONE:cf_shift(sf)", "R:cf_mac_ea(ea, size, mask)", "W:cf_da_reg(rw)"] }
       ],
       "rules": [
         { "id": "cf_mac_mem_plain_{name}", "match": "ry:4 {sz} {sf_pat} msac:1 {ul} mask:1 . rx:4", "insn": { "table": "cf_mac_op", "index": "msac" } }

@@ -34,6 +34,7 @@ _C_ENUM_DELIM_RE = re.compile(_C_QUOTED + r"|[(){}\[\],]", re.S)
 _PRINT_OP_RE = re.compile(r"\$(\d+)(?::([A-Za-z_][A-Za-z0-9_]*))?")
 _ACCESS_VAL = {"NONE": 0, "R": 1, "W": 2, "RW": 3}
 _MAX_PACKED_OPERANDS = 8  # Two access bits per operand in a uint16_t.
+_MAX_INSN_ID = 0xFFFF  # The generated descriptor and opcode use uint16_t.
 
 
 @dataclass(frozen=True)
@@ -235,6 +236,18 @@ def _enum_offset_limits(symbols: list[str], values: dict[str, int]) -> dict[str,
         limits[symbol] = count
         next_value = value
     return limits
+
+
+def _validate_insn_id(symbol: str, values: dict[str, int], context: str) -> None:
+    value = values.get(symbol)
+    if value is None:
+        raise ValueError(
+            f"{context}: cannot prove numeric value for insn enum '{symbol}'"
+        )
+    if not 0 <= value <= _MAX_INSN_ID:
+        raise ValueError(
+            f"{context}: insn enum '{symbol}' value {value} out of range for uint16_t"
+        )
 
 
 def expand_feature_expr(
@@ -642,6 +655,7 @@ def _parse_rule(
     tables: dict[str, TableSpec],
     operand_capacity: int,
     insn_offset_limits: dict[str, int],
+    enum_values: dict[str, int],
     all_enum_symbols: set[str],
     feature_groups: dict[str, list[str]],
     valid_feature_bits: set[str],
@@ -935,29 +949,30 @@ def _parse_rule(
     if isinstance(insn_raw, str):
         if insn_raw not in insn_offset_limits:
             raise ValueError(f"{ctx}: unknown insn enum '{insn_raw}'")
+        _validate_insn_id(insn_raw, enum_values, ctx)
         insn_expr = InsnExpr(kind="fixed", value=insn_raw)
     elif isinstance(insn_raw, dict):
         if "table" in insn_raw or "enum_offset" in insn_raw:
             if "table" in insn_raw:
                 kind = "table"
                 value = insn_raw[kind]
-                if value not in tables or tables[value].kind != "array_scalar":
+                table = tables.get(value)
+                if table is None or table.kind != "array_scalar":
                     raise ValueError(f"{ctx}: invalid scalar table '{value}'")
-                if tables[value].raw["value_type"] != "insn":
+                if table.raw["value_type"] != "insn":
                     raise ValueError(
                         f"{ctx}: scalar table '{value}' must contain insn elements"
                     )
-                limit = len(tables[value].raw["entries"])
+                entries: list[str] | None = table.raw["entries"]
+                limit = len(entries)
             else:
+                entries = None
                 kind = "enum_offset"
                 value = insn_raw[kind]
                 if value not in insn_offset_limits:
                     raise ValueError(f"{ctx}: insn enum_offset base '{value}' unknown")
+                _validate_insn_id(value, enum_values, ctx)
                 limit = insn_offset_limits[value]
-                if not limit:
-                    raise ValueError(
-                        f"{ctx}: cannot prove numeric value for insn enum_offset base '{value}'"
-                    )
 
             idx = insn_raw["index"]
             field = merged_fields.get(idx)
@@ -965,16 +980,30 @@ def _parse_rule(
                 raise ValueError(f"{ctx}: insn {kind} index '{idx}' is not a field")
             for bound_field, set_name in constrain_pairs:
                 if field == bound_field:
-                    max_index = max(type_sets[set_name].values, default=-1)
+                    indices: frozenset[int] | range = type_sets[set_name].values
+                    max_index = max(indices, default=-1)
                     break
             else:
-                max_index = (1 << field.width) - 1
+                indices = range(1 << field.width)
+                max_index = indices.stop - 1
             if max_index >= limit:
                 qualifier = "contiguous " if kind == "enum_offset" else ""
                 raise ValueError(
                     f"{ctx}: insn {kind} '{value}' index '{idx}' can reach {max_index}, "
                     f"out of bounds for {limit} {qualifier}values"
                 )
+            if entries is not None:
+                for index in indices:
+                    _validate_insn_id(
+                        entries[index], enum_values, f"{ctx}: table '{value}[{index}]'"
+                    )
+            else:
+                max_id = enum_values[value] + max_index
+                if max_id > _MAX_INSN_ID:
+                    raise ValueError(
+                        f"{ctx}: insn enum_offset '{value}' index '{idx}' can reach {max_index}, "
+                        f"giving ID {max_id} out of range for uint16_t"
+                    )
             insn_expr = InsnExpr(kind=kind, value=value, index=idx)
         else:
             raise ValueError(f"{ctx}: unrecognized insn dict {insn_raw}")
@@ -1178,6 +1207,7 @@ def load_arch_spec(arch_json_path: Path, repo_root: Path) -> ArchSpec:
             tables=tables,
             operand_capacity=operand_capacity,
             insn_offset_limits=insn_offset_limits,
+            enum_values=enum_values,
             all_enum_symbols=all_enum_symbols,
             feature_groups=feature_groups,
             valid_feature_bits=valid_feature_bits,

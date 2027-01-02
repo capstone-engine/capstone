@@ -45,7 +45,7 @@ def _load_bindings(root: Path, library: Path):
     if not path.is_file():
         raise ValueError(f"expected a baseline library file: {library}")
     old = os.environ.get("LIBCAPSTONE_PATH")
-    os.environ["LIBCAPSTONE_PATH"] = str(library.absolute().parent)
+    os.environ["LIBCAPSTONE_PATH"] = str(path)
     sys.path.insert(0, str(bindings))
     try:
         cs = importlib.import_module("capstone")

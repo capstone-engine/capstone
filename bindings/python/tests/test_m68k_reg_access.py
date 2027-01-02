@@ -24,12 +24,22 @@ def md():
         ("e8c00782", "bftst", ["d0"], []),
         ("e8c20863", "bftst", ["d2", "d1", "d3"], []),
         ("e9c32863", "bfextu", ["d3", "d1"], ["d2"]),
+        ("efc01008", "bfins", ["d1", "d0"], ["d0"]),
+        ("eaf008630800", "bfchg", ["d0", "a0", "d1", "d3"], []),
+        ("50c8fffe", "dbt", [], []),
         ("51c8ffb2", "dbra", ["d0"], ["d0"]),
+        ("56c8fffe", "dbne", ["d0"], ["d0"]),
+        ("f2480001fffe", "fdbeq", ["d0"], ["d0"]),
+        ("f248000ffffe", "fdbt", [], []),
+        ("f248001ffffe", "fdbst", [], []),
         ("61ff000005f8", "bsr.l", ["a7"], ["a7"]),
         ("4eaeff3a", "jsr", ["a6", "a7"], ["a7"]),
         ("4e97", "jsr", ["a7"], ["a7"]),
         ("486a0008", "pea.l", ["a2", "a7"], ["a7"]),
         ("4e75", "rts", ["a7"], ["a7"]),
+        ("480efffffff8", "link.l", ["a6", "a7"], ["a6", "a7"]),
+        ("4e57fff8", "link.w", ["a7"], ["a7"]),
+        ("4e5f", "unlk", ["a7"], ["a7"]),
         ("4ed7", "jmp", ["a7"], []),
         ("f2000538", "fcmp", ["fp1", "fp2"], []),
         ("f200003a", "ftst", ["fp0"], []),
@@ -66,3 +76,13 @@ def test_reg_access(md, code, mnemonic, reads, writes):
     read, write = insn.regs_access()
     assert [insn.reg_name(reg) for reg in read] == reads
     assert [insn.reg_name(reg) for reg in write] == writes
+
+
+@pytest.mark.parametrize(
+    "code, mnemonic",
+    [("f2000025", "frem"), ("f2000026", "fscale"), ("f2000027", "fsglmul")],
+)
+def test_dyadic_same_register(md, code, mnemonic):
+    (insn,) = md.disasm(bytes.fromhex(code), 0)
+    assert (insn.mnemonic, insn.op_str) == (mnemonic, "fp0, fp0")
+    assert [insn.reg_name(op.reg) for op in insn.operands] == ["fp0", "fp0"]

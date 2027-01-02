@@ -138,7 +138,7 @@ ifneq (,$(findstring aarch64,$(CAPSTONE_ARCHS)))
 endif
 
 
-DEP_M68K =
+DEP_M68K = bstream.h
 DEP_M68K += $(wildcard arch/M68K/M68K*.inc)
 DEP_M68K += $(wildcard arch/M68K/M68K*.h)
 

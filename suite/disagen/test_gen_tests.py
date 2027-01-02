@@ -2,6 +2,8 @@ import io
 import json
 import os
 import shutil
+import subprocess
+import sys
 import unittest
 from collections import Counter, defaultdict
 from contextlib import redirect_stderr
@@ -465,7 +467,7 @@ class M68KSpaceTests(unittest.TestCase):
         )
         self.assertFalse(self.decode("f2004800").insns)
         self.assertFalse(self.decode("f2084000").insns)
-        self.assertEqual(self.decode("f2008000").reason, "fpcr")
+        self.assertFalse(self.decode("f2008000").insns)
 
     def test_fc_and_lookahead_displacement(self):
         for suffix, form in (
@@ -649,6 +651,39 @@ class M68KSpaceTests(unittest.TestCase):
     @unittest.skipUnless(
         os.getenv("DISAGEN_BASELINE"), "requires a frozen Capstone library"
     )
+    def test_renamed_baseline(self):
+        with TemporaryDirectory() as tmp:
+            library = Path(os.environ["DISAGEN_BASELINE"])
+            renamed = Path(tmp) / ("frozen-" + library.name)
+            shutil.copyfile(library, renamed)
+            output = Path(tmp) / "corpus"
+            subprocess.run(
+                [
+                    sys.executable,
+                    "-m",
+                    "suite.disagen.gen_tests",
+                    "--spec",
+                    str(SPEC_DIR / "arch.json"),
+                    "--profile",
+                    "m68k",
+                    "--roots",
+                    "0x4e71:0x4e72",
+                    "--baseline",
+                    str(renamed),
+                    "--out",
+                    str(output),
+                ],
+                cwd=ROOT,
+                check=True,
+            )
+            manifest = json.loads(
+                (output / "manifest.json").read_text(encoding="utf-8")
+            )
+            self.assertEqual(manifest["testcases"], 1)
+
+    @unittest.skipUnless(
+        os.getenv("DISAGEN_BASELINE"), "requires a frozen Capstone library"
+    )
     def test_real_baseline_and_conflicting_spec(self):
         path = Path(os.environ["DISAGEN_BASELINE"])
         baseline = Baseline(ROOT, path, self.spec, self.adapter)
@@ -658,6 +693,15 @@ class M68KSpaceTests(unittest.TestCase):
         self.assertEqual(mask["register_bits"], 0x8000)
         self.assertNotIn("address_mode", mask)
         self.assertEqual(dest["mem"], {"base_reg": "a7"})
+        indexed = next(
+            v for v in self.cases(0x41F0)[0] if v.data.hex() == "41f0012600000000"
+        )
+        (lea,) = baseline.expected(indexed)
+        mem = lea["details"]["m68k"]["operands"][0]["mem"]
+        self.assertEqual(
+            (mem["index_size"], mem["in_disp_size"], mem["out_disp_size"]),
+            (-1, -1, -1),
+        )
         ori = next(v for v in self.cases(0x0010)[0] if v.data.hex() == "00100000")
         (insn,) = baseline.expected(ori)
         self.assertEqual(insn["details"]["m68k"]["operands"][0]["imm"], 0)

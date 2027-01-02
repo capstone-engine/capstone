@@ -116,6 +116,8 @@ def _emit_prelude(spec: ArchSpec, operand_types: list[OperandTypeSpec]) -> list[
     lines.append("\tcs_bstream stream;")
     lines.append("\tMCInst *inst;")
     lines.append(f"\t{detail_type} *detail;")
+    if spec.group_bits:
+        lines.append("\tcs_detail *insn_detail;")
     lines.append(f"\t{ftype} features;")
     lines.append("\tuint16_t op_access;")
     lines.append(f"}} {ctx_type};")
@@ -1243,11 +1245,8 @@ def emit_disassembler_inc(spec: ArchSpec, verified: VerifiedSpec) -> tuple[str, 
     if has_groups:
         lines.append("#ifndef CAPSTONE_DIET")
         lines.append("\t\tuint8_t groups = desc->groups;")
-        lines.append(
-            "\t\tif (groups && ctx->inst->Opcode != 0 && ctx->inst->flat_insn &&"
-        )
-        lines.append("\t\t    ctx->inst->flat_insn->detail)")
-        lines.append(f"\t\t\t{cp}_apply_groups(ctx->inst->flat_insn->detail, groups);")
+        lines.append("\t\tif (groups && ctx->inst->Opcode != 0 && ctx->insn_detail)")
+        lines.append(f"\t\t\t{cp}_apply_groups(ctx->insn_detail, groups);")
         lines.append("#endif")
     if has_inv_fallback and fb_fn:
         lines.append("\t} else if (id == -2 || (id == 0 && emit_fallback)) {")

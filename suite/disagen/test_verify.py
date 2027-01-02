@@ -48,6 +48,63 @@ class VerifyTests(unittest.TestCase):
         verified = build_and_verify(spec)
         self.assertEqual(verified.slot_rules[int(_ROOT, 2)], spec.rules)
 
+    def test_hard_tail_conflicts_exclude_earlier_active_matches(self):
+        features = {
+            "bits": _FEATURE_BITS,
+            "profiles": {"base": [], "hard_only": ["A"], "both": ["A", "B"]},
+        }
+        for mode, before, after in (
+            ("HARD", (), ()),
+            ("HARD_FIRST", (), ("00000000",)),
+            ("HARD_FIRST", ("00000000",), ()),
+        ):
+            for shadow in ("complete", "inactive", "shorter_stream", "partial"):
+                with self.subTest(mode=mode, offset=len(before) + 1, shadow=shadow):
+                    blocker_tail = (*before, "00000001", *after)
+                    if shadow == "shorter_stream":
+                        blocker_tail += ("........",)
+                    spec = load_spec(
+                        rule(
+                            "a",
+                            _ROOT,
+                            *blocker_tail,
+                            match={"tail_mode": "SOFT"},
+                            features={"any": ["B"]} if shadow == "inactive" else {},
+                            refines="c",
+                        ),
+                        rule(
+                            "b",
+                            _ROOT,
+                            *before,
+                            "00000000",
+                            *after,
+                            match={"tail_mode": mode},
+                            features={"any": ["A"]},
+                            refines="c",
+                        ),
+                        rule(
+                            "c",
+                            _ROOT,
+                            *before,
+                            "000000.." if shadow == "partial" else "0000000.",
+                            *after,
+                            match={"tail_mode": "SOFT"},
+                        ),
+                        unit_bits=8,
+                        features=features,
+                    )
+                    if shadow == "complete":
+                        verified = build_and_verify(spec)
+                        self.assertEqual(
+                            [r.rule_id for r in verified.slot_rules[int(_ROOT, 2)]],
+                            ["a", "b", "c"],
+                        )
+                    else:
+                        with self.assertRaisesRegex(
+                            ValueError, r"HARD TAIL CONFLICT.*'b'.*'c'"
+                        ):
+                            build_and_verify(spec)
+
     def test_hard_first_later_tail_is_terminal_only_when_features_match(self):
         first = rule(
             "first",

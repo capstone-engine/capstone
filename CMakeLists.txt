@@ -207,6 +207,7 @@ set(SOURCES_ENGINE
     utils.c
 )
 set(HEADERS_ENGINE
+    bstream.h
     cs_simple_types.h
     cs_priv.h
     LEB128.h
@@ -544,6 +545,10 @@ if(CAPSTONE_M68K_SUPPORT)
     )
     set(HEADERS_M68K
         arch/M68K/M68KDisassembler.h
+        arch/M68K/M68KGenDisassembler.inc
+        arch/M68K/M68KGenPrintTables.inc
+        arch/M68K/M68KInstPrinter.h
+        arch/M68K/M68KModule.h
     )
 endif()
 

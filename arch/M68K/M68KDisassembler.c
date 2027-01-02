@@ -37,6 +37,7 @@
 #include "../../cs_priv.h"
 #include "../../utils.h"
 
+#include "../../Mapping.h"
 #include "../../MCInst.h"
 #include "../../MCInstrDesc.h"
 #include "../../MCRegisterInfo.h"
@@ -381,16 +382,6 @@ static bool decode_mem_areg_pi(m68k_disasm_ctx *ctx, cs_m68k_op *op, uint32_t r)
 	return true;
 }
 
-static bool decode_mem_areg_disp16(m68k_disasm_ctx *ctx, cs_m68k_op *op,
-				   uint32_t r)
-{
-	op->type = M68K_OP_MEM;
-	op->address_mode = M68K_AM_REGI_ADDR_DISP;
-	op->mem.base_reg = M68K_REG_A0 + (r & 7u);
-	op->mem.disp = (int16_t)bs_read_u16(&ctx->stream);
-	return true;
-}
-
 static bool decode_mem_abs_long(m68k_disasm_ctx *ctx, cs_m68k_op *op)
 {
 	op->type = M68K_OP_MEM;
@@ -481,15 +472,6 @@ static bool decode_br_disp16(m68k_disasm_ctx *ctx, cs_m68k_op *op)
 	op->address_mode = M68K_AM_BRANCH_DISPLACEMENT;
 	op->br_disp.disp = make_int_16(bs_read_u16(&ctx->stream));
 	op->br_disp.disp_size = 2;
-	return true;
-}
-
-static bool decode_br_disp16_long(m68k_disasm_ctx *ctx, cs_m68k_op *op)
-{
-	op->type = M68K_OP_BR_DISP;
-	op->address_mode = M68K_AM_BRANCH_DISPLACEMENT;
-	op->br_disp.disp = make_int_16(bs_read_u16(&ctx->stream));
-	op->br_disp.disp_size = M68K_OP_BR_DISP_SIZE_LONG;
 	return true;
 }
 
@@ -646,21 +628,6 @@ static bool decode_fpreg(m68k_disasm_ctx *ctx, cs_m68k_op *op, uint32_t r)
 	(void)ctx;
 	op->type = M68K_OP_REG;
 	op->reg = M68K_REG_FP0 + (r & 7u);
-	return true;
-}
-
-static bool decode_fpcr(m68k_disasm_ctx *ctx, cs_m68k_op *op, uint32_t regsel)
-{
-	(void)ctx;
-	op->type = M68K_OP_REG;
-	if (regsel & 4u)
-		op->reg = M68K_REG_FPCR;
-	else if (regsel & 2u)
-		op->reg = M68K_REG_FPSR;
-	else if (regsel & 1u)
-		op->reg = M68K_REG_FPIAR;
-	else
-		return false;
 	return true;
 }
 
@@ -958,8 +925,7 @@ static inline uint8_t store_reg_pair(uint16_t *regs, m68k_reg first,
 			 (second != M68K_REG_INVALID && second != first));
 }
 
-static void build_regs_read_write_counts(cs_detail *detail,
-					 const m68k_disasm_ctx *ctx)
+static void add_operand_regs(cs_detail *detail, const m68k_disasm_ctx *ctx)
 {
 	const cs_m68k_op *ops = ctx->detail->operands;
 	unsigned int accesses = ctx->op_access;
@@ -975,6 +941,12 @@ static void build_regs_read_write_counts(cs_detail *detail,
 			store_reg_pair(detail->regs_write, w0, w1);
 		return;
 	}
+
+	/* An always-true DBcc terminates before testing the counter. */
+	if (ctx->inst->Opcode == M68K_INS_DBT ||
+	    ctx->inst->Opcode == M68K_INS_FDBT ||
+	    ctx->inst->Opcode == M68K_INS_FDBST)
+		return;
 
 	for (int i = 0; i < ctx->detail->op_count; ++i) {
 		const cs_m68k_op *op = &ops[i];
@@ -1011,13 +983,44 @@ static void build_regs_read_write_counts(cs_detail *detail,
 			add_bitfield_reg(detail, op->mem.width);
 		}
 	}
+}
+
+static void build_regs_read_write_counts(cs_detail *detail,
+					 const m68k_disasm_ctx *ctx)
+{
+	add_operand_regs(detail, ctx);
 
 	switch (ctx->inst->Opcode) {
 	case M68K_INS_BSR:
+	case M68K_INS_CALLM:
 	case M68K_INS_JSR:
+	case M68K_INS_LINK:
 	case M68K_INS_PEA:
+	case M68K_INS_RTD:
+	case M68K_INS_RTM:
 	case M68K_INS_RTS:
 		add_reg_to_rw_list(detail, M68K_REG_A7, M68K_ACC_RW);
+		break;
+	case M68K_INS_RTR:
+		add_reg_to_rw_list(detail, M68K_REG_A7, M68K_ACC_RW);
+		add_reg_to_rw_list(detail, M68K_REG_CCR, M68K_ACC_W);
+		break;
+	case M68K_INS_RTE:
+		add_reg_to_rw_list(detail, M68K_REG_A7, M68K_ACC_RW);
+		add_reg_to_rw_list(detail, M68K_REG_SR, M68K_ACC_W);
+		break;
+	case M68K_INS_STRLDSR:
+		add_reg_to_rw_list(detail, M68K_REG_A7, M68K_ACC_RW);
+		add_reg_to_rw_list(detail, M68K_REG_SR, M68K_ACC_RW);
+		break;
+	case M68K_INS_UNLK:
+		/* An replaces SP before the pop. */
+		add_reg_to_rw_list(detail, M68K_REG_A7, M68K_ACC_W);
+		break;
+	case M68K_INS_MAC:
+	case M68K_INS_MSAC:
+		if (!m68k_has_feature(ctx, CS_MODE_M68K_CF_EMAC))
+			add_reg_to_rw_list(detail, M68K_REG_ACC, M68K_ACC_RW);
 		break;
 	}
 }
@@ -1053,7 +1056,9 @@ bool M68K_getInstruction(csh ud, const uint8_t *code, size_t code_len,
 	}
 
 	cs_struct *handle = instr->csh;
-	cs_detail *detail = instr->flat_insn ? instr->flat_insn->detail : NULL;
+	cs_detail *detail = instr->flat_insn && detail_is_set(instr) ?
+				    get_detail(instr) :
+				    NULL;
 	cs_m68k *ext = detail ? &detail->m68k : (cs_m68k *)handle->printer_info;
 	m68k_disasm_ctx ctx = {
 		.stream = { .code = code,
@@ -1061,6 +1066,7 @@ bool M68K_getInstruction(csh ud, const uint8_t *code, size_t code_len,
 			    .big_endian = M68K_STREAM_BIG_ENDIAN != 0 },
 		.inst = instr,
 		.detail = ext,
+		.insn_detail = detail,
 		.features = handle->mode & CS_MODE_M68K_FEATURE_MASK,
 	};
 

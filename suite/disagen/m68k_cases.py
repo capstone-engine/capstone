@@ -57,7 +57,6 @@ _FIXED = {
 }
 _READS = {
     "decode_ea_disp16": ("REGI_ADDR_DISP", "disp", 2),
-    "decode_mem_areg_disp16": ("REGI_ADDR_DISP", "disp", 2),
     "decode_ea_pc_disp16": ("PCI_DISP", "disp", 2),
     "decode_ea_abs16": ("ABSOLUTE_DATA_SHORT", "address", 2),
     "decode_mem_abs_long": ("ABSOLUTE_DATA_LONG", "address", 4),
@@ -66,7 +65,6 @@ _READS = {
     "decode_imm_32": ("IMMEDIATE", "int", 4),
     "decode_simm_32": ("IMMEDIATE", "int", 4),
     "decode_br_disp16": ("BRANCH_DISPLACEMENT", "disp", 2),
-    "decode_br_disp16_long": ("BRANCH_DISPLACEMENT", "disp", 2),
     "decode_br_cp_disp16": ("BRANCH_DISPLACEMENT", "disp", 2),
     "decode_br_disp32": ("BRANCH_DISPLACEMENT", "disp", 4),
 }
@@ -76,7 +74,6 @@ _SPECIAL = {
     "decode_ea_bf",
     "decode_fpu_ea",
     "decode_ctrl_reg",
-    "decode_fpcr",
     "decode_cf_mac_ea",
     "decode_cf_da_reg",
     "decode_cf_mac_half_reg",
@@ -274,12 +271,7 @@ class M68KAdapter(Adapter):
                 )
             elif fn in ("decode_cf_da_reg", "decode_cf_mac_half_reg"):
                 yield rule.fields[args[0]], tuple(i >> 3 for i in range(16))
-            elif fn in (
-                "decode_ctrl_reg",
-                "decode_fpcr",
-                "decode_ea_imm",
-                "decode_ea_index",
-            ):
+            elif fn in ("decode_ctrl_reg", "decode_ea_imm", "decode_ea_index"):
                 for name in args:
                     if name in rule.fields:
                         yield rule.fields[name], None
@@ -308,7 +300,7 @@ class M68KAdapter(Adapter):
                 if not compact:
                     keys.append(next(i for i in range(4096) if i not in self.controls))
                 yield axis(rule.fields[args[0]], keys)
-            elif fn in ("decode_fpcr", "decode_fpu_ea"):
+            elif fn == "decode_fpu_ea":
                 if args[-1] in rule.fields:
                     yield axis(rule.fields[args[-1]])
             elif fn in ("decode_cf_da_reg", "decode_cf_mac_half_reg"):
@@ -375,8 +367,6 @@ class M68KAdapter(Adapter):
             return _Op(
                 form, error=None if args[0] in self.controls else "control-register"
             )
-        if fn == "decode_fpcr":
-            return _Op(form, error=None if args[0] & 7 else "fpcr")
         if fn == "decode_ea_index":
             return _Op(form, kind="pc_index" if args[1] else "index")
         if fn == "decode_ea_imm":
@@ -454,7 +444,7 @@ class M68KAdapter(Adapter):
                 field = rule.fields.get(name)
                 if not field or any(not s.unit_idx for s in field.segments):
                     continue
-                if call.decoder in ("decode_ctrl_reg", "decode_fpcr", "decode_fpu_ea"):
+                if call.decoder in ("decode_ctrl_reg", "decode_fpu_ea"):
                     continue
                 kind = "reg"
                 if call.decoder in (
@@ -594,11 +584,28 @@ def _operand_detail(insn, op, names):
             reg = getattr(source, key)
             if reg:
                 mem[key] = insn.reg_name(reg)
+        # cstest uses -1 for false; zero would leave the size unchecked.
+        if source.index_reg:
+            mem["index_size"] = source.index_size or -1
+        mode = result["address_mode"]
+        if mode in (
+            "M68K_AM_REGI_ADDR_DISP",
+            "M68K_AM_PCI_DISP",
+            "M68K_AM_AREGI_INDEX_8_BIT_DISP",
+            "M68K_AM_PCI_INDEX_8_BIT_DISP",
+        ):
+            mem["disp_size"] = source.disp_size or -1
+        elif mode in ("M68K_AM_AREGI_INDEX_BASE_DISP", "M68K_AM_PCI_INDEX_BASE_DISP"):
+            mem["in_disp_size"] = source.in_disp_size or -1
+        elif mode in (
+            "M68K_AM_MEMI_PRE_INDEX",
+            "M68K_AM_MEMI_POST_INDEX",
+            "M68K_AM_PC_MEMI_PRE_INDEX",
+            "M68K_AM_PC_MEMI_POST_INDEX",
+        ):
+            mem["in_disp_size"] = source.in_disp_size or -1
+            mem["out_disp_size"] = source.out_disp_size or -1
         for key in (
-            "index_size",
-            "disp_size",
-            "in_disp_size",
-            "out_disp_size",
             "disp",
             "in_disp",
             "out_disp",

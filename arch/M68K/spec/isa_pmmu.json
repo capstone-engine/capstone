@@ -52,7 +52,7 @@
       "tail_mode": "SOFT",
       "features": { "any": ["030"] },
       "rules": [
-        { "id": "pmmu_pflush", "match": "0011 .... mask:3 fc:5", "insn": "M68K_INS_PFLUSH", "size": 0, "operands": ["R:pmmu_fc(fc)", "W:imm(mask)", "W:ea.any(ea, 1)"] },
+        { "id": "pmmu_pflush", "match": "0011 1000 mask:3 fc:5", "insn": "M68K_INS_PFLUSH", "size": 0, "operands": ["R:pmmu_fc(fc)", "R:imm(mask)", "R:ea.alt_ctrl(ea, 1)"] },
         { "id": "pload", "match": "0010 00 rw:1 0 000 fc:5", "insn": { "table": "pload_rw", "index": "rw" }, "size": 0, "operands": ["R:pmmu_fc(fc)", "W:ea.any(ea, 1)"] },
         { "id": "pmove_mmusr_to_reg", "match": "0110 00 0 0 0000 0000", "insn": "M68K_INS_PMOVE", "size": 0, "operands": ["R:ea.any(ea, 2)", "W:reg(M68K_REG_MMUSR)"] },
         { "id": "pmove_mmusr_from_reg", "match": "0110 00 1 0 0000 0000", "insn": "M68K_INS_PMOVE", "size": 0, "operands": ["R:reg(M68K_REG_MMUSR)", "W:ea.any(ea, 2)"] },
@@ -62,6 +62,13 @@
     {
       "features": { "any": ["030"] },
       "rules": [
+        {
+          "id": "pmmu_pflush_fc",
+          "match": { "units": ["1111 0000 00 000000", "0011 0000 mask:3 fc:5"], "tail_mode": "SOFT" },
+          "insn": "M68K_INS_PFLUSH",
+          "size": 0,
+          "operands": ["R:pmmu_fc(fc)", "R:imm(mask)"]
+        },
         {
           "id": "pmmu_pflusha",
           "match": { "units": ["1111 0000 00 000000", "0010 0100 0000 0000"], "tail_mode": "SOFT" },

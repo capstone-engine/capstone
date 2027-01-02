@@ -98,6 +98,38 @@ static bool test_arm_mode_switch(void)
 	return cs_close(&handle) == CS_ERR_OK && result;
 }
 
+static bool test_m68k_iter_detail_switch(void)
+{
+	if (!cs_support(CS_ARCH_M68K) || cs_support(CS_SUPPORT_DIET))
+		return true;
+
+	csh handle;
+	if (cs_open(CS_ARCH_M68K, CS_MODE_BIG_ENDIAN | CS_MODE_M68K_020,
+		    &handle) != CS_ERR_OK)
+		return false;
+
+	const uint8_t code[] = { 0x4e, 0x90, 0x4e, 0x91, 0x4e, 0x92 };
+	const uint8_t *p = code;
+	size_t size = sizeof(code);
+	uint64_t address = 0;
+	cs_option(handle, CS_OPT_DETAIL, CS_OPT_ON);
+	cs_insn *insn = cs_malloc(handle);
+	bool result =
+		insn && cs_disasm_iter(handle, &p, &size, &address, insn) &&
+		cs_reg_read(handle, insn, M68K_REG_A0) &&
+		cs_option(handle, CS_OPT_DETAIL, CS_OPT_OFF) == CS_ERR_OK &&
+		cs_disasm_iter(handle, &p, &size, &address, insn) &&
+		strcmp(insn->op_str, "(a1)") == 0 &&
+		!cs_reg_read(handle, insn, M68K_REG_A1) &&
+		cs_errno(handle) == CS_ERR_DETAIL &&
+		cs_option(handle, CS_OPT_DETAIL, CS_OPT_ON) == CS_ERR_OK &&
+		cs_disasm_iter(handle, &p, &size, &address, insn) &&
+		cs_reg_read(handle, insn, M68K_REG_A2);
+	if (insn)
+		cs_free(insn, 1);
+	return cs_close(&handle) == CS_ERR_OK && result;
+}
+
 static bool test_iter_alias_reset(void)
 {
 	if (cs_support(CS_SUPPORT_DIET))
@@ -174,6 +206,7 @@ int main()
 {
 	bool result = true;
 	result &= test_arm_mode_switch();
+	result &= test_m68k_iter_detail_switch();
 	result &= test_iter_alias_reset();
 	result &= test_cs_mem_setup_fail();
 

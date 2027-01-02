@@ -27,6 +27,38 @@ static void m68k_gen_print_operands(SStream *O, const MCInst *MI, const cs_m68k 
 		printAddressingMode(O, MI, ext, &ext->operands[0]);
 		SStream_concat0(O, ", ");
 		printAddressingMode(O, MI, ext, &ext->operands[1]);
+		SStream_concat0(O, "/");
+		printAddressingMode(O, MI, ext, &ext->operands[2]);
+		SStream_concat0(O, "/");
+		printAddressingMode(O, MI, ext, &ext->operands[3]);
+		return;
+	case 5u:
+		printAddressingMode(O, MI, ext, &ext->operands[0]);
+		SStream_concat0(O, "/");
+		printAddressingMode(O, MI, ext, &ext->operands[1]);
+		SStream_concat0(O, "/");
+		printAddressingMode(O, MI, ext, &ext->operands[2]);
+		SStream_concat0(O, ", ");
+		printAddressingMode(O, MI, ext, &ext->operands[3]);
+		return;
+	case 6u:
+		printAddressingMode(O, MI, ext, &ext->operands[0]);
+		SStream_concat0(O, ", ");
+		printAddressingMode(O, MI, ext, &ext->operands[1]);
+		SStream_concat0(O, "/");
+		printAddressingMode(O, MI, ext, &ext->operands[2]);
+		return;
+	case 7u:
+		printAddressingMode(O, MI, ext, &ext->operands[0]);
+		SStream_concat0(O, "/");
+		printAddressingMode(O, MI, ext, &ext->operands[1]);
+		SStream_concat0(O, ", ");
+		printAddressingMode(O, MI, ext, &ext->operands[2]);
+		return;
+	case 8u:
+		printAddressingMode(O, MI, ext, &ext->operands[0]);
+		SStream_concat0(O, ", ");
+		printAddressingMode(O, MI, ext, &ext->operands[1]);
 		SStream_concat0(O, "{");
 		printKFactor(O, MI, ext, &ext->operands[2]);
 		SStream_concat0(O, "}");
